@@ -1,4 +1,6 @@
+import re
 from html.parser import HTMLParser
+from time import sleep
 
 import requests
 from requests.exceptions import InvalidSchema
@@ -25,29 +27,47 @@ class MyHTMLParser(HTMLParser):
 
 
 class Crawler:
-
-    def __init__(self, initial_link: str) -> None:
+    def __init__(self, initial_link: str, blacklist_links: [str]) -> None:
         super().__init__()
+        self.__blacklist_links: [str] = blacklist_links
         self.__initial_link: str = initial_link
+        self.__all_visited_links = set()
 
     def __crawl(self, link):
         r = requests.get(link)
+        sleep(0.1)
         print(f"{r.status_code} {link}.")
-        parser = MyHTMLParser()
-        parser.feed(r.text)
-        for l in parser.get_links():
-            try:
-                self.__crawl(l)
-            except InvalidSchema:
-                print("Un document nu respecta schema XML. Probabil e un script")
+        print(self.__all_visited_links)
+        if r.status_code == 200:
+            parser = MyHTMLParser()
+            parser.feed(r.text)
+            parser_links = parser.get_links()
+            self.__all_visited_links.add(link)
+            for lnk in parser_links:
+                try:
+                    if self.__verify_link(lnk):
+                        self.__crawl(lnk)
+                except InvalidSchema:
+                    print("Un document nu respecta schema XML. Probabil e un script")
 
     def execute(self):
         self.__crawl(self.__initial_link)
 
+    def __verify_link(self, link) -> bool:
+        # print(list(filter(lambda l: link in l or l in link, self.__blacklist_links)))
+        try:
+            if link.index(self.__initial_link) != 0:  # gaseste linkul in alta parte decat la inceput
+                return False
+        except ValueError:
+            return False  # nu il gaseste deloc
+        if link in self.__all_visited_links:  # am parcurs deja linkul
+            return False
+        return True
+
 
 def main():
     # crawler = Crawler("https://www.monitorulsv.ro/Politic-local/")
-    crawler = Crawler("https://www.libertatea.ro/")
+    crawler = Crawler("https://www.libertatea.ro/", ["twitter.com", "w3.org"])
     crawler.execute()
 
 
