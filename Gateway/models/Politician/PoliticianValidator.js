@@ -5,10 +5,10 @@ var PoliticianValidator = /** @class */ (function () {
     }
     PoliticianValidator.prototype.validate = function (entity) {
         if (!entity.name) {
-            throw new Error('Name is required');
+            throw new Error('Politician name is required');
         }
         if (!entity.image) {
-            throw new Error('Picture is required');
+            throw new Error('Politician image is required');
         }
     };
     return PoliticianValidator;
