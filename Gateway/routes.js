@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 function defaultRoute(app) {
-    app.get('/', function (_req, res) {
+    app.get('/', (_req, res) => {
         res.send('It works!');
     });
 }
