@@ -1,7 +1,8 @@
-import { Column, ManyToMany } from 'typeorm';
-import Politician from '../../models/Politician/Politician';
+import { Column, ManyToMany, PrimaryGeneratedColumn, Entity as TypeOrmEntity } from 'typeorm';
+import Entity from '../Entity';
 
-export default class Party {
+@TypeOrmEntity()
+export default class Party extends Entity {
     @Column({
         type: 'varchar',
         length: 255,
@@ -13,8 +14,13 @@ export default class Party {
         length: 255,
         nullable: false
     })
+    @Column({
+        type: 'blob',
+        nullable: true
+    })
     image: string;
-    constructor(name: string, image: string) {
+    constructor(id: number | undefined, name: string, image: string) {
+        super(id);
         this.name = name;
         this.image = image;
     }

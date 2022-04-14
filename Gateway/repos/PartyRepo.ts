@@ -1,0 +1,36 @@
+import { Connection } from "typeorm";
+import Party from "../models/Party/Party";
+import Validator from "../models/Validator";
+import Repo from "./Repo";
+
+export default class PartyRepo extends Repo<Party>{
+    constructor(connection: Connection, validator: Validator<Party>) {
+        super(connection, validator);
+    }
+    create(entity: Party): Promise<Party> {
+        this.validator.validate(entity);
+        return this.connection.getRepository(Party).save(entity);
+    }
+    async find(id: number|undefined): Promise<Party> {
+        if(!id)
+        {
+            throw new Error("Id is undefined");
+        }
+        const result = await this.connection.getRepository(Party).findOne(id);
+        if(!result)
+            throw new Error(`Party with id ${id} not found`);
+        return result;
+    }
+    findAll(): Promise<Party[]> {
+        return this.connection.getRepository(Party).find();
+    }
+    async update(entity: Party): Promise<Party> {
+        await this.find(entity.id);
+        this.validator.validate(entity);
+        return this.connection.getRepository(Party).save(entity);
+    }
+    async delete(id: number): Promise<void> {
+        super.delete(id);
+        await this.connection.getRepository(Party).delete(id);
+    }
+}

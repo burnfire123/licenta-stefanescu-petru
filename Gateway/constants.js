@@ -1,11 +1,22 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 const typeorm_1 = require("typeorm");
 require("reflect-metadata");
-const connection = typeorm_1.createConnection({
-    type: "sqlite",
-    database: ":memory:",
-    entities: ["src/entity/**/*.ts"],
-    synchronize: true,
-    logging: false,
-});
+const Politician_1 = __importDefault(require("./models/Politician/Politician"));
+const Party_1 = __importDefault(require("./models/Party/Party"));
+async function initConstants() {
+    connection = await typeorm_1.createConnection({
+        type: "sqlite",
+        database: ":memory:",
+        entities: [Party_1.default, Politician_1.default],
+        synchronize: true,
+        logging: false,
+        dropSchema: true,
+        name: "default"
+    });
+}
+exports.default = initConstants;
+let connection;

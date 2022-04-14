@@ -1,11 +1,17 @@
-import {createConnection} from "typeorm";
+import {Connection, createConnection} from "typeorm";
 import "reflect-metadata";
+import Politician from "./models/Politician/Politician";
+import Party from "./models/Party/Party";
 
-const connection = createConnection({
-    type: "sqlite",
-    database: ":memory:",
-    entities: ["src/entity/**/*.ts"],
-    synchronize: true,
-    logging: false,
-    dropSchema: true,
-});
+export default async function initConstants() {
+    connection = await createConnection({
+        type: "sqlite",
+        database: ":memory:",
+        entities: [Party, Politician],
+        synchronize: true,
+        logging: false,
+        dropSchema: true,
+        name: "default"
+    });
+}
+let connection: Connection;
