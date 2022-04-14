@@ -12,6 +12,7 @@ export default function runUnitTests() {
                     const politician = new Politician('Klaus Iohannis', 'this should be a blob');
                     expect(politician.name).to.equal('Klaus Iohannis');
                     expect(politician.image).to.equal('this should be a blob');
+                    expect(politician.currentParty).to.be.undefined;
                 });
             });
             describe('Validator', () => {
