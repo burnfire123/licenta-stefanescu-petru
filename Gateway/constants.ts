@@ -7,7 +7,7 @@ import Party from "./models/Party/Party";
 export default async function initConstants() {
    await createConnection({
         type: "sqlite",
-        database: ":memory:",
+        database: "./test.sqlite",
         entities: [Party, Politician],
         synchronize: true,
         logging: false,
@@ -16,7 +16,7 @@ export default async function initConstants() {
     });
     await createConnection({
         type: "sqlite",
-        database: ":memory:",
+        database: "./main.sqlite",
         entities: [Party, Politician],
         synchronize: true,
         logging: false,

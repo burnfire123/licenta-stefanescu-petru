@@ -10,7 +10,7 @@ const Party_1 = __importDefault(require("./models/Party/Party"));
 async function initConstants() {
     await typeorm_1.createConnection({
         type: "sqlite",
-        database: ":memory:",
+        database: "./test.sqlite",
         entities: [Party_1.default, Politician_1.default],
         synchronize: true,
         logging: false,
