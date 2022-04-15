@@ -5,7 +5,7 @@ function defaultRoute(app) {
         res.send('It works!');
     });
 }
-function createRoutes(app) {
+function assignRoutes(app, objects) {
     defaultRoute(app);
 }
-exports.default = createRoutes;
+exports.default = assignRoutes;

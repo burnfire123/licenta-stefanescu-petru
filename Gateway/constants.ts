@@ -1,7 +1,8 @@
-import {Connection, createConnection} from "typeorm";
+import {createConnection} from "typeorm";
 import "reflect-metadata";
 import Politician from "./models/Politician/Politician";
 import Party from "./models/Party/Party";
+
 
 export default async function initConstants() {
    await createConnection({
