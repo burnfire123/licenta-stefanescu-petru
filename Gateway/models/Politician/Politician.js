@@ -14,13 +14,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const typeorm_1 = require("typeorm");
 const Entity_1 = __importDefault(require("../Entity"));
-const Party_1 = __importDefault(require("../Party/Party"));
 let Politician = class Politician extends Entity_1.default {
-    constructor(id, name, image, currentParty) {
+    constructor(id, name, image) {
         super(id);
         this.name = name;
         this.image = image;
-        this.currentParty = currentParty;
     }
 };
 __decorate([
@@ -37,6 +35,6 @@ __decorate([
 ], Politician.prototype, "image", void 0);
 Politician = __decorate([
     typeorm_1.Entity(),
-    __metadata("design:paramtypes", [Object, String, String, Party_1.default])
+    __metadata("design:paramtypes", [Object, String, String])
 ], Politician);
 exports.default = Politician;

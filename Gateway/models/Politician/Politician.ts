@@ -12,11 +12,9 @@ export default class Politician extends Entity {
         nullable: false
     })
     image: string;
-    currentParty?: Party;
-    constructor(id: number | undefined, name: string, image: string, currentParty?: Party) {
+    constructor(id: number | undefined, name: string, image: string) {
         super(id);
         this.name = name;
         this.image = image;
-        this.currentParty = currentParty;
     }
 }

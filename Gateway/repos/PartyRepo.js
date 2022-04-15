@@ -9,12 +9,12 @@ class PartyRepo extends Repo_1.default {
     constructor(connection, validator) {
         super(connection, validator);
     }
-    create(entity) {
+    async create(entity) {
         this.validator.validate(entity);
         return this.connection.getRepository(Party_1.default).save(entity);
     }
     async find(id) {
-        if (!id) {
+        if (id !== 0 && !id) {
             throw new Error("Id is undefined");
         }
         const result = await this.connection.getRepository(Party_1.default).findOne(id);

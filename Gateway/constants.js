@@ -8,7 +8,16 @@ require("reflect-metadata");
 const Politician_1 = __importDefault(require("./models/Politician/Politician"));
 const Party_1 = __importDefault(require("./models/Party/Party"));
 async function initConstants() {
-    connection = await typeorm_1.createConnection({
+    await typeorm_1.createConnection({
+        type: "sqlite",
+        database: ":memory:",
+        entities: [Party_1.default, Politician_1.default],
+        synchronize: true,
+        logging: false,
+        dropSchema: true,
+        name: "test"
+    });
+    await typeorm_1.createConnection({
         type: "sqlite",
         database: ":memory:",
         entities: [Party_1.default, Politician_1.default],
@@ -19,4 +28,3 @@ async function initConstants() {
     });
 }
 exports.default = initConstants;
-let connection;

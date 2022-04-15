@@ -1,0 +1,30 @@
+import Politician from "../models/Politician/Politician";
+import PartyRepo from "../repos/PartyRepo";
+import PoliticianRepo from "../repos/PoliticianRepo";
+
+export default class PoliticianService{
+    private politicianRepo: PoliticianRepo;
+    private partyRepo: PartyRepo;
+    constructor(politicianRepo: PoliticianRepo, partyRepo: PartyRepo){
+        this.politicianRepo = politicianRepo;
+        this.partyRepo = partyRepo;
+    }
+    public async create(name: string, image: string): Promise<Politician>{
+        const politician = new Politician(undefined, name, image);
+        return this.politicianRepo.create(politician);
+    }
+    public async findById(id: number): Promise<Politician>{
+        return this.politicianRepo.find(id);
+    }
+    public async findAll(): Promise<Politician[]>{
+        return this.politicianRepo.findAll();
+    }
+    public async update(id: number, name: string, image: string): Promise<Politician>{
+        const politician = await this.politicianRepo.find(id);
+        if(politician){
+            politician.name = name;
+            politician.image = image;
+        }
+        return this.politicianRepo.update(politician);
+    }
+}
