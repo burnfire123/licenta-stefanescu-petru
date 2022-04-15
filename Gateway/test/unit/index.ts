@@ -4,7 +4,7 @@ import PartyValidator from '../../models/Party/PartyValidator';
 import Politician from '../../models/Politician/Politician';
 import PoliticianValidator from '../../models/Politician/PoliticianValidator';
 import PartyRepo from '../../repos/PartyRepo';
-import { getConnection } from 'typeorm';
+import { getConnection} from 'typeorm';
 import chaiAsPromised from 'chai-as-promised';
 import PoliticianRepo from '../../repos/PoliticianRepo';
 
@@ -69,7 +69,7 @@ export default function runUnitTests() {
                 describe('Insert party', () => {
                     it('should insert a party', async () => {
                         const party = new Party(undefined, 'USR', 'this should be a blob');
-                        const repo = new PartyRepo(getConnection(), new PartyValidator());
+                        const repo = new PartyRepo(getConnection("test"), new PartyValidator());
                         const result = await repo.create(party);
                         expect(result.id).to.be.greaterThan(0);
                         expect(result.name).to.equal('USR');
@@ -79,7 +79,7 @@ export default function runUnitTests() {
                 describe('Find party', () => {
                     it('should find a party', async () => {
                         const party = new Party(undefined, 'USR', 'this should be a blob');
-                        const repo = new PartyRepo(getConnection(), new PartyValidator());
+                        const repo = new PartyRepo(getConnection("test"), new PartyValidator());
                         const result = await repo.create(party);
                         const found = await repo.find(result.id);
                         expect(found.id).to.equal(result.id);
@@ -90,7 +90,7 @@ export default function runUnitTests() {
                 describe('Find all parties', () => {
                     it('should find all parties', async () => {
                         const party = new Party(undefined, 'USR', 'this should be a blob');
-                        const repo = new PartyRepo(getConnection(), new PartyValidator());
+                        const repo = new PartyRepo(getConnection("test"), new PartyValidator());
                         await repo.create(party);
                         const result = await repo.findAll();
                         expect(result.length).to.be.greaterThan(0);
@@ -98,7 +98,7 @@ export default function runUnitTests() {
                 });
                 describe('Update party', () => {
                     beforeEach(async () => {
-                        const repo = new PartyRepo(getConnection(), new PartyValidator());
+                        const repo = new PartyRepo(getConnection("test"), new PartyValidator());
                         const result = await repo.findAll();
                         for (const party of result) {
                             await repo.delete(party.id as number);
@@ -106,7 +106,7 @@ export default function runUnitTests() {
                     });
                     it('should update a party', async () => {
                         const party = new Party(undefined, 'USR', 'this should be a blob');
-                        const repo = new PartyRepo(getConnection(), new PartyValidator());
+                        const repo = new PartyRepo(getConnection("test"), new PartyValidator());
                         const result = await repo.create(party);
                         const found = await repo.find(result.id);
                         found.name = 'USR2';
@@ -116,14 +116,14 @@ export default function runUnitTests() {
                         expect(updated.image).to.equal('this should be a blob');
                     });
                     it("should not update a party that doesn't exist", async () => {
-                        const repo = new PartyRepo(getConnection(), new PartyValidator());
+                        const repo = new PartyRepo(getConnection("test"), new PartyValidator());
                         expect(repo.update(new Party(undefined, 'USR', 'this should be a blob'))).to.eventually.be.rejected;
                     });
                 });
                 describe('Delete party', () => {
                     it('should delete a party', async () => {
                         const party = new Party(undefined, 'USR', 'this should be a blob');
-                        const repo = new PartyRepo(getConnection(), new PartyValidator());
+                        const repo = new PartyRepo(getConnection("test"), new PartyValidator());
                         const result = await repo.create(party);
                         const found = await repo.find(result.id);
                         expect(found.id).to.equal(result.id);
@@ -133,7 +133,7 @@ export default function runUnitTests() {
                         await repo.delete(found.id as number);
                     });
                     it("should not delete a party that doesn't exist", async () => {
-                        const repo = new PartyRepo(getConnection(), new PartyValidator());
+                        const repo = new PartyRepo(getConnection("test"), new PartyValidator());
                         expect(repo.delete(0)).to.eventually.be.rejected;
                     });
                 });
@@ -142,7 +142,7 @@ export default function runUnitTests() {
                 describe('Insert politician', () => {
                     it('should insert a politician', async () => {
                         const politician = new Politician(undefined, 'Klaus Iohannis', 'this should be a blob');
-                        const repo = new PoliticianRepo(getConnection(), new PoliticianValidator());
+                        const repo = new PoliticianRepo(getConnection("test"), new PoliticianValidator());
                         const result = await repo.create(politician);
                         expect(result.id).to.be.greaterThan(0);
                         expect(result.name).to.equal('Klaus Iohannis');
@@ -152,7 +152,7 @@ export default function runUnitTests() {
                 describe('Find politician', () => {
                     it('should find a politician', async () => {
                         const politician = new Politician(undefined, 'Klaus Iohannis', 'this should be a blob');
-                        const repo = new PoliticianRepo(getConnection(), new PoliticianValidator());
+                        const repo = new PoliticianRepo(getConnection("test"), new PoliticianValidator());
                         const result = await repo.create(politician);
                         const found = await repo.find(result.id);
                         expect(found.id).to.equal(result.id);
@@ -160,14 +160,14 @@ export default function runUnitTests() {
                         expect(found.image).to.equal('this should be a blob');
                     });
                     it('should throw an error if the politician does not exist', async () => {
-                        const repo = new PoliticianRepo(getConnection(), new PoliticianValidator());
+                        const repo = new PoliticianRepo(getConnection("test"), new PoliticianValidator());
                         expect(repo.find(0)).to.eventually.be.rejected;
                     });
                 });
                 describe('Find all politicians', () => {
                     it('should find all politicians', async () => {
                         const politician = new Politician(undefined, 'Klaus Iohannis', 'this should be a blob');
-                        const repo = new PoliticianRepo(getConnection(), new PoliticianValidator());
+                        const repo = new PoliticianRepo(getConnection("test"), new PoliticianValidator());
                         await repo.create(politician);
                         const result = await repo.findAll();
                         expect(result.length).to.be.greaterThan(0);
@@ -175,7 +175,7 @@ export default function runUnitTests() {
                 });
                 describe('Update politician', () => {
                     beforeEach(async () => {
-                        const repo = new PoliticianRepo(getConnection(), new PoliticianValidator());
+                        const repo = new PoliticianRepo(getConnection("test"), new PoliticianValidator());
                         const result = await repo.findAll();
                         for (const politician of result) {
                             await repo.delete(politician.id as number);
@@ -183,7 +183,7 @@ export default function runUnitTests() {
                     });
                     it('should update a politician', async () => {
                         const politician = new Politician(undefined, 'Klaus Iohannis', 'this should be a blob');
-                        const repo = new PoliticianRepo(getConnection(), new PoliticianValidator());
+                        const repo = new PoliticianRepo(getConnection("test"), new PoliticianValidator());
                         const result = await repo.create(politician);
                         const found = await repo.find(result.id);
                         found.name = 'Klaus Iohannis2';
@@ -193,7 +193,7 @@ export default function runUnitTests() {
                         expect(updated.image).to.equal('this should be a blob');
                     });
                     it("should not update a politician that doesn't exist", async () => {
-                        const repo = new PoliticianRepo(getConnection(), new PoliticianValidator());
+                        const repo = new PoliticianRepo(getConnection("test"), new PoliticianValidator());
                         expect(repo.update(new Politician(undefined, 'Klaus Iohannis', 'this should be a blob'))).to.eventually.be.rejected;
                     });
                 });
