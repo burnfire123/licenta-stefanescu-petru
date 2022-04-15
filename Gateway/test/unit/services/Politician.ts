@@ -4,6 +4,7 @@ import PartyValidator from "../../../models/Party/PartyValidator";
 import PoliticianValidator from "../../../models/Politician/PoliticianValidator";
 import PartyRepo from "../../../repos/PartyRepo";
 import PoliticianRepo from "../../../repos/PoliticianRepo";
+import PoliticianService from "../../../services/PoliticianService";
 
 export default function runPoliticianServiceTests(){
     describe('Politician Service', function(){
