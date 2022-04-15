@@ -10,7 +10,6 @@ export default function runPoliticianTests(){
                 expect(politician.id).to.equal(0);
                 expect(politician.name).to.equal('Klaus Iohannis');
                 expect(politician.image).to.equal('this should be a blob');
-                expect(politician.currentParty).to.be.undefined;
             });
         });
         describe('Validator', () => {
