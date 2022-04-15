@@ -7,7 +7,7 @@ export default class PoliticianRepo extends Repo<Politician> {
     constructor(connection: Connection, validator: Validator<Politician>) {
         super(connection, validator);
     }
-    create(entity: Politician): Promise<Politician> {
+    async create(entity: Politician): Promise<Politician> {
         this.validator.validate(entity);
         return this.connection.getRepository(Politician).save(entity);
     }

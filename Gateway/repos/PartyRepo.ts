@@ -7,7 +7,7 @@ export default class PartyRepo extends Repo<Party>{
     constructor(connection: Connection, validator: Validator<Party>) {
         super(connection, validator);
     }
-    create(entity: Party): Promise<Party> {
+    async create(entity: Party): Promise<Party> {
         this.validator.validate(entity);
         return this.connection.getRepository(Party).save(entity);
     }
