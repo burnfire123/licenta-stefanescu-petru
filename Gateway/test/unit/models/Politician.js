@@ -14,7 +14,6 @@ function runPoliticianTests() {
                 chai_1.expect(politician.id).to.equal(0);
                 chai_1.expect(politician.name).to.equal('Klaus Iohannis');
                 chai_1.expect(politician.image).to.equal('this should be a blob');
-                chai_1.expect(politician.currentParty).to.be.undefined;
             });
         });
         describe('Validator', () => {

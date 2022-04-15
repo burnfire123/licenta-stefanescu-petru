@@ -6,6 +6,9 @@ import Politician from "../../../models/Politician/Politician";
 
 export default function runPoliticianRepoTests(){
     describe('Politician repository', () => {
+        afterEach(async () => {
+            await getConnection("test").getRepository(Politician).clear();
+        });
         describe('Insert politician', () => {
             it('should insert a politician', async () => {
                 const politician = new Politician(undefined, 'Klaus Iohannis', 'this should be a blob');

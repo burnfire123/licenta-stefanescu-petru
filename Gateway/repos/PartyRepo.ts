@@ -12,7 +12,7 @@ export default class PartyRepo extends Repo<Party>{
         return this.connection.getRepository(Party).save(entity);
     }
     async find(id: number|undefined): Promise<Party> {
-        if(!id)
+        if(id!==0 && !id)
         {
             throw new Error("Id is undefined");
         }

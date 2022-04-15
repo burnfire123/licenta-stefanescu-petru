@@ -11,7 +11,7 @@ export default class PoliticianService{
     }
     public async create(name: string, image: string): Promise<Politician>{
         const politician = new Politician(undefined, name, image);
-        return await this.politicianRepo.create(politician);
+        return this.politicianRepo.create(politician);
     }
     public async findById(id: number): Promise<Politician>{
         return this.politicianRepo.find(id);

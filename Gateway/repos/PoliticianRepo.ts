@@ -12,7 +12,7 @@ export default class PoliticianRepo extends Repo<Politician> {
         return this.connection.getRepository(Politician).save(entity);
     }
     async find(id: number | undefined): Promise<Politician> {
-        if (!id) {
+        if (id!==0 && !id) {
             throw new Error("Id is undefined");
         }
         const result = await this.connection.getRepository(Politician).findOne(id);

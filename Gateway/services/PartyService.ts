@@ -3,21 +3,21 @@ import PartyRepo from "../repos/PartyRepo";
 import PoliticianRepo from "../repos/PoliticianRepo";
 
 export default class PartyService{
-    #partyRepo: PartyRepo;
-    #politicianRepo: PoliticianRepo;
+    private partyRepo: PartyRepo;
+    private politicianRepo: PoliticianRepo;
     constructor(partyRepo: PartyRepo, politicianRepo: PoliticianRepo){
-        this.#partyRepo = partyRepo;
-        this.#politicianRepo = politicianRepo;
+        this.partyRepo = partyRepo;
+        this.politicianRepo = politicianRepo;
     }
     async create(name: string, image: string): Promise<Party>{
         const party = new Party(undefined, name, image);
-        return this.#partyRepo.create(party);
+        return this.partyRepo.create(party);
     }
     async findById(id: number): Promise<Party>{
-        return this.#partyRepo.find(id);
+        return this.partyRepo.find(id);
     }
     async findAll(): Promise<Party[]>{
-        return this.#partyRepo.findAll();
+        return this.partyRepo.findAll();
     }
     async update(id: number, name: string, image: string): Promise<Party>{
         const party = await this.findById(id);
@@ -25,6 +25,6 @@ export default class PartyService{
             party.name = name;
             party.image = image;
         }
-        return this.#partyRepo.update(party);
+        return this.partyRepo.update(party);
     }
 }

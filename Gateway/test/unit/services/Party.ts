@@ -1,5 +1,6 @@
 import { expect } from "chai";
 import { getConnection } from "typeorm";
+import Party from "../../../models/Party/Party";
 import PartyValidator from "../../../models/Party/PartyValidator";
 import Politician from "../../../models/Politician/Politician";
 import PartyRepo from "../../../repos/PartyRepo";
@@ -21,28 +22,31 @@ export default function runPartyServiceTests() {
                 expect(party.name).to.equal("Test Party");
                 expect(party.image).to.equal("blob image");
             });
-            it("should not create a party with an invalid name", async () => {
-                const party = await partyService.create("", "blob image");
-                expect(party).to.be.undefined;
+            it("should not create a party with an invalid name", async () => { 
+                expect(partyService.create("", "blob image")).to.eventually.be.rejected;
             });
             it("should not create a party with an invalid image", async () => {
-                const party = await partyService.create("Test Party", "");
-                expect(party).to.be.undefined;
+                expect(partyService.create("Test Party", "")).to.eventually.be.rejected;
+            });
+            afterEach(async () => {
+                getConnection("test").getRepository(Party).clear();
             });
         });
         describe("Get", () => {
             it("should get a party", async () => {
-                await partyService.create("Test Party", "blob image");
-                const party = await partyService.findById(0);
+                const createdParty = await partyService.create("Test Party", "blob image");
+                const party = await partyService.findById(createdParty.id as number);
                 expect(party.name).to.equal("Test Party");
                 expect(party.image).to.equal("blob image");
             });
             it("should not get a party with an invalid id", async () => {
-                const party = await partyService.findById(0);
-                expect(party).to.be.undefined;
+                expect(partyService.findById(0)).to.eventually.be.rejected;
             });
         });
         describe("Get All", () => {
+            before(async () => {
+                getConnection("test").getRepository(Party).clear();
+            });
             it("should get all parties", async () => {
                 await partyService.create("Test Party", "blob image");
                 await partyService.create("Test Party 2", "blob image 2");
@@ -51,25 +55,24 @@ export default function runPartyServiceTests() {
             });
         });
         describe("Update", () => {
+            let createdParty : Party;
+            before(async () => {
+                getConnection("test").getRepository(Party).clear();
+                createdParty = await partyService.create("Test Party", "blob image");
+            });
             it("should update a party", async () => {
-                await partyService.create("Test Party", "blob image");
-                const party = await partyService.update(0, "Test Party 2", "blob image 2");
+                const party = await partyService.update(createdParty.id as number, "Test Party 2", "blob image 2");
                 expect(party.name).to.equal("Test Party 2");
                 expect(party.image).to.equal("blob image 2");
             });
             it("should not update a party with an invalid id", async () => {
-                const party = await partyService.update(0, "Test Party", "blob image");
-                expect(party).to.be.undefined;
+                expect(partyService.update(-1, "Test Party", "blob image")).to.eventually.be.rejected;
             });
             it("should not update a party with an invalid name", async () => {
-                await partyService.create("Test Party", "blob image");
-                const party = await partyService.update(0, "", "blob image");
-                expect(party).to.be.undefined;
+                expect(partyService.update(createdParty.id as number, "", "blob image")).to.eventually.be.rejected;
             });
             it("should not update a party with an invalid image", async () => {
-                await partyService.create("Test Party", "blob image");
-                const party = await partyService.update(0, "Test Party", "");
-                expect(party).to.be.undefined;
+                expect(partyService.update(createdParty.id as number, "Test Party", "")).to.eventually.be.rejected;
             });
         });
     });

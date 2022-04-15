@@ -6,6 +6,9 @@ import Party from "../../../models/Party/Party";
 
 export default function runPartyRepoTests(){
     describe('Party repository', () => {
+        afterEach(async () => {
+            await getConnection("test").getRepository(Party).clear();
+        });
         describe('Insert party', () => {
             it('should insert a party', async () => {
                 const party = new Party(undefined, 'USR', 'this should be a blob');

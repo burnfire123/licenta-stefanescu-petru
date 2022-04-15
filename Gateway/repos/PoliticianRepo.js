@@ -14,7 +14,7 @@ class PoliticianRepo extends Repo_1.default {
         return this.connection.getRepository(Politician_1.default).save(entity);
     }
     async find(id) {
-        if (!id) {
+        if (id !== 0 && !id) {
             throw new Error("Id is undefined");
         }
         const result = await this.connection.getRepository(Politician_1.default).findOne(id);

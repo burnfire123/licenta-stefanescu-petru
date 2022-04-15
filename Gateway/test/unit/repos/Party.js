@@ -10,6 +10,9 @@ const PartyRepo_1 = __importDefault(require("../../../repos/PartyRepo"));
 const Party_1 = __importDefault(require("../../../models/Party/Party"));
 function runPartyRepoTests() {
     describe('Party repository', () => {
+        afterEach(async () => {
+            await typeorm_1.getConnection("test").getRepository(Party_1.default).clear();
+        });
         describe('Insert party', () => {
             it('should insert a party', async () => {
                 const party = new Party_1.default(undefined, 'USR', 'this should be a blob');

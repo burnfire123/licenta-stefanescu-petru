@@ -10,6 +10,9 @@ const PoliticianRepo_1 = __importDefault(require("../../../repos/PoliticianRepo"
 const Politician_1 = __importDefault(require("../../../models/Politician/Politician"));
 function runPoliticianRepoTests() {
     describe('Politician repository', () => {
+        afterEach(async () => {
+            await typeorm_1.getConnection("test").getRepository(Politician_1.default).clear();
+        });
         describe('Insert politician', () => {
             it('should insert a politician', async () => {
                 const politician = new Politician_1.default(undefined, 'Klaus Iohannis', 'this should be a blob');
