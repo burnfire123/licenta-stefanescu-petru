@@ -1,12 +1,16 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
+const CustomError_1 = __importDefault(require("../Error/CustomError"));
 class PartyValidator {
     validate(party) {
         if (!party.name) {
-            throw new Error('Party name is required');
+            throw new CustomError_1.default('Party name is required', 400);
         }
         if (!party.image) {
-            throw new Error('Party image is required');
+            throw new CustomError_1.default('Party image is required', 400);
         }
     }
 }

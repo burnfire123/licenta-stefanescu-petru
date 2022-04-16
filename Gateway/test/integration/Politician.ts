@@ -1,4 +1,5 @@
 import {expect, request} from "chai";
+import { getConnection } from "typeorm";
 
 export default function runPoliticianIntegrationTests(app: any){
     describe('Politician Integration Tests', function(){
@@ -16,7 +17,7 @@ export default function runPoliticianIntegrationTests(app: any){
                 expect(res.body).to.have.property('name');
                 expect(res.body).to.have.property('image');
                 expect(res.body.name).to.equal(politician.name);
-                expect(res.body.party).to.equal(politician.image);
+                expect(res.body.image).to.equal(politician.image);
             });
             it('should return 400 if politician is missing name', async function(){
                 const politician = {
@@ -37,25 +38,25 @@ export default function runPoliticianIntegrationTests(app: any){
                 expect(res).to.have.status(400);
             });
         });
-        describe('GET /politicians', ()=>{
+        describe('GET /politician', ()=>{
             it('should return all politicians', async function(){
                 const res = await request(app)
-                    .get('/politicians');
+                    .get('/politician');
                 expect(res).to.have.status(200);
                 expect(res.body).to.be.an('array');
-                expect(res.body).to.have.length(1);
+                expect(res.body).to.have.length.greaterThan(0);
             });
         });
         describe('GET /politician/:id', ()=>{
             it('should return a politician', async function(){
                 const res = await request(app)
-                    .get('/politician/1');
+                    .get('/politician/8');
                 expect(res).to.have.status(200);
                 expect(res.body).to.have.property('id');
                 expect(res.body).to.have.property('name');
                 expect(res.body).to.have.property('image');
                 expect(res.body.name).to.equal('Test Politician');
-                expect(res.body.party).to.equal('blob image');
+                expect(res.body.image).to.equal('blob image');
             });
             it('should return 404 if politician does not exist', async function(){
                 const res = await request(app)
@@ -70,21 +71,21 @@ export default function runPoliticianIntegrationTests(app: any){
                     image: "blob image"
                 };
                 const res = await request(app)
-                    .put('/politician/1')
+                    .put('/politician/8')
                     .send(politician);
                 expect(res).to.have.status(200);
                 expect(res.body).to.have.property('id');
                 expect(res.body).to.have.property('name');
                 expect(res.body).to.have.property('image');
                 expect(res.body.name).to.equal(politician.name);
-                expect(res.body.party).to.equal(politician.image);
+                expect(res.body.image).to.equal(politician.image);
             });
             it('should return 400 if politician is missing name', async function(){
                 const politician = {
                     image: "blob image"
                 };
                 const res = await request(app)
-                    .put('/politician/1')
+                    .put('/politician/8')
                     .send(politician);
                 expect(res).to.have.status(400);
             });
@@ -93,7 +94,7 @@ export default function runPoliticianIntegrationTests(app: any){
                     name: "Test Politician",
                 };
                 const res = await request(app)
-                    .put('/politician/1')
+                    .put('/politician/8')
                     .send(politician);
                 expect(res).to.have.status(400);
             });

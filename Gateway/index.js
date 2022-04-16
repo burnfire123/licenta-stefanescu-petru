@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const dotenv_1 = __importDefault(require("dotenv"));
-const routes_1 = __importDefault(require("./routes"));
+const views_1 = __importDefault(require("./views"));
 const PartyRepo_1 = __importDefault(require("./repos/PartyRepo"));
 const constants_1 = __importDefault(require("./constants"));
 const PartyValidator_1 = __importDefault(require("./models/Party/PartyValidator"));
@@ -17,15 +17,18 @@ const PoliticianService_1 = __importDefault(require("./services/PoliticianServic
 dotenv_1.default.config();
 async function main() {
     const app = express_1.default();
+    app.use(express_1.default.json());
     const port = process.env.PORT || 3000;
-    constants_1.default();
+    await constants_1.default();
     const partyRepo = new PartyRepo_1.default(typeorm_1.getConnection("default"), new PartyValidator_1.default());
     const politicianRepo = new PoliticianRepo_1.default(typeorm_1.getConnection("default"), new PoliticianValidator_1.default());
     const partyService = new PartyService_1.default(partyRepo, politicianRepo);
     const politicianService = new PoliticianService_1.default(politicianRepo, partyRepo);
-    routes_1.default(app, { partyService, politicianService });
+    views_1.default(app, { partyService, politicianService });
     app.listen(port, () => {
         console.log(`Server listening on port ${port}`);
     });
+    await typeorm_1.getConnection("test").close();
+    await typeorm_1.getConnection("default").close();
 }
 main();

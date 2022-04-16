@@ -1,4 +1,5 @@
 import { Connection } from "typeorm";
+import CustomError from "../models/Error/CustomError";
 import Party from "../models/Party/Party";
 import Validator from "../models/Validator";
 import Repo from "./Repo";
@@ -14,11 +15,11 @@ export default class PartyRepo extends Repo<Party>{
     async find(id: number|undefined): Promise<Party> {
         if(id!==0 && !id)
         {
-            throw new Error("Id is undefined");
+            throw new CustomError("Id is undefined", 400);
         }
         const result = await this.connection.getRepository(Party).findOne(id);
         if(!result)
-            throw new Error(`Party with id ${id} not found`);
+            throw new CustomError(`Party with id ${id} not found`, 404);
         return result;
     }
     findAll(): Promise<Party[]> {

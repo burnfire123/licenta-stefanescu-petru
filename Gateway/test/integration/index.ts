@@ -1,8 +1,8 @@
 import chaiHttp from "chai-http";
 import express from "express";
-import assignRoutes from "../../routes";
+import assignRoutes from "../../views";
 import runPoliticianIntegrationTests from "./Politician";
-import chai, { expect, request } from "chai";
+import chai from "chai";
 import { getConnection } from "typeorm";
 import PartyValidator from "../../models/Party/PartyValidator";
 import PoliticianValidator from "../../models/Politician/PoliticianValidator";
@@ -14,9 +14,13 @@ import initConstants from "../../constants";
 
 chai.use(chaiHttp);
 
-export default function runIntegrationTests(){
-    initConstants();
+const request = chai.request;
+const expect = chai.expect;
+
+export default async function runIntegrationTests(){
+    await initConstants();
     const app = express();
+    app.use(express.json());
 
     const partyRepo = new PartyRepo(getConnection("test"), new PartyValidator());
     const politicianRepo = new PoliticianRepo(getConnection("test"), new PoliticianValidator());
