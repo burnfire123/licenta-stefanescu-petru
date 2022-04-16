@@ -32,7 +32,5 @@ async function main(){
             console.log(`Server listening on port ${port}`);
         }
     );
-    await getConnection("test").close();
-    await getConnection("default").close();
 }
 main();
