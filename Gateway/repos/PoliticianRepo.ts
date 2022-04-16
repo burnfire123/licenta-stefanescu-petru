@@ -1,8 +1,5 @@
 import { Connection } from "typeorm";
-<<<<<<< HEAD
-=======
 import CustomError from "../models/Error/CustomError";
->>>>>>> Gateway
 import Politician from "../models/Politician/Politician";
 import Validator from "../models/Validator";
 import Repo from "./Repo";
@@ -17,19 +14,11 @@ export default class PoliticianRepo extends Repo<Politician> {
     }
     async find(id: number | undefined): Promise<Politician> {
         if (id!==0 && !id) {
-<<<<<<< HEAD
-            throw new Error("Id is undefined");
-        }
-        const result = await this.connection.getRepository(Politician).findOne(id);
-        if (!result)
-            throw new Error(`Politician with id ${id} not found`);
-=======
             throw new CustomError("Id is undefined", 400);
         }
         const result = await this.connection.getRepository(Politician).findOne(id);
         if (!result)
             throw new CustomError(`Politician with id ${id} not found`, 404);
->>>>>>> Gateway
         return result;
     }
     findAll(): Promise<Politician[]> {

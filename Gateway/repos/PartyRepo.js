@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const CustomError_1 = __importDefault(require("../models/Error/CustomError"));
 const Party_1 = __importDefault(require("../models/Party/Party"));
 const Repo_1 = __importDefault(require("./Repo"));
 class PartyRepo extends Repo_1.default {
@@ -15,11 +16,11 @@ class PartyRepo extends Repo_1.default {
     }
     async find(id) {
         if (id !== 0 && !id) {
-            throw new Error("Id is undefined");
+            throw new CustomError_1.default("Id is undefined", 400);
         }
         const result = await this.connection.getRepository(Party_1.default).findOne(id);
         if (!result)
-            throw new Error(`Party with id ${id} not found`);
+            throw new CustomError_1.default(`Party with id ${id} not found`, 404);
         return result;
     }
     findAll() {
