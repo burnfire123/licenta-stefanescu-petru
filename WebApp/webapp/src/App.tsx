@@ -1,24 +1,24 @@
-import React from 'react';
-import logo from './logo.svg';
+import { useEffect, useState } from 'react';
 import './App.css';
+import { PartyComponent } from './components/Party/PartyComponent';
 
 function App() {
+  const [image, setImage] = useState('');
+  useEffect(() => {
+    const fetchData = async ()=>{
+      await fetch("./assets/USR.png").then(res => res.blob()).then(res=>{
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setImage(reader.result as string);
+        };
+        reader.readAsDataURL(res);
+      });
+    }
+    fetchData();
+  }, []);
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <PartyComponent party={{name: "USR", image: image}} />
     </div>
   );
 }
