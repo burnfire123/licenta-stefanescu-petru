@@ -11,6 +11,7 @@ import PoliticianRepo from "../../repos/PoliticianRepo";
 import PartyService from "../../services/PartyService";
 import PoliticianService from "../../services/PoliticianService";
 import initConstants from "../../constants";
+import runPartyIntegrationTests from "./Party";
 
 chai.use(chaiHttp);
 
@@ -42,5 +43,6 @@ export default async function runIntegrationTests(){
             });
         });
         runPoliticianIntegrationTests(app);
+        runPartyIntegrationTests(app);
     });
 }

@@ -1,6 +1,7 @@
 import * as express from "express";
 import PartyService from "../services/PartyService";
 import PoliticianService from "../services/PoliticianService";
+import assignPartyRoutes from "./Party";
 import assignPoliticianRoutes from "./Politician";
 function defaultRoute(app: express.Application) {
     app.get('/', (_req, res) => {
@@ -12,4 +13,5 @@ export default function assignRoutes(app: express.Application, objects:
     {partyService: PartyService, politicianService: PoliticianService}) {
     defaultRoute(app);
     assignPoliticianRoutes(app, objects);
+    assignPartyRoutes(app, objects);
 }

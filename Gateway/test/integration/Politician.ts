@@ -1,5 +1,4 @@
 import {expect, request} from "chai";
-import { getConnection } from "typeorm";
 
 export default function runPoliticianIntegrationTests(app: any){
     describe('Politician Integration Tests', function(){

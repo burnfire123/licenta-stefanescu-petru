@@ -16,6 +16,7 @@ const PoliticianRepo_1 = __importDefault(require("../../repos/PoliticianRepo"));
 const PartyService_1 = __importDefault(require("../../services/PartyService"));
 const PoliticianService_1 = __importDefault(require("../../services/PoliticianService"));
 const constants_1 = __importDefault(require("../../constants"));
+const Party_1 = __importDefault(require("./Party"));
 chai_1.default.use(chai_http_1.default);
 const request = chai_1.default.request;
 const expect = chai_1.default.expect;
@@ -40,6 +41,7 @@ async function runIntegrationTests() {
             });
         });
         Politician_1.default(app);
+        Party_1.default(app);
     });
 }
 exports.default = runIntegrationTests;
