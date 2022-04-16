@@ -9,12 +9,14 @@ import PoliticianValidator from './models/Politician/PoliticianValidator';
 import PoliticianRepo from './repos/PoliticianRepo';
 import PartyService from './services/PartyService';
 import PoliticianService from './services/PoliticianService';
+import cors from 'cors';
 
 dotenv.config();
 
 async function main(){
     const app = express();
     app.use(express.json());
+    app.use(cors());
     const port = process.env.PORT || 3000;
     
     await initConstants();
