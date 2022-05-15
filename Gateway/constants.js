@@ -23,7 +23,7 @@ async function initConstants() {
         entities: [Party_1.default, Politician_1.default],
         synchronize: true,
         logging: false,
-        dropSchema: true,
+        dropSchema: false,
         name: "default"
     });
 }
