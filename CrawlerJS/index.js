@@ -55,11 +55,11 @@ class Crawler {
     }
 
     _isURLOnSameDomain(url) {
-        return url.split("/")[2] === this._domain;
+        return url.split("/")[2] === this._domain || false;
     }
 
     _isLinkValid(link) {
-        return this._isURLOnSameDomain(link) && !this._isLinkVisited(link);
+        return !!link && this._isURLOnSameDomain(link) && !this._isLinkVisited(link);
     }
 
     _isLinkVisited(link) {
@@ -77,8 +77,7 @@ class Crawler {
                 const document = await this._getDocument(url);
                 const result = await this._processDocument(document);
                 this._addVisited(url);
-                // console.log(result);
-                console.log(url, recursionDepth);
+                console.log(result);
                 for (const link of result.links) {
                     if (this._isLinkValid(link))
                         await this._navigate(link, recursionDepth + 1);
