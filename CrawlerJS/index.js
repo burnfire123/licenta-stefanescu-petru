@@ -13,13 +13,7 @@ class Crawler {
     static _RECURSION_DEPTH_LIMIT = 100;
     static _DELAY_TIME_MS = 250;
     constructor(url) {
-        this._url = url;
-        try {
-            this._domain = url.split("/")[2];
-            console.log(this._domain);
-        } catch {
-            throw new Error("Invalid URL");
-        }
+        this._url = url.replace(/^http(s)?/, "http");
         this._visited = new Set();
     }
 
@@ -55,7 +49,8 @@ class Crawler {
     }
 
     _isURLOnSameDomain(url) {
-        return url.split("/")[2] === this._domain || false;
+        url = url.replace(/^http(s)?/, "http");
+        return !!url && url.startsWith(this._url);
     }
 
     _isLinkValid(link) {
