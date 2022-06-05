@@ -12,6 +12,7 @@ function checkArgs(args) {
 class Crawler {
     static _RECURSION_DEPTH_LIMIT = 100;
     static _DELAY_TIME_MS = 250;
+    static _MIN_PARAGRAPH_LENGTH = 10;
     constructor(url) {
         this._url = url.replace(/^http(s)?/, "http");
         this._visited = new Set();
@@ -28,9 +29,10 @@ class Crawler {
 
     async _getDocument(url) {
         try {
+            if(url.startsWith("/"))
+                url = this._url + url;
             const html = await this._fetchURL(url);
-            const doc = parse(html);
-            return doc;
+            return parse(html);
         } catch {
             throw new Error(`Could not fetch document at ${url}`);
         }
@@ -41,11 +43,12 @@ class Crawler {
         const links = document
             .querySelectorAll("a")
             .map((link) => link.getAttribute("href"));
-        const result = {
+        const content = document.querySelectorAll("p").map((p) => p.textContent);
+        return {
             title,
             links,
+            content
         };
-        return result;
     }
 
     _isURLOnSameDomain(url) {
@@ -54,7 +57,7 @@ class Crawler {
     }
 
     _isLinkValid(link) {
-        return !!link && this._isURLOnSameDomain(link) && !this._isLinkVisited(link);
+        return !!link && (this._isURLOnSameDomain(link) || (link.startsWith("/"))) && !this._isLinkVisited(link);
     }
 
     _isLinkVisited(link) {
@@ -69,14 +72,16 @@ class Crawler {
         if (recursionDepth < Crawler._RECURSION_DEPTH_LIMIT) {
             try {
                 await setTimeout(Crawler._DELAY_TIME_MS);
-                const document = await this._getDocument(url);
-                const result = await this._processDocument(document);
-                this._addVisited(url);
-                console.log(result);
-                for (const link of result.links) {
-                    if (this._isLinkValid(link))
-                        await this._navigate(link, recursionDepth + 1);
-                }
+                await this._getDocument(url).then(async (document) => {
+                    const { title, links, content } = await this._processDocument(document);
+                    this._addVisited(url);
+                    console.log(this._visited);
+                    for(const link of links) {
+                        if (this._isLinkValid(link)) {
+                            await this._navigate(link, recursionDepth + 1);
+                        }
+                    }
+                });
             } catch (ex) {
                 console.error(ex);
                 return;
