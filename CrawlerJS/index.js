@@ -2,10 +2,12 @@ import fetch from "node-fetch";
 import { parse } from "node-html-parser";
 import { setTimeout } from "timers/promises";
 import blacklisted_links from "./links_blacklist.json";
+import Logger from "js-logger";
 
 function checkArgs(args) {
+    Logger.info(`Received following arguments: ${args}`)
     if (args.length < 1) {
-        console.log("Usage: node index.js <url>");
+        Logger.error("Usage: node --experimental-json-modules index.js <url>");
         process.exit(1);
     }
 }
@@ -20,7 +22,7 @@ class Crawler {
     }
 
     async _fetchURL(url) {
-        console.log(`Fetching ${url}`);
+        Logger.info(`Fetching ${url}`);
         return fetch(url)
             .then((res) => res.text())
             .catch((err) => {
@@ -79,21 +81,26 @@ class Crawler {
     async _navigate(url, recursionDepth = 1) {
         if (recursionDepth < Crawler._RECURSION_DEPTH_LIMIT) {
             try {
+                Logger.debug(`Recursion depth: ${recursionDepth}`);
                 await setTimeout(Crawler._DELAY_TIME_MS);
                 await this._getDocument(url).then(async (document) => {
                     const { title, links, content } = await this._processDocument(document);
+                    Logger.info(`Current document: title - ${title}, links - ${links}`);
                     this._addVisited(url);
-                    console.log(this._visited);
                     for(const link of links) {
                         if (this._isLinkValid(link)) {
+                            Logger.info(`Picked valid link ${link} that will be navigated through`);
                             await this._navigate(link, recursionDepth + 1);
                         }
                     }
                 });
             } catch (ex) {
-                console.error(ex);
+                Logger.error(err);
                 return;
             }
+        }
+        else {
+            Logger.warn(`Hit recursion depth limit of ${_RECURSION_DEPTH_LIMIT} for link ${url}`);
         }
     }
 
@@ -103,8 +110,16 @@ class Crawler {
 }
 
 async function main() {
+    Logger.useDefaults({
+        defaultLevel: Logger.INFO,
+        formatter: (message, context) => {
+            message.unshift(`[${context.level.name}] ${new Date().toUTCString()}`);
+        }
+    });
+
     const args = process.argv.slice(2);
     checkArgs(args);
+
     const url = args[0];
     const crawler = new Crawler(url);
     crawler.navigate();
