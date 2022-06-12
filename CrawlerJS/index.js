@@ -16,8 +16,10 @@ class Crawler {
     static _RECURSION_DEPTH_LIMIT = 100;
     static _DELAY_TIME_MS = 250;
     static _MIN_PARAGRAPH_LENGTH = 10;
-    constructor(url) {
+    constructor(url, id="") {
         this._url = url.replace(/^http(s)?/, "http");
+        this._id = id;
+        Logger.info(`Created Crawler instance with following parameters: url - ${url}, id - ${id}`);
         this._visited = new Set();
     }
 
