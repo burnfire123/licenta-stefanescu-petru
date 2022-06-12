@@ -1,6 +1,7 @@
 import fetch from "node-fetch";
 import { parse } from "node-html-parser";
 import { setTimeout } from "timers/promises";
+import blacklisted_links from "./links_blacklist.json";
 
 function checkArgs(args) {
     if (args.length < 1) {
@@ -56,8 +57,15 @@ class Crawler {
         return !!url && url.startsWith(this._url);
     }
 
+    _isBlacklisted(link) {
+        return !!blacklisted_links.find((l)=>link.includes(l));
+    }
+
     _isLinkValid(link) {
-        return !!link && (this._isURLOnSameDomain(link) || (link.startsWith("/"))) && !this._isLinkVisited(link);
+        return !!link && 
+        (this._isURLOnSameDomain(link) || (link.startsWith("/"))) && 
+        !this._isBlacklisted(link) &&
+        !this._isLinkVisited(link);
     }
 
     _isLinkVisited(link) {
