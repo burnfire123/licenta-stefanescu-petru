@@ -10,11 +10,6 @@ export default class Party extends Entity {
     })
     name: string;
     @Column({
-        type: 'varchar',
-        length: 255,
-        nullable: false
-    })
-    @Column({
         type: 'blob',
         nullable: true
     })
