@@ -1,5 +1,5 @@
 import { Column, ManyToOne, Entity as TypeOrmEntity } from "typeorm";
-import Entity from "../Entity";
+import Entity, { EntityId } from "../Entity";
 import Party from "../Party/Party";
 
 @TypeOrmEntity()
@@ -12,7 +12,7 @@ export default class Politician extends Entity {
         nullable: false
     })
     image: string;
-    constructor(id: number | undefined, name: string, image: string) {
+    constructor(id: EntityId, name: string, image: string) {
         super(id);
         this.name = name;
         this.image = image;

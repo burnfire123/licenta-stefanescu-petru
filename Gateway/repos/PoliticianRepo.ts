@@ -1,4 +1,5 @@
 import { Connection } from "typeorm";
+import { EntityId } from "../models/Entity";
 import CustomError from "../models/Error/CustomError";
 import Politician from "../models/Politician/Politician";
 import Validator from "../models/Validator";
@@ -12,7 +13,7 @@ export default class PoliticianRepo extends Repo<Politician> {
         this.validator.validate(entity);
         return this.connection.getRepository(Politician).save(entity);
     }
-    async find(id: number | undefined): Promise<Politician> {
+    async find(id: EntityId): Promise<Politician> {
         if (id!==0 && !id) {
             throw new CustomError("Id is undefined", 400);
         }

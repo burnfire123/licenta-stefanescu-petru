@@ -1,4 +1,5 @@
 import { Connection } from "typeorm";
+import { EntityId } from "../models/Entity";
 import Validator from "../models/Validator";
 
 export default abstract class Repo<E>{
@@ -9,7 +10,7 @@ export default abstract class Repo<E>{
         this.validator = validator;
     }
     abstract create(entity: E): Promise<E>;
-    abstract find(id: number|undefined): Promise<E>;
+    abstract find(id: EntityId): Promise<E>;
     abstract findAll(): Promise<E[]>;
     abstract update(entity: E): Promise<E>;
     delete(id: number): void{

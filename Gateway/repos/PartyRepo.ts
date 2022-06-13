@@ -1,4 +1,5 @@
 import { Connection } from "typeorm";
+import { EntityId } from "../models/Entity";
 import CustomError from "../models/Error/CustomError";
 import Party from "../models/Party/Party";
 import Validator from "../models/Validator";
@@ -12,7 +13,7 @@ export default class PartyRepo extends Repo<Party>{
         this.validator.validate(entity);
         return this.connection.getRepository(Party).save(entity);
     }
-    async find(id: number|undefined): Promise<Party> {
+    async find(id: EntityId): Promise<Party> {
         if(id!==0 && !id)
         {
             throw new CustomError("Id is undefined", 400);

@@ -1,13 +1,13 @@
-import Entity from "../Entity";
+import Entity, { EntityId } from "../Entity";
 
 export default class Membership implements Entity{
-    id: number | undefined;
+    id: EntityId;
     politicianId: number;
     partyId: number;
     startDate?: Date;
     endDate?: Date;
     active: boolean;
-    constructor(id: number | undefined, politicianId: number, partyId: number, startDate?: Date, endDate?: Date, active: boolean = true){
+    constructor(id: EntityId, politicianId: number, partyId: number, startDate?: Date, endDate?: Date, active: boolean = true){
         this.id = id;
         this.politicianId = politicianId;
         this.partyId = partyId;
