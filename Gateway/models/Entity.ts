@@ -1,9 +1,11 @@
 import { PrimaryGeneratedColumn } from "typeorm";
 
+export type EntityId = number | undefined;
+
 export default class Entity{
     @PrimaryGeneratedColumn()
-    id: number | undefined;
-    constructor(id: number|undefined){
+    id: EntityId;
+    constructor(id: EntityId){
         this.id = id;
     }
 }
