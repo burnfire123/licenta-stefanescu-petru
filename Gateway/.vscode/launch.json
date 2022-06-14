@@ -11,7 +11,7 @@
             "skipFiles": [
                 "<node_internals>/**"
             ],
-            "preLaunchTask": "prepareLaunch",
+            "preLaunchTask": "PrepareLaunch",
             "program": "${workspaceFolder}/index.js",
             "outFiles": [
                 "${workspaceFolder}/**/*.js"
@@ -23,8 +23,7 @@
             "name": "Test Gateway",
             "skipFiles": [
                 "<node_internals>/**"
-            ],
-            "task": "npm: test"
+            ]
         }
     ]
 }

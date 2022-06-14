@@ -1,4 +1,4 @@
-import { Column, ManyToMany, PrimaryGeneratedColumn, Entity as TypeOrmEntity } from 'typeorm';
+import { Column, Entity as TypeOrmEntity } from 'typeorm';
 import Entity, { EntityId } from '../Entity';
 
 @TypeOrmEntity()
@@ -10,7 +10,6 @@ export default class Party extends Entity {
     })
     name: string;
     @Column({
-        type: 'blob',
         nullable: true
     })
     image: string;

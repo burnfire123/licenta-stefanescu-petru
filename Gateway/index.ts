@@ -1,5 +1,5 @@
+import "reflect-metadata";
 import express from 'express';
-import dotenv from 'dotenv';
 import assignRoutes from './views';
 import PartyRepo from './repos/PartyRepo';
 import initConstants from './constants';
@@ -10,8 +10,6 @@ import PoliticianRepo from './repos/PoliticianRepo';
 import PartyService from './services/PartyService';
 import PoliticianService from './services/PoliticianService';
 import cors from 'cors';
-
-dotenv.config();
 
 async function main(){
     const app = express();

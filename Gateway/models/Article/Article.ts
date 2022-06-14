@@ -4,13 +4,11 @@ import { Column, Entity as TypeOrmEntity } from "typeorm";
 @TypeOrmEntity()
 export default class Article extends Entity{
     @Column({
-        type: "string",
         length: "255"
     })
     title: string;
-    @Column({
-        array: true,
-        type: "string"
+    @Column("text",{
+        array: true
     })
     content: string[];
     constructor(id: EntityId, title: string="", content: string[]=[]) {

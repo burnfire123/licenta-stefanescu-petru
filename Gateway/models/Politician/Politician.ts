@@ -5,10 +5,12 @@ import Party from "../Party/Party";
 @TypeOrmEntity()
 export default class Politician extends Entity {
     @Column({
+        type: "text",
         nullable: false
     })
     name: string;
     @Column({
+        type: "text",
         nullable: false
     })
     image: string;

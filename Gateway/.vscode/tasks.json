@@ -6,29 +6,31 @@
 			"script": "install",
 			"group": "build",
 			"problemMatcher": [],
-			"label": "npm: install",
+			"label": "Npm: install",
 			"detail": "install dependencies from package"
 		},
 		{
 			"type": "typescript",
 			"group": "build",
-			"label": "tsc",
+			"label": "Tsc",
 			"detail": "compile typescript",
 			"tsconfig": "tsconfig.json",
+			"dependsOn": [
+				"Npm: install"
+			]
 		},
 		{
 			"type": "npm",
 			"script": "test",
-			"label": "npm: test",
+			"label": "Npm: test",
 			"dependsOn": [
-				"npm: install",
-				"tsc"
+				"Tsc"
 			],
 		},
 		{
-			"label": "prepareLaunch",
+			"label": "PrepareLaunch",
 			"dependsOn": [
-				"npm: test"
+				"Npm: test"
 			],
 		},
 	]
