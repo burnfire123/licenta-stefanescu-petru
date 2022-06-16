@@ -1,4 +1,4 @@
-import Politician from "../../../models/Politician/Politician"
+import Politician from "../../../../models/Politician/Politician"
 
 it('should create a Politician entity', ()=> {
     const politician = new Politician(1, "Test", "Test", []);
