@@ -1,5 +1,6 @@
 import Entity, { EntityId } from "../Entity";
-import { Column, Entity as TypeOrmEntity } from "typeorm";
+import { Column, Entity as TypeOrmEntity, ManyToOne } from "typeorm";
+import Publication from "../Publication/Publication";
 
 @TypeOrmEntity()
 export default class Article extends Entity{
@@ -13,10 +14,13 @@ export default class Article extends Entity{
     content: string[];
     @Column("date")
     foundDate: Date;
-    constructor(id: EntityId, title: string="", content: string[]=[]) {
+    @ManyToOne(type => Publication, publication => publication.articles)
+    publication: Publication;
+    constructor(id: EntityId, publication: Publication, title: string="", content: string[]=[]) {
         super(id);
         this.title=title;
         this.content=content;
         this.foundDate = new Date();
+        this.publication = publication;
     }
 }

@@ -5,6 +5,7 @@ import Party from "./models/Party/Party";
 import Article from "./models/Article/Article";
 import dotenv from 'dotenv';
 import Membership from "./models/Membership/Membership";
+import Publication from "./models/Publication/Publication";
 
 
 dotenv.config();
@@ -16,6 +17,7 @@ export default async function initConstants() {
         Politician,
         Party,
         Article,
+        Publication,
         Membership
     ];
     try{
