@@ -5,6 +5,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const Party_1 = __importDefault(require("../models/Party/Party"));
 class PartyService {
+    partyRepo;
+    politicianRepo;
     constructor(partyRepo, politicianRepo) {
         this.partyRepo = partyRepo;
         this.politicianRepo = politicianRepo;

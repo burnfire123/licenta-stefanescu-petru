@@ -14,15 +14,20 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const typeorm_1 = require("typeorm");
 const Entity_1 = __importDefault(require("../Entity"));
+const Membership_1 = __importDefault(require("../Membership/Membership"));
 let Party = class Party extends Entity_1.default {
-    constructor(id, name, image) {
+    name;
+    image;
+    memberships;
+    constructor(id, name, image, memberships = []) {
         super(id);
         this.name = name;
         this.image = image;
+        this.memberships = memberships;
     }
 };
 __decorate([
-    typeorm_1.Column({
+    (0, typeorm_1.Column)({
         type: 'varchar',
         length: 255,
         nullable: false
@@ -30,19 +35,17 @@ __decorate([
     __metadata("design:type", String)
 ], Party.prototype, "name", void 0);
 __decorate([
-    typeorm_1.Column({
-        type: 'varchar',
-        length: 255,
-        nullable: false
-    }),
-    typeorm_1.Column({
-        type: 'blob',
+    (0, typeorm_1.Column)({
         nullable: true
     }),
     __metadata("design:type", String)
 ], Party.prototype, "image", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(type => Membership_1.default, membership => membership.party),
+    __metadata("design:type", Array)
+], Party.prototype, "memberships", void 0);
 Party = __decorate([
-    typeorm_1.Entity(),
-    __metadata("design:paramtypes", [Object, String, String])
+    (0, typeorm_1.Entity)(),
+    __metadata("design:paramtypes", [Object, String, String, Array])
 ], Party);
 exports.default = Party;

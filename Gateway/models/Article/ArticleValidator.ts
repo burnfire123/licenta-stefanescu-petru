@@ -3,7 +3,6 @@ import Article from "./Article";
 
 export default class ArticleValidator implements Validator<Article> {
     validate(article: Article): void {
-        console.log(article);
         if (!article.title) {
             throw new Error("Article title is required");
         }

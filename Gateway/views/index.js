@@ -12,7 +12,7 @@ function defaultRoute(app) {
 }
 function assignRoutes(app, objects) {
     defaultRoute(app);
-    Politician_1.default(app, objects);
-    Party_1.default(app, objects);
+    (0, Politician_1.default)(app, objects);
+    (0, Party_1.default)(app, objects);
 }
 exports.default = assignRoutes;

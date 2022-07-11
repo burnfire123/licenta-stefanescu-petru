@@ -83,7 +83,7 @@ class Crawler {
     }
   }
 
-  async _processDocument(document) {
+  async _extractData(document) {
     const title = document.querySelector("title").textContent;
     const links = document
       .querySelectorAll("a")
@@ -106,7 +106,7 @@ class Crawler {
         Logger.debug(`Recursion depth: ${recursionDepth}`);
         await setTimeout(Crawler._DELAY_TIME_MS);
         await this._getDocument(url).then(async (document) => {
-          const { title, links, content } = await this._processDocument(
+          const { title, links, content } = await this._extractData(
             document
           );
           Logger.info(

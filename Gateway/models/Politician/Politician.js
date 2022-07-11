@@ -14,27 +14,38 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const typeorm_1 = require("typeorm");
 const Entity_1 = __importDefault(require("../Entity"));
+const Membership_1 = __importDefault(require("../Membership/Membership"));
 let Politician = class Politician extends Entity_1.default {
-    constructor(id, name, image) {
+    name;
+    image;
+    memberships;
+    constructor(id, name, image, memberships = []) {
         super(id);
         this.name = name;
         this.image = image;
+        this.memberships = memberships;
     }
 };
 __decorate([
-    typeorm_1.Column({
+    (0, typeorm_1.Column)({
+        type: "text",
         nullable: false
     }),
     __metadata("design:type", String)
 ], Politician.prototype, "name", void 0);
 __decorate([
-    typeorm_1.Column({
+    (0, typeorm_1.Column)({
+        type: "text",
         nullable: false
     }),
     __metadata("design:type", String)
 ], Politician.prototype, "image", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(type => Membership_1.default, membership => membership.politician),
+    __metadata("design:type", Array)
+], Politician.prototype, "memberships", void 0);
 Politician = __decorate([
-    typeorm_1.Entity(),
-    __metadata("design:paramtypes", [Object, String, String])
+    (0, typeorm_1.Entity)(),
+    __metadata("design:paramtypes", [Object, String, String, Array])
 ], Politician);
 exports.default = Politician;
