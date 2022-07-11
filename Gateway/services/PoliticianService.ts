@@ -13,7 +13,7 @@ export default class PoliticianService{
         const politician = new Politician(undefined, name, image);
         return this.politicianRepo.create(politician);
     }
-    public async findById(id: number): Promise<Politician>{
+    public async findById(id: number): Promise<Politician | undefined>{
         return this.politicianRepo.find(id);
     }
     public async findAll(): Promise<Politician[]>{
@@ -25,6 +25,6 @@ export default class PoliticianService{
             politician.name = name;
             politician.image = image;
         }
-        return this.politicianRepo.update(politician);
+        return this.politicianRepo.update(politician!!);
     }
 }

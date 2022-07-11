@@ -13,7 +13,7 @@ export default class PartyService{
         const party = new Party(undefined, name, image);
         return this.partyRepo.create(party);
     }
-    async findById(id: number): Promise<Party>{
+    async findById(id: number): Promise<Party | undefined>{
         return this.partyRepo.find(id);
     }
     async findAll(): Promise<Party[]>{
@@ -25,6 +25,6 @@ export default class PartyService{
             party.name = name;
             party.image = image;
         }
-        return this.partyRepo.update(party);
+        return this.partyRepo.update(party!!);
     }
 }

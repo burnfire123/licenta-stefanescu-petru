@@ -23,8 +23,9 @@ async function main() {
     app.use((0, cors_1.default)());
     const port = process.env.PORT || 3000;
     await (0, constants_1.default)();
-    const partyRepo = new PartyRepo_1.default((0, typeorm_1.getConnection)("default"), new PartyValidator_1.default());
-    const politicianRepo = new PoliticianRepo_1.default((0, typeorm_1.getConnection)("default"), new PoliticianValidator_1.default());
+    const entityManager = (0, typeorm_1.getConnection)().manager;
+    const partyRepo = new PartyRepo_1.default(entityManager, new PartyValidator_1.default());
+    const politicianRepo = new PoliticianRepo_1.default(entityManager, new PoliticianValidator_1.default());
     const partyService = new PartyService_1.default(partyRepo, politicianRepo);
     const politicianService = new PoliticianService_1.default(politicianRepo, partyRepo);
     (0, views_1.default)(app, { partyService, politicianService });
