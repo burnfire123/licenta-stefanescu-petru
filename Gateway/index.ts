@@ -21,8 +21,9 @@ async function main(){
     
     await initConstants();
 
-    const partyRepo = new PartyRepo(getConnection("default"), new PartyValidator());
-    const politicianRepo = new PoliticianRepo(getConnection("default"), new PoliticianValidator());
+    const entityManager = getConnection().manager;
+    const partyRepo = new PartyRepo(entityManager, new PartyValidator());
+    const politicianRepo = new PoliticianRepo(entityManager, new PoliticianValidator());
 
     const partyService = new PartyService(partyRepo, politicianRepo);
     const politicianService = new PoliticianService(politicianRepo, partyRepo);
