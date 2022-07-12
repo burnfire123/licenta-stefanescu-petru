@@ -34,7 +34,7 @@ class TypeORMRepo {
         const possibleMatch = await this.find(id);
         if (!possibleMatch)
             throw new Error(`Entity with id ${id} not found`);
-        this.manager.delete(this.entity, id);
+        await this.manager.delete(this.entity, id);
     }
 }
 exports.default = TypeORMRepo;

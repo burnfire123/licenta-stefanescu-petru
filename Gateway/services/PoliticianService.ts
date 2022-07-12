@@ -1,4 +1,5 @@
 import Politician from "../models/Politician/Politician";
+import PoliticianBuilder from "../models/Politician/PoliticianBuilder";
 import PartyRepo from "../repos/PartyRepo";
 import PoliticianRepo from "../repos/PoliticianRepo";
 
@@ -10,7 +11,7 @@ export default class PoliticianService{
         this.partyRepo = partyRepo;
     }
     public async create(name: string, image: string): Promise<Politician>{
-        const politician = new Politician(undefined, name, image);
+        const politician = new PoliticianBuilder().setName(name).setImage(image).build();
         return this.politicianRepo.create(politician);
     }
     public async findById(id: number): Promise<Politician | undefined>{

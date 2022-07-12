@@ -34,6 +34,6 @@ export default abstract class TypeORMRepo<E extends ObjectLiteral> implements Re
         const possibleMatch = await this.find(id);
         if(!possibleMatch)
             throw new Error(`Entity with id ${id} not found`);
-        this.manager.delete(this.entity, id);
+        await this.manager.delete(this.entity, id);
     }
 }

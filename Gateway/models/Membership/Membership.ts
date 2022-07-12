@@ -1,13 +1,11 @@
 import Entity, { EntityId } from "../Entity";
 import Party from "../Party/Party";
 import Politician from "../Politician/Politician";
-import { Column, ManyToOne, Entity as TypeOrmEntity, OneToMany } from "typeorm";
+import { Column, Entity as TypeOrmEntity } from "typeorm";
 
 @TypeOrmEntity()
 export default class Membership extends Entity{
-    @OneToMany(type => Politician, politician => politician.memberships)
     politician: Politician;
-    @OneToMany(type => Party, party => party.memberships)
     party: Party;
     @Column({
         type: "date"

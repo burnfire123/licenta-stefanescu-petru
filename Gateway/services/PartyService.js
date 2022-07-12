@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const Party_1 = __importDefault(require("../models/Party/Party"));
+const PartyBuilder_1 = __importDefault(require("../models/Party/PartyBuilder"));
 class PartyService {
     partyRepo;
     politicianRepo;
@@ -12,7 +12,7 @@ class PartyService {
         this.politicianRepo = politicianRepo;
     }
     async create(name, image) {
-        const party = new Party_1.default(undefined, name, image);
+        const party = new PartyBuilder_1.default().setName(name).setImage(image).build();
         return this.partyRepo.create(party);
     }
     async findById(id) {

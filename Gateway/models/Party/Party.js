@@ -19,11 +19,16 @@ let Party = class Party extends Entity_1.default {
     name;
     image;
     memberships;
-    constructor(id, name, image, memberships = []) {
+    constructor(id, name, image, memberships) {
         super(id);
         this.name = name;
         this.image = image;
         this.memberships = memberships;
+    }
+    afterLoad() {
+        if (!this.memberships) {
+            this.memberships = [];
+        }
     }
 };
 __decorate([
@@ -41,9 +46,16 @@ __decorate([
     __metadata("design:type", String)
 ], Party.prototype, "image", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(type => Membership_1.default, membership => membership.party),
+    (0, typeorm_1.ManyToMany)(type => Membership_1.default, membership => membership.party),
+    (0, typeorm_1.JoinTable)(),
     __metadata("design:type", Array)
 ], Party.prototype, "memberships", void 0);
+__decorate([
+    (0, typeorm_1.AfterLoad)(),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], Party.prototype, "afterLoad", null);
 Party = __decorate([
     (0, typeorm_1.Entity)(),
     __metadata("design:paramtypes", [Object, String, String, Array])

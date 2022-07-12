@@ -32,14 +32,6 @@ let Membership = class Membership extends Entity_1.default {
     }
 };
 __decorate([
-    (0, typeorm_1.OneToMany)(type => Politician_1.default, politician => politician.memberships),
-    __metadata("design:type", Politician_1.default)
-], Membership.prototype, "politician", void 0);
-__decorate([
-    (0, typeorm_1.OneToMany)(type => Party_1.default, party => party.memberships),
-    __metadata("design:type", Party_1.default)
-], Membership.prototype, "party", void 0);
-__decorate([
     (0, typeorm_1.Column)({
         type: "date"
     }),
