@@ -1,5 +1,5 @@
 import Entity, { EntityId } from "../Entity";
-import { Column, ManyToOne, Entity as TypeOrmEntity, OneToMany } from "typeorm";
+import { Column, Entity as TypeOrmEntity, OneToMany } from "typeorm";
 import Article from "../Article/Article";
 
 @TypeOrmEntity()

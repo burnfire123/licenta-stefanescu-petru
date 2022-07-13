@@ -2,7 +2,8 @@
   "name": "gateway",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "index.ts",
+  "type": "commonjs",
   "scripts": {
     "test": "jest --verbose"
   },
@@ -22,7 +23,7 @@
   "devDependencies": {
     "@types/cors": "^2.8.12",
     "@types/express": "^4.17.13",
-    "@types/jest": "^28.1.1",
+    "@types/jest": "^28.1.5",
     "@types/node": "^17.0.24",
     "ts-jest": "^28.0.5"
   }

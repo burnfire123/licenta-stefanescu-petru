@@ -1,21 +1,21 @@
 import { getConnection } from "typeorm";
 import initConstants from "../../../constants";
 import PartyValidator from "../../../models/Party/PartyValidator";
-import PartyRepo from "../../../repos/PartyRepo";
 import PartyBuilder from "../../../models/Party/PartyBuilder";
+import TypeORMPartyRepo from "../../../repos/PartyRepo/TypeORMPartyRepo";
 
 describe('Repository tests', () => {
     beforeAll(() => {
         return initConstants();
     });
-    describe('PartyRepo', () => {
+    describe('TypeORMPartyRepo', () => {
         it('Should have no parties at first', async () => {
-            const repo = new PartyRepo(getConnection('test').manager, new PartyValidator());
+            const repo = new TypeORMPartyRepo(getConnection('test').manager, new PartyValidator());
             const parties = await repo.findAll();
             expect(parties.length).toBe(0);
         });
         it('Should insert a party', async () => {
-            const repo = new PartyRepo(getConnection('test').manager, new PartyValidator());
+            const repo = new TypeORMPartyRepo(getConnection('test').manager, new PartyValidator());
             const party = await repo.create(new PartyBuilder()
                                                     .setName('Test Party')
                                                     .setImage('image')
@@ -26,7 +26,7 @@ describe('Repository tests', () => {
             expect((await (repo.findAll())).length).toBe(1);
         });
         it('Should find a party', async () => {
-            const repo = new PartyRepo(getConnection('test').manager, new PartyValidator());
+            const repo = new TypeORMPartyRepo(getConnection('test').manager, new PartyValidator());
             const party = await repo.create(new PartyBuilder()
                                                     .setName('Test Party')
                                                     .setImage('image')
@@ -37,7 +37,7 @@ describe('Repository tests', () => {
             expect(foundParty?.memberships.length).toBe(0);
         });
         it('Should update a party', async () => {
-            const repo = new PartyRepo(getConnection('test').manager, new PartyValidator());
+            const repo = new TypeORMPartyRepo(getConnection('test').manager, new PartyValidator());
             const party = await repo.create(new PartyBuilder()
                                                     .setName('Test Party')
                                                     .setImage('image')
@@ -52,7 +52,7 @@ describe('Repository tests', () => {
             expect(updatedParty.memberships.length).toBe(0);
         });
         it('Should delete a party', async () => {
-            const repo = new PartyRepo(getConnection('test').manager, new PartyValidator());
+            const repo = new TypeORMPartyRepo(getConnection('test').manager, new PartyValidator());
             const partiesCount = (await (repo.findAll())).length;
             const party = await repo.create(new PartyBuilder()
                                                     .setName('Test Party')
@@ -62,7 +62,7 @@ describe('Repository tests', () => {
             expect((await (repo.findAll())).length).toBe(partiesCount);
         });
         it('Should find all parties', async () => {
-            const repo = new PartyRepo(getConnection('test').manager, new PartyValidator());
+            const repo = new TypeORMPartyRepo(getConnection('test').manager, new PartyValidator());
             const parties = await repo.findAll();
             const initialLength = parties.length;
             expect(parties.length).toBe(initialLength);

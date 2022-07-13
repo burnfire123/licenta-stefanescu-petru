@@ -1,7 +1,7 @@
 import Politician from "../models/Politician/Politician";
 import PoliticianBuilder from "../models/Politician/PoliticianBuilder";
-import PartyRepo from "../repos/PartyRepo";
-import PoliticianRepo from "../repos/PoliticianRepo";
+import PartyRepo from "../repos/PartyRepo/PartyRepo";
+import PoliticianRepo from "../repos/PoliticianRepo/PoliticianRepo";
 
 export default class PoliticianService{
     private politicianRepo: PoliticianRepo;

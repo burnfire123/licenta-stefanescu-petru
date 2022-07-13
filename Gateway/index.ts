@@ -1,15 +1,17 @@
 import "reflect-metadata";
 import express from 'express';
 import assignRoutes from './views';
-import PartyRepo from './repos/PartyRepo';
+import TypeORMPartyRepo from './repos/PartyRepo/TypeORMPartyRepo';
 import initConstants from './constants';
 import PartyValidator from './models/Party/PartyValidator';
 import { getConnection } from 'typeorm';
 import PoliticianValidator from './models/Politician/PoliticianValidator';
-import PoliticianRepo from './repos/PoliticianRepo';
+import TypeORMPoliticianRepo from './repos/PoliticianRepo/TypeORMPoliticianRepo';
 import PartyService from './services/PartyService';
 import PoliticianService from './services/PoliticianService';
 import cors from 'cors';
+import PartyRepo from "./repos/PartyRepo/PartyRepo";
+import PoliticianRepo from "./repos/PoliticianRepo/PoliticianRepo";
 
 async function main(){
     const app = express();
@@ -22,8 +24,8 @@ async function main(){
     await initConstants();
 
     const entityManager = getConnection().manager;
-    const partyRepo = new PartyRepo(entityManager, new PartyValidator());
-    const politicianRepo = new PoliticianRepo(entityManager, new PoliticianValidator());
+    const partyRepo: PartyRepo = new TypeORMPartyRepo(entityManager, new PartyValidator());
+    const politicianRepo: PoliticianRepo = new TypeORMPoliticianRepo(entityManager, new PoliticianValidator());
 
     const partyService = new PartyService(partyRepo, politicianRepo);
     const politicianService = new PoliticianService(politicianRepo, partyRepo);

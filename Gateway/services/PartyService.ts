@@ -1,7 +1,7 @@
 import Party from "../models/Party/Party";
 import PartyBuilder from "../models/Party/PartyBuilder";
-import PartyRepo from "../repos/PartyRepo";
-import PoliticianRepo from "../repos/PoliticianRepo";
+import PartyRepo from "../repos/PartyRepo/PartyRepo";
+import PoliticianRepo from "../repos/PoliticianRepo/PoliticianRepo";
 
 export default class PartyService{
     private partyRepo: PartyRepo;
