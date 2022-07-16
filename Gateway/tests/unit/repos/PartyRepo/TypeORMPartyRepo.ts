@@ -1,13 +1,9 @@
 import { getConnection } from "typeorm";
-import initConstants from "../../../constants";
-import PartyValidator from "../../../models/Party/PartyValidator";
-import PartyBuilder from "../../../models/Party/PartyBuilder";
-import TypeORMPartyRepo from "../../../repos/PartyRepo/TypeORMPartyRepo";
+import TypeORMPartyRepo from "../../../../repos/PartyRepo/TypeORMPartyRepo";
+import PartyBuilder from "../../../../models/Party/PartyBuilder";
+import PartyValidator from "../../../../models/Party/PartyValidator";
 
-describe('Repository tests', () => {
-    beforeAll(() => {
-        return initConstants();
-    });
+export default function runTypeORMPartyRepo() {
     describe('TypeORMPartyRepo', () => {
         it('Should have no parties at first', async () => {
             const repo = new TypeORMPartyRepo(getConnection('test').manager, new PartyValidator());
@@ -78,8 +74,4 @@ describe('Repository tests', () => {
             expect(foundParties.length).toBe(initialLength+2);
         });
     });
-    afterAll(async () => {
-        await getConnection('test').close();
-        await getConnection('default').close();
-    });
-});
+}

@@ -2,7 +2,7 @@ import "reflect-metadata";
 import express from 'express';
 import assignRoutes from './views';
 import TypeORMPartyRepo from './repos/PartyRepo/TypeORMPartyRepo';
-import initConstants from './constants';
+import {initMainDBConnection} from './constants';
 import PartyValidator from './models/Party/PartyValidator';
 import { getConnection } from 'typeorm';
 import PoliticianValidator from './models/Politician/PoliticianValidator';
@@ -23,7 +23,7 @@ async function main(){
     app.use(cors());
     const port = process.env.PORT || 3000;
     
-    await initConstants();
+    await initMainDBConnection();
 
     const entityManager = getConnection().manager;
     const partyRepo: PartyRepo = new TypeORMPartyRepo(entityManager, new PartyValidator());

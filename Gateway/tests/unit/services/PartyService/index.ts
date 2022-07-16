@@ -1,27 +1,27 @@
-import { getConnection } from 'typeorm';
-import initConstants from '../../../constants';
-import PartyRepo from '../../../repos/PartyRepo/PartyRepo';
-import PoliticianRepo from '../../../repos/PoliticianRepo/PoliticianRepo';
-import TypeORMPartyRepo from '../../../repos/PartyRepo/TypeORMPartyRepo';
-import TypeORMPoliticianRepo from '../../../repos/PoliticianRepo/TypeORMPoliticianRepo';
-import PartyValidator from '../../../models/Party/PartyValidator';
-import PoliticianValidator from '../../../models/Politician/PoliticianValidator';
-import PartyServiceImpl from '../../../services/PartyService/PartyServiceImpl';
-import PoliticianServiceImpl from '../../../services/PoliticianService/PoliticianServiceImpl';
-import PartyService from '../../../services/PartyService/PartyService';
-import PoliticianService from '../../../services/PoliticianService/PoliticianService';
+import { getConnection } from "typeorm";
+import PartyRepo from "../../../../repos/PartyRepo/PartyRepo";
+import PoliticianRepo from "../../../../repos/PoliticianRepo/PoliticianRepo";
+import TypeORMPoliticianRepo from "../../../../repos/PoliticianRepo/TypeORMPoliticianRepo";
+import PartyService from "../../../../services/PartyService/PartyService";
+import PartyServiceImpl from "../../../../services/PartyService/PartyServiceImpl";
+import PartyValidator from "../../../../models/Party/PartyValidator";
+import PoliticianValidator from "../../../../models/Politician/PoliticianValidator";
+import TypeORMPartyRepo from "../../../../repos/PartyRepo/TypeORMPartyRepo";
 
-describe('Services tests', () => {
-    let partyRepo: PartyRepo;
+export default function runPartyServiceTest() {
+    describe('PartyService', () => {
+        let partyRepo: PartyRepo;
     let politicianRepo: PoliticianRepo;
-    beforeAll(async () => {
-        await initConstants();
-        const entityManager = getConnection().manager;
+    beforeAll(() => {
+        const entityManager = getConnection("test").manager;
         partyRepo = new TypeORMPartyRepo(entityManager, new PartyValidator());
         politicianRepo = new TypeORMPoliticianRepo(entityManager, new PoliticianValidator());
     });
     describe('PartyService', () => {
-        const partyService: PartyService = new PartyServiceImpl(partyRepo, politicianRepo);
+        let partyService: PartyService;
+        beforeAll(() => {
+            partyService = new PartyServiceImpl(partyRepo, politicianRepo);
+        });
         it('Should create a party', async () => {
             const party = await partyService.create('Test party', 'https://test.com');
             expect(party).toBeDefined();
@@ -44,7 +44,5 @@ describe('Services tests', () => {
             expect(party.image).toBe('https://test.com');
         });
     });
-    afterAll(async () => {
-        await getConnection().close();
     });
-});
+}

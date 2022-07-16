@@ -11,15 +11,15 @@ import Publication from "./models/Publication/Publication";
 dotenv.config();
 const { DB_USER, DB_PASS, DB_HOST, DB_PORT} = process.env;
 const DB_TYPE = "postgres";
+const entities = [
+    Politician,
+    Party,
+    Article,
+    Publication,
+    Membership
+];
 
-export default async function initConstants() {
-    const entities = [
-        Politician,
-        Party,
-        Article,
-        Publication,
-        Membership
-    ];
+export async function initTestDBConnection() {
     try{
         await createConnection({
             type: DB_TYPE,
@@ -34,6 +34,17 @@ export default async function initConstants() {
             dropSchema: true,
             name: "test",
         });
+    }
+    catch(e:any){
+        if(e.code === "ECONNREFUSED"){
+            console.error("Error while connecting to database");
+        }
+        throw e;
+    }
+}
+
+export async function initMainDBConnection() {
+    try{
         await createConnection({
             type: DB_TYPE,
             database: "main_thesis",
@@ -44,7 +55,7 @@ export default async function initConstants() {
             entities: entities,
             synchronize: true,
             logging: false,
-            dropSchema: false,
+            dropSchema: true,
             name: "default",
         });
     }
