@@ -1,5 +1,5 @@
-import PartyService from "../services/PartyService";
-import PoliticianService from "../services/PoliticianService";
+import PartyService from "../services/PartyService/PartyService";
+import PoliticianService from "../services/PoliticianService/PoliticianService";
 
 export default function assignPartyRoutes(app: any, objects: {
     partyService: PartyService;

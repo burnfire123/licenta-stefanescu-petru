@@ -7,11 +7,13 @@ import PartyValidator from './models/Party/PartyValidator';
 import { getConnection } from 'typeorm';
 import PoliticianValidator from './models/Politician/PoliticianValidator';
 import TypeORMPoliticianRepo from './repos/PoliticianRepo/TypeORMPoliticianRepo';
-import PartyService from './services/PartyService';
-import PoliticianService from './services/PoliticianService';
+import PartyServiceImpl from './services/PartyService/PartyServiceImpl';
+import PoliticianServiceImpl from './services/PoliticianService/PoliticianServiceImpl';
 import cors from 'cors';
 import PartyRepo from "./repos/PartyRepo/PartyRepo";
 import PoliticianRepo from "./repos/PoliticianRepo/PoliticianRepo";
+import PartyService from "./services/PartyService/PartyService";
+import PoliticianService from "./services/PoliticianService/PoliticianService";
 
 async function main(){
     const app = express();
@@ -27,8 +29,8 @@ async function main(){
     const partyRepo: PartyRepo = new TypeORMPartyRepo(entityManager, new PartyValidator());
     const politicianRepo: PoliticianRepo = new TypeORMPoliticianRepo(entityManager, new PoliticianValidator());
 
-    const partyService = new PartyService(partyRepo, politicianRepo);
-    const politicianService = new PoliticianService(politicianRepo, partyRepo);
+    const partyService: PartyService = new PartyServiceImpl(partyRepo, politicianRepo);
+    const politicianService: PoliticianService = new PoliticianServiceImpl(politicianRepo, partyRepo);
 
     assignRoutes(app, {partyService, politicianService});
     app.listen(port, () => {

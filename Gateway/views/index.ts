@@ -1,6 +1,6 @@
 import * as express from "express";
-import PartyService from "../services/PartyService";
-import PoliticianService from "../services/PoliticianService";
+import PartyService from "../services/PartyService/PartyService";
+import PoliticianService from "../services/PoliticianService/PoliticianService";
 import assignPartyRoutes from "./Party";
 import assignPoliticianRoutes from "./Politician";
 function defaultRoute(app: express.Application) {

@@ -1,9 +1,10 @@
-import Politician from "../models/Politician/Politician";
-import PoliticianBuilder from "../models/Politician/PoliticianBuilder";
-import PartyRepo from "../repos/PartyRepo/PartyRepo";
-import PoliticianRepo from "../repos/PoliticianRepo/PoliticianRepo";
+import Politician from "../../models/Politician/Politician";
+import PoliticianBuilder from "../../models/Politician/PoliticianBuilder";
+import PartyRepo from "../../repos/PartyRepo/PartyRepo";
+import PoliticianRepo from "../../repos/PoliticianRepo/PoliticianRepo";
+import PoliticianService from "./PoliticianService";
 
-export default class PoliticianService{
+export default class PoliticianServiceImpl implements PoliticianService {
     private politicianRepo: PoliticianRepo;
     private partyRepo: PartyRepo;
     constructor(politicianRepo: PoliticianRepo, partyRepo: PartyRepo){

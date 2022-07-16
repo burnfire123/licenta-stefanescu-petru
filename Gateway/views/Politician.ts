@@ -1,5 +1,5 @@
-import PoliticianService from "../services/PoliticianService";
 import express from "express";
+import PoliticianService from "../services/PoliticianService/PoliticianService";
 
 export default function assignPoliticianRoutes(app: express.Application, objects: {politicianService: PoliticianService}) {
     app.get('/politician', (req, res) => {
