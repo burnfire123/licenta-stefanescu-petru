@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 import { parse } from "node-html-parser";
 import { setTimeout } from "timers/promises";
-import blacklisted_links from "./links_blacklist.json";
+import blacklisted_links from "./links_blacklist.json" assert {type: 'json'};
 import Logger from "js-logger";
 
 function checkArgs(args) {
