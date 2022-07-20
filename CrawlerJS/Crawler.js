@@ -1,0 +1,118 @@
+import fetch from "node-fetch";
+import { parse } from "node-html-parser";
+import { setTimeout } from "timers/promises";
+import Logger from "js-logger";
+import { URLValidator } from "./URLValidator.js";
+import { EventEmitter } from 'node:events';
+
+export class Crawler {
+  static _RECURSION_DEPTH_LIMIT = 100;
+  static _DELAY_TIME_MS = 250;
+  static _MIN_PARAGRAPH_LENGTH = 10;
+  constructor(url, payloadQueue, articleSender, id = "") {
+    this._url = url.replace(/^http(s)?/, "http");
+    this._id = id;
+    Logger.info(
+      `Created Crawler instance with following parameters: url - ${url}, id - ${id}`
+    );
+    this._visited = new Set();
+    this._urlValidator = new URLValidator(this._visited);
+    this._eventEmitter = new EventEmitter();
+    this._payloadQueue = payloadQueue;
+    this._subscribeArticleSender(articleSender);
+  }
+
+  async _fetchURL(url) {
+    Logger.info(`Fetching ${url}`);
+    return fetch(url)
+      .then((res) => res.text())
+      .catch((err) => {
+        throw err;
+      });
+  }
+
+  async _getDocument(url) {
+    try {
+      if (url.startsWith("/")) {
+        if (this._url.endsWith("/"))
+          url = url.substring(1);
+        url = this._url + url;
+      }
+      const html = await this._fetchURL(url);
+      return parse(html);
+    } catch {
+      throw new Error(`Could not fetch document at ${url}`);
+    }
+  }
+
+  async _extractData(document) {
+    const title = document.querySelector("title").textContent;
+    const links = document
+      .querySelectorAll("a")
+      .map((link) => link.getAttribute("href"));
+    const content = document.querySelectorAll("p").map((p) => p.textContent);
+    return {
+      title,
+      links,
+      content,
+    };
+  }
+
+  _addVisited(url) {
+    this._visited.add(url);
+  }
+
+  _addPayload(payload) {
+    this._payloadQueue.push(payload);
+    this._eventEmitter.emit("payloadAdded");
+  }
+
+  _subscribeArticleSender(articleSender) {
+    this._eventEmitter.on("payloadAdded", () => {
+      articleSender.sendArticle();
+    });
+  }
+
+  async _navigate(url, recursionDepth = 1) {
+    if (recursionDepth < Crawler._RECURSION_DEPTH_LIMIT) {
+      try {
+        Logger.debug(`Recursion depth: ${recursionDepth}`);
+        await setTimeout(Crawler._DELAY_TIME_MS);
+        await this._getDocument(url).then(async (document) => {
+          const { title, links, content } = await this._extractData(document);
+          this._addPayload({
+            title,
+            links,
+            content
+          });
+          Logger.info(
+            `Current document: title - ${title}, found links count: ${links.length}`
+          );
+          Logger.debug(`Links visited: ${this._visited.size}`);
+          this._addVisited(url);
+          for (const link of links) {
+            if (this._urlValidator.validate(link)) {
+              Logger.info(
+                `Picked valid link ${link} that will be navigated through`
+              );
+              await this._navigate(link, recursionDepth + 1);
+            } else {
+              Logger.debug(`${link} is not a valid link`);
+            }
+          }
+        });
+      } catch (ex) {
+        Logger.error(ex);
+        return;
+      }
+    } else {
+      Logger.warn(
+        `Hit recursion depth limit of ${_RECURSION_DEPTH_LIMIT} for link ${url}`
+      );
+    }
+  }
+
+  async navigate() {
+    await this._navigate(this._url);
+  }
+}
