@@ -62,7 +62,7 @@ export class Crawler {
     this._visited.add(url);
   }
 
-  _addPayload(payload) {
+  _sendPayload(payload) {
     this._payloadQueue.push(payload);
     this._eventEmitter.emit("payloadAdded");
   }
@@ -80,7 +80,7 @@ export class Crawler {
         await setTimeout(Crawler._DELAY_TIME_MS);
         await this._getDocument(url).then(async (document) => {
           const { title, links, content } = await this._extractData(document);
-          this._addPayload({
+          this._sendPayload({
             title,
             links,
             content
