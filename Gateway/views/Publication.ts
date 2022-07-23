@@ -3,16 +3,16 @@ import PublicationService from "../services/PublicationService/PublicationServic
 
 export default function assignPublicationRoutes(app: express.Application, objects: {publicationService: PublicationService}) {
     app.get('/publication', (req, res) => {
-        objects.publicationService.getPublications().then((publications) => {
+        await objects.publicationService.getPublications().then(async (publications) => {
             res.send(publications);
         }).catch((err) => {
             const status = err.statusCode || 500;
             res.status(status).send(err);
         });
     });
-    app.post('/publication', (req, res) => {
+    app.post('/publication', async (req, res) => {
         const {name, url} = req.body;
-        objects.publicationService.addPublication(name, url).then((publication) => {
+        await objects.publicationService.addPublication(name, url).then((publication) => {
             res.send(publication);
         }).catch((err) => {
             const status = err.statusCode || 500;

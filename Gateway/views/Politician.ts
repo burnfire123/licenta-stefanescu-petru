@@ -2,8 +2,8 @@ import express from "express";
 import PoliticianService from "../services/PoliticianService/PoliticianService";
 
 export default function assignPoliticianRoutes(app: express.Application, objects: {politicianService: PoliticianService}) {
-    app.get('/politician', (req, res) => {
-        objects.politicianService.findAll()
+    app.get('/politician', async (req, res) => {
+        await objects.politicianService.findAll()
             .then((politicians) => {
                 res.send(politicians);
             })
@@ -12,8 +12,8 @@ export default function assignPoliticianRoutes(app: express.Application, objects
                 res.status(status).send(err);
             });
     });
-    app.get('/politician/:id', (req, res) => {
-        objects.politicianService.findById(parseInt(req.params.id))
+    app.get('/politician/:id', async (req, res) => {
+        await objects.politicianService.findById(parseInt(req.params.id))
             .then((politician) => {
                 res.send(politician);
             })
@@ -22,9 +22,9 @@ export default function assignPoliticianRoutes(app: express.Application, objects
                 res.status(status).send(err);
             });
     });
-    app.post('/politician', (req, res) => {
+    app.post('/politician', async (req, res) => {
         const {name, image} = req.body;
-        objects.politicianService.create(name, image)
+        await objects.politicianService.create(name, image)
             .then((politician) => {
                 res.send(politician);
             })
@@ -33,9 +33,9 @@ export default function assignPoliticianRoutes(app: express.Application, objects
                 res.status(status).send(err);
             });
     });
-    app.put('/politician/:id', (req, res) => {
+    app.put('/politician/:id', async(req, res) => {
         const {name, image} = req.body;
-        objects.politicianService.update(parseInt(req.params.id), name, image)
+        await objects.politicianService.update(parseInt(req.params.id), name, image)
             .then((politician) => {
                 res.send(politician);
             })
