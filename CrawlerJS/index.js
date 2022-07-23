@@ -1,11 +1,12 @@
 import Logger from "js-logger";
 import { ArticleSender } from "./ArticleSender.js";
 import { Crawler } from "./Crawler.js";
+import GatewayService from "./GatewayService.js";
 
 function checkArgs(args) {
   Logger.info(`Received following arguments: ${args}`);
-  if (args.length < 1) {
-    Logger.error("Usage: node --experimental-json-modules index.js <url>");
+  if (args.length < 3) {
+    Logger.error("Usage: node --experimental-json-modules index.js <publication_url> <publication_name> <gateway_url>");
     process.exit(1);
   }
 }
@@ -21,14 +22,24 @@ async function main() {
 
   const args = process.argv.slice(2);
   checkArgs(args);
-
-  const url = args[0];
-  const payloadQueue = [];
-
-  const articleSender = new ArticleSender(payloadQueue);
   
-  const crawler = new Crawler(url, payloadQueue, articleSender);
-  crawler.navigate();
+  const publicationURL = args[0];
+  const publicationName = args[1];
+  const gatewayUrl = args[2];
+  
+  const payloadQueue = [];
+  
+  const gatewayService = new GatewayService(gatewayUrl);
+  
+  await gatewayService.addPublication({
+    name: publicationName,
+    url: publicationURL,
+  });
+
+  // const articleSender = new ArticleSender(payloadQueue, gatewayService);
+  
+  // const crawler = new Crawler(publicationURL, payloadQueue, articleSender);
+  // crawler.navigate();
 }
 
 main();

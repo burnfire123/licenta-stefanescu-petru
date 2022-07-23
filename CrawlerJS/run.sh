@@ -1,3 +1,5 @@
 #!/bin/bash
 
-node --experimental-json-modules index.js $1 
+GATEWAY_ADDRESS="http://localhost:8080"
+
+node --experimental-json-modules index.js $1 $2 $GATEWAY_ADDRESS
