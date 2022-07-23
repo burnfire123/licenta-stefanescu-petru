@@ -2,8 +2,8 @@ import express from "express";
 import PublicationService from "../services/PublicationService/PublicationService";
 
 export default function assignPublicationRoutes(app: express.Application, objects: {publicationService: PublicationService}) {
-    app.get('/publication', (req, res) => {
-        await objects.publicationService.getPublications().then(async (publications) => {
+    app.get('/publication', async (req, res) => {
+        await objects.publicationService.getPublications().then((publications) => {
             res.send(publications);
         }).catch((err) => {
             const status = err.statusCode || 500;
