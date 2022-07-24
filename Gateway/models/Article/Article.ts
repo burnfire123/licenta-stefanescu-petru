@@ -12,15 +12,18 @@ export default class Article extends Entity{
         array: true
     })
     content: string[];
+    @Column("text")
+    url: string;
     @Column("date")
     foundDate: Date;
     @ManyToOne(type => Publication, publication => publication.articles)
     publication: Publication;
-    constructor(id: EntityId, publication: Publication, title: string="", content: string[]=[]) {
+    constructor(id: EntityId, publication: Publication, url: string, title: string="", content: string[]=[]) {
         super(id);
         this.title=title;
         this.content=content;
         this.foundDate = new Date();
         this.publication = publication;
+        this.url=url;
     }
 }

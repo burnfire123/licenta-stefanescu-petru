@@ -1,6 +1,6 @@
 import { EntityManager } from "typeorm";
 import Membership from "../../models/Membership/Membership";
-import Validator from "../../models/Validator";
+import Validator from "../../models/Validator/Validator";
 import Repo from "../AbstractRepo";
 import TypeORMRepo from "../TypeORMRepo";
 import MembershipRepo from "./MembershipRepo";

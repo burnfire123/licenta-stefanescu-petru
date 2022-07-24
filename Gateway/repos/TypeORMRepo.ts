@@ -1,7 +1,7 @@
 import { EntityManager, EntityTarget, ObjectLiteral } from "typeorm";
 import { EntityId } from "../models/Entity";
 import CustomError from "../models/Error/CustomError";
-import Validator from "../models/Validator";
+import Validator from "../models/Validator/Validator";
 import Repo from "./AbstractRepo";
 
 export default abstract class TypeORMRepo<E extends ObjectLiteral> implements Repo<E> {
@@ -33,7 +33,7 @@ export default abstract class TypeORMRepo<E extends ObjectLiteral> implements Re
     async delete(id: number): Promise<void>{
         const possibleMatch = await this.find(id);
         if(!possibleMatch)
-            throw new Error(`Entity with id ${id} not found`);
+            throw new CustomError(`Entity with id ${id} not found`, 404);
         await this.manager.delete(this.entity, id);
     }
 }

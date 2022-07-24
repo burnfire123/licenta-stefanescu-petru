@@ -1,19 +1,24 @@
-import Validator from "../Validator";
+import NetworkValidator from "../Validator/NetworkValidator";
 import Article from "./Article";
 
-export default class ArticleValidator implements Validator<Article> {
-    validate(article: Article): void {
-        if (!article.title) {
-            throw new Error("Article title is required");
+export default class ArticleValidator extends NetworkValidator<Article> {
+    protected performChecks(entity: Article): string[] {
+        const errors: string[] = [];
+        if (!entity.title) {
+            errors.push("Article title is required");
         }
-        if (!article.content) {
-            throw new Error("Article content is required");
+        if (!entity.content) {
+            errors.push("Article content is required");
         }
-        if (!article.foundDate) {
-            throw new Error("Article found date is required");
+        if (!entity.foundDate) {
+            errors.push("Article found date is required");
         }
-        if (!article.publication) {
-            throw new Error("Article publication is required");
+        if (!entity.publication) {
+            errors.push("Article publication is required");
         }
+        if(!entity.url) {
+            errors.push("Article url is required");
+        }
+        return errors;
     }
 }

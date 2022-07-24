@@ -1,14 +1,16 @@
 import CustomError from "../Error/CustomError";
-import Validator from "../Validator";
+import NetworkValidator from "../Validator/NetworkValidator";
 import Party from "./Party";
 
-export default class PartyValidator implements Validator<Party> {
-    validate(party: Party): void {
-        if (!party.name) {
-            throw new CustomError('Party name is required', 400);
+export default class PartyValidator extends NetworkValidator<Party> {
+    protected performChecks(entity: Party): string[] {
+        const errors: string[] = [];
+        if (!entity.name) {
+            errors.push('Party name is required');
         }
-        if (!party.image) {
-            throw new CustomError('Party image is required', 400);
+        if (!entity.image) {
+            errors.push('Party image is required');
         }
+        return errors;
     }
 }

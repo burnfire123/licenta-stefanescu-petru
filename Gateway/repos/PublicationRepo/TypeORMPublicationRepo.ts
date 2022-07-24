@@ -1,6 +1,6 @@
 import { EntityManager } from "typeorm";
 import Publication from "../../models/Publication/Publication";
-import Validator from "../../models/Validator";
+import Validator from "../../models/Validator/Validator";
 import Repo from "../AbstractRepo";
 import TypeORMRepo from "../TypeORMRepo";
 import PublicationRepo from "./PublicationRepo";

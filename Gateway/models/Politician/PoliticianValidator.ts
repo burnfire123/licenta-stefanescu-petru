@@ -1,14 +1,17 @@
 import CustomError from "../Error/CustomError";
-import Validator from "../Validator";
+import NetworkValidator from "../Validator/NetworkValidator";
 import Politician from "./Politician";
 
-export default class PoliticianValidator implements Validator<Politician> {
-    validate(entity: Politician): void {
+export default class PoliticianValidator extends NetworkValidator<Politician> {
+    protected performChecks(entity: Politician): string[] {
+        const errors: string[] = [];
         if (!entity.name) {
-            throw new CustomError('Politician name is required', 400);
+            errors.push('Politician name is required');
         }
         if (!entity.image) {
-            throw new CustomError('Politician image is required', 400);
+            errors.push('Politician image is required');
         }
+
+        return errors;
     }
 }

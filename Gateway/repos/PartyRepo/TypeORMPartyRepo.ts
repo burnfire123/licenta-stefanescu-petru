@@ -1,6 +1,6 @@
 import { EntityManager } from "typeorm";
 import Party from "../../models/Party/Party";
-import Validator from "../../models/Validator";
+import Validator from "../../models/Validator/Validator";
 import TypeORMRepo from "../TypeORMRepo";
 import PartyRepo from "./PartyRepo";
 

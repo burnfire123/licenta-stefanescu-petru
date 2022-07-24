@@ -1,6 +1,6 @@
 import { EntityManager } from "typeorm";
 import Politician from "../../models/Politician/Politician";
-import Validator from "../../models/Validator";
+import Validator from "../../models/Validator/Validator";
 import Repo from "../AbstractRepo";
 import TypeORMRepo from "../TypeORMRepo";
 import PoliticianRepo from "./PoliticianRepo";

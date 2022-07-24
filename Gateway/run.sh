@@ -2,7 +2,5 @@
 
 # Ensure latest version
 npm install
-# Run tests
-npm run test
-# Run
-npx ts-node .
+# Run tests and then run server
+npm run test && npx ts-node .
