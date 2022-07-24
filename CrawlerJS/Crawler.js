@@ -82,7 +82,7 @@ export class Crawler {
           const { title, links, content } = await this._extractData(document);
           this._sendPayload({
             title,
-            links,
+            url,
             content
           });
           Logger.info(

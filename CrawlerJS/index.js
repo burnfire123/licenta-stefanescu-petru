@@ -31,15 +31,15 @@ async function main() {
   
   const gatewayService = new GatewayService(gatewayUrl);
   
-  await gatewayService.addPublication({
+  const currentPublication = await gatewayService.addPublication({
     name: publicationName,
     url: publicationURL,
   });
 
-  // const articleSender = new ArticleSender(payloadQueue, gatewayService);
+  const articleSender = new ArticleSender(payloadQueue, gatewayService, currentPublication);
   
-  // const crawler = new Crawler(publicationURL, payloadQueue, articleSender);
-  // crawler.navigate();
+  const crawler = new Crawler(publicationURL, payloadQueue, articleSender);
+  crawler.navigate();
 }
 
 main();
