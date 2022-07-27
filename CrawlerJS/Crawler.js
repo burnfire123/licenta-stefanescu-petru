@@ -7,8 +7,8 @@ import { EventEmitter } from 'node:events';
 
 export class Crawler {
   static _RECURSION_DEPTH_LIMIT = 100;
-  static _DELAY_TIME_MS = 250;
-  static _MIN_PARAGRAPH_LENGTH = 10;
+  static _DELAY_TIME_MS = 2000;
+  static _MIN_PARAGRAPH_LENGTH = 20;
   constructor(url, payloadQueue, articleSender, id = "") {
     this._url = url.replace(/^http(s)?/, "http");
     this._id = id;
@@ -50,11 +50,18 @@ export class Crawler {
     const links = document
       .querySelectorAll("a")
       .map((link) => link.getAttribute("href"));
-    const content = document.querySelectorAll("p").map((p) => p.textContent);
+    const paragraphs = document.querySelectorAll("p")
+      .map((p) => {
+        return {
+          text: p.textContent
+        };
+      })
+      .filter((p) => p.text.length > Crawler._MIN_PARAGRAPH_LENGTH);
+    
     return {
       title,
       links,
-      content,
+      content: paragraphs,
     };
   }
 
