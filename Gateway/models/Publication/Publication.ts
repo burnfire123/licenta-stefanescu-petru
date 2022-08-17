@@ -20,10 +20,17 @@ export default class Publication extends Entity{
     createdAt!: Date;
     @UpdateDateColumn()
     updatedAt!: Date;
-    constructor(id: EntityId, name: string, url: string, articles: Article[]) {
+    @Column({
+        type: "text",
+        nullable: false,
+        default: "programatic"
+    })
+    dataSource: string;
+    constructor(id: EntityId, name: string, url: string, articles: Article[], dataSource: string) {
         super(id);
         this.name = name;
         this.url = url;
         this.articles = articles;
+        this.dataSource = dataSource;
     }
 }

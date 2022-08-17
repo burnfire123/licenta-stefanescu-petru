@@ -8,7 +8,7 @@ export default function runArticleValidatorTest() {
             //create an instance of the class
             const articleValidator = new ArticleValidator();
             //create a publication
-            const publication = new Publication(1, 'name', 'url', []);
+            const publication = new Publication(1, 'name', 'url', [], 'source');
             //create an article
             const article = new Article(1, publication, 'url', 'title', ['content']);
             //validate the publication
@@ -18,7 +18,7 @@ export default function runArticleValidatorTest() {
             //create an instance of the class
             const articleValidator = new ArticleValidator();
             //create a publication
-            const publication = new Publication(1, 'name', 'url', []);
+            const publication = new Publication(1, 'name', 'url', [], 'source');
             //create an article
             const article = new Article(1, publication , '', '', ['content']);
             //validate the publication
@@ -28,7 +28,7 @@ export default function runArticleValidatorTest() {
             //create an instance of the class
             const articleValidator = new ArticleValidator();
             //create a publication
-            const publication = new Publication(1, 'name', 'url', []);
+            const publication = new Publication(1, 'name', 'url', [], 'source');
             //create an article
             const article = new Article(1, publication , '', 'title', ['content']);
             //validate the publication
@@ -38,7 +38,7 @@ export default function runArticleValidatorTest() {
             //create an instance of the class
             const articleValidator = new ArticleValidator();
             //create a publication
-            const publication = new Publication(1, 'name', 'url', []);
+            const publication = new Publication(1, 'name', 'url', [], 'source');
             //create an article
             const article = new Article(1, publication , 'url', 'title');
             //validate the publication
@@ -50,7 +50,7 @@ export default function runArticleValidatorTest() {
             //create an instance of the class
             const articleValidator = new ArticleValidator();
             //create a publication
-            const publication = new Publication(1, 'name', 'url', []);
+            const publication = new Publication(1, 'name', 'url', [], 'source');
             //create an article
             const article = new Article(1, publication , 'url', 'title', ['content']);
             //validate the publication

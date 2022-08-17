@@ -10,6 +10,9 @@ export default class PublicationValidator extends NetworkValidator<Publication> 
         if (!entity.url) {
             errors.push("Publication url is required");
         }
+        if(!entity.dataSource) {
+            errors.push("Publication data source is required");
+        }
 
         return errors;
     }
