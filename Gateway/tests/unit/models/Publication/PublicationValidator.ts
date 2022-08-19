@@ -27,13 +27,13 @@ export default function runPublicationValidatorTest() {
             //validate the publication
             expect(() => publicationValidator.validate(publication)).toThrow();
         });
-        it('should throw an error if the publication data source is not provided', () => {
+        it('should not throw an error if the publication data source is not provided', () => {
             //create an instance of the class
             const publicationValidator = new PublicationValidator();
             //create a publication
             const publication = new Publication(1, 'name', 'url', [], "");
             //validate the publication
-            expect(() => publicationValidator.validate(publication)).toThrow();
+            expect(() => publicationValidator.validate(publication)).not.toThrow();
         });
     });
 }

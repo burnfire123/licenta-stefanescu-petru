@@ -6,7 +6,7 @@ CRAWLER_MODE=$3
 if [ "$CRAWLER_MODE" = "PROGRAMATIC" ]
 then
 	echo Programatic crawler
-	node --experimental-json-modules index.js $1 $2 $GATEWAY_ADDRESS
+	node --experimental-json-modules index_programatic.js $1 $2 $GATEWAY_ADDRESS
 elif [ "$CRAWLER_MODE" = "VISUAL" ]
 then
 	echo Visual crawler
