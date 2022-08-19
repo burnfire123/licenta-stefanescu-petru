@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "cypress": "^10.6.0",
     "js-logger": "^1.6.1",
     "node-fetch": "^3.2.4",
     "node-html-parser": "^5.3.3"
