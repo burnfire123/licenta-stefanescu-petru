@@ -23,7 +23,7 @@ export default class Publication extends Entity{
     @Column({
         type: "text",
         nullable: false,
-        default: "programatic"
+        default: "manual"
     })
     dataSource: string;
     constructor(id: EntityId, name: string, url: string, articles: Article[], dataSource: string) {

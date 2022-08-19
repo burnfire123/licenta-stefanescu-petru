@@ -15,8 +15,8 @@ export default function assignPublicationRoutes(app: express.Application, object
             method: "post",
             path: "/publication",
             function: async (req: any) => {
-                const {name, url} = req.body;
-                return objects.publicationService.addPublication(name, url);
+                const {name, url, dataSource='manual'} = req.body;
+                return objects.publicationService.addPublication(name, url, dataSource);
             }
         }
     ];

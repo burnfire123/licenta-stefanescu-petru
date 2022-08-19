@@ -16,7 +16,9 @@ export default class Article extends Entity{
     url: string;
     @Column("date")
     foundDate: Date;
-    @ManyToOne(type => Publication, publication => publication.articles)
+    @ManyToOne(type => Publication, publication => publication.articles, {
+        eager: true
+    })
     publication: Publication;
     constructor(id: EntityId, publication: Publication, url: string, title: string="", content: string[]=[]) {
         super(id);
