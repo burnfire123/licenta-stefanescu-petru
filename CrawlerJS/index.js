@@ -5,15 +5,10 @@ import GatewayService from "./GatewayService.js";
 
 function checkArgs(args) {
   Logger.info(`Received following arguments: ${args}`);
-  const usageMessage = "Usage: node --experimental-json-modules index.js <publication_url> <publication_name> <PROGRAMATIC | VISUAL> <gateway_url>";
-  if (args.length < 4) {
+  const usageMessage = "Usage: node --experimental-json-modules index.js <publication_url> <publication_name> <gateway_url>";
+  if (args.length < 3) {
     Logger.error(usageMessage);
     process.exit(1);
-  }
-
-  if (args[3] !== "PROGRAMATIC" && args[3] !== "VISUAL") {
-    Logger.error(usageMessage);
-    process.exit(2);
   }
 }
 
