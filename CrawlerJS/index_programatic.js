@@ -1,43 +1,11 @@
-import Logger from "js-logger";
-import { ArticleSender } from "./ArticleSender.js";
+import initApp from "./common.js";
 import { Crawler } from "./Crawler.js";
-import GatewayService from "./GatewayService.js";
-
-function checkArgs(args) {
-  Logger.info(`Received following arguments: ${args}`);
-  const usageMessage = "Usage: node --experimental-json-modules index.js <publication_url> <publication_name> <gateway_url>";
-  if (args.length < 3) {
-    Logger.error(usageMessage);
-    process.exit(1);
-  }
-}
 
 async function main() {
-  const formatter = (message, context) => {
-    message.unshift(`[${context.level.name}] ${new Date().toUTCString()}`);
-  };
-  Logger.useDefaults({
-    defaultLevel: Logger.WARN,
-    formatter: formatter,
-  });
 
-  const args = process.argv.slice(2);
-  checkArgs(args);
-  
-  const publicationURL = args[0];
-  const publicationName = args[1];
-  const gatewayUrl = args[2];
-  
-  const payloadQueue = [];
-  
-  const gatewayService = new GatewayService(gatewayUrl);
-  
-  const currentPublication = await gatewayService.addPublication({
-    name: publicationName,
-    url: publicationURL,
+  const { publicationURL, payloadQueue, articleSender } = await initApp({
+    dataSource: "programatic",
   });
-
-  const articleSender = new ArticleSender(payloadQueue, gatewayService, currentPublication);
   
   const crawler = new Crawler(publicationURL, payloadQueue, articleSender);
   crawler.navigate();
