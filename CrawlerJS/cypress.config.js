@@ -5,5 +5,6 @@ export default defineConfig({
     baseUrl: 'http://google.ro/',
     supportFile: false,
     video: false,
+    screenshotOnRunFailure: false
   }
 })

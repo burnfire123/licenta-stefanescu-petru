@@ -1,14 +1,14 @@
 import GatewayService from "./GatewayService.js";
 import Logger from "js-logger";
 import { ArticleSender } from "./ArticleSender.js";
+import dotenv from "dotenv";
 
 function checkArgs(args) {
   Logger.info(`Received following arguments: ${args}`);
   const usageMessage =
     "Usage: node --experimental-json-modules index.js <publication_url> <publication_name> <gateway_url>";
   if (args.length < 3) {
-    Logger.error(usageMessage);
-    process.exit(1);
+    throw new Error(usageMessage);
   }
 }
 
@@ -23,7 +23,7 @@ function initLogger() {
 }
 
 export default async function initApp(params) {
-  const args = process.argv.slice(2);
+  const args = ["http://www.adevarul.ro/", "Adevarul", "http://localhost:8080"];
   checkArgs(args);
   initLogger();
 
