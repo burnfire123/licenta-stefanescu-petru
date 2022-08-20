@@ -1,8 +1,9 @@
-import { defineConfig } from 'cypress'
+import { defineConfig } from 'cypress';
 
 export default defineConfig({
   e2e: {
     baseUrl: 'http://google.ro/',
-    supportFile: false
+    supportFile: false,
+    video: false,
   }
 })

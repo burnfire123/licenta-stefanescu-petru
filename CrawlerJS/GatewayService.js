@@ -1,4 +1,4 @@
-import fetch from "node-fetch";
+import axios from "axios";
 import Logger from "js-logger";
 
 export default class GatewayService {
@@ -7,19 +7,19 @@ export default class GatewayService {
     }
 
     async _asyncWrapper(path, method, body) {
-        return fetch(this._gatewayUrl + path, {
+        return axios.request(this._gatewayUrl + path, {
             method: method,
-            body: JSON.stringify(body),
+            data: JSON.stringify(body),
             headers: { 'Content-Type': 'application/json' }
         }).then(async res=> {
-            if(!res.ok) {
-                const responseBody = JSON.stringify((await res.json()).message);
+            if(!res.statusText === "OK") {
+                const responseBody = JSON.stringify(res.data);
                 const message = `${res.statusText}. ${responseBody}`;
                 Logger.error(message);
                 throw new Error(message);
             }
             return res;
-        }).then(res=> res.json());
+        });
     }
 
     async addPublication(publication) {

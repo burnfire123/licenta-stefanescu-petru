@@ -10,7 +10,7 @@ then
 elif [ "$CRAWLER_MODE" = "VISUAL" ]
 then
 	echo Visual crawler
-	exit 1
+	npx cypress run --spec cypress/e2e/VisualCrawler.cy.js --headed -b chrome
 else
 	echo Invalid crawler mode
 	exit 2

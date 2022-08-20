@@ -1,4 +1,4 @@
-import fetch from "node-fetch";
+import axios from 'axios';
 import { parse } from "node-html-parser";
 import { setTimeout } from "timers/promises";
 import Logger from "js-logger";
@@ -24,8 +24,8 @@ export class Crawler {
 
   async _fetchURL(url) {
     Logger.info(`Fetching ${url}`);
-    return fetch(url)
-      .then((res) => res.text())
+    return axios.get(url)
+      .then((res) => res.data)
       .catch((err) => {
         throw err;
       });
@@ -40,7 +40,8 @@ export class Crawler {
       }
       const html = await this._fetchURL(url);
       return parse(html);
-    } catch {
+    } catch (err) {
+      console.error(err);
       throw new Error(`Could not fetch document at ${url}`);
     }
   }

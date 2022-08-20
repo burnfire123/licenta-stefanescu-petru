@@ -1,9 +1,13 @@
 {
   "dependencies": {
-    "cypress": "^10.6.0",
+    "axios": "^0.27.2",
     "js-logger": "^1.6.1",
-    "node-fetch": "^3.2.4",
+    "mocha": "^10.0.0",
     "node-html-parser": "^5.3.3"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "cypress": "10.0.0",
+    "node": "^16.17.0"
+  }
 }
