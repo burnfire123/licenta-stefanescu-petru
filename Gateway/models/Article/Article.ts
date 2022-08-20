@@ -14,7 +14,7 @@ export default class Article extends Entity{
     content: string[];
     @Column("text")
     url: string;
-    @Column("date")
+    @Column("timestamp")
     foundDate: Date;
     @ManyToOne(type => Publication, publication => publication.articles, {
         eager: true

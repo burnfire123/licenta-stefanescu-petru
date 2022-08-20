@@ -16,9 +16,13 @@ export default class Publication extends Entity{
     url: string;
     @OneToMany(type => Article, article => article.publication)
     articles: Article[];
-    @CreateDateColumn()
+    @CreateDateColumn({
+        type: "timestamp",
+    })
     createdAt!: Date;
-    @UpdateDateColumn()
+    @UpdateDateColumn({
+        type: "timestamp",
+    })
     updatedAt!: Date;
     @Column({
         type: "text",
