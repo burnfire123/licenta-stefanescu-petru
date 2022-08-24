@@ -1,12 +1,28 @@
 import initApp from "../../common.js";
 
+function extractData(page) {
+    const urls = [];
+    const paragraphs = [];
+
+    page.get('a').then($elems=>{
+        $elems.each(function(index) {
+            urls.push(this.href);
+        });
+    });
+
+    page.get('p').then($elems=>{
+        $elems.each(function(index) {
+            paragraphs.push(this.innerText);
+        });
+    });
+    return {urls, paragraphs};
+}
+
 function navigate(url) {
     describe(`Navigate ${url}`, async ()=>{
-        await cy.visit(url).get('a').then($elems=>{
-            $elems.each(function(index) {
-                console.log(this.href);
-            })
-        });
+        const page = cy.visit(url);
+        const {urls, paragraphs} = extractData(page);
+        console.log(urls, paragraphs);
     });
 }
 
