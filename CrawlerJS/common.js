@@ -1,7 +1,6 @@
 import GatewayService from "./GatewayService.js";
 import Logger from "js-logger";
 import { ArticleSender } from "./ArticleSender.js";
-import dotenv from "dotenv";
 
 function checkArgs(args) {
   Logger.info(`Received following arguments: ${args}`);
@@ -23,7 +22,7 @@ function initLogger() {
 }
 
 export default async function initApp(params) {
-  const args = ["http://www.adevarul.ro/", "Adevarul", "http://localhost:8080"];
+  const args = ["http://www.libertatea.ro/", "Libertatea", "http://localhost:8080"];
   checkArgs(args);
   initLogger();
 
