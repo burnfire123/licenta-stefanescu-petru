@@ -1,8 +1,9 @@
-import blacklisted_links from "./links_blacklist.json" assert {type: "json"};
+import blacklisted_links from "./links_blacklist.js";
 import Logger from "js-logger";
 
 export class URLValidator {
-  constructor(visitedSet) {
+  constructor(visitedSet, url) {
+    this._url = url;
     this._visitedSet = visitedSet;
   }
 

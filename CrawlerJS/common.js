@@ -16,13 +16,13 @@ function initLogger() {
     message.unshift(`[${context.level.name}] ${new Date().toUTCString()}`);
   };
   Logger.useDefaults({
-    defaultLevel: Logger.WARN,
+    defaultLevel: Logger.DEBUG,
     formatter: formatter,
   });
 }
 
 export default async function initApp(params) {
-  const args = ["http://www.libertatea.ro/", "Libertatea", "http://localhost:8080"];
+  const args = ["https://www.monitorulsv.ro/Politic-local/", "Monitorul de Suceava", "http://localhost:8080"];
   checkArgs(args);
   initLogger();
 

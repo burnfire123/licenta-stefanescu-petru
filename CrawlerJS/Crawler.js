@@ -16,7 +16,7 @@ export class Crawler {
       `Created Crawler instance with following parameters: url - ${url}, id - ${id}`
     );
     this._visited = new Set();
-    this._urlValidator = new URLValidator(this._visited);
+    this._urlValidator = new URLValidator(this._visited, this._url);
     this._eventEmitter = new EventEmitter();
     this._payloadQueue = payloadQueue;
     this._subscribeArticleSender(articleSender);

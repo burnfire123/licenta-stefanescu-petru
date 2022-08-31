@@ -1,4 +1,5 @@
 import initApp from "../../common.js";
+import { URLValidator } from "../../URLValidator.js";
 
 function extractData(page) {
     const urls = [];
@@ -19,10 +20,15 @@ function extractData(page) {
 }
 
 function navigate(url) {
-    describe(`Navigate ${url}`, async ()=>{
-        const page = cy.visit(url);
-        const {urls, paragraphs} = extractData(page);
-        console.log(urls, paragraphs);
+    const page = cy.visit(url);
+    const {urls, paragraphs} = extractData(page);
+    const visitedSet = new Set();
+    const urlValidator = new URLValidator(visitedSet, url);
+    page.then(()=>{
+        for(const urlToVisit of urls) {
+            console.log(urlToVisit, urlValidator.validate(urlToVisit));
+            // page.visit(urlToVisit);
+        }
     });
 }
 
