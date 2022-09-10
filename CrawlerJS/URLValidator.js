@@ -1,6 +1,17 @@
 import blacklisted_links from "./links_blacklist.js";
 import Logger from "js-logger";
 
+export class URLValidatorError extends Error {
+  constructor(message) {
+    super(`URL Validation Error: ${message}`);
+  }
+}
+
+const NoLinkProvidedError = new URLValidatorError("No link provided or it is nullish");
+const NotSameDomainError = new URLValidatorError("Provided link is not on the same domain as the root.");
+const BlacklistedError = new URLValidatorError("Link contains blacklisted words");
+const AlreadyVisitedError = new URLValidatorError("Link is already visited");
+
 export class URLValidator {
   constructor(visitedSet, url) {
     this._url = url;
@@ -18,20 +29,20 @@ export class URLValidator {
 
   validate(link) {
     if (!link)
-      return false;
-    Logger.debug(`${link} validation: is truthy `);
+      throw NoLinkProvidedError;
+    Logger.debug(`${link} validation: link is truthy `);
 
     if (!(this._isURLOnSameDomain(link) || link.startsWith("/")))
-      return false;
-    Logger.debug(`${link} validation: is on same domain`);
+      throw NotSameDomainError;
+    Logger.debug(`${link} validation: link is on same domain`);
 
     if (this._isBlacklisted(link))
-      return false;
-    Logger.debug(`${link} validation: is not blacklisted`);
+      throw BlacklistedError;
+    Logger.debug(`${link} validation: link is not blacklisted`);
 
     if (this._isLinkVisited(link))
-      return false;
-    Logger.debug(`${link} validation: is not visited. Link is valid.`);
+      throw AlreadyVisitedError;
+    Logger.debug(`${link} validation: link is not visited. Link is valid.`);
     return true;
   }
 

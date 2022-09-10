@@ -2,7 +2,7 @@ import axios from 'axios';
 import { parse } from "node-html-parser";
 import { setTimeout } from "timers/promises";
 import Logger from "js-logger";
-import { URLValidator } from "./URLValidator.js";
+import { URLValidator, URLValidatorError } from "./URLValidator.js";
 import { EventEmitter } from 'node:events';
 
 export class Crawler {
@@ -99,13 +99,18 @@ export class Crawler {
           Logger.debug(`Links visited: ${this._visited.size}`);
           this._addVisited(url);
           for (const link of links) {
-            if (this._urlValidator.validate(link)) {
+            try {
+              this._urlValidator.validate(link);
               Logger.info(
                 `Picked valid link ${link} that will be navigated through`
               );
               await this._navigate(link, recursionDepth + 1);
-            } else {
-              Logger.debug(`${link} is not a valid link`);
+            } catch (err) {
+              if (err instanceof URLValidatorError) {
+                Logger.info(`${link} is not valid. Message: ${err.message}`);
+              } else {
+                throw err;
+              }
             }
           }
         });

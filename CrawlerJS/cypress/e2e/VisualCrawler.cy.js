@@ -1,5 +1,6 @@
+import Logger from "js-logger";
 import initApp from "../../common.js";
-import { URLValidator } from "../../URLValidator.js";
+import { URLValidator, URLValidatorError } from "../../URLValidator.js";
 
 function extractData(page) {
     const urls = [];
@@ -19,14 +20,26 @@ function extractData(page) {
     return {urls, paragraphs};
 }
 
-function navigate(url) {
+async function navigate(url) {
     const page = cy.visit(url);
     const {urls, paragraphs} = extractData(page);
     const visitedSet = new Set();
     const urlValidator = new URLValidator(visitedSet, url);
-    page.then(()=>{
+    await page.then(()=>{
         for(const urlToVisit of urls) {
-            console.log(urlToVisit, urlValidator.validate(urlToVisit));
+            try {
+                urlValidator.validate(urlToVisit);
+                console.log(urlToVisit);
+            }
+            catch (err) {
+                if (err instanceof URLValidatorError) {
+                    Logger.info(`${urlToVisit} is not valid. Message: ${err.message}. Details: ${JSON.stringify({
+                        initialURL: url
+                    })}`);
+                } else {
+                    throw err;
+                }
+            }
             // page.visit(urlToVisit);
         }
     });
@@ -42,7 +55,7 @@ describe('Visual Crawler', async () => {
     it('Initial visited page', async () => {
         try {
             const {publicationURL, payloadQueue, articleSender} = crawlerObjects;
-            navigate(publicationURL);
+            await navigate(publicationURL);
         } catch (ex) {
             cy.log(ex);
         }
