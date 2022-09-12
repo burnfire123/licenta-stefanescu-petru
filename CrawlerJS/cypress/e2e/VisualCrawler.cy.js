@@ -24,18 +24,16 @@ async function navigate(url) {
     const page = cy.visit(url);
     const {urls, paragraphs} = extractData(page);
     const visitedSet = new Set();
-    const urlValidator = new URLValidator(visitedSet, url);
+    const urlValidator = new URLValidator(visitedSet, url.replace(/^http(s)?/, "http"));
     await page.then(()=>{
         for(const urlToVisit of urls) {
             try {
                 urlValidator.validate(urlToVisit);
-                console.log(urlToVisit);
+                cy.visit(urlToVisit);
             }
             catch (err) {
                 if (err instanceof URLValidatorError) {
-                    Logger.info(`${urlToVisit} is not valid. Message: ${err.message}. Details: ${JSON.stringify({
-                        initialURL: url
-                    })}`);
+                    Logger.debug(`${urlToVisit} is not valid. Message: ${err.message}.`);
                 } else {
                     throw err;
                 }
