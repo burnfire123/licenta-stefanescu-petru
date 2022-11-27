@@ -6,9 +6,10 @@ import Article from "./models/Article/Article";
 import dotenv from 'dotenv';
 import Membership from "./models/Membership/Membership";
 import Publication from "./models/Publication/Publication";
+import dotenvExpand from 'dotenv-expand';
 
-
-dotenv.config();
+const env = dotenv.config();
+dotenvExpand.expand(env);
 const { DB_USER, DB_PASS, DB_HOST, DB_PORT} = process.env;
 const DB_TYPE = "postgres";
 const entities = [

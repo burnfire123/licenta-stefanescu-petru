@@ -4,3 +4,4 @@
 *.env
 Gateway/*.js
 **/cypress/**
+**/.env

@@ -37,9 +37,9 @@ async function main(){
         limit: '50mb'
     }));
     app.use(cors());
-    const port = process.env.PORT || 3000;
-    
     await initMainDBConnection();
+    
+    const port = process.env.GATEWAY_PORT || 3000;
 
     const entityManager = getConnection().manager;
     const partyRepo: PartyRepo = new TypeORMPartyRepo(entityManager, new PartyValidator());
