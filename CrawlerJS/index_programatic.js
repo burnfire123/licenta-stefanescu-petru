@@ -1,5 +1,5 @@
 import initApp from "./common.js";
-import { Crawler } from "./Crawler.js";
+import { RecursiveCrawler } from "./RecursiveCrawler.js";
 
 async function main() {
 
@@ -7,7 +7,7 @@ async function main() {
     dataSource: "programatic",
   });
   
-  const crawler = new Crawler(publicationURL, payloadQueue, articleSender);
+  const crawler = new RecursiveCrawler(publicationURL, payloadQueue, articleSender);
   crawler.navigate();
 }
 

@@ -5,7 +5,7 @@ import Logger from "js-logger";
 import { URLValidator, URLValidatorError } from "./URLValidator.js";
 import { EventEmitter } from 'node:events';
 
-export class Crawler {
+export class RecursiveCrawler {
   static _RECURSION_DEPTH_LIMIT = 100;
   static _DELAY_TIME_MS = 2000;
   static _MIN_PARAGRAPH_LENGTH = 20;
@@ -47,6 +47,7 @@ export class Crawler {
   }
 
   async _extractData(document) {
+    console.log(document);
     const title = document.querySelector("title").textContent;
     const links = document
       .querySelectorAll("a")
@@ -57,7 +58,7 @@ export class Crawler {
           text: p.textContent
         };
       })
-      .filter((p) => p.text.length > Crawler._MIN_PARAGRAPH_LENGTH);
+      .filter((p) => p.text.length > RecursiveCrawler._MIN_PARAGRAPH_LENGTH);
     
     return {
       title,
@@ -82,10 +83,10 @@ export class Crawler {
   }
 
   async _navigate(url, recursionDepth = 1) {
-    if (recursionDepth < Crawler._RECURSION_DEPTH_LIMIT) {
+    if (recursionDepth < RecursiveCrawler._RECURSION_DEPTH_LIMIT) {
       try {
         Logger.debug(`Recursion depth: ${recursionDepth}`);
-        await setTimeout(Crawler._DELAY_TIME_MS);
+        await setTimeout(RecursiveCrawler._DELAY_TIME_MS);
         await this._getDocument(url).then(async (document) => {
           const { title, links, content } = await this._extractData(document);
           this._sendPayload({
