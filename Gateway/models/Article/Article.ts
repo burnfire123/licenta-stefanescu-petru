@@ -7,7 +7,8 @@ export default class Article extends Model{
     static fields = {
         articleId: {
             type: DataTypes.INTEGER,
-            primaryKey: true
+            primaryKey: true,
+            autoIncrement: true
         },
         title: DataTypes.STRING,
         url: DataTypes.STRING,

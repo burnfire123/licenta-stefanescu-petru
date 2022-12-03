@@ -7,7 +7,8 @@ export default class Party extends Model {
     static fields = {
         partyId: {
             type: DataTypes.INTEGER,
-            primaryKey: true
+            primaryKey: true,
+            autoIncrement: true
         },
         name: DataTypes.STRING,
         image: DataTypes.STRING

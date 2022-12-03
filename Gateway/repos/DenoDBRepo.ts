@@ -1,4 +1,4 @@
-import { Entity, Validator } from "../models/index.ts";
+import { Validator } from "../models/index.ts";
 import Repo from "./AbstractRepo.ts";
 
 export default abstract class DeboDBRepo<E extends Entity> implements Repo<E> {

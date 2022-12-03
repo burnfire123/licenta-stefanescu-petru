@@ -7,7 +7,8 @@ export default class Publication extends Model{
     static fields = {
         publicationId: {
             type: DataTypes.INTEGER,
-            primaryKey: true
+            primaryKey: true,
+            autoIncrement: true
         },
         name: DataTypes.STRING,
         url: DataTypes.STRING,

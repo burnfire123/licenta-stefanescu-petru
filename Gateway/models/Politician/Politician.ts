@@ -7,7 +7,8 @@ export default class Politician extends Model {
     static fields = {
         politicianId: {
             type: DataTypes.INTEGER,
-            primaryKey: true
+            primaryKey: true,
+            autoIncrement: true
         },
         name: DataTypes.STRING,
         image: DataTypes.STRING

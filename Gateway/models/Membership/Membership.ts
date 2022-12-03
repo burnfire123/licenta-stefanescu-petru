@@ -6,7 +6,8 @@ export default class Membership extends Model{
     static fields = {
         membershipId: {
             type: DataTypes.INTEGER,
-            primaryKey: true
+            primaryKey: true,
+            autoIncrement: true
         },
         active: DataTypes.BOOLEAN
     };
