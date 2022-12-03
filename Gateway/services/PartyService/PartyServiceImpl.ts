@@ -1,8 +1,8 @@
-import Party from "../../models/Party/Party";
-import PartyBuilder from "../../models/Party/PartyBuilder";
-import PartyRepo from "../../repos/PartyRepo/PartyRepo";
-import PoliticianRepo from "../../repos/PoliticianRepo/PoliticianRepo";
-import PartyService from "./PartyService";
+import Party from "../../models/Party/Party.ts";
+import PartyBuilder from "../../models/Party/PartyBuilder.ts";
+import PartyRepo from "../../repos/PartyRepo/PartyRepo.ts";
+import PoliticianRepo from "../../repos/PoliticianRepo/PoliticianRepo.ts";
+import PartyService from "./PartyService.ts";
 
 export default class PartyServiceImpl implements PartyService {
     private partyRepo: PartyRepo;

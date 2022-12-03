@@ -1,6 +1,6 @@
-import EntityBuilder from "../EntityBuilder";
-import Membership from "../Membership/Membership";
-import Politician from "./Politician";
+import EntityBuilder from "../EntityBuilder.ts";
+import Membership from "../Membership/Membership.ts";
+import Politician from "./Politician.ts";
 
 export default class PoliticianBuilder implements EntityBuilder<Politician> {
     private parts: {

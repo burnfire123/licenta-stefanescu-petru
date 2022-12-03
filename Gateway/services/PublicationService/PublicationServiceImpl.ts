@@ -1,6 +1,6 @@
-import Publication from "../../models/Publication/Publication";
-import PublicationRepo from "../../repos/PublicationRepo/PublicationRepo";
-import PublicationService from "./PublicationService";
+import Publication from "../../models/Publication/Publication.ts";
+import PublicationRepo from "../../repos/PublicationRepo/PublicationRepo.ts";
+import PublicationService from "./PublicationService.ts";
 
 export default class PublicationServiceImpl implements PublicationService{
     private publicationRepo: PublicationRepo;

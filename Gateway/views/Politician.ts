@@ -1,19 +1,19 @@
-import express from "express";
-import PoliticianService from "../services/PoliticianService/PoliticianService";
-import { assignRoutesFromList } from "./helpers";
+import express from "npm:express";
+import PoliticianService from "../services/PoliticianService/PoliticianService.ts";
+import { assignRoutesFromList } from "./helpers.ts";
 
 export default function assignPoliticianRoutes(app: express.Application, objects: {politicianService: PoliticianService}) {
     const endpoints = [
         {
             method: "get",
-            path: "/politician",
+            path: "/politicians",
             function: async () => {
                 return objects.politicianService.getPoliticians();
             }
         },
         {
             method: "post",
-            path: "/politician",
+            path: "/politicians",
             function: async (req: any) => {
                 const {name, partyId} = req.body;
                 return objects.politicianService.createPolitician(name, partyId);
@@ -21,19 +21,13 @@ export default function assignPoliticianRoutes(app: express.Application, objects
         },
         {
             method: "put",
-            path: "/politician/:id",
+            path: "/politicians/:id",
             function: async (req: any) => {
                 const {name, partyId} = req.body;
                 return objects.politicianService.updatePolitician(parseInt(req.params.id), name, partyId);
             }
         }
     ];
-    app.get('/politician', async (req, res) => {
-        await objects.politicianService.getPoliticians()
-            .then((politicians) => {
-                res.send(politicians);
-            });
-    });
 
     assignRoutesFromList(app, endpoints);
 }

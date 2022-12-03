@@ -1,8 +1,8 @@
-import Article from "../../models/Article/Article";
-import ArticleService from "./ArticleService";
-import ArticleRepo from "../../repos/ArticleRepo/ArticleRepo";
-import PublicationRepo from "../../repos/PublicationRepo/PublicationRepo";
-import ValidationError from "../../models/Error/ValidationError";
+import Article from "../../models/Article/Article.ts";
+import ArticleService from "./ArticleService.ts";
+import ArticleRepo from "../../repos/ArticleRepo/ArticleRepo.ts";
+import PublicationRepo from "../../repos/PublicationRepo/PublicationRepo.ts";
+import ValidationError from "../../models/Error/ValidationError.ts";
 
 export default class ArticleServiceImpl implements ArticleService {
     private articleRepo: ArticleRepo;

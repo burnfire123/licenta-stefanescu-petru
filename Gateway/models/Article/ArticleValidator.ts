@@ -1,5 +1,5 @@
-import NetworkValidator from "../Validator/NetworkValidator";
-import Article from "./Article";
+import NetworkValidator from "../Validator/NetworkValidator.ts";
+import Article from "./Article.ts";
 
 export default class ArticleValidator extends NetworkValidator<Article> {
     protected performChecks(entity: Article): string[] {

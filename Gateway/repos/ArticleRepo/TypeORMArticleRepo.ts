@@ -1,9 +1,10 @@
-import { EntityManager } from "typeorm";
-import Article from "../../models/Article/Article";
-import Validator from "../../models/Validator/Validator";
-import Repo from "../AbstractRepo";
-import TypeORMRepo from "../TypeORMRepo";
-import ArticleRepo from "./ArticleRepo";
+import { typeorm } from "../../utils/packageHelper.ts";
+import Article from "../../models/Article/Article.ts";
+import Validator from "../../models/Validator/Validator.ts";
+import Repo from "../AbstractRepo.ts";
+import TypeORMRepo from "../TypeORMRepo.ts";
+import ArticleRepo from "./ArticleRepo.ts";
+const { EntityManager } = typeorm;
 
 export default class TypeORMArticleRepo extends TypeORMRepo<Article> implements ArticleRepo {
     constructor(entityManager: EntityManager, validator: Validator<Article>) {

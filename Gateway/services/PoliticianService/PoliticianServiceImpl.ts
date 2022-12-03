@@ -1,8 +1,8 @@
-import Politician from "../../models/Politician/Politician";
-import PoliticianBuilder from "../../models/Politician/PoliticianBuilder";
-import PartyRepo from "../../repos/PartyRepo/PartyRepo";
-import PoliticianRepo from "../../repos/PoliticianRepo/PoliticianRepo";
-import PoliticianService from "./PoliticianService";
+import Politician from "../../models/Politician/Politician.ts";
+import PoliticianBuilder from "../../models/Politician/PoliticianBuilder.ts";
+import PartyRepo from "../../repos/PartyRepo/PartyRepo.ts";
+import PoliticianRepo from "../../repos/PoliticianRepo/PoliticianRepo.ts";
+import PoliticianService from "./PoliticianService.ts";
 
 export default class PoliticianServiceImpl implements PoliticianService {
     private politicianRepo: PoliticianRepo;

@@ -1,12 +1,12 @@
-import * as express from "express";
-import ArticleService from "../services/ArticleService/ArticleService";
-import PartyService from "../services/PartyService/PartyService";
-import PoliticianService from "../services/PoliticianService/PoliticianService";
-import PublicationService from "../services/PublicationService/PublicationService";
-import assignArticleRoutes from "./Article";
-import assignPartyRoutes from "./Party";
-import assignPoliticianRoutes from "./Politician";
-import assignPublicationRoutes from "./Publication";
+import * as express from "npm:express";
+import ArticleService from "../services/ArticleService/ArticleService.ts";
+import PartyService from "../services/PartyService/PartyService.ts";
+import PoliticianService from "../services/PoliticianService/PoliticianService.ts";
+import PublicationService from "../services/PublicationService/PublicationService.ts";
+import assignArticleRoutes from "./Article.ts";
+import assignPartyRoutes from "./Party.ts";
+import assignPoliticianRoutes from "./Politician.ts";
+import assignPublicationRoutes from "./Publication.ts";
 function defaultRoute(app: express.Application) {
     app.get('/', (_req, res) => {
         res.status(200).send('It works!');

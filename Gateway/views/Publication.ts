@@ -1,6 +1,6 @@
-import express from "express";
-import PublicationService from "../services/PublicationService/PublicationService";
-import { assignRoutesFromList } from "./helpers";
+import express from "npm:express";
+import PublicationService from "../services/PublicationService/PublicationService.ts";
+import { assignRoutesFromList } from "./helpers.ts";
 
 export default function assignPublicationRoutes(app: express.Application, objects: {publicationService: PublicationService}) {
     const endpoints = [

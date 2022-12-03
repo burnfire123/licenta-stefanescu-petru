@@ -1,4 +1,4 @@
-import Politician from "../../models/Politician/Politician";
+import Politician from "../../models/Politician/Politician.ts";
 
 export default interface PoliticianService {
     createPolitician(name: string, image: string): Promise<Politician>;

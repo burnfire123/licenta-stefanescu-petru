@@ -1,6 +1,5 @@
-import CustomError from "../Error/CustomError";
-import NetworkValidator from "../Validator/NetworkValidator";
-import Politician from "./Politician";
+import NetworkValidator from "../Validator/NetworkValidator.ts";
+import Politician from "./Politician.ts";
 
 export default class PoliticianValidator extends NetworkValidator<Politician> {
     protected performChecks(entity: Politician): string[] {

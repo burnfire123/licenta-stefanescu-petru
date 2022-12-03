@@ -1,6 +1,6 @@
-import EntityBuilder from "../EntityBuilder";
-import Membership from "../Membership/Membership";
-import Party from "./Party";
+import EntityBuilder from "../EntityBuilder.ts";
+import Membership from "../Membership/Membership.ts";
+import Party from "./Party.ts";
 
 export default class PartyBuilder implements EntityBuilder<Party> {
     private parts: {

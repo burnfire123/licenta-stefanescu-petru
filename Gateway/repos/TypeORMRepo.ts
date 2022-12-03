@@ -1,8 +1,9 @@
-import { EntityManager, EntityTarget, ObjectLiteral } from "typeorm";
-import { EntityId } from "../models/Entity";
-import CustomError from "../models/Error/CustomError";
-import Validator from "../models/Validator/Validator";
-import Repo from "./AbstractRepo";
+import { typeorm } from "../utils/packageHelper.ts";
+import { EntityId } from "../models/Entity.ts";
+import CustomError from "../models/Error/CustomError.ts";
+import Validator from "../models/Validator/Validator.ts";
+import Repo from "./AbstractRepo.ts";
+const { EntityManager, EntityTarget, ObjectLiteral } = typeorm;
 
 export default abstract class TypeORMRepo<E extends ObjectLiteral> implements Repo<E> {
     private validator: Validator<E>;

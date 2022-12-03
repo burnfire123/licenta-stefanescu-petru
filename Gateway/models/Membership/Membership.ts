@@ -1,7 +1,7 @@
-import Entity, { EntityId } from "../Entity";
-import Party from "../Party/Party";
-import Politician from "../Politician/Politician";
-import { Column, Entity as TypeOrmEntity } from "typeorm";
+import Entity, { EntityId } from "../Entity.ts";
+import Party from "../Party/Party.ts";
+import Politician from "../Politician/Politician.ts";
+import { Column, Entity as TypeOrmEntity } from "npm:typeorm";
 
 @TypeOrmEntity()
 export default class Membership extends Entity{

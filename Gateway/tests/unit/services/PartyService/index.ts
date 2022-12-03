@@ -1,4 +1,4 @@
-import { getConnection } from "typeorm";
+import { getConnection } from "npm:typeorm";
 import PartyRepo from "../../../../repos/PartyRepo/PartyRepo";
 import PoliticianRepo from "../../../../repos/PoliticianRepo/PoliticianRepo";
 import TypeORMPoliticianRepo from "../../../../repos/PoliticianRepo/TypeORMPoliticianRepo";

@@ -1,6 +1,6 @@
-import Entity, { EntityId } from "../Entity";
-import { Column, Entity as TypeOrmEntity, OneToMany, CreateDateColumn, UpdateDateColumn } from "typeorm";
-import Article from "../Article/Article";
+import Entity, { EntityId } from "../Entity.ts";
+import { Column, Entity as TypeOrmEntity, OneToMany, CreateDateColumn, UpdateDateColumn } from "npm:typeorm";
+import Article from "../Article/Article.ts";
 
 @TypeOrmEntity()
 export default class Publication extends Entity{

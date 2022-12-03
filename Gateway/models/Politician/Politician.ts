@@ -1,6 +1,6 @@
-import { Column, ManyToOne, Entity as TypeOrmEntity, OneToMany, ManyToMany, JoinTable, AfterLoad } from "typeorm";
-import Entity, { EntityId } from "../Entity";
-import Membership from "../Membership/Membership";
+import { Column, ManyToOne, Entity as TypeOrmEntity, OneToMany, ManyToMany, JoinTable, AfterLoad } from "npm:typeorm";
+import Entity, { EntityId } from "../Entity.ts";
+import Membership from "../Membership/Membership.ts";
 
 @TypeOrmEntity()
 export default class Politician extends Entity {

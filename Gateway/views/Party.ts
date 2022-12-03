@@ -1,6 +1,6 @@
-import PartyService from "../services/PartyService/PartyService";
-import PoliticianService from "../services/PoliticianService/PoliticianService";
-import { assignRoutesFromList } from "./helpers";
+import PartyService from "../services/PartyService/PartyService.ts";
+import PoliticianService from "../services/PoliticianService/PoliticianService.ts";
+import { assignRoutesFromList } from "./helpers.ts";
 
 export default function assignPartyRoutes(app: any, objects: {
     partyService: PartyService;
@@ -9,21 +9,21 @@ export default function assignPartyRoutes(app: any, objects: {
     const endpoints = [
         {
             method: "get",
-            path: "/party",
+            path: "/parties",
             function: async () => {
                 return objects.partyService.findAll();
             }
         },
         {
             method: "get",
-            path: "/party/:id",
+            path: "/parties/:id",
             function: async (req: any) => {
                 return objects.partyService.findById(parseInt(req.params.id));
             }
         },
         {
             method: "post",
-            path: "/party",
+            path: "/parties",
             function: async (req: any) => {
                 const { name, image } = req.body;
                 return objects.partyService.create(name, image);
@@ -31,7 +31,7 @@ export default function assignPartyRoutes(app: any, objects: {
         },
         {
             method: "put",
-            path: "/party/:id",
+            path: "/parties/:id",
             function: async (req: any) => {
                 const { name, image } = req.body;
                 return objects.partyService.update(parseInt(req.params.id), name, image);

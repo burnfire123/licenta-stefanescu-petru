@@ -1,5 +1,5 @@
-import ValidationError from "../Error/ValidationError";
-import Validator from "./Validator";
+import ValidationError from "../Error/ValidationError.ts";
+import Validator from "./Validator.ts";
 
 export default abstract class NetworkValidator<T> implements Validator<T> {
     validate(entity: T & {constructor: {name: string}}): void {

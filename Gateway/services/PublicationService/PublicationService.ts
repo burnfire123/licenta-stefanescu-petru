@@ -1,4 +1,4 @@
-import Publication from "../../models/Publication/Publication";
+import Publication from "../../models/Publication/Publication.ts";
 
 export default interface PublicationService {
     getPublications(): Promise<Publication[]>;

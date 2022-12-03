@@ -1,6 +1,6 @@
-import { AfterLoad, Column, Entity as TypeOrmEntity, JoinTable, ManyToMany } from 'typeorm';
-import Entity, { EntityId } from '../Entity';
-import Membership from '../Membership/Membership';
+import { AfterLoad, Column, Entity as TypeOrmEntity, JoinTable, ManyToMany } from 'npm:typeorm';
+import Entity, { EntityId } from '../Entity.ts';
+import Membership from '../Membership/Membership.ts';
 
 @TypeOrmEntity()
 export default class Party extends Entity {
@@ -11,7 +11,8 @@ export default class Party extends Entity {
     })
     name: string;
     @Column({
-        nullable: true
+        nullable: true,
+        type: 'text'
     })
     image: string;
     @ManyToMany(type => Membership, membership => membership.party)

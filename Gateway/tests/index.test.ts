@@ -1,6 +1,6 @@
-import acquireTestResources from './AcquireTestResources';
-import freeTestResources from './FreeTestResources';
-import runUnitTests from './unit/index';
+import acquireTestResources from './AcquireTestResources.ts';
+import freeTestResources from './FreeTestResources.ts';
+import runUnitTests from './unit/index.ts';
 
 describe('Run tests', () => {
     beforeAll(() => {

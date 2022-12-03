@@ -1,4 +1,4 @@
-import CustomError from "./CustomError";
+import CustomError from "./CustomError.ts";
 
 export default class ValidationError extends CustomError {
     constructor(entityName: string, reason: string) {

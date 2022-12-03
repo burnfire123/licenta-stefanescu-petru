@@ -1,4 +1,4 @@
-import { EntityId } from "../models/Entity";
+import { EntityId } from "../models/Entity.ts";
 
 export default interface Repo<E> {
     create(entity: E): Promise<E>;

@@ -1,6 +1,6 @@
-import express from "express";
-import ArticleService from "../services/ArticleService/ArticleService";
-import {assignRoutesFromList} from "./helpers";
+import express from "npm:express";
+import ArticleService from "../services/ArticleService/ArticleService.ts";
+import {assignRoutesFromList} from "./helpers.ts";
 
 
 export default function assignArticleRoutes(app: express.Application, objects: {articleService: ArticleService}) {

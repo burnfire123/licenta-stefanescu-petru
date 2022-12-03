@@ -1,4 +1,4 @@
-import { getConnection } from "typeorm";
+import { getConnection } from "npm:typeorm";
 import TypeORMPartyRepo from "../../../../repos/PartyRepo/TypeORMPartyRepo";
 import PartyBuilder from "../../../../models/Party/PartyBuilder";
 import PartyValidator from "../../../../models/Party/PartyValidator";

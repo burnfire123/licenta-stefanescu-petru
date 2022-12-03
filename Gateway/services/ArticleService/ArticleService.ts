@@ -1,4 +1,4 @@
-import Article from "../../models/Article/Article";
+import Article from "../../models/Article/Article.ts";
 
 export default interface ArticleService {
     getArticles(): Promise<Article[]>;

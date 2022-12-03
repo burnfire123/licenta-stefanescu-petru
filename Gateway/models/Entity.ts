@@ -1,4 +1,4 @@
-import { PrimaryGeneratedColumn } from "typeorm";
+import { PrimaryGeneratedColumn } from "npm:typeorm";
 
 export type EntityId = number | undefined;
 

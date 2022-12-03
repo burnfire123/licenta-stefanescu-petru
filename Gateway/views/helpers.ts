@@ -1,5 +1,5 @@
-import { Request, Response } from "express";
-import Route from "../models/Route";
+import { Request, Response } from "npm:express";
+import Route from "../models/Route.ts";
 
 /**
  * Creates an async handler with error handling

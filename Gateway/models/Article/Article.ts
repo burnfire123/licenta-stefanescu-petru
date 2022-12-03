@@ -1,10 +1,10 @@
-import Entity, { EntityId } from "../Entity";
-import { Column, Entity as TypeOrmEntity, ManyToOne } from "typeorm";
-import Publication from "../Publication/Publication";
+import Entity, { EntityId } from "../Entity.ts";
+import { Column, Entity as TypeOrmEntity, ManyToOne } from "npm:typeorm";
+import Publication from "../Publication/Publication.ts";
 
 @TypeOrmEntity()
 export default class Article extends Entity{
-    @Column({
+    @Column("text",{
         length: "255"
     })
     title: string;

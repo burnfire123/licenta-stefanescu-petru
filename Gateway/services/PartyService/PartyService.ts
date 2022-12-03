@@ -1,4 +1,4 @@
-import Party from "../../models/Party/Party";
+import Party from "../../models/Party/Party.ts";
 
 export default interface PartyService {
     create(name: string, image: string): Promise<Party>;
