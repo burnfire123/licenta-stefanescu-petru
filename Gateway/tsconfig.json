@@ -3,6 +3,7 @@
       "strict": true,
       "target": "esnext",
       "experimentalDecorators": true,
-      "sourceMap": true
+      "sourceMap": true,
+      "isolatedModules": false
    }
 }

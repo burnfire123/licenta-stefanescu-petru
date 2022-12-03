@@ -8,7 +8,10 @@ export default class PublicationServiceImpl implements PublicationService{
         this.publicationRepo = publicationRepo;
     }
     addPublication(name: string, url: string, dataSource: string): Promise<Publication> {
-        const publication = new Publication(undefined, name, url, [], dataSource);
+        const publication = new Publication();
+        publication.name = name;
+        publication.url = url;
+        publication.dataSource = dataSource;
         return this.publicationRepo.create(publication);
     }
     getPublications(): Promise<Publication[]> {

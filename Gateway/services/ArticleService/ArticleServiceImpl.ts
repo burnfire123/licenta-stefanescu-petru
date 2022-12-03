@@ -11,7 +11,7 @@ export default class ArticleServiceImpl implements ArticleService {
         this.articleRepo = articleRepository;
         this.publicationRepo = publicationRepository;
     }
-    async getArticles(): Promise<Article[]> {
+    getArticles(): Promise<Article[]> {
         return this.articleRepo.findAll();
     }
     async saveArticle({ title, url, content, publicationId }: { title: string, url: string, content: string[], publicationId: number }): Promise<Article> {
@@ -19,7 +19,11 @@ export default class ArticleServiceImpl implements ArticleService {
         if (!publication) {
             throw new ValidationError('Publication', 'Publication not found');
         }
-        const article = new Article(undefined, publication, url, title, content);
+        const article = new Article();
+        article.publicationId = publicationId;
+        // article.content = content;
+        article.url = url;
+        article.title = title;
         return this.articleRepo.create(article);
     }
 }

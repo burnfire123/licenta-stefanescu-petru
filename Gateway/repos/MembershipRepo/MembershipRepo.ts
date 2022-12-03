@@ -1,5 +1,5 @@
-import Membership from "../../models/Membership/Membership";
-import Repo from "../AbstractRepo";
+import Membership from "../../models/Membership/Membership.ts";
+import Repo from "../AbstractRepo.ts";
 
 export default interface MembershipRepo extends Repo<Membership> {
 }

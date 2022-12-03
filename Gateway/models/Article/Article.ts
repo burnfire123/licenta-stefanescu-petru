@@ -1,31 +1,24 @@
-import Entity, { EntityId } from "../Entity.ts";
-import { Column, Entity as TypeOrmEntity, ManyToOne } from "npm:typeorm";
 import Publication from "../Publication/Publication.ts";
+import { DataTypes, Model } from 'https://deno.land/x/denodb/mod.ts';
 
-@TypeOrmEntity()
-export default class Article extends Entity{
-    @Column("text",{
-        length: "255"
-    })
-    title: string;
-    @Column("text",{
-        array: true
-    })
-    content: string[];
-    @Column("text")
-    url: string;
-    @Column("timestamp")
-    foundDate: Date;
-    @ManyToOne(type => Publication, publication => publication.articles, {
-        eager: true
-    })
-    publication: Publication;
-    constructor(id: EntityId, publication: Publication, url: string, title: string="", content: string[]=[]) {
-        super(id);
-        this.title=title;
-        this.content=content;
-        this.foundDate = new Date();
-        this.publication = publication;
-        this.url=url;
+export default class Article extends Model{
+    static table = "articles";
+    static timestamps = true;
+    static fields = {
+        articleId: {
+            type: DataTypes.INTEGER,
+            primaryKey: true
+        },
+        title: DataTypes.STRING,
+        url: DataTypes.STRING,
+        content: {
+            type: DataTypes.STRING
+        }
+    };
+
+    static publication() {
+        return this.hasOne(Publication);
     }
+
+
 }

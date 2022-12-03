@@ -8,7 +8,7 @@ services:
     image: 'postgres:latest'
     container_name: 'postgres'
     environment:
-      - DB_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     hostname: postgres
     ports:
       - "${POSTGRES_PORT}:${POSTGRES_PORT}"
@@ -17,13 +17,13 @@ services:
   
   gateway:
     container_name: 'gateway'
-    image: 'node:latest'
+    image: 'gateway:latest'
     hostname: gateway
     ports:
       - "${GATEWAY_PORT}:${GATEWAY_PORT}"
     volumes:
       - "./Gateway:/opt/app:rw"
     working_dir: /opt/app
-    command: npx ts-node ./index.ts
+    command: deno run -A ./index.ts
     env_file:
       - .env

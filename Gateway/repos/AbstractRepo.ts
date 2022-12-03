@@ -1,9 +1,9 @@
-import { EntityId } from "../models/Entity.ts";
+import { Entity } from "../models/index.ts";
 
-export default interface Repo<E> {
+export default interface Repo<E extends Entity> {
     create(entity: E): Promise<E>;
-    find(id: EntityId): Promise<E | undefined>;
+    find(id: number): Promise<E | undefined>;
     findAll(): Promise<E[]>;
     update(entity: E): Promise<E>;
-    delete(id: EntityId): Promise<void>;
+    delete(entity: E): Promise<any>;
 }
