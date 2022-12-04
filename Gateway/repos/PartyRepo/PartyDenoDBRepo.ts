@@ -2,8 +2,12 @@ import { Party } from "../../models/index.ts";
 import DenoDBRepo from "../DenoDBRepo.ts";
 
 export default class PartyDenoDBRepo extends DenoDBRepo<Party> {
-    find(id: number): Promise<Party | undefined> {
-        return Party.find(id);
+    async find(id: number): Promise<Party | undefined> {
+        const results = await Party.where('party_id', id).get();
+        if(results instanceof Array) {
+            return results[0];
+        }
+        return results; 
     }
 
     findAll(): Promise<Party[]> {
