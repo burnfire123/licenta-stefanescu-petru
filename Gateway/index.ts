@@ -32,9 +32,9 @@ import {
 import { serve } from "https://deno.land/std@0.157.0/http/server.ts";
 
 async function main() {
-  await initMainDBConnection();
+  const database = await initMainDBConnection(); 
 
-  const port = Deno.env.get("GATEWAY_PORT") || 3000;
+  const port = Deno.env.get("GATEWAY_PORT") || 3000; 
 
   const partyRepo: PartyRepo = new PartyDenoDBRepo(new PartyValidator());
   const politicianRepo: PoliticianRepo = new PoliticianDenoDBRepo(
@@ -63,47 +63,46 @@ async function main() {
     publicationRepo,
   );
 
-
   const yoga = createYoga({
     graphqlEndpoint: "/",
     graphiql: true,
     schema: createSchema({
       typeDefs: `
-            type Query {
-              hello: String!,
-              politicians: [Politician]
-            }
-
-            type Mutation {
-                addPolitician(
-                    name: String!,
-                    image: String
-                  ): Politician
-            }
-
-            type Politician {
-                politicianId: Int!,
-                name: String!,
-                image: String
-            }
+      type Politician {
+        id: Int!,
+        name: String,
+        image: String
+      }
+      type Query {
+        politician(id: Int!): Politician,
+        politicians: [Politician]
+      }
+      type Mutation {
+        addPolitician(
+          name: String!,
+          image: String
+        ): Politician
+      }
           `,
       resolvers: {
         Query: {
-          hello: () => "Hello world!",
-          politicians: () => politicianService.getPoliticians()
+          politician: (id) => politicianService.findById(id),
+          politicians: () => politicianService.getPoliticians(),
         },
         Mutation: {
-            addPolitician: (_root, {name, image}) => politicianService.createPolitician(name, image)
-        }
+          addPolitician: (_root, { name, image }) =>
+            politicianService.createPolitician(name, image),
+        },
       },
     }),
   });
 
-  serve(yoga, {
+  await serve(yoga, {
     onListen({ port }) {
       console.log(`Graphql server started on port ${port}`);
     },
-    port: +port
+    port: +port,
   });
+  await database.close();
 }
 main();

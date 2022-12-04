@@ -1,7 +1,7 @@
 version: '3.9'
 
 volumes:
-  postgres:
+  postgres-data:
 
 services:
   postgres:
@@ -13,7 +13,7 @@ services:
     ports:
       - "${POSTGRES_PORT}:${POSTGRES_PORT}"
     volumes:
-      - "postgres:/var/lib/postgres:rw"
+      - "postgres-data:/var/lib/postgresql/data:rw"
   
   gateway:
     container_name: 'gateway'
@@ -21,9 +21,12 @@ services:
     hostname: gateway
     ports:
       - "${GATEWAY_PORT}:${GATEWAY_PORT}"
+      - "9229:9229"
+    build:
+      context: './Gateway'
+      dockerfile: Dockerfile
     volumes:
       - "./Gateway:/opt/app:rw"
-    working_dir: /opt/app
-    command: deno run -A ./index.ts
     env_file:
       - .env
+    command: sh -c '[ -z "$DEBUG" ] && deno run -A ./index.ts || /usr/local/bin/denon run -A --inspect ./index.ts '
