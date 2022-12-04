@@ -3,9 +3,8 @@ import { Article, Membership, Party, Politician, Publication } from "./models/in
 
 const { DB_USER, DB_PASS, DB_HOST, DB_PORT} = Deno.env.toObject();
 
-async function prepareDatabaseObject(database: Database) {
+function prepareDatabaseObject(database: Database) {
     database.link([Membership, Article, Party, Politician, Publication]);
-    await database.sync({ drop: true});
 }
 
 export async function initMainDBConnection() {
@@ -18,7 +17,8 @@ export async function initMainDBConnection() {
     });
 
     const database = new Database(connector);
-    await prepareDatabaseObject(database);
+    prepareDatabaseObject(database);
+    await database.sync({ drop: false});
     return database;
 }
 
@@ -33,5 +33,49 @@ export async function initTestDBConnection() {
 
     const database = new Database(connector);
     await prepareDatabaseObject(database);
+    await database.sync({ drop: true});
     return database;
 }
+
+export const graphqlSchema = `schema {
+    query: Query
+    mutation: Mutation
+  }
+  type Politician {
+    politicianId: Int!,
+    name: String,
+    image: String
+  }
+  type Party {
+    partyId: Int!,
+    name: String,
+    image: String
+  }
+  type Article {
+    articleId: Int!,
+    title: String,
+    url: String,
+    content: [String],
+    publication: Publication
+  }
+  type Publication {
+    publicationId: Int!,
+    name: String,
+    url: String,
+    dataSource: String,
+    articles: [Article]
+  }
+  type Query {
+    politician(id: Int!): Politician,
+    politicians: [Politician],
+    party(id: Int!): Party,
+    parties: [Party],
+    articles: [Article],
+    publications: [Publication]
+  }
+  type Mutation {
+    addPolitician(
+      name: String!,
+      image: String
+    ): Politician
+  }`;

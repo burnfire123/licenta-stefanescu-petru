@@ -1,4 +1,4 @@
-import { initMainDBConnection } from "./constants.ts";
+import { graphqlSchema, initMainDBConnection } from "./constants.ts";
 import {
   ArticleValidator,
   PartyValidator,
@@ -34,7 +34,8 @@ import { serve } from "https://deno.land/std@0.157.0/http/server.ts";
 async function main() {
   const database = await initMainDBConnection(); 
 
-  const port = Deno.env.get("GATEWAY_PORT") || 3000; 
+  const port = Deno.env.get("GATEWAY_PORT") || 3000;
+  const DEBUG = Deno.env.get('DEBUG');
 
   const partyRepo: PartyRepo = new PartyDenoDBRepo(new PartyValidator());
   const politicianRepo: PoliticianRepo = new PoliticianDenoDBRepo(
@@ -65,29 +66,17 @@ async function main() {
 
   const yoga = createYoga({
     graphqlEndpoint: "/",
-    graphiql: true,
+    graphiql: !!DEBUG,
     schema: createSchema({
-      typeDefs: `
-      type Politician {
-        id: Int!,
-        name: String,
-        image: String
-      }
-      type Query {
-        politician(id: Int!): Politician,
-        politicians: [Politician]
-      }
-      type Mutation {
-        addPolitician(
-          name: String!,
-          image: String
-        ): Politician
-      }
-          `,
+      typeDefs: graphqlSchema, 
       resolvers: {
         Query: {
           politician: (id) => politicianService.findById(id),
           politicians: () => politicianService.getPoliticians(),
+          articles: ()=>articleService.getArticles(),
+          publications: ()=>publicationService.getPublications(),
+          party: (id) => partyService.findById(id),
+          parties: () => partyService.findAll()
         },
         Mutation: {
           addPolitician: (_root, { name, image }) =>
