@@ -4,9 +4,10 @@ import { Article, Membership, Party, Politician, Publication } from "./models/in
 const { DB_USER, DB_PASS, DB_HOST, DB_PORT} = Deno.env.toObject();
 
 function prepareDatabaseObject(database: Database) {
-    database.link([Article, Party, Politician, Membership, Publication]);
+    database.link([Publication, Article, Party, Politician, Membership]);
     Relationships.belongsTo(Membership, Party);
     Relationships.belongsTo(Membership, Politician);
+    Relationships.belongsTo(Article, Publication);
 }
 
 export async function initMainDBConnection() {
@@ -20,7 +21,7 @@ export async function initMainDBConnection() {
 
     const database = new Database(connector);
     prepareDatabaseObject(database);
-    await database.sync({ drop: true}); 
+    await database.sync({ drop: true }); 
     return database;
 }
 
@@ -87,5 +88,20 @@ type Mutation {
   addPolitician(
     name: String!,
     image: String
-  ): Politician
+  ): Politician,
+  addParty(
+    name: String!,
+    image: String
+  ): Party,
+  saveArticle(
+    title: String!,
+    url: String,
+    content: [String],
+    publicationId: Int!
+  ): Article,
+  addPublication(
+    name: String!,
+    url: String,
+    dataSource: String
+  ): Publication
 }`;

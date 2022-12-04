@@ -73,7 +73,7 @@ async function main() {
         Query: {
           politician: (id) => politicianService.findById(id),
           politicians: () => politicianService.getPoliticians(),
-          articles: ()=>articleService.getArticles(),
+          articles: () => articleService.getArticles(),
           publications: ()=>publicationService.getPublications(),
           party: (id) => partyService.findById(id),
           parties: () => partyService.findAll()
@@ -81,6 +81,9 @@ async function main() {
         Mutation: {
           addPolitician: (_root, { name, image }) =>
             politicianService.createPolitician(name, image),
+          addParty: (_root, { name, image }) => partyService.create(name, image),
+          saveArticle: (_root, article) => articleService.saveArticle(article),
+          addPublication: (_root, {name, url, dataSource}) => publicationService.addPublication(name, url, dataSource)
         },
       },
     }),

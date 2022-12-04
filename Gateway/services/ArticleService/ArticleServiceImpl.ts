@@ -21,7 +21,7 @@ export default class ArticleServiceImpl implements ArticleService {
         }
         const article = new Article();
         article.publicationId = publicationId;
-        // article.content = content;
+        article.content = content[0]; //TODO: Vezi cum poti face ca DenoDB sa accepte array aici 
         article.url = url;
         article.title = title;
         return this.articleRepo.create(article);
