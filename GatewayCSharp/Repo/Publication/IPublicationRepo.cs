@@ -1,0 +1,3 @@
+interface IPublicationRepo: IRepo<Publication> {
+    
+}

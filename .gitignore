@@ -5,3 +5,7 @@
 Gateway/*.js
 **/cypress/**
 **/.env
+**/.vscode
+**/.dotnet
+**/obj/**
+**/bin/**
