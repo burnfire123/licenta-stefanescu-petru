@@ -5,7 +5,28 @@ namespace GatewayCSharp
 {
     class GatewayCSharp
     {
-        public static async Task AsyncMain(string[] args)
+        static Dictionary<string, object> GetRepos(DbContext dbContext) {
+            return new Dictionary<string, object> {
+                {"PublicationRepo", new PublicationRepoImpl(dbContext)}
+            };
+        }
+
+        static Dictionary<string, object> GetServices(Dictionary<string, object> repos)
+        {
+            var publicationRepo = repos["PublicationRepo"] as IPublicationRepo;
+            return new Dictionary<string, object>
+            {
+                {"PublicationService", new PublicationServiceImpl(){
+                    PublicationRepo=publicationRepo
+                }}
+            };
+        }
+
+        static void MapAppRoutes(WebApplication app, Dictionary<string, object> services) {
+            var publicationService = services["PublicationService"] as IPublicationService;
+            app.Map("/publications", async () => await publicationService!.GetAllPublications());
+        }
+        public static void RunApp(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
             var app = builder.Build();
@@ -17,20 +38,13 @@ namespace GatewayCSharp
                 ConnectionString = connectionString ?? ""
             })
             {
-                IPublicationRepo publicationRepo = new PublicationRepoImpl(gatewayContext);
-                List<Publication> publications = await publicationRepo.GetAll();
-                foreach(var publication in publications) {
-                    Console.WriteLine(publication);
-                }
+                MapAppRoutes(app, GetServices(GetRepos(gatewayContext)));
+                app.Run();
             }
         }
         public static void Main(string[] args)
         {
-            AsyncMain(args).Wait();
+            RunApp(args);
         }
     }
 }
-
-// app.MapGet("/", () => "Hello World!");
-
-// app.Run();
