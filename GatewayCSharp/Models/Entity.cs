@@ -3,7 +3,7 @@ global using IdType = System.Guid;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-class Entity {
+public class Entity {
     [Column()]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     [Key()]

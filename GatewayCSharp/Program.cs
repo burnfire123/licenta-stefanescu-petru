@@ -24,7 +24,12 @@ namespace GatewayCSharp
 
         static void MapAppRoutes(WebApplication app, Dictionary<string, object> services) {
             var publicationService = services["PublicationService"] as IPublicationService;
-            app.Map("/publications", async () => await publicationService!.GetAllPublications());
+            var mappers = new IMapper[]{
+                new PublicationRouteMapper(publicationService!)
+            };
+            foreach(var mapper in mappers) {
+                mapper.MapRoutes(app);
+            }
         }
         public static void RunApp(string[] args)
         {
