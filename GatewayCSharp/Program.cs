@@ -8,10 +8,13 @@ namespace GatewayCSharp
     class GatewayCSharp
     {
         static IPublicationService PublicationService{ get; set; }
+        static IArticleService ArticleService{ get; set; }
         static void MapAppRoutes(WebApplication app) {
             var publicationService = app.Services.GetService<IPublicationService>();
+            var articleService = app.Services.GetService<IArticleService>();
             var mappers = new IMapper[]{
-                new PublicationRouteMapper(publicationService!)
+                new PublicationRouteMapper(publicationService!),
+                new ArticleMapper(articleService!)
             };
             foreach(var mapper in mappers) {
                 mapper.MapRoutes(app);
@@ -19,10 +22,13 @@ namespace GatewayCSharp
         }
         static void PrepareServices(DbContext dbContext) {
             IPublicationRepo publicationRepo = new PublicationRepoImpl(dbContext);
+            IArticleRepo articleRepo = new ArticleRepoImpl(dbContext);
             PublicationService = new PublicationServiceImpl(){PublicationRepo=publicationRepo, Validator=new PublicationValidator()};
+            ArticleService = new ArticleServiceImpl(){ArticleRepo=articleRepo, Validator=new ArticleValidator()};
         }
         public static WebApplication PrepareApp(WebApplicationBuilder appBuilder) {
             appBuilder.Services.AddSingleton(PublicationService);
+            appBuilder.Services.AddSingleton(ArticleService);
             WebApplication app = appBuilder.Build();
             MapAppRoutes(app);
             return app;
