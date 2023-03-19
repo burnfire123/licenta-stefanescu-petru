@@ -2,8 +2,19 @@ version: '3.9'
 
 volumes:
   postgres-data:
+  rmq-data:
 
 services:
+  rmq:
+    image: rabbitmq:alpine
+    container_name: 'rmq'
+    hostname: rmq
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+    volumes:
+      - "rmq-data:/var/lib/rabbitmq"
+    
   postgres:
     image: 'postgres:latest'
     container_name: 'postgres'
