@@ -5,25 +5,9 @@ namespace GatewayCSharp
 {
     class GatewayCSharp
     {
-        static Dictionary<string, object> GetRepos(DbContext dbContext) {
-            return new Dictionary<string, object> {
-                {"PublicationRepo", new PublicationRepoImpl(dbContext)}
-            };
-        }
 
-        static Dictionary<string, object> GetServices(Dictionary<string, object> repos)
-        {
-            var publicationRepo = repos["PublicationRepo"] as IPublicationRepo;
-            return new Dictionary<string, object>
-            {
-                {"PublicationService", new PublicationServiceImpl(){
-                    PublicationRepo=publicationRepo
-                }}
-            };
-        }
-
-        static void MapAppRoutes(WebApplication app, Dictionary<string, object> services) {
-            var publicationService = services["PublicationService"] as IPublicationService;
+        static void MapAppRoutes(WebApplication app) {
+            var publicationService = app.Services.GetService<IPublicationService>();
             var mappers = new IMapper[]{
                 new PublicationRouteMapper(publicationService!)
             };
@@ -31,10 +15,17 @@ namespace GatewayCSharp
                 mapper.MapRoutes(app);
             }
         }
+        public static WebApplication PrepareApp(WebApplicationBuilder appBuilder, DbContext dbContext) {
+            IPublicationRepo publicationRepo = new PublicationRepoImpl(dbContext);
+            IPublicationService publicationService = new PublicationServiceImpl(){PublicationRepo=publicationRepo, Validator=new PublicationValidator()};
+            appBuilder.Services.AddSingleton(publicationService);
+            WebApplication app = appBuilder.Build();
+            MapAppRoutes(app);
+            return app;
+        }
         public static void RunApp(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-            var app = builder.Build();
 
             var connectionString = builder.Configuration.GetConnectionString("main");
 
@@ -43,7 +34,7 @@ namespace GatewayCSharp
                 ConnectionString = connectionString ?? ""
             })
             {
-                MapAppRoutes(app, GetServices(GetRepos(gatewayContext)));
+                var app = PrepareApp(builder, gatewayContext);
                 app.Run();
             }
         }

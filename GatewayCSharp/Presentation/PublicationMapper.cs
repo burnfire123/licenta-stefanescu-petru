@@ -9,7 +9,7 @@ public class PublicationRouteMapper : IMapper
 
     public void MapRoutes(WebApplication app)
     {
-        app.MapGet("/publications", async () => await PublicationService!.GetAllPublications());
+        app.MapGet("/publications", async () => await PublicationService!.AllPublications);
         app.MapPost("/publication", async (HttpRequest request) => await PublicationService!.AddPublication((await request.ReadFromJsonAsync<Publication>())!));
     }
 }

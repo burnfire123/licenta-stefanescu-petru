@@ -8,4 +8,6 @@ public class Entity {
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     [Key()]
     public IdType Id {get;set;}
+    [Timestamp]
+    public byte[]? CreatedAt { get; set; }
 }
