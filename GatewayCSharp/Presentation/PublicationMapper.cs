@@ -11,5 +11,6 @@ public class PublicationRouteMapper : IMapper
     {
         app.MapGet("/publications", async () => await PublicationService!.AllPublications);
         app.MapPost("/publication", async (HttpRequest request) => await PublicationService!.AddPublication((await request.ReadFromJsonAsync<Publication>())!));
+        app.MapDelete("/publication/{publicationId}", async (IdType publicationId) => await PublicationService!.DeletePublication(publicationId));
     }
 }

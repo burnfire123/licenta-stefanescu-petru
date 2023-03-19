@@ -2,7 +2,7 @@ using FluentValidation;
 
 public abstract class AbstractService<E> where E : Entity
 {
-    private readonly ILogger<AbstractService<E>> _logger;
+    protected readonly ILogger<AbstractService<E>> _logger;
     public AbstractService() {
         this._logger = new LoggerFactory().CreateLogger<AbstractService<E>>();
     }

@@ -28,7 +28,9 @@ namespace GatewayCSharp
             return app;
         }
         public static void PrepareRabbitMQConsumers(WebApplicationBuilder builder) {
-            var rmqModel = new ConnectionFactory(){Uri=new Uri(builder.Configuration.GetConnectionString("rmq")!)}.CreateConnection().CreateModel();
+            var connectionFactory = new ConnectionFactory() { Uri = new Uri(builder.Configuration.GetConnectionString("rmq")!) };
+            using var connection = connectionFactory.CreateConnection();
+            using var rmqModel = connection.CreateModel();
             // Receive articles queue
             const string ArticlesQueueName = "articles";
             rmqModel.QueueDeclare(queue: ArticlesQueueName, durable: true, exclusive: false, autoDelete: false, arguments: null);
