@@ -53,10 +53,6 @@ namespace GatewayCSharp
                     var article = JsonSerializer.Deserialize<Article>(message)!;
                     var addedArticle = await ArticleService.AddArticle(article);
                 }
-                // dynamic messageAsJson = JsonConvert.DeserializeObject(message)!;
-                // if((messageAsJson.queue as string)!.CompareTo("articles")==0) {
-                // }
-                // Console.WriteLine($"Received message {message}");
             };
 
             model.BasicConsume(ArticlesQueueName, autoAck: true, consumer);
