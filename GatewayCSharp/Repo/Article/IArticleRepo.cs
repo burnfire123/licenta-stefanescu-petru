@@ -1,0 +1,3 @@
+interface IArticleRepo: IRepo<Article> {
+
+}

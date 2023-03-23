@@ -11,4 +11,5 @@ public class Article : Entity
     [Column()]
     public String? Url { get; set; }
     public Publication? Publication { get; set; }
+    public IdType PublicationId { get; set; }
 }
