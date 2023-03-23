@@ -2,67 +2,81 @@ using System.Text;
 using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
+using System.Text.Json;
 
 namespace GatewayCSharp
 {
     class GatewayCSharp
     {
-        static IPublicationService PublicationService{ get; set; }
-        static IArticleService ArticleService{ get; set; }
-        static void MapAppRoutes(WebApplication app) {
+        static IPublicationService PublicationService { get; set; }
+        static IArticleService ArticleService { get; set; }
+        static void MapAppRoutes(WebApplication app)
+        {
             var publicationService = app.Services.GetService<IPublicationService>();
             var articleService = app.Services.GetService<IArticleService>();
             var mappers = new IMapper[]{
                 new PublicationRouteMapper(publicationService!),
                 new ArticleMapper(articleService!)
             };
-            foreach(var mapper in mappers) {
+            foreach (var mapper in mappers)
+            {
                 mapper.MapRoutes(app);
             }
         }
-        static void PrepareServices(DbContext dbContext) {
+        static void PrepareServices(DbContext dbContext)
+        {
             IPublicationRepo publicationRepo = new PublicationRepoImpl(dbContext);
             IArticleRepo articleRepo = new ArticleRepoImpl(dbContext);
-            PublicationService = new PublicationServiceImpl(){PublicationRepo=publicationRepo, Validator=new PublicationValidator()};
-            ArticleService = new ArticleServiceImpl(){ArticleRepo=articleRepo, Validator=new ArticleValidator()};
+            PublicationService = new PublicationServiceImpl() { PublicationRepo = publicationRepo, Validator = new PublicationValidator() };
+            ArticleService = new ArticleServiceImpl() { ArticleRepo = articleRepo, PublicationRepo = publicationRepo, Validator = new ArticleValidator() };
         }
-        public static WebApplication PrepareApp(WebApplicationBuilder appBuilder) {
+        public static WebApplication PrepareApp(WebApplicationBuilder appBuilder)
+        {
             appBuilder.Services.AddSingleton(PublicationService);
             appBuilder.Services.AddSingleton(ArticleService);
             WebApplication app = appBuilder.Build();
             MapAppRoutes(app);
             return app;
         }
-        public static void PrepareRabbitMQConsumers(WebApplicationBuilder builder) {
-            var connectionFactory = new ConnectionFactory() { Uri = new Uri(builder.Configuration.GetConnectionString("rmq")!) };
-            using var connection = connectionFactory.CreateConnection();
-            using var rmqModel = connection.CreateModel();
+        public static void PrepareRabbitMQConsumers(WebApplicationBuilder builder, IModel model)
+        {
             // Receive articles queue
             const string ArticlesQueueName = "articles";
-            rmqModel.QueueDeclare(queue: ArticlesQueueName, durable: true, exclusive: false, autoDelete: false, arguments: null);
-            var consumer = new EventingBasicConsumer(rmqModel);
-            consumer.Received += (model, ea) =>
+            model.QueueDeclare(queue: ArticlesQueueName, durable: true, exclusive: false, autoDelete: false, arguments: null);
+            var consumer = new EventingBasicConsumer(model);
+            consumer.Received += async (model, ea) =>
             {
                 var body = ea.Body.ToArray();
                 var message = Encoding.UTF8.GetString(body);
-                Console.WriteLine($"Received message {message}");
+                var queueName = ea.RoutingKey;
+                if(queueName.CompareTo("articles")==0) {
+                    var article = JsonSerializer.Deserialize<Article>(message)!;
+                    var addedArticle = await ArticleService.AddArticle(article);
+                }
+                // dynamic messageAsJson = JsonConvert.DeserializeObject(message)!;
+                // if((messageAsJson.queue as string)!.CompareTo("articles")==0) {
+                // }
+                // Console.WriteLine($"Received message {message}");
             };
 
-            rmqModel.BasicConsume(ArticlesQueueName, autoAck: true, consumer);
+            model.BasicConsume(ArticlesQueueName, autoAck: true, consumer);
         }
         public static void RunApp(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            var connectionString = builder.Configuration.GetConnectionString("db");
-
+            var dbConnectionString = builder.Configuration.GetConnectionString("db");
+            var rmqConnectionString = builder.Configuration.GetConnectionString("rmq");
+            var connectionFactory = new ConnectionFactory() { Uri = new Uri(rmqConnectionString!) };
             using (var gatewayContext = new GatewayDbContext()
             {
-                ConnectionString = connectionString ?? ""
+                ConnectionString = dbConnectionString ?? ""
             })
+            using (var rmqConnection = connectionFactory.CreateConnection())
+            using (var rmqModel = rmqConnection.CreateModel())
             {
                 PrepareServices(gatewayContext);
-                PrepareRabbitMQConsumers(builder);
+                PrepareRabbitMQConsumers(builder, rmqModel);
                 Console.WriteLine("Started RMQ consumers");
                 var app = PrepareApp(builder);
                 Console.WriteLine("Starting HTTP server");
