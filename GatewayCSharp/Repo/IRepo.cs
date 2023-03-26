@@ -1,4 +1,4 @@
-interface IRepo<E> where E: Entity
+public interface IRepo<E> where E: Entity
 {
     Task<E> Create(E entity);
     Task<E> Update(IdType id, E entity);

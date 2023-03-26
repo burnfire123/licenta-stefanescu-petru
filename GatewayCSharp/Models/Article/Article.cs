@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 public class Article : Entity
 {
@@ -10,6 +11,7 @@ public class Article : Entity
     public String[]? Content{ get; set; }
     [Column()]
     public String? Url { get; set; }
+    [JsonIgnore]
     public Publication? Publication { get; set; }
     public IdType PublicationId { get; set; }
 }

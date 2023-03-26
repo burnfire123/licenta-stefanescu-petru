@@ -1,4 +1,4 @@
-public class PublicationRouteMapper : IMapper
+public class PublicationRouteMapper : AbstractMapper<Publication>
 {
     IPublicationService PublicationService { get; }
 
@@ -7,7 +7,7 @@ public class PublicationRouteMapper : IMapper
         PublicationService = publicationService;
     }
 
-    public void MapRoutes(WebApplication app)
+    public override void MapRoutes(WebApplication app)
     {
         app.MapGet("/publications", async () => await PublicationService!.AllPublications);
         app.MapPost("/publication", async (HttpRequest request) => await PublicationService!.AddPublication((await request.ReadFromJsonAsync<Publication>())!));

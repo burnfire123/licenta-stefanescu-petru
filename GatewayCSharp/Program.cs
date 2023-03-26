@@ -8,15 +8,18 @@ namespace GatewayCSharp
 {
     class GatewayCSharp
     {
-        static IPublicationService PublicationService { get; set; }
-        static IArticleService ArticleService { get; set; }
+        static IPublicationService? PublicationService { get; set; }
+        static IArticleService? ArticleService { get; set; }
+        static ICrawlerService? CrawlerService{ get; set; }
         static void MapAppRoutes(WebApplication app)
         {
             var publicationService = app.Services.GetService<IPublicationService>();
             var articleService = app.Services.GetService<IArticleService>();
+            var crawlerService = app.Services.GetService<ICrawlerService>();
             var mappers = new IMapper[]{
                 new PublicationRouteMapper(publicationService!),
-                new ArticleMapper(articleService!)
+                new ArticleMapper(articleService!),
+                new CrawlerMapper(crawlerService!)
             };
             foreach (var mapper in mappers)
             {
@@ -27,13 +30,16 @@ namespace GatewayCSharp
         {
             IPublicationRepo publicationRepo = new PublicationRepoImpl(dbContext);
             IArticleRepo articleRepo = new ArticleRepoImpl(dbContext);
-            PublicationService = new PublicationServiceImpl() { PublicationRepo = publicationRepo, Validator = new PublicationValidator() };
+            ICrawlerRepo crawlerRepo = new CrawlerRepoImpl(dbContext);
+            PublicationService = new PublicationServiceImpl() { PublicationRepo = publicationRepo, CrawlerRepo = crawlerRepo, Validator = new PublicationValidator() };
             ArticleService = new ArticleServiceImpl() { ArticleRepo = articleRepo, PublicationRepo = publicationRepo, Validator = new ArticleValidator() };
+            CrawlerService = new CrawlerServiceImpl() { CrawlerRepo = crawlerRepo, Validator = new CrawlerValidator() };
         }
         public static WebApplication PrepareApp(WebApplicationBuilder appBuilder)
         {
-            appBuilder.Services.AddSingleton(PublicationService);
-            appBuilder.Services.AddSingleton(ArticleService);
+            appBuilder.Services.AddSingleton(PublicationService!);
+            appBuilder.Services.AddSingleton(ArticleService!);
+            appBuilder.Services.AddSingleton(CrawlerService!);
             WebApplication app = appBuilder.Build();
             MapAppRoutes(app);
             return app;
@@ -51,7 +57,7 @@ namespace GatewayCSharp
                 var queueName = ea.RoutingKey;
                 if(queueName.CompareTo("articles")==0) {
                     var article = JsonSerializer.Deserialize<Article>(message)!;
-                    var addedArticle = await ArticleService.AddArticle(article);
+                    var addedArticle = await ArticleService!.AddArticle(article);
                 }
             };
 

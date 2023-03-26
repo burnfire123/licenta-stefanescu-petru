@@ -12,6 +12,7 @@ public abstract class AbstractService<E> where E : Entity
             Validator!.ValidateAndThrow(entity);
         } catch (Exception ex) {
             _logger.LogError($"Validation error occurred: {ex}");
+            throw;
         }
     }
 }
