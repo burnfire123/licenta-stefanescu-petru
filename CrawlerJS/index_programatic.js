@@ -3,9 +3,7 @@ import { RecursiveCrawler } from "./RecursiveCrawler.js";
 
 async function main() {
 
-  const { publicationURL, payloadQueue, articleSender } = await initApp({
-    dataSource: "programatic",
-  });
+  const { publicationURL, payloadQueue, articleSender } = await initApp({});
   
   const crawler = new RecursiveCrawler(publicationURL, payloadQueue, articleSender);
   crawler.navigate();

@@ -1,12 +1,15 @@
 import GatewayService from "./GatewayService.js";
 import Logger from "js-logger";
 import { ArticleSender } from "./ArticleSender.js";
+import amqplib from "amqplib";
+
+export const ARTICLES_QUEUE = "articles";
 
 function checkArgs(args) {
   Logger.info(`Received following arguments: ${args}`);
   const usageMessage =
-    "Usage: node --experimental-json-modules index.js <publication_url> <publication_name> <gateway_url>";
-  if (args.length < 3) {
+    "Usage: node --experimental-json-modules index.js <publication_url> <publication_name> <gateway_http_url> <gateway_rmq_url> <crawler_id>";
+  if (args.length < 5) {
     throw new Error(usageMessage);
   }
 }
@@ -22,20 +25,26 @@ function initLogger() {
 }
 
 export default async function initApp(params) {
-  const args = ["https://www.monitorulsv.ro/Politic-local/", "Monitorul de Suceava", "http://localhost:8080"];
+  const args = [
+    "https://www.monitorulsv.ro/Politic-local/",
+    "Monitorul de Suceava",
+    "http://localhost:8080",
+    "amqp://localhost",
+    "a937b800-52e4-4dfd-a42e-b63baba792fa"
+  ];
   checkArgs(args);
   initLogger();
 
-  const publicationURL = args[0];
-  const publicationName = args[1];
-  const gatewayUrl = args[2];
+  const [publicationURL, publicationName, gatewayHTTPUrl, gatewayRMQUrl, crawlerId] = args;
   const payloadQueue = [];
-  const gatewayService = new GatewayService(gatewayUrl);
-  const {dataSource} = params;
+  const rmqConnection = await amqplib.connect(gatewayRMQUrl);
+  const rmqChannel = await rmqConnection.createChannel();
+  await rmqChannel.assertQueue(ARTICLES_QUEUE);
+  const gatewayService = new GatewayService(gatewayHTTPUrl, rmqChannel);
   const currentPublication = await gatewayService.addPublication({
     name: publicationName,
     url: publicationURL,
-    dataSource
+    crawlerId
   });
   const articleSender = new ArticleSender(
     payloadQueue,

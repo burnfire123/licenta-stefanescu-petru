@@ -54,11 +54,9 @@ export class RecursiveCrawler {
       .map((link) => link.getAttribute("href"));
     const paragraphs = document.querySelectorAll("p")
       .map((p) => {
-        return {
-          text: p.textContent
-        };
+        return p.textContent;
       })
-      .filter((p) => p.text.length > RecursiveCrawler._MIN_PARAGRAPH_LENGTH);
+      .filter((p) => p.length > RecursiveCrawler._MIN_PARAGRAPH_LENGTH);
     
     return {
       title,
