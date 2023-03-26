@@ -5,9 +5,9 @@ export class ArticleSender {
         this._publication = publication;
     }
 
-    sendArticle() {
+    async sendArticle() {
         console.log("Sending article");
         const payload = this._payloadQueue.pop();
-        this._gatewayService.sendArticle(payload);
+        return this._gatewayService.sendArticle({...payload, publicationId: this._publication.id});
     }
 }
