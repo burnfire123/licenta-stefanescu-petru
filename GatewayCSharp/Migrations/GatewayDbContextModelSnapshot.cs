@@ -30,10 +30,8 @@ namespace GatewayCSharp.Migrations
                     b.Property<string[]>("Content")
                         .HasColumnType("text[]");
 
-                    b.Property<byte[]>("CreatedAt")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("bytea");
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
@@ -41,8 +39,11 @@ namespace GatewayCSharp.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("text");
 
-                    b.Property<Guid?>("PublicationId")
+                    b.Property<Guid>("PublicationId")
                         .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Url")
                         .HasColumnType("text");
@@ -54,16 +55,37 @@ namespace GatewayCSharp.Migrations
                     b.ToTable("Article");
                 });
 
+            modelBuilder.Entity("Crawler", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CrawlerType")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Crawler");
+                });
+
             modelBuilder.Entity("Publication", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<byte[]>("CreatedAt")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("bytea");
+                    b.Property<Guid?>("CrawlerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
@@ -71,10 +93,15 @@ namespace GatewayCSharp.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Url")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CrawlerId");
 
                     b.ToTable("Publications");
                 });
@@ -83,9 +110,25 @@ namespace GatewayCSharp.Migrations
                 {
                     b.HasOne("Publication", "Publication")
                         .WithMany("Articles")
-                        .HasForeignKey("PublicationId");
+                        .HasForeignKey("PublicationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Publication");
+                });
+
+            modelBuilder.Entity("Publication", b =>
+                {
+                    b.HasOne("Crawler", "Crawler")
+                        .WithMany("Publications")
+                        .HasForeignKey("CrawlerId");
+
+                    b.Navigation("Crawler");
+                });
+
+            modelBuilder.Entity("Crawler", b =>
+                {
+                    b.Navigation("Publications");
                 });
 
             modelBuilder.Entity("Publication", b =>

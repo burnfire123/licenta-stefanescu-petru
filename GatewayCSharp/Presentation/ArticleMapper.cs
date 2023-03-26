@@ -1,4 +1,4 @@
-class ArticleMapper : IMapper
+class ArticleMapper : AbstractMapper<Article>
 {
     public ArticleMapper(IArticleService articleService)
     {
@@ -7,10 +7,10 @@ class ArticleMapper : IMapper
 
     IArticleService ArticleService { get; }
     
-    public void MapRoutes(WebApplication app)
+    public override void MapRoutes(WebApplication app)
     {
         app.MapPost("/article", async (HttpRequest request) => await ArticleService!.AddArticle((await request.ReadFromJsonAsync<Article>())!));
-        app.MapDelete("/publication/{articleId}", async (IdType articleId) => await ArticleService!.DeleteArticle(articleId));
+        app.MapDelete("/article/{articleId}", async (IdType articleId) => await ArticleService!.DeleteArticle(articleId));
         app.MapGet("/articles", async () => await ArticleService!.AllArticles);
 
     }
