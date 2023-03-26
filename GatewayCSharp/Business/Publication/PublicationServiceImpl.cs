@@ -6,7 +6,6 @@ class PublicationServiceImpl : AbstractService<Publication>, IPublicationService
     public async Task<Publication> AddPublication(Publication publication)
     {
         this.Validate(publication);
-        Console.WriteLine(publication.Url);
         if(publication.CrawlerId != Guid.Empty) {
             var crawler = await this.CrawlerRepo!.GetById((IdType)publication.CrawlerId!);
             if(crawler is null) {

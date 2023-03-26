@@ -48,9 +48,10 @@ namespace GatewayCSharp
         {
             // Receive articles queue
             const string ArticlesQueueName = "articles";
+            model.BasicQos(0, 1, true);
             model.QueueDeclare(queue: ArticlesQueueName, durable: true, exclusive: false, autoDelete: false, arguments: null);
             var consumer = new EventingBasicConsumer(model);
-            consumer.Received += async (model, ea) =>
+            consumer.Received += (model, ea) =>
             {
                 var body = ea.Body.ToArray();
                 var message = Encoding.UTF8.GetString(body);
@@ -58,7 +59,7 @@ namespace GatewayCSharp
                 if(queueName.CompareTo("articles")==0) {
                     var article = JsonSerializer.Deserialize<Article>(message)!;
                     try {
-                        var addedArticle = await ArticleService!.AddArticle(article);
+                        ArticleService!.AddArticle(article);
                     } catch (Exception ex) {
                         Console.WriteLine(ex);
                     }
@@ -73,7 +74,7 @@ namespace GatewayCSharp
 
             var dbConnectionString = builder.Configuration.GetConnectionString("db");
             var rmqConnectionString = builder.Configuration.GetConnectionString("rmq");
-            var connectionFactory = new ConnectionFactory() { Uri = new Uri(rmqConnectionString!) };
+            var connectionFactory = new ConnectionFactory() { Uri = new Uri(rmqConnectionString!), ConsumerDispatchConcurrency=1 };
             using (var gatewayContext = new GatewayDbContext()
             {
                 ConnectionString = dbConnectionString ?? ""

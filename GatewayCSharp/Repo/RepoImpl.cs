@@ -6,11 +6,11 @@ abstract class RepoImpl<E> : IRepo<E> where E : Entity
     public RepoImpl(DbContext dbContext) {
         this.DbContext = dbContext;
     }
-    public Task<E> Create(E entity)
+    public async Task<E> Create(E entity)
     {
-        DbContext!.Add(entity);
-        DbContext.SaveChanges();
-        return this.GetById(entity.Id)!;
+        await DbContext!.AddAsync(entity);
+        await DbContext.SaveChangesAsync();
+        return (await this.GetById(entity.Id))!;
     }
 
     public Task<List<E>> GetAll()
@@ -31,7 +31,7 @@ abstract class RepoImpl<E> : IRepo<E> where E : Entity
             throw new NotFoundException();
         }
         DbContext!.Remove(entity);
-        DbContext!.SaveChanges();
+        await DbContext!.SaveChangesAsync();
         return;
     }
 
