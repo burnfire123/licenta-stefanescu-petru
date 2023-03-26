@@ -57,7 +57,11 @@ namespace GatewayCSharp
                 var queueName = ea.RoutingKey;
                 if(queueName.CompareTo("articles")==0) {
                     var article = JsonSerializer.Deserialize<Article>(message)!;
-                    var addedArticle = await ArticleService!.AddArticle(article);
+                    try {
+                        var addedArticle = await ArticleService!.AddArticle(article);
+                    } catch (Exception ex) {
+                        Console.WriteLine(ex);
+                    }
                 }
             };
 
