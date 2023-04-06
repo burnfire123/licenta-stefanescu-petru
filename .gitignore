@@ -2,10 +2,12 @@
 **/node_modules/**
 *.sqlite
 *.env
-Gateway/*.js
-**/cypress/**
 **/.env
 **/.vscode
 **/.dotnet
 **/obj/**
 **/bin/**
+GatewayCSharp/out/*
+GatewayCSharp/appsettings.json
+GatewayCSharp/appsettings.Development.json
+

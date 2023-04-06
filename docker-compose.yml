@@ -28,18 +28,12 @@ services:
     volumes:
       - "postgres-data:/var/lib/postgresql/data:rw"
   
-  #gateway:
-  #  container_name: 'gateway'
-  #  image: 'gateway:latest'
-  #  hostname: gateway
-  #  ports:
-  #    - "${GATEWAY_PORT}:${GATEWAY_PORT}"
-  #    - "9229:9229"
-  #  build:
-  #    context: './Gateway'
-  #    dockerfile: Dockerfile
-  #  volumes:
-  #    - "./Gateway:/opt/app:rw"
-  #  env_file:
-  #    - .env
-  #  command: sh -c '[ -z "$DEBUG" ] && deno run -A ./index.ts || /usr/local/bin/denon run -A --inspect ./index.ts '
+  gateway:
+    image: 'gatewaycsharp:latest'
+    container_name: gateway
+    depends_on:
+      - postgres
+      - rmq
+    build:
+      context: ./GatewayCSharp
+      dockerfile: ./GatewayCSharp/Dockerfile
