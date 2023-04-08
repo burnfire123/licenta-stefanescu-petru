@@ -1,15 +1,13 @@
-FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build-env
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build-env
 WORKDIR /App
 
-# Copy everything
-COPY . ./
 # Restore as distinct layers
-RUN dotnet restore
+COPY . .
 # Build and publish a release
-RUN dotnet publish --use-current-runtime -c Release -o out
+RUN dotnet publish --use-current-runtime --self-contained false -o ./out
 
 # Build runtime image
-FROM mcr.microsoft.com/dotnet/runtime:7.0
+FROM mcr.microsoft.com/dotnet/aspnet:6.0
 WORKDIR /App
 COPY --from=build-env /App/out .
 ENTRYPOINT ["dotnet", "GatewayCSharp.dll"]
