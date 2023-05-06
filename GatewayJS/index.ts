@@ -1,6 +1,5 @@
-import { Dialect, Sequelize } from "sequelize";
 import config from "./config/config.json";
-import { acquireDbConnection } from "./utils";
+import { acquireDbConnection, acquireRmqConnection } from "./utils";
 
 async function main() {
     if (!(["development", "production"].find(val => val === process.env.NODE_ENV))) {
@@ -8,7 +7,17 @@ async function main() {
     }
     const { NODE_ENV: environment } = process.env;
     const envVariables = config[environment];
-    const { database: databaseConfig } = envVariables;
+    const { database: databaseConfig, rabbitmq: rmqConfig } = envVariables;
+    const articlesQueue = "articles";
+    const rmqChannel = await acquireRmqConnection({
+        ...rmqConfig, articlesQueue
+    });
+    rmqChannel.consume(articlesQueue, msg => {
+        if (msg !== null) {
+            console.log(msg.content.toString());
+            rmqChannel.ack(msg);
+        }
+    });
     const dbConnection = await acquireDbConnection(databaseConfig);
 }
 
