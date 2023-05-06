@@ -7,6 +7,8 @@
 **/.dotnet
 **/obj/**
 **/bin/**
+*.js
+**/config/**
 GatewayCSharp/out/*
 GatewayCSharp/appsettings.json
 GatewayCSharp/appsettings.Development.json
