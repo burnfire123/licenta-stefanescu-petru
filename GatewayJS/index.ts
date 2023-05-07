@@ -7,7 +7,7 @@ async function main() {
     }
     const { NODE_ENV: environment } = process.env;
     const envVariables = config[environment];
-    const { database: databaseConfig, rabbitmq: rmqConfig } = envVariables;
+    const { rabbitmq: rmqConfig, ...databaseConfig } = envVariables;
     const articlesQueue = "articles";
     const rmqChannel = await acquireRmqConnection({
         ...rmqConfig, articlesQueue
@@ -19,6 +19,7 @@ async function main() {
         }
     });
     const dbConnection = await acquireDbConnection(databaseConfig);
+    Publication
 }
 
 main();

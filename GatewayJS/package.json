@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start:dev": "tsc && NODE_ENV=development node ."
+    "start:dev": "tsc && NODE_ENV=development node .",
+    "migrate:up": "npx sequelize-cli db:migrate",
+    "migrate:down": "npx sequelize-cli db:migrate:undo",
+    "create:model": "npx sequelize-cli model:generate"
   },
   "keywords": [],
   "author": "",
