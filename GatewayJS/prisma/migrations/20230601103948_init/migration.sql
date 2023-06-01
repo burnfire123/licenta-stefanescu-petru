@@ -1,9 +1,9 @@
 -- CreateTable
 CREATE TABLE "Publication" (
-    "id" SERIAL NOT NULL,
-    "name" TEXT,
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
     "description" TEXT,
-    "url" TEXT,
+    "url" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
