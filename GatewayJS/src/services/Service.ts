@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import IValidatorConstraints from "./IValidatorConstraints";
+import IValidatorConstraints from "../models/IValidatorConstraints";
 import validate from "validate.js";
 import * as express from "express";
 
@@ -16,7 +16,7 @@ export interface IService {
     mapHTTPRoutes(app: express.Express): void;
 };
 
-export type EntityName = "publication" | "article";
+export type EntityName = "publication" | "article" | "crawler";
 
 export class Service implements IService {
     entityName: EntityName;

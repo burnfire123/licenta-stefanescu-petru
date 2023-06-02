@@ -6,5 +6,6 @@ export default interface IValidatorConstraints {
     presence?: boolean;
     type?: "array" | "integer" | "number" | "string" | "date" | "boolean";
     url?: boolean;
+    inclusion?: string[];
   };
 }

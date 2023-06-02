@@ -7,10 +7,13 @@ import morgan from "morgan";
 import express from "express";
 import { PublicationService } from "./services/PublicationService";
 import { ArticleService } from "./services/ArticleService";
+import { CrawlerService } from "./services/CrawlerService";
+import IRMQService from "./services/IRMQService";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 
 const env = "development";
+const rmqQueues = ['articles'];
 
 export async function acquireDbConnection() {
     const prisma = new PrismaClient();
@@ -20,13 +23,9 @@ export async function acquireDbConnection() {
 export async function acquireRmqConnection() {
     const rmqConnection = await amqplib.connect(process.env.RMQ_URL);
     const rmqChannel = await rmqConnection.createChannel();
-    await rmqChannel.assertQueue("articles");
-    rmqChannel.consume("articles", (msg) => {
-        if (msg !== null) {
-            console.log(msg.content.toString());
-            rmqChannel.ack(msg);
-        }
-    });
+    for (const queue of rmqQueues) {
+        await rmqChannel.assertQueue(queue);
+    }
     return rmqChannel;
 }
 
@@ -41,11 +40,14 @@ async function main() {
     dbConnection = await acquireDbConnection();
     const publicationService = new PublicationService(dbConnection);
     const articleService = new ArticleService(dbConnection);
-    const services = [publicationService, articleService];
+    const crawlerService = new CrawlerService(dbConnection);
+    const rmqServices: IRMQService[] = [articleService];
+    rmqServices.forEach(service => service.mapRMQMethods(rmqChannel));
+    const httpServices = [publicationService, articleService, crawlerService];
     const expressApp = express();
     expressApp.use(express.json());
     expressApp.use(morgan("combined"));
-    services.forEach(service => service.mapHTTPRoutes(expressApp));
+    httpServices.forEach(service => service.mapHTTPRoutes(expressApp));
     expressApp.listen(+process.env.HTTP_PORT, () => {
         console.log(`App running on port ${process.env.HTTP_PORT}`);
     });

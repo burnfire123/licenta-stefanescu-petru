@@ -30,7 +30,7 @@ export default async function initApp(params) {
     "Monitorul de Suceava",
     "http://localhost:8080",
     "amqp://localhost",
-    "a937b800-52e4-4dfd-a42e-b63baba792fa"
+    "f6a46e66-5fc9-446f-a04f-8dc256193b0d"
   ];
   checkArgs(args);
   initLogger();

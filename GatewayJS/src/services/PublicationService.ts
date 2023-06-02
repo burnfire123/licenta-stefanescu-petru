@@ -1,5 +1,5 @@
 import { IService, EntityName, Service } from "./Service";
-import IValidatorConstraints from "./IValidatorConstraints";
+import IValidatorConstraints from "../models/IValidatorConstraints";
 
 export interface IPublicationService extends IService {
 }

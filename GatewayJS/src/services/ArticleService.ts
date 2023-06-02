@@ -1,12 +1,24 @@
 import { PrismaClient, Prisma } from "@prisma/client";
-import IValidatorConstraints from "./IValidatorConstraints";
+import IValidatorConstraints from "../models/IValidatorConstraints";
 import { EntityName, IService, Service } from "./Service";
+import IRMQService from "./IRMQService";
+import { Channel } from "amqplib";
 
 export interface IArticleService extends IService {
 
 }
 
-export class ArticleService extends Service implements IArticleService {
+export class ArticleService extends Service implements IArticleService, IRMQService {
+    mapRMQMethods(channel: Channel) {
+        channel.consume("articles", async (msg) => {
+            const decodedMessage = JSON.parse(msg.content.toString());
+            try {
+                await this.create(decodedMessage);
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    }
     entityName: EntityName = "article";
     constraints: IValidatorConstraints = {
         name: {
