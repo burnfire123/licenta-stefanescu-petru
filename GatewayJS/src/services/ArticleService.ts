@@ -21,7 +21,8 @@ export class ArticleService extends Service implements IArticleService {
             length: {
                 minimum: 6
             },
-            type: "string"
+            type: "string",
+            url: true
         },
         content: {
             presence: true,

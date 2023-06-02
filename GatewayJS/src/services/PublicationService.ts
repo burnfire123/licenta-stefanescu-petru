@@ -20,7 +20,8 @@ export class PublicationService extends Service implements IPublicationService {
             length: {
                 minimum: 6
             },
-            type: "string"
+            type: "string",
+            url: true
         }
     };
 }

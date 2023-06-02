@@ -6,6 +6,7 @@ import * as dotenv from "dotenv";
 import morgan from "morgan";
 import express from "express";
 import { PublicationService } from "./services/PublicationService";
+import { ArticleService } from "./services/ArticleService";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 
@@ -39,11 +40,12 @@ async function main() {
     rmqChannel = await acquireRmqConnection();
     dbConnection = await acquireDbConnection();
     const publicationService = new PublicationService(dbConnection);
+    const articleService = new ArticleService(dbConnection);
+    const services = [publicationService, articleService];
     const expressApp = express();
+    expressApp.use(express.json());
     expressApp.use(morgan("combined"));
-    expressApp.get("/da", async (req, res) => {
-        res.send(JSON.stringify(await publicationService.getAll()));
-    });
+    services.forEach(service => service.mapHTTPRoutes(expressApp));
     expressApp.listen(+process.env.HTTP_PORT, () => {
         console.log(`App running on port ${process.env.HTTP_PORT}`);
     });

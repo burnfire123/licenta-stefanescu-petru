@@ -13,7 +13,7 @@ export interface IService {
     delete(id: string): Promise<any>;
     update(id: string, data: any): Promise<any>;
     create(data: any): Promise<any>;
-    // mapHTTPRoutes(app: express.Express): void;
+    mapHTTPRoutes(app: express.Express): void;
 };
 
 export type EntityName = "publication" | "article";
@@ -22,6 +22,23 @@ export class Service implements IService {
     entityName: EntityName;
     constraints: IValidatorConstraints;
     constructor(public dbConnection: PrismaClient) { }
+    mapHTTPRoutes(app: express.Express): void {
+        app.post(`/${this.entityName}`, (req, res, next) => {
+            this.create(req.body).then(results => res.send(results)).catch(next);
+        });
+        app.get(`/${this.entityName}s`, (_req, res, next) => {
+            this.getAll().then(results => res.send(results)).catch(next);
+        });
+        app.get(`/${this.entityName}/:id`, (req, res, next) => {
+            this.findById(req.params.id).then(results => res.send(results)).catch(next);
+        });
+        app.delete(`/${this.entityName}/:id`, (req, res, next) => {
+            this.delete(req.params.id).then(results => res.send(results)).catch(next);
+        });
+        app.put(`/${this.entityName}/:id`, (req, res, next) => {
+            this.update(req.params.id, req.body).then(results => res.send(results)).catch(next);
+        });
+    }
     create(data: any): Promise<any> {
         const errors = this.validate(data);
         if (errors) {

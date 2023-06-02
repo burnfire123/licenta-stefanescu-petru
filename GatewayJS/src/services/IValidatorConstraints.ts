@@ -4,6 +4,7 @@ export default interface IValidatorConstraints {
       minimum?: number;
     };
     presence?: boolean;
-    type?: "array" | "integer" | "number" | "string" | "date" | "boolean"
+    type?: "array" | "integer" | "number" | "string" | "date" | "boolean";
+    url?: boolean;
   };
 }
