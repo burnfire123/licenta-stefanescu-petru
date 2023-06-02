@@ -1,6 +1,7 @@
-import { Prisma, PrismaClient } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 import IValidatorConstraints from "./IValidatorConstraints";
-import validate = require("validate.js");
+import validate from "validate.js";
+import * as express from "express";
 
 
 export interface IService {
@@ -12,9 +13,10 @@ export interface IService {
     delete(id: string): Promise<any>;
     update(id: string, data: any): Promise<any>;
     create(data: any): Promise<any>;
+    // mapHTTPRoutes(app: express.Express): void;
 };
 
-export type EntityName = "publication";
+export type EntityName = "publication" | "article";
 
 export class Service implements IService {
     entityName: EntityName;
@@ -56,7 +58,7 @@ export class Service implements IService {
             }
         });
     }
-    get entity() {
+    get entity(): any {
         return this.dbConnection[this.entityName];
     }
     findById(id: string): Promise<any> {

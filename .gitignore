@@ -14,3 +14,4 @@ GatewayCSharp/appsettings.json
 GatewayCSharp/appsettings.Development.json
 schema.prisma
 **/dist/**
+GatewayJS/**/*.js

@@ -12,13 +12,15 @@ export class PublicationService extends Service implements IPublicationService {
             presence: true,
             length: {
                 minimum: 6
-            }
+            },
+            type: "string"
         },
         url: {
             presence: true,
             length: {
                 minimum: 6
-            }
+            },
+            type: "string"
         }
     };
 }
