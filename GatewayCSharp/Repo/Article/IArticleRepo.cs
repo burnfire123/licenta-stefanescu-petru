@@ -1,3 +1,0 @@
-interface IArticleRepo: IRepo<Article> {
-
-}
