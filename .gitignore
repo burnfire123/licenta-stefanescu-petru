@@ -7,7 +7,11 @@
 **/.dotnet
 **/obj/**
 **/bin/**
+GatewayJS/*.js
+**/config/**
 GatewayCSharp/out/*
 GatewayCSharp/appsettings.json
 GatewayCSharp/appsettings.Development.json
-
+schema.prisma
+**/dist/**
+GatewayJS/**/*.js

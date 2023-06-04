@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { parse } from "node-html-parser";
-import { setTimeout } from "timers/promises";
 import Logger from "js-logger";
 import { URLValidator, URLValidatorError } from "./URLValidator.js";
 import { EventEmitter } from 'node:events';
@@ -84,7 +83,7 @@ export class RecursiveCrawler {
     if (recursionDepth < RecursiveCrawler._RECURSION_DEPTH_LIMIT) {
       try {
         Logger.debug(`Recursion depth: ${recursionDepth}`);
-        await setTimeout(RecursiveCrawler._DELAY_TIME_MS);
+        await new Promise(resolve => setTimeout(resolve, RecursiveCrawler._DELAY_TIME_MS));
         await this._getDocument(url).then(async (document) => {
           const { title, links, content } = await this._extractData(document);
           this._sendPayload({

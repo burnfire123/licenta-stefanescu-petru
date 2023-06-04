@@ -31,12 +31,12 @@ export default class GatewayService {
     async addPublication(publication) {
         const { name, url, crawlerId } = publication;
         Logger.info(`Adding publication ${name} at ${url}`);
-        return this._asyncHTTPWrapper("/publication", "POST", {CrawlerId: crawlerId, Name: name, Url: url});
+        return this._asyncHTTPWrapper("/publication", "POST", { crawlerId, name, url });
     }
 
     async sendArticle(article) {
         const {title, url, content, publicationId} = article;
         Logger.info(`Sending article ${title} at ${url}`);
-        return this._asyncRMQWrapper(ARTICLES_QUEUE, {Name: title, Url: url, Content: content, PublicationId: publicationId});
+        return this._asyncRMQWrapper(ARTICLES_QUEUE, { name: title, url, content, publicationId });
     }
 }
