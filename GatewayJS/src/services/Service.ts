@@ -4,21 +4,21 @@ import validate from "validate.js";
 import * as express from "express";
 
 
-export interface IService {
+export interface IService<Entity> {
     constraints: IValidatorConstraints;
     entityName: EntityName;
     dbConnection: PrismaClient;
-    getAll(): Promise<any[]>;
-    findById(id: string): Promise<any>;
-    delete(id: string): Promise<any>;
-    update(id: string, data: any): Promise<any>;
-    create(data: any): Promise<any>;
+    getAll(): Promise<Entity[]>;
+    findById(id: string): Promise<Entity>;
+    delete(id: string): Promise<Entity>;
+    update(id: string, data: Entity): Promise<Entity>;
+    create(data: Entity): Promise<Entity>;
     mapHTTPRoutes(app: express.Express): void;
 };
 
 export type EntityName = "publication" | "article" | "crawler" | "contentFilterRule";
 
-export class Service implements IService {
+export class Service<Entity> implements IService<Entity> {
     entityName: EntityName;
     constraints: IValidatorConstraints;
     constructor(public dbConnection: PrismaClient) { }
@@ -39,7 +39,7 @@ export class Service implements IService {
             this.update(req.params.id, req.body).then(results => res.send(results)).catch(next);
         });
     }
-    create(data: any): Promise<any> {
+    create(data: Entity): Promise<Entity> {
         const errors = this.validate(data);
         if (errors) {
             throw new Error(`Validation Error(${this.entityName}): ${JSON.stringify(errors)}`);
@@ -48,7 +48,7 @@ export class Service implements IService {
             data
         });
     }
-    async update(id: string, data: any): Promise<any> {
+    async update(id: string, data: Entity): Promise<Entity> {
         const errors = this.validate(data);
         if (errors) {
             throw new Error(`Validation Error(${this.entityName}): ${JSON.stringify(errors)}`);
@@ -64,7 +64,7 @@ export class Service implements IService {
             data
         });
     }
-    async delete(id: string): Promise<any> {
+    async delete(id: string): Promise<Entity> {
         const found = await this.findById(id);
         if (!found) {
             return;
@@ -78,14 +78,14 @@ export class Service implements IService {
     get entity(): any {
         return this.dbConnection[this.entityName];
     }
-    findById(id: string): Promise<any> {
+    findById(id: string): Promise<Entity> {
         return this.entity.findFirst({
             where: {
                 id
             }
         });
     }
-    getAll(): Promise<any[]> {
+    getAll(): Promise<Entity[]> {
         return this.entity.findMany();
     }
     protected customValidation(data: any, constraints: IValidatorConstraints) {
@@ -93,7 +93,7 @@ export class Service implements IService {
             fullMessages: true
         });
     }
-    protected validate(entity: any): any {
+    protected validate(entity: Entity): Entity {
         return this.customValidation(entity, this.constraints);
     }
 }

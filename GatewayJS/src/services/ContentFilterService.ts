@@ -3,11 +3,11 @@ import IValidatorConstraints from "../models/IValidatorConstraints";
 import { EntityName, IService, Service } from "./Service";
 import { ContentFilterRule } from "@prisma/client";
 
-export interface IContentFilterService extends IService {
+export interface IContentFilterService extends IService<ContentFilterRule> {
     applyFilter({ type, ruleId }: { type: string, ruleId: string }): Promise<any>;
 }
 
-export class ContentFilterService extends Service implements IContentFilterService {
+export class ContentFilterService extends Service<ContentFilterRule> implements IContentFilterService {
     constraints: IValidatorConstraints = {
         type: {
             presence: true,
