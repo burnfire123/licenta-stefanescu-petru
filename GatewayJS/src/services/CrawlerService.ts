@@ -10,7 +10,7 @@ export class CrawlerService extends Service implements ICrawlerService {
     constraints: IValidatorConstraints = {
         type: {
             type: "string",
-            inclusion: ["programatic","robots_file","visual"]
+            inclusion: ["programatic","robots_file","visual","manual"]
         }
     };
 }

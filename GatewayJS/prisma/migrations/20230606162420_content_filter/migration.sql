@@ -3,6 +3,7 @@ CREATE TABLE "ContentFilterRule" (
     "id" TEXT NOT NULL,
     "name" TEXT,
     "type" TEXT NOT NULL,
+    "value" TEXT NOT NULL,
     "matchAction" TEXT NOT NULL,
 
     CONSTRAINT "ContentFilterRule_pkey" PRIMARY KEY ("id")

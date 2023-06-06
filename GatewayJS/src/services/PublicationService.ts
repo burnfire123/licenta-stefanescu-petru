@@ -22,6 +22,10 @@ export class PublicationService extends Service implements IPublicationService {
             },
             type: "string",
             url: true
+        },
+        crawlerId: {
+            presence: true,
+            type: "string"
         }
     };
 }

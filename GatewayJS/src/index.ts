@@ -9,6 +9,7 @@ import { PublicationService } from "./services/PublicationService";
 import { ArticleService } from "./services/ArticleService";
 import { CrawlerService } from "./services/CrawlerService";
 import IRMQService from "./services/IRMQService";
+import { ContentFilterService } from "./services/ContentFilterService";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 
@@ -30,20 +31,21 @@ export async function acquireRmqConnection() {
 }
 
 async function main() {
+    dotenv.config();
     if (
         !(["development", "production"].find((val) => val === process.env.NODE_ENV))
     ) {
         throw new Error("Wrong environment provided");
     }
-    dotenv.config();
     rmqChannel = await acquireRmqConnection();
     dbConnection = await acquireDbConnection();
     const publicationService = new PublicationService(dbConnection);
     const articleService = new ArticleService(dbConnection);
     const crawlerService = new CrawlerService(dbConnection);
+    const contentFilterService = new ContentFilterService(dbConnection);
     const rmqServices: IRMQService[] = [articleService];
     rmqServices.forEach(service => service.mapRMQMethods(rmqChannel));
-    const httpServices = [publicationService, articleService, crawlerService];
+    const httpServices = [publicationService, articleService, crawlerService, contentFilterService];
     const expressApp = express();
     expressApp.use(express.json());
     expressApp.use(morgan("combined"));

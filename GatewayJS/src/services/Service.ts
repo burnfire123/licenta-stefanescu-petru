@@ -16,7 +16,7 @@ export interface IService {
     mapHTTPRoutes(app: express.Express): void;
 };
 
-export type EntityName = "publication" | "article" | "crawler";
+export type EntityName = "publication" | "article" | "crawler" | "contentFilterRule";
 
 export class Service implements IService {
     entityName: EntityName;
@@ -88,9 +88,12 @@ export class Service implements IService {
     getAll(): Promise<any[]> {
         return this.entity.findMany();
     }
-    protected validate(entity: any): any {
-        return validate(entity, this.constraints, {
+    protected customValidation(data: any, constraints: IValidatorConstraints) {
+        return validate(data, constraints, {
             fullMessages: true
         });
+    }
+    protected validate(entity: any): any {
+        return this.customValidation(entity, this.constraints);
     }
 }
