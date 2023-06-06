@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import IValidatorConstraints from "../models/IValidatorConstraints";
 import validate from "validate.js";
 import * as express from "express";
+import _ from "lodash";
 
 
 export interface IService<Entity> {
@@ -16,11 +17,12 @@ export interface IService<Entity> {
     mapHTTPRoutes(app: express.Express): void;
 };
 
-export type EntityName = "publication" | "article" | "crawler" | "contentFilterRule";
+export type EntityName = "publication" | "article" | "crawler" | "contentFilterRule" | "rejectedContent";
 
 export class Service<Entity> implements IService<Entity> {
     entityName: EntityName;
     constraints: IValidatorConstraints;
+    includedChildren: { [key: string]: boolean } = {};
     constructor(public dbConnection: PrismaClient) { }
     mapHTTPRoutes(app: express.Express): void {
         app.post(`/${this.entityName}`, (req, res, next) => {
@@ -79,14 +81,22 @@ export class Service<Entity> implements IService<Entity> {
         return this.dbConnection[this.entityName];
     }
     findById(id: string): Promise<Entity> {
-        return this.entity.findFirst({
+        const options: any = {
             where: {
                 id
             }
-        });
+        };
+        if (!(_.isEmpty(this.includedChildren))) {
+            options.include = this.includedChildren;
+        }
+        return this.entity.findFirst(options);
     }
     getAll(): Promise<Entity[]> {
-        return this.entity.findMany();
+        const options: any = {};
+        if (!(_.isEmpty(this.includedChildren))) {
+            options.include = this.includedChildren;
+        }
+        return this.entity.findMany(options);
     }
     protected customValidation(data: any, constraints: IValidatorConstraints) {
         return validate(data, constraints, {

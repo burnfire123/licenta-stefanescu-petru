@@ -22,6 +22,9 @@ export class ContentFilterService extends Service<ContentFilterRule> implements 
         }
     };
     entityName: EntityName = "contentFilterRule";
+    includedChildren: { [key: string]: boolean; } = {
+        rejectedContent: true
+    };
     async applyFilter({ ruleId }: { ruleId: string; }): Promise<any> {
         const validationResults = this.customValidation({ ruleId }, {
             ruleId: {
