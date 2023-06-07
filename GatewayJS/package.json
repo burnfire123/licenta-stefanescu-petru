@@ -8,7 +8,7 @@
     "node": ">=16.0.0"
   },
   "scripts": {
-    "start:dev": "tsc && NODE_ENV=development node .",
+    "start:dev": "tsc && NODE_ENV=development node --inspect=0.0.0.0:54995 .",
     "migrate:reset": "npx prisma migrate reset",
     "create:migration": "npx prisma migrate dev"
   },

@@ -44,6 +44,7 @@ services:
     build: ./GatewayJS
     ports:
       - "${GATEWAY_PORT}:8080"
+      - "54995:54995"
     depends_on:
       postgres:
         condition: service_healthy
