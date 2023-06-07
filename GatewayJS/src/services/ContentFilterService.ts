@@ -105,8 +105,12 @@ export class ContentFilterService extends Service<ContentFilterRule> implements 
             this.applyFilters().then(results => res.send(results)).catch(next);
         });
     }
-    async create(data: any): Promise<any> {
-        const results = await super.create(data);
-        return results;
+    async create(data: ContentFilterRule): Promise<ContentFilterRule> {
+        const rule = await super.create(data);
+        const articles = await this.dbConnection.article.findMany();
+        for (const article of articles) {
+            await this.filterArticleContent({ rule, article });
+        }
+        return rule;
     }
 }
