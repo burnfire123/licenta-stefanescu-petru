@@ -2,6 +2,7 @@ import { Express } from "express";
 import IValidatorConstraints from "../models/IValidatorConstraints";
 import { EntityName, IService, Service } from "./Service";
 import { Article, ContentFilterRule } from "@prisma/client";
+import ArticleContentFilterActions from "./ArticleContentFilterActions";
 
 export interface IContentFilterService extends IService<ContentFilterRule> {
     applyFilter({ type, ruleId }: { type: string, ruleId: string }): Promise<any>;
@@ -25,31 +26,8 @@ export class ContentFilterService extends Service<ContentFilterRule> implements 
     includedChildren: { [key: string]: boolean; } = {
         rejectedContent: true
     };
-    async filterArticleContent({ rule, article }: { rule: ContentFilterRule, article: Article }): Promise<Article> {
-        const { type: ruleType, value, matchAction } = rule;
-        const newContent = [], rejectedContent = [];
-            for (const paragraph of article.content) {
-                if (ruleType === "exact" && paragraph === value || ruleType === "regex" && new RegExp(value).test(paragraph)) {
-                    rejectedContent.push(paragraph);
-                } else {
-                    newContent.push(paragraph);
-                }
-            }
-            const updatedArticle = await this.dbConnection.article.update({
-                data: { ...article, content: newContent },
-                where: { id: article.id }
-            });
-            if (matchAction === "reject") {
-                await this.dbConnection.rejectedContent.createMany({
-                    data: rejectedContent.map(entry => ({
-                        articleId: article.id,
-                        content: entry,
-                        rejectionRuleId: rule.id
-                    }))
-                });
-            }
-        return updatedArticle;
-    }
+    articleContentFilterActions = new ArticleContentFilterActions(this.dbConnection);
+
     async applyFilter({ ruleId }: { ruleId: string; }): Promise<any> {
         const validationResults = this.customValidation({ ruleId }, {
             ruleId: {
@@ -66,33 +44,22 @@ export class ContentFilterService extends Service<ContentFilterRule> implements 
         }
         const articles = await this.dbConnection.article.findMany();
         for (const article of articles) {
-            await this.filterArticleContent({ rule, article });
+            await this.articleContentFilterActions.filterArticleContent({ rule, article });
         }
         
     }
     async applyFilters(): Promise<any> {
-        const [deleteRules, rejectRules] = await Promise.all([
-            this.dbConnection.contentFilterRule.findMany({
-                where: {
-                    matchAction: "delete"
-                }
-            }),
-            this.dbConnection.contentFilterRule.findMany({
-                where: {
-                    matchAction: "reject"
-                }
-            })
-        ]);
+        const [deleteRules, rejectRules] = await this.articleContentFilterActions.getRulesGroupedByMatchAction();
         const articles: Article[] = await this.dbConnection.article.findMany();
         const newArticles: Article[] = [];
         for (const rule of deleteRules) {
             for (const article of articles) {
-                newArticles.push(await this.filterArticleContent({ rule, article }));
+                newArticles.push(await this.articleContentFilterActions.filterArticleContent({ rule, article }));
             }
         }
         for (const rule of rejectRules) {
             for (const article of newArticles) {
-                await this.filterArticleContent({ rule, article });
+                await this.articleContentFilterActions.filterArticleContent({ rule, article });
             }
         }
     }
@@ -109,7 +76,7 @@ export class ContentFilterService extends Service<ContentFilterRule> implements 
         const rule = await super.create(data);
         const articles = await this.dbConnection.article.findMany();
         for (const article of articles) {
-            await this.filterArticleContent({ rule, article });
+            await this.articleContentFilterActions.filterArticleContent({ rule, article });
         }
         return rule;
     }
