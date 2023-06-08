@@ -29,4 +29,8 @@ export class PublicationService extends Service<Publication> implements IPublica
             type: "string"
         }
     };
+    includedChildren: { [key: string]: boolean; } = {
+        crawler: true,
+        articles: true
+    };
 }

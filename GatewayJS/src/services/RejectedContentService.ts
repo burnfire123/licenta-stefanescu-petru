@@ -10,4 +10,8 @@ export class RejectedContentService extends Service<RejectedContent> implements 
     entityName: EntityName = "rejectedContent";
     constraints: IValidatorConstraints = {
     };
+    includedChildren: { [key: string]: boolean; } = {
+        article: true,
+        rejectionRule: true
+    };
 }

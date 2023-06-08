@@ -14,4 +14,7 @@ export class CrawlerService extends Service<Crawler> implements ICrawlerService 
             inclusion: ["programatic","robots_file","visual","manual"]
         }
     };
+    includedChildren: { [key: string]: boolean; } = {
+        publications: true
+    };
 }

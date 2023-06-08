@@ -42,6 +42,10 @@ export class ArticleService extends Service<Article> implements IArticleService,
             type: "array"
         }
     };
+    includedChildren: { [key: string]: boolean; } = {
+        publication: true,
+        rejectedContents: true
+    };
     dbConnection: PrismaClient<Prisma.PrismaClientOptions, never, Prisma.RejectOnNotFound | Prisma.RejectPerOperation>;
     articleContentFilterActions = new ArticleContentFilterActions(this.dbConnection);
     async create(data: Article): Promise<Article> {
