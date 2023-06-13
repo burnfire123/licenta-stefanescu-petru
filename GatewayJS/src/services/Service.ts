@@ -89,7 +89,7 @@ export class Service<Entity> implements IService<Entity> {
         if (!(_.isEmpty(this.includedChildren))) {
             options.include = this.includedChildren;
         }
-        return this.entity.findFirst(options);
+        return this.entity.findUnique(options);
     }
     getAll(): Promise<Entity[]> {
         const options: any = {};
