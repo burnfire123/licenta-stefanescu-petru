@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = "linux-musl-openssl-3.0.x"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Publication {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  url         String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  articles    Article[]
+  crawlerId   String
+  crawler     Crawler   @relation(fields: [crawlerId], references: [id], onDelete: Cascade)
+}
+
+model Article {
+  id               String            @id @default(uuid())
+  name             String
+  description      String?
+  content          String[]
+  url              String
+  publicationId    String
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  publication      Publication       @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  rejectedContents RejectedContent[]
+}
+
+model Crawler {
+  id           String        @id @default(uuid())
+  type         String
+  publications Publication[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
+}
+
+model ContentFilterRule {
+  id              String            @id @default(uuid())
+  name            String?
+  type            String
+  value           String
+  matchAction     String
+  rejectedContent RejectedContent[]
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @default(now()) @updatedAt
+}
+
+model RejectedContent {
+  id              String             @id @default(uuid())
+  content         String
+  articleId       String
+  article         Article            @relation(fields: [articleId], references: [id])
+  rejectionRuleId String?
+  rejectionRule   ContentFilterRule? @relation(fields: [rejectionRuleId], references: [id], onDelete: SetNull, onUpdate: SetNull)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @default(now()) @updatedAt
+}

@@ -1,14 +1,15 @@
-import { PrismaClient, Prisma } from "@prisma/client";
+import { PrismaClient, Prisma, Article } from "@prisma/client";
 import IValidatorConstraints from "../models/IValidatorConstraints";
 import { EntityName, IService, Service } from "./Service";
 import IRMQService from "./IRMQService";
 import { Channel } from "amqplib";
+import ArticleContentFilterActions from "./ArticleContentFilterActions";
 
-export interface IArticleService extends IService {
+export interface IArticleService extends IService<Article> {
 
 }
 
-export class ArticleService extends Service implements IArticleService, IRMQService {
+export class ArticleService extends Service<Article> implements IArticleService, IRMQService {
     mapRMQMethods(channel: Channel) {
         channel.consume("articles", async (msg) => {
             const decodedMessage = JSON.parse(msg.content.toString());
@@ -41,5 +42,22 @@ export class ArticleService extends Service implements IArticleService, IRMQServ
             type: "array"
         }
     };
+    includedChildren: { [key: string]: boolean; } = {
+        publication: true,
+        rejectedContents: true
+    };
     dbConnection: PrismaClient<Prisma.PrismaClientOptions, never, Prisma.RejectOnNotFound | Prisma.RejectPerOperation>;
+    articleContentFilterActions = new ArticleContentFilterActions(this.dbConnection);
+    async create(data: Article): Promise<Article> {
+        const article = await super.create(data);
+        const [deleteRules, rejectRules] = await this.articleContentFilterActions.getRulesGroupedByMatchAction();
+        for (const rule of deleteRules) {
+            await this.articleContentFilterActions.filterArticleContent({ rule, article });
+        }
+        const newArticle = await this.findById(article.id);
+        for (const rule of rejectRules) {
+            await this.articleContentFilterActions.filterArticleContent({ rule, article: newArticle });
+        }
+        return newArticle;
+    }
 }

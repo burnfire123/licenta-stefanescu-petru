@@ -2,25 +2,27 @@ import { PrismaClient } from "@prisma/client";
 import IValidatorConstraints from "../models/IValidatorConstraints";
 import validate from "validate.js";
 import * as express from "express";
+import _ from "lodash";
 
 
-export interface IService {
+export interface IService<Entity> {
     constraints: IValidatorConstraints;
     entityName: EntityName;
     dbConnection: PrismaClient;
-    getAll(): Promise<any[]>;
-    findById(id: string): Promise<any>;
-    delete(id: string): Promise<any>;
-    update(id: string, data: any): Promise<any>;
-    create(data: any): Promise<any>;
+    getAll(): Promise<Entity[]>;
+    findById(id: string): Promise<Entity>;
+    delete(id: string): Promise<Entity>;
+    update(id: string, data: Entity): Promise<Entity>;
+    create(data: Entity): Promise<Entity>;
     mapHTTPRoutes(app: express.Express): void;
 };
 
-export type EntityName = "publication" | "article" | "crawler";
+export type EntityName = "publication" | "article" | "crawler" | "contentFilterRule" | "rejectedContent";
 
-export class Service implements IService {
+export class Service<Entity> implements IService<Entity> {
     entityName: EntityName;
     constraints: IValidatorConstraints;
+    includedChildren: { [key: string]: boolean } = {};
     constructor(public dbConnection: PrismaClient) { }
     mapHTTPRoutes(app: express.Express): void {
         app.post(`/${this.entityName}`, (req, res, next) => {
@@ -39,7 +41,7 @@ export class Service implements IService {
             this.update(req.params.id, req.body).then(results => res.send(results)).catch(next);
         });
     }
-    create(data: any): Promise<any> {
+    create(data: Entity): Promise<Entity> {
         const errors = this.validate(data);
         if (errors) {
             throw new Error(`Validation Error(${this.entityName}): ${JSON.stringify(errors)}`);
@@ -48,7 +50,7 @@ export class Service implements IService {
             data
         });
     }
-    async update(id: string, data: any): Promise<any> {
+    async update(id: string, data: Entity): Promise<Entity> {
         const errors = this.validate(data);
         if (errors) {
             throw new Error(`Validation Error(${this.entityName}): ${JSON.stringify(errors)}`);
@@ -64,7 +66,7 @@ export class Service implements IService {
             data
         });
     }
-    async delete(id: string): Promise<any> {
+    async delete(id: string): Promise<Entity> {
         const found = await this.findById(id);
         if (!found) {
             return;
@@ -78,19 +80,30 @@ export class Service implements IService {
     get entity(): any {
         return this.dbConnection[this.entityName];
     }
-    findById(id: string): Promise<any> {
-        return this.entity.findFirst({
+    findById(id: string): Promise<Entity> {
+        const options: any = {
             where: {
                 id
             }
-        });
+        };
+        if (!(_.isEmpty(this.includedChildren))) {
+            options.include = this.includedChildren;
+        }
+        return this.entity.findFirst(options);
     }
-    getAll(): Promise<any[]> {
-        return this.entity.findMany();
+    getAll(): Promise<Entity[]> {
+        const options: any = {};
+        if (!(_.isEmpty(this.includedChildren))) {
+            options.include = this.includedChildren;
+        }
+        return this.entity.findMany(options);
     }
-    protected validate(entity: any): any {
-        return validate(entity, this.constraints, {
+    protected customValidation(data: any, constraints: IValidatorConstraints) {
+        return validate(data, constraints, {
             fullMessages: true
         });
+    }
+    protected validate(entity: Entity): Entity {
+        return this.customValidation(entity, this.constraints);
     }
 }
