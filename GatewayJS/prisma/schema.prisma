@@ -36,20 +36,37 @@ model Article {
   rejectedContents RejectedContent[]
 }
 
+enum CrawlerType {
+  programatic
+  robots_file
+  visual
+  manual
+}
+
 model Crawler {
   id           String        @id @default(uuid())
-  type         String
+  type         CrawlerType
   publications Publication[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @default(now()) @updatedAt
 }
 
+enum ContentFilterRuleType {
+  exact
+  regex
+}
+
+enum ContentFilterRuleMatchAction {
+  delete
+  reject
+}
+
 model ContentFilterRule {
   id              String            @id @default(uuid())
   name            String?
-  type            String
+  type            ContentFilterRuleType
   value           String
-  matchAction     String
+  matchAction     ContentFilterRuleMatchAction
   rejectedContent RejectedContent[]
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @default(now()) @updatedAt
@@ -69,7 +86,7 @@ model RejectedContent {
 model UserPassword {
   id        String   @id @default(uuid())
   value     String
-  active    Boolean
+  active    Boolean @default(true)
   token     String
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
@@ -77,11 +94,17 @@ model UserPassword {
   user      User     @relation(fields: [userId], references: [id])
 }
 
+enum UserStatus {
+  active
+  disabled
+}
+
 model User {
   id        String         @id @default(uuid())
   firstName String
   lastName  String
-  status    String
+  username  String         @unique
+  status    UserStatus
   createdAt DateTime       @default(now())
   updatedAt DateTime       @default(now()) @updatedAt
   passwords UserPassword[]
@@ -90,7 +113,7 @@ model User {
 
 model UserRole {
   id        String   @id @default(uuid())
-  active    Boolean
+  active    Boolean @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
   userId    String

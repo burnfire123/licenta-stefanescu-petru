@@ -11,6 +11,9 @@ import { CrawlerService } from "./services/CrawlerService";
 import IRMQService from "./services/IRMQService";
 import { ContentFilterService } from "./services/ContentFilterService";
 import { RejectedContentService } from "./services/RejectedContentService";
+import { UserService } from "./services/UserService";
+import moment from "moment";
+import { PermissionService } from "./services/PermissionService";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 
@@ -45,13 +48,20 @@ async function main() {
     const crawlerService = new CrawlerService(dbConnection);
     const contentFilterService = new ContentFilterService(dbConnection);
     const rejectedContentService = new RejectedContentService(dbConnection);
+    const userService = new UserService(dbConnection);
+    const permissionService = new PermissionService(dbConnection);
     const rmqServices: IRMQService[] = [articleService];
     rmqServices.forEach(service => service.mapRMQMethods(rmqChannel));
-    const httpServices = [publicationService, articleService, crawlerService, contentFilterService, rejectedContentService];
+    const httpServices = [publicationService, articleService, crawlerService, contentFilterService, rejectedContentService, userService, permissionService];
     const expressApp = express();
     expressApp.use(express.json());
     expressApp.use(morgan("combined"));
-    httpServices.forEach(service => service.mapHTTPRoutes(expressApp));
+    httpServices.forEach(service => {
+        const startTime = moment();
+        service.mapHTTPRoutes(expressApp);
+        const endTime = moment();
+        console.log(`[${service.constructor.name}]Mapped HTTP routes in ${endTime.diff(startTime, 'milliseconds')} milliseconds.`);
+    });
     expressApp.listen(+process.env.HTTP_PORT, () => {
         console.log(`App running on port ${process.env.HTTP_PORT}`);
     });
