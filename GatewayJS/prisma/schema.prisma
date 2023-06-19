@@ -3,7 +3,7 @@
 
 generator client {
   provider      = "prisma-client-js"
-  binaryTargets = "linux-musl-openssl-3.0.x"
+  binaryTargets = ["linux-musl-openssl-3.0.x", "debian-openssl-3.0.x"]
 }
 
 datasource db {
@@ -62,14 +62,14 @@ enum ContentFilterRuleMatchAction {
 }
 
 model ContentFilterRule {
-  id              String            @id @default(uuid())
+  id              String                       @id @default(uuid())
   name            String?
   type            ContentFilterRuleType
   value           String
   matchAction     ContentFilterRuleMatchAction
   rejectedContent RejectedContent[]
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @default(now()) @updatedAt
+  createdAt       DateTime                     @default(now())
+  updatedAt       DateTime                     @default(now()) @updatedAt
 }
 
 model RejectedContent {
@@ -86,7 +86,7 @@ model RejectedContent {
 model UserPassword {
   id        String   @id @default(uuid())
   value     String
-  active    Boolean @default(true)
+  active    Boolean  @default(true)
   token     String
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
@@ -113,7 +113,7 @@ model User {
 
 model UserRole {
   id        String   @id @default(uuid())
-  active    Boolean @default(true)
+  active    Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
   userId    String
@@ -134,6 +134,7 @@ model Permission {
 model Role {
   id          String           @id @default(uuid())
   active      Boolean          @default(true)
+  name        String
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @default(now()) @updatedAt
   permissions RolePermission[]

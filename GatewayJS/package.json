@@ -10,7 +10,8 @@
   "scripts": {
     "start:dev": "tsc && NODE_ENV=development node --inspect=0.0.0.0:54995 .",
     "migrate:reset": "npx prisma migrate reset",
-    "create:migration": "npx prisma migrate dev"
+    "create:migration": "npx prisma migrate dev",
+    "db:seed": "npx ts-node ./src/seed.ts"
   },
   "keywords": [],
   "author": "Petru Stefanescu",
@@ -23,6 +24,7 @@
     "@types/morgan": "^1.9.4",
     "@types/node": "^20.2.5",
     "prisma": "^4.15.0",
+    "ts-node": "^10.9.1",
     "typescript": "^5.0.4"
   },
   "dependencies": {
