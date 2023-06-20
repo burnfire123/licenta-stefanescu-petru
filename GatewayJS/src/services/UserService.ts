@@ -1,4 +1,4 @@
-import { User } from "@prisma/client";
+import { User, UserPassword } from "@prisma/client";
 import { EntityName, IService, Service } from "./Service";
 import IValidatorConstraints from "../models/IValidatorConstraints";
 import { Express } from "express";
@@ -18,6 +18,12 @@ interface IRegisterData {
 interface ILoginData {
     username: string;
     password: string;
+}
+
+interface IChangePasswordData {
+    username: string;
+    oldPassword: string;
+    newPassword: string;
 }
 
 export interface IUserService extends IService<User> {
@@ -63,9 +69,6 @@ export class UserService extends Service<User> implements IUserService {
             );
         }
         const { firstName, lastName, password, username, roleId } = data;
-        if (!this.passwordValidationSchema.validate(password)) {
-            throw new Error("Provided password isn't valid.");
-        }
         const user = await this.dbConnection.user.findUnique({
             where: {
                 username
@@ -110,7 +113,7 @@ export class UserService extends Service<User> implements IUserService {
             token: createdUserPassword.token
         };
     }
-    async login(data: ILoginData): Promise<{ token: string }> {
+    async _validatePassword(data: ILoginData): Promise<UserPassword> {
         const loginError = new Error("Login error");
         const { username, password } = data;
         if (!username || !password) { 
@@ -139,9 +142,43 @@ export class UserService extends Service<User> implements IUserService {
         if (!bcrypt.compareSync(password, currentPassword.value)) {
             throw loginError;
         }
+        return currentPassword;
+    }
+    async _generateUserPassword(plainTextPassword: string, userId: string) {
+        if (!this.passwordValidationSchema.validate(plainTextPassword)) {
+            throw new Error("Provided password isn't valid.");
+        }
+        await this.dbConnection.userPassword.updateMany({
+            data: {
+                active: false
+            },
+            where: {
+                userId
+            }
+        });
+        return this.dbConnection.userPassword.create({
+            data: {
+                value: this.generatePasswordHash(plainTextPassword),
+                token: this.generateToken(),
+                active: true,
+                userId: userId
+            }
+        });
+    }
+    async login(data: ILoginData): Promise<{ token: string }> {
+        const currentPassword = await this._validatePassword(data);
         return {
             token: currentPassword.token
         };
+    }
+    async changePassword(data: IChangePasswordData): Promise<{ token: string }> {
+        const { username, oldPassword: password, newPassword } = data;
+        const currentPassword = await this._validatePassword({
+            username,
+            password
+        });
+        const { token } = await this._generateUserPassword(newPassword, currentPassword.userId);
+        return { token };
     }
     generateToken() {
         return crypto.randomBytes(128).toString('hex');
@@ -154,18 +191,14 @@ export class UserService extends Service<User> implements IUserService {
     includedChildren: { [key: string]: boolean } = {};
     passwordValidationSchema = new PasswordValidator().min(constants.MIN_PASSWORD_LENGTH).digits().letters();
     mapHTTPRoutes(app: Express): void {
-        /**
-         * TODO
-         * validare entitate
-         * register
-         * login - returnezi tokenul corespunzator parolei curente
-         * changePassword - pe baza userului si a parolei curente
-         */
         app.post('/user/register', (req, res, next) => {
             this.register(req.body).then(results => res.send(results)).catch(next);
         });
         app.post('/user/login', (req, res, next) => {
             this.login(req.body).then(results => res.send(results)).catch(next);
+        });
+        app.patch('/user/password', (req, res, next) => {
+            this.changePassword(req.body).then(results => res.send(results)).catch(next);
         });
     }
 }
