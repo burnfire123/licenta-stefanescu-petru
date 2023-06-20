@@ -17,7 +17,7 @@ export interface IService<Entity> {
     mapHTTPRoutes(app: express.Express): void;
 };
 
-export type EntityName = "publication" | "article" | "crawler" | "contentFilterRule" | "rejectedContent" | "user" | "permission";
+export type EntityName = "publication" | "article" | "crawler" | "contentFilterRule" | "rejectedContent" | "user" | "permission" | "role";
 
 export class Service<Entity> implements IService<Entity> {
     entityName: EntityName;

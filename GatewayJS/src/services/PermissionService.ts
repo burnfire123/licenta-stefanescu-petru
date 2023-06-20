@@ -16,7 +16,7 @@ export class PermissionService extends Service<Permission> implements IPermissio
         }
     };
     includedChildren: { [key: string]: boolean; } = {
-        rolePermission: true
+        roles: true
     };
     mapHTTPRoutes(app: Express): void {
         super.mapHTTPRoutes(app);

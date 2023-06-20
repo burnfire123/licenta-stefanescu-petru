@@ -15,6 +15,11 @@ interface IRegisterData {
     roleId: string;
 }
 
+interface ILoginData {
+    username: string;
+    password: string;
+}
+
 export interface IUserService extends IService<User> {
     register(data: IRegisterData): Promise<User & { token: string }>;
 }
@@ -105,8 +110,41 @@ export class UserService extends Service<User> implements IUserService {
             token: createdUserPassword.token
         };
     }
+    async login(data: ILoginData): Promise<{ token: string }> {
+        const loginError = new Error("Login error");
+        const { username, password } = data;
+        if (!username || !password) { 
+            throw loginError;
+        }
+        const user = await this.dbConnection.user.findUnique({
+            where: {
+                username
+            }
+        });
+        if (!user) {
+            throw loginError;
+        }
+        const currentPassword = await this.dbConnection.userPassword.findFirst({
+            where: {
+                AND: [
+                    {
+                        active: true
+                    },
+                    {
+                        user
+                    }
+                ]
+            }
+        });
+        if (!bcrypt.compareSync(password, currentPassword.value)) {
+            throw loginError;
+        }
+        return {
+            token: currentPassword.token
+        };
+    }
     generateToken() {
-        return crypto.randomBytes(128).toString();
+        return crypto.randomBytes(128).toString('hex');
     }
     generatePasswordHash(password: string) {
         return bcrypt.hashSync(password, 10);
@@ -121,10 +159,13 @@ export class UserService extends Service<User> implements IUserService {
          * validare entitate
          * register
          * login - returnezi tokenul corespunzator parolei curente
-         * changePassword
+         * changePassword - pe baza userului si a parolei curente
          */
         app.post('/user/register', (req, res, next) => {
             this.register(req.body).then(results => res.send(results)).catch(next);
-        })
+        });
+        app.post('/user/login', (req, res, next) => {
+            this.login(req.body).then(results => res.send(results)).catch(next);
+        });
     }
 }

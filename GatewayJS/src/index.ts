@@ -14,6 +14,7 @@ import { RejectedContentService } from "./services/RejectedContentService";
 import { UserService } from "./services/UserService";
 import moment from "moment";
 import { PermissionService } from "./services/PermissionService";
+import { RoleService } from "./services/RoleService";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 
@@ -50,9 +51,10 @@ async function main() {
     const rejectedContentService = new RejectedContentService(dbConnection);
     const userService = new UserService(dbConnection);
     const permissionService = new PermissionService(dbConnection);
+    const roleService = new RoleService(dbConnection);
     const rmqServices: IRMQService[] = [articleService];
     rmqServices.forEach(service => service.mapRMQMethods(rmqChannel));
-    const httpServices = [publicationService, articleService, crawlerService, contentFilterService, rejectedContentService, userService, permissionService];
+    const httpServices = [publicationService, articleService, crawlerService, contentFilterService, rejectedContentService, userService, permissionService, roleService];
     const expressApp = express();
     expressApp.use(express.json());
     expressApp.use(morgan("combined"));
