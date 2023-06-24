@@ -191,13 +191,13 @@ export class UserService extends Service<User> implements IUserService {
     includedChildren: { [key: string]: boolean } = {};
     passwordValidationSchema = new PasswordValidator().min(constants.MIN_PASSWORD_LENGTH).digits().letters();
     mapHTTPRoutes(app: Express): void {
-        app.post('/user/register', (req, res, next) => {
+        app.post('/user.register', (req, res, next) => {
             this.register(req.body).then(results => res.send(results)).catch(next);
         });
-        app.post('/user/login', (req, res, next) => {
+        app.post('/user.login', (req, res, next) => {
             this.login(req.body).then(results => res.send(results)).catch(next);
         });
-        app.patch('/user/password', (req, res, next) => {
+        app.patch('/user.password', (req, res, next) => {
             this.changePassword(req.body).then(results => res.send(results)).catch(next);
         });
     }

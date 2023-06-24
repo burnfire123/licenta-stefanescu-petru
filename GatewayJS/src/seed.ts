@@ -28,6 +28,7 @@ async function seedAuthorization() {
       permissions.push(`${entity}.${action}`);
     }
   }
+  permissions.push("user.login", "user.register");
   const permissionIds: Map<string, string> = new Map();
   for (const permission of permissions) {
     const createdPermission = await dbConnection.permission.create({
@@ -41,7 +42,7 @@ async function seedAuthorization() {
   // To normal role
   await Promise.all(
     permissions
-      .filter((permission) => permission.includes(".read"))
+      .filter((permission) => permission.includes(".read") || ["user.login"].includes(permission))
       .map((permission) =>
         dbConnection.rolePermission.create({
           data: {

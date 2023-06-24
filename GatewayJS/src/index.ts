@@ -15,6 +15,7 @@ import { UserService } from "./services/UserService";
 import moment from "moment";
 import { PermissionService } from "./services/PermissionService";
 import { RoleService } from "./services/RoleService";
+import { AuthorizationService } from "./services/AuthorizationService";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 
@@ -52,12 +53,29 @@ async function main() {
     const userService = new UserService(dbConnection);
     const permissionService = new PermissionService(dbConnection);
     const roleService = new RoleService(dbConnection);
+    const authorizationService = new AuthorizationService(dbConnection);
+    await authorizationService.init();
     const rmqServices: IRMQService[] = [articleService];
     rmqServices.forEach(service => service.mapRMQMethods(rmqChannel));
     const httpServices = [publicationService, articleService, crawlerService, contentFilterService, rejectedContentService, userService, permissionService, roleService];
     const expressApp = express();
     expressApp.use(express.json());
     expressApp.use(morgan("combined"));
+    expressApp.use((req, res, next) => {
+        const { headers: { authorization }, url, method } = req;
+        const exceptedRoutes: string[] = ["/user.login"];
+        if (exceptedRoutes.find(route => route === url)) {
+            return next();
+        }
+        if (!authorization) {
+            return res.status(403).send({ error: "No token provided!" });
+        }
+        const token = authorization.substring("Bearer ".length);
+        authorizationService.authorizeAction(token, url, method).then(next).catch(err => {
+            console.error(err);
+            return res.status(403).send({ error: "Provided token is invalid!" });
+        });
+    });
     httpServices.forEach(service => {
         const startTime = moment();
         service.mapHTTPRoutes(expressApp);
