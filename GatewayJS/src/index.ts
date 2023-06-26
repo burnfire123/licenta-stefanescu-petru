@@ -1,5 +1,4 @@
-// import { PrismaClient } from "@prisma/client";
-import { PrismaClient, Prisma } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 import { Channel } from "amqplib";
 import * as amqplib from "amqplib";
 import * as dotenv from "dotenv";
@@ -16,8 +15,10 @@ import moment from "moment";
 import { PermissionService } from "./services/PermissionService";
 import { RoleService } from "./services/RoleService";
 import { AuthorizationService } from "./services/AuthorizationService";
+import { createClient } from "redis";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
+let redisConnection;
 
 const env = "development";
 const rmqQueues = ['articles'];
@@ -36,6 +37,15 @@ export async function acquireRmqConnection() {
     return rmqChannel;
 }
 
+export async function acquireRedisConnection() {
+    const { REDIS_URL } = process.env;
+    const redisConnection = createClient({
+        url: REDIS_URL
+    });
+    await redisConnection.connect();
+    return redisConnection;
+}
+
 async function main() {
     dotenv.config();
     if (
@@ -45,6 +55,7 @@ async function main() {
     }
     rmqChannel = await acquireRmqConnection();
     dbConnection = await acquireDbConnection();
+    redisConnection = await acquireRedisConnection();
     const publicationService = new PublicationService(dbConnection);
     const articleService = new ArticleService(dbConnection);
     const crawlerService = new CrawlerService(dbConnection);
@@ -61,20 +72,44 @@ async function main() {
     const expressApp = express();
     expressApp.use(express.json());
     expressApp.use(morgan("combined"));
-    expressApp.use((req, res, next) => {
+    expressApp.use(async function (req, res, next) {
+        const { MAX_REQUESTS_PER_MINUTE } = process.env;
+        const ipData = JSON.parse(await redisConnection.get(req.ip));
+        if (!ipData) {
+            await redisConnection.set(req.ip, JSON.stringify({
+                requestsMade: 1
+            }));
+            return next();
+        }
+        const { requestsMade } = ipData;
+        const newData = {
+            ...ipData,
+            requestsMade: requestsMade + 1
+        };
+        await redisConnection.set(req.ip, JSON.stringify(newData));
+        if (requestsMade >= MAX_REQUESTS_PER_MINUTE) {
+            res.sendStatus(429);
+            return;
+        } 
+        return next();
+    });
+    expressApp.use(async function (req, res, next) {
         const { headers: { authorization }, url, method } = req;
         const exceptedRoutes: string[] = ["/user.login"];
         if (exceptedRoutes.find(route => route === url)) {
-            return next();
+            next();
         }
         if (!authorization) {
             return res.status(403).send({ error: "No token provided!" });
         }
         const token = authorization.substring("Bearer ".length);
-        authorizationService.authorizeAction(token, url, method).then(next).catch(err => {
+        try {
+            await authorizationService.authorizeAction(token, url, method); 
+            return next();
+        } catch (err) {
             console.error(err);
-            return res.status(403).send({ error: "Provided token is invalid!" });
-        });
+            res.status(403).send({ error: "Provided token is invalid!" });
+        }
     });
     httpServices.forEach(service => {
         const startTime = moment();

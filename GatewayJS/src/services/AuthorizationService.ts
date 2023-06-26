@@ -82,7 +82,7 @@ export class AuthorizationService implements IAuthorizationService {
     }
 
     async authorizeAction(userToken: string, routeName: string, action?: string) {
-        const unauthorizedError = new Error("Unauthorized");
+        const unauthorizedError = new Error(`Unauthorized. Token: ${userToken}`);
         const userPassword = await this.dbConnection.userPassword.findFirst({
             where: {
                 token: userToken
