@@ -39,6 +39,6 @@ export class RejectedContentService extends Service<RejectedContent> implements 
         super.mapHTTPRoutes(app);
         app.post(`/${this.entityName}/:id/revert`, (req, res, next) => {
             this.revertRejectedContent(req.params.id).then(results => res.send(results)).catch(next);
-        })
+        });
     }
 }

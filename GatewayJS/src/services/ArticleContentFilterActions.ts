@@ -1,4 +1,4 @@
-import { Article, ContentFilterRule, PrismaClient } from "@prisma/client";
+import { Article, ContentFilterRule, ContentFilterRuleMatchAction, PrismaClient } from "@prisma/client";
 
 export default class ArticleContentFilterActions {
   constructor(private dbConnection: PrismaClient) {}
@@ -33,9 +33,9 @@ export default class ArticleContentFilterActions {
     return updatedArticle;
   }
 
-  async getRulesGroupedByMatchAction() {
+    async getRulesGroupedByMatchAction() {
     const rules = await Promise.all(
-      ["delete", "reject"].map((action) =>
+      [ContentFilterRuleMatchAction.delete, ContentFilterRuleMatchAction.reject].map((action) =>
         this.dbConnection.contentFilterRule.findMany({
           where: {
             matchAction: action,

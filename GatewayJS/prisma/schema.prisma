@@ -3,7 +3,7 @@
 
 generator client {
   provider      = "prisma-client-js"
-  binaryTargets = "linux-musl-openssl-3.0.x"
+  binaryTargets = ["linux-musl-openssl-3.0.x", "debian-openssl-3.0.x"]
 }
 
 datasource db {
@@ -36,23 +36,40 @@ model Article {
   rejectedContents RejectedContent[]
 }
 
+enum CrawlerType {
+  programatic
+  robots_file
+  visual
+  manual
+}
+
 model Crawler {
   id           String        @id @default(uuid())
-  type         String
+  type         CrawlerType
   publications Publication[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @default(now()) @updatedAt
 }
 
+enum ContentFilterRuleType {
+  exact
+  regex
+}
+
+enum ContentFilterRuleMatchAction {
+  delete
+  reject
+}
+
 model ContentFilterRule {
-  id              String            @id @default(uuid())
+  id              String                       @id @default(uuid())
   name            String?
-  type            String
+  type            ContentFilterRuleType
   value           String
-  matchAction     String
+  matchAction     ContentFilterRuleMatchAction
   rejectedContent RejectedContent[]
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @default(now()) @updatedAt
+  createdAt       DateTime                     @default(now())
+  updatedAt       DateTime                     @default(now()) @updatedAt
 }
 
 model RejectedContent {
@@ -64,4 +81,73 @@ model RejectedContent {
   rejectionRule   ContentFilterRule? @relation(fields: [rejectionRuleId], references: [id], onDelete: SetNull, onUpdate: SetNull)
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @default(now()) @updatedAt
+}
+
+model UserPassword {
+  id        String   @id @default(uuid())
+  value     String
+  active    Boolean  @default(true)
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+enum UserStatus {
+  active
+  disabled
+}
+
+model User {
+  id        String         @id @default(uuid())
+  firstName String
+  lastName  String
+  username  String         @unique
+  status    UserStatus
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @default(now()) @updatedAt
+  passwords UserPassword[]
+  roles     UserRole[]
+}
+
+model UserRole {
+  id        String   @id @default(uuid())
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  userId    String
+  roleId    String
+  user      User     @relation(fields: [userId], references: [id])
+  role      Role     @relation(fields: [roleId], references: [id])
+}
+
+model Permission {
+  id        String           @id @default(uuid())
+  name      String
+  active    Boolean          @default(true)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @default(now()) @updatedAt
+  roles     RolePermission[]
+}
+
+model Role {
+  id          String           @id @default(uuid())
+  active      Boolean          @default(true)
+  name        String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @default(now()) @updatedAt
+  permissions RolePermission[]
+  users       UserRole[]
+}
+
+model RolePermission {
+  id           String     @id @default(uuid())
+  active       Boolean    @default(true)
+  permissionId String
+  roleId       String
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  role         Role       @relation(fields: [roleId], references: [id])
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @default(now()) @updatedAt
 }
