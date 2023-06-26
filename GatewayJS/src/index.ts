@@ -16,114 +16,123 @@ import { PermissionService } from "./services/PermissionService";
 import { RoleService } from "./services/RoleService";
 import { AuthorizationService } from "./services/AuthorizationService";
 import { createClient } from "redis";
+import RateLimitingService from "./services/RateLimitingService";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 let redisConnection;
 
 const env = "development";
-const rmqQueues = ['articles'];
+const rmqQueues = ["articles"];
 
 export async function acquireDbConnection() {
-    const prisma = new PrismaClient();
-    return prisma;
+  const prisma = new PrismaClient();
+  return prisma;
 }
 
 export async function acquireRmqConnection() {
-    const rmqConnection = await amqplib.connect(process.env.RMQ_URL);
-    const rmqChannel = await rmqConnection.createChannel();
-    for (const queue of rmqQueues) {
-        await rmqChannel.assertQueue(queue);
-    }
-    return rmqChannel;
+  const rmqConnection = await amqplib.connect(process.env.RMQ_URL);
+  const rmqChannel = await rmqConnection.createChannel();
+  for (const queue of rmqQueues) {
+    await rmqChannel.assertQueue(queue);
+  }
+  return rmqChannel;
 }
 
 export async function acquireRedisConnection() {
-    const { REDIS_URL } = process.env;
-    const redisConnection = createClient({
-        url: REDIS_URL
-    });
-    await redisConnection.connect();
-    return redisConnection;
+  const { REDIS_URL } = process.env;
+  const redisConnection = createClient({
+    url: REDIS_URL,
+  });
+  await redisConnection.connect();
+  return redisConnection;
 }
 
 async function main() {
-    dotenv.config();
-    if (
-        !(["development", "production"].find((val) => val === process.env.NODE_ENV))
-    ) {
-        throw new Error("Wrong environment provided");
+  dotenv.config();
+  if (
+    !(["development", "production"].find((val) => val === process.env.NODE_ENV))
+  ) {
+    throw new Error("Wrong environment provided");
+  }
+  rmqChannel = await acquireRmqConnection();
+  dbConnection = await acquireDbConnection();
+  redisConnection = await acquireRedisConnection();
+  const publicationService = new PublicationService(dbConnection);
+  const articleService = new ArticleService(dbConnection);
+  const crawlerService = new CrawlerService(dbConnection);
+  const contentFilterService = new ContentFilterService(dbConnection);
+  const rejectedContentService = new RejectedContentService(dbConnection);
+  const userService = new UserService(dbConnection);
+  const permissionService = new PermissionService(dbConnection);
+  const roleService = new RoleService(dbConnection);
+  const authorizationService = new AuthorizationService(dbConnection);
+  const rateLimitingService = new RateLimitingService(redisConnection);
+  await authorizationService.init();
+  const rmqServices: IRMQService[] = [articleService];
+  rmqServices.forEach((service) => service.mapRMQMethods(rmqChannel));
+  const httpServices = [
+    publicationService,
+    articleService,
+    crawlerService,
+    contentFilterService,
+    rejectedContentService,
+    userService,
+    permissionService,
+    roleService,
+  ];
+  const expressApp = express();
+  expressApp.use(express.json());
+  expressApp.use(morgan("combined"));
+  expressApp.use(async function (req, res, next) {
+    const { MAX_REQUESTS_PER_MINUTE, REQUESTS_COOLDOWN_TIME_MINUTES } =
+      process.env;
+    const requestsMade = await rateLimitingService.rateLimit(
+      req.ip,
+      +REQUESTS_COOLDOWN_TIME_MINUTES,
+      +MAX_REQUESTS_PER_MINUTE,
+    );
+    if (requestsMade === -1) {
+      res.status(429).setHeader("retry-after", +REQUESTS_COOLDOWN_TIME_MINUTES * 60)
+        .send();
+      return;
     }
-    rmqChannel = await acquireRmqConnection();
-    dbConnection = await acquireDbConnection();
-    redisConnection = await acquireRedisConnection();
-    const publicationService = new PublicationService(dbConnection);
-    const articleService = new ArticleService(dbConnection);
-    const crawlerService = new CrawlerService(dbConnection);
-    const contentFilterService = new ContentFilterService(dbConnection);
-    const rejectedContentService = new RejectedContentService(dbConnection);
-    const userService = new UserService(dbConnection);
-    const permissionService = new PermissionService(dbConnection);
-    const roleService = new RoleService(dbConnection);
-    const authorizationService = new AuthorizationService(dbConnection);
-    await authorizationService.init();
-    const rmqServices: IRMQService[] = [articleService];
-    rmqServices.forEach(service => service.mapRMQMethods(rmqChannel));
-    const httpServices = [publicationService, articleService, crawlerService, contentFilterService, rejectedContentService, userService, permissionService, roleService];
-    const expressApp = express();
-    expressApp.use(express.json());
-    expressApp.use(morgan("combined"));
-    expressApp.use(async function (req, res, next) {
-        const { MAX_REQUESTS_PER_MINUTE } = process.env;
-        const ipData = JSON.parse(await redisConnection.get(req.ip));
-        if (!ipData) {
-            await redisConnection.set(req.ip, JSON.stringify({
-                requestsMade: 1
-            }));
-            return next();
-        }
-        const { requestsMade } = ipData;
-        const newData = {
-            ...ipData,
-            requestsMade: requestsMade + 1
-        };
-        await redisConnection.set(req.ip, JSON.stringify(newData));
-        if (requestsMade >= MAX_REQUESTS_PER_MINUTE) {
-            res.sendStatus(429);
-            return;
-        } 
-        return next();
-    });
-    expressApp.use(async function (req, res, next) {
-        const { headers: { authorization }, url, method } = req;
-        const exceptedRoutes: string[] = ["/user.login"];
-        if (exceptedRoutes.find(route => route === url)) {
-            next();
-        }
-        if (!authorization) {
-            return res.status(403).send({ error: "No token provided!" });
-        }
-        const token = authorization.substring("Bearer ".length);
-        try {
-            await authorizationService.authorizeAction(token, url, method); 
-            return next();
-        } catch (err) {
-            console.error(err);
-            res.status(403).send({ error: "Provided token is invalid!" });
-        }
-    });
-    httpServices.forEach(service => {
-        const startTime = moment();
-        service.mapHTTPRoutes(expressApp);
-        const endTime = moment();
-        console.log(`[${service.constructor.name}]Mapped HTTP routes in ${endTime.diff(startTime, 'milliseconds')} milliseconds.`);
-    });
-    expressApp.listen(+process.env.HTTP_PORT, () => {
-        console.log(`App running on port ${process.env.HTTP_PORT}`);
-    });
+    return next();
+  });
+  expressApp.use(async function (req, res, next) {
+    const { headers: { authorization }, url, method } = req;
+    const exceptedRoutes: string[] = ["/user.login"];
+    if (exceptedRoutes.find((route) => route === url)) {
+      next();
+    }
+    if (!authorization) {
+      return res.status(403).send({ error: "No token provided!" });
+    }
+    const token = authorization.substring("Bearer ".length);
+    try {
+      await authorizationService.authorizeAction(token, url, method);
+      return next();
+    } catch (err) {
+      console.error(err);
+      res.status(403).send({ error: "Provided token is invalid!" });
+    }
+  });
+  httpServices.forEach((service) => {
+    const startTime = moment();
+    service.mapHTTPRoutes(expressApp);
+    const endTime = moment();
+    console.log(
+      `[${service.constructor.name}]Mapped HTTP routes in ${
+        endTime.diff(startTime, "milliseconds")
+      } milliseconds.`,
+    );
+  });
+  expressApp.listen(+process.env.HTTP_PORT, () => {
+    console.log(`App running on port ${process.env.HTTP_PORT}`);
+  });
 }
 
 main().catch((ex) => {
-    console.error(ex);
+  console.error(ex);
 }).finally(async () => {
-    await dbConnection.$disconnect();
+  await dbConnection.$disconnect();
 });
