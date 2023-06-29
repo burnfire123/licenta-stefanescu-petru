@@ -2,6 +2,7 @@ import { IService, EntityName, Service } from "./Service";
 import IValidatorConstraints from "../models/IValidatorConstraints";
 import { RejectedContent } from "@prisma/client";
 import { Express } from "express";
+import NotFoundError from "../models/errors/NotFoundError";
 
 export interface IRejectedContentService extends IService<RejectedContent> {
     revertRejectedContent(id: string): Promise<RejectedContent>;
@@ -12,7 +13,7 @@ export class RejectedContentService extends Service<RejectedContent> implements 
     async revertRejectedContent(id: string): Promise<RejectedContent> {
         const content = await this.findById(id);
         if (!content) {
-            throw new Error(`Rejected content having id ${id} not found.`);
+            throw new NotFoundError('Rejected content', { id });
         }
         const article = await this.dbConnection.article.findUnique({
             where: {

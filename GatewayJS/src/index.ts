@@ -17,6 +17,8 @@ import { RoleService } from "./services/RoleService";
 import { AuthorizationService } from "./services/AuthorizationService";
 import { createClient } from "redis";
 import RateLimitingService from "./services/RateLimitingService";
+import { InvalidConfigError } from "./models/errors/InvalidConfigError";
+import { CustomHTTPError } from "./models/errors/CustomError";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 let redisConnection;
@@ -52,7 +54,7 @@ async function main() {
   if (
     !(["development", "production"].find((val) => val === process.env.NODE_ENV))
   ) {
-    throw new Error("Wrong environment provided");
+    throw new InvalidConfigError();
   }
   rmqChannel = await acquireRmqConnection();
   dbConnection = await acquireDbConnection();
@@ -125,6 +127,16 @@ async function main() {
         endTime.diff(startTime, "milliseconds")
       } milliseconds.`,
     );
+  });
+  expressApp.use(function (err, _req, res, next) {
+    if (!err) {
+      return next();
+    }
+    console.error(JSON.stringify(err));
+    if (err instanceof CustomHTTPError) {
+      res.status(err.HTTPCode).send(err);
+    }
+    next(err);
   });
   expressApp.listen(+process.env.HTTP_PORT, () => {
     console.log(`App running on port ${process.env.HTTP_PORT}`);

@@ -3,6 +3,8 @@ import IValidatorConstraints from "../models/IValidatorConstraints";
 import { EntityName, IService, Service } from "./Service";
 import { Article, ContentFilterRule } from "@prisma/client";
 import ArticleContentFilterActions from "./ArticleContentFilterActions";
+import NotFoundError from "../models/errors/NotFoundError";
+import ValidationError from "../models/errors/ValidationError";
 
 export interface IContentFilterService extends IService<ContentFilterRule> {
     applyFilter({ type, ruleId }: { type: string, ruleId: string }): Promise<any>;
@@ -36,11 +38,11 @@ export class ContentFilterService extends Service<ContentFilterRule> implements 
             }
         });
         if (validationResults) {
-            throw new Error(JSON.stringify(validationResults));
+            throw new ValidationError("request", "", validationResults);
         }
         const rule: ContentFilterRule = await this.findById(ruleId);
         if (!rule) {
-            throw new Error(`Content filter rule having id ${ruleId} doesn't exist`);
+            throw new NotFoundError("Content filter rule", { id: ruleId });
         }
         const articles = await this.dbConnection.article.findMany();
         for (const article of articles) {
