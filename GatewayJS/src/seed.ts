@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 const dbConnection = new PrismaClient();
 async function seedAuthorization() {
-    // Create roles
+  // Create roles
   const [normalRole, adminRole] = await Promise.all(
     ["normal", "admin"].map((role) =>
       dbConnection.role.create({
@@ -22,7 +22,7 @@ async function seedAuthorization() {
       "rejectedContent",
       "user",
       "permission",
-      "role"
+      "role",
     ]
   ) {
     for (const action of ["create", "read", "update", "delete", "*"]) {
@@ -43,7 +43,9 @@ async function seedAuthorization() {
   // To normal role
   await Promise.all(
     permissions
-      .filter((permission) => permission.includes(".read") || ["user.login"].includes(permission))
+      .filter((permission) =>
+        permission.includes(".read") || ["user.login"].includes(permission)
+      )
       .map((permission) =>
         dbConnection.rolePermission.create({
           data: {
@@ -55,7 +57,9 @@ async function seedAuthorization() {
   );
   // To admin role
   await Promise.all(
-    permissions.filter(permission => permission.endsWith(".*")).map((permission) =>
+    permissions.filter((permission) => permission.endsWith(".*")).map((
+      permission,
+    ) =>
       dbConnection.rolePermission.create({
         data: {
           permissionId: permissionIds.get(permission),
@@ -66,7 +70,7 @@ async function seedAuthorization() {
   );
 }
 async function main() {
-    await seedAuthorization();
+  await seedAuthorization();
 }
 
 main()

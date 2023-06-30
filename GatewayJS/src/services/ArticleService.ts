@@ -4,6 +4,8 @@ import { EntityName, IService, Service } from "./Service";
 import IRMQService from "./IRMQService";
 import { Channel } from "amqplib";
 import ArticleContentFilterActions from "./ArticleContentFilterActions";
+import NotFoundError from "../models/errors/NotFoundError";
+import ConflictError from "../models/errors/ConflictError";
 
 export interface IArticleService extends IService<Article> {
 
@@ -49,6 +51,20 @@ export class ArticleService extends Service<Article> implements IArticleService,
     dbConnection: PrismaClient<Prisma.PrismaClientOptions, never, Prisma.RejectOnNotFound | Prisma.RejectPerOperation>;
     articleContentFilterActions = new ArticleContentFilterActions(this.dbConnection);
     async create(data: Article): Promise<Article> {
+        const { crawler } = await this.dbConnection.publication.findUnique({
+            where: {
+                id: data?.publicationId
+            },
+            select: {
+                crawler: true
+            }
+        });
+        if (!crawler) {
+            throw new NotFoundError("crawler", { id: data?.publicationId });
+        }
+        if (!crawler.active) {
+            throw new ConflictError("Crawler is disabled.", { id: crawler.id, lastUpdated: crawler.updatedAt });
+        }
         const article = await super.create(data);
         const [deleteRules, rejectRules] = await this.articleContentFilterActions.getRulesGroupedByMatchAction();
         for (const rule of deleteRules) {
