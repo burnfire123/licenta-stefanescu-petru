@@ -22,6 +22,7 @@ async function seedAuthorization() {
       "rejectedContent",
       "user",
       "permission",
+      "role"
     ]
   ) {
     for (const action of ["create", "read", "update", "delete", "*"]) {
@@ -54,7 +55,7 @@ async function seedAuthorization() {
   );
   // To admin role
   await Promise.all(
-    permissions.map((permission) =>
+    permissions.filter(permission => permission.endsWith(".*")).map((permission) =>
       dbConnection.rolePermission.create({
         data: {
           permissionId: permissionIds.get(permission),
