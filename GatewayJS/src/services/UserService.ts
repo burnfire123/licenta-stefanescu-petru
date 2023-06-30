@@ -208,4 +208,24 @@ export class UserService extends Service<User> implements IUserService {
       );
     });
   }
+  async findUserByToken(token: string) {
+    if (!token) {
+      throw new ValidationError("", "NO_TOKEN_PROVIDED", "No token provided.");
+    }
+    return this.dbConnection.userPassword.findFirst({
+      where: {
+        AND: [
+          {
+            active: true
+          },
+          {
+            token
+          }
+        ]
+      },
+      select: {
+        user: true
+      }
+    });
+  }
 }

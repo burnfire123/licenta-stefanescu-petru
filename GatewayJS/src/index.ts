@@ -102,9 +102,9 @@ async function main() {
   });
   expressApp.use(async function (req, res, next) {
     const { headers: { authorization }, url, method } = req;
-    const exceptedRoutes: string[] = ["/user.login"];
+    const exceptedRoutes: string[] = ["/user.login", "/user.register"];
     if (exceptedRoutes.find((route) => route === url)) {
-      next();
+      return next();
     }
     if (!authorization) {
       return res.status(403).send({ error: "No token provided!" });
@@ -112,6 +112,8 @@ async function main() {
     const token = authorization.substring("Bearer ".length);
     try {
       await authorizationService.authorizeAction(token, url, method);
+      const { user } = await userService.findUserByToken(token);
+      req.body.currentUser = user;
       return next();
     } catch (err) {
       console.error(err);
