@@ -46,7 +46,10 @@ enum CrawlerType {
 model Crawler {
   id           String        @id @default(uuid())
   type         CrawlerType
+  active       Boolean       @default(true)
   publications Publication[]
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @default(now()) @updatedAt
 }
@@ -109,6 +112,7 @@ model User {
   updatedAt DateTime       @default(now()) @updatedAt
   passwords UserPassword[]
   roles     UserRole[]
+  crawlers  Crawler[]
 }
 
 model UserRole {

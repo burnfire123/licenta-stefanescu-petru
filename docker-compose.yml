@@ -7,7 +7,7 @@ volumes:
 
 services:
   rmq:
-    image: rabbitmq:alpine
+    image: rabbitmq:3.12.1-management-alpine
     container_name: 'rmq'
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]

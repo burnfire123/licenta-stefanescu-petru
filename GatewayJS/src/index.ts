@@ -37,6 +37,7 @@ export async function acquireRmqConnection() {
   for (const queue of rmqQueues) {
     await rmqChannel.assertQueue(queue);
   }
+  await rmqChannel.prefetch(1);
   return rmqChannel;
 }
 
@@ -94,7 +95,10 @@ async function main() {
       +MAX_REQUESTS_PER_MINUTE,
     );
     if (requestsMade === -1) {
-      res.status(429).setHeader("retry-after", +REQUESTS_COOLDOWN_TIME_MINUTES * 60)
+      res.status(429).setHeader(
+        "retry-after",
+        +REQUESTS_COOLDOWN_TIME_MINUTES * 60,
+      )
         .send();
       return;
     }
@@ -102,9 +106,22 @@ async function main() {
   });
   expressApp.use(async function (req, res, next) {
     const { headers: { authorization }, url, method } = req;
-    const exceptedRoutes: string[] = ["/user.login"];
-    if (exceptedRoutes.find((route) => route === url)) {
-      next();
+    const exceptedRoutes: { method?: string; route: string }[] = [
+      {
+        route: "/user.login",
+      },
+      {
+        route: "/user.register",
+      }
+    ];
+    if (exceptedRoutes.find((item) => {
+      const { route, method: routeMethod } = item;
+      if (!routeMethod) {
+        return route === url;
+      }
+      return method === routeMethod && route === url;
+    })) {
+      return next();
     }
     if (!authorization) {
       return res.status(403).send({ error: "No token provided!" });
@@ -112,6 +129,8 @@ async function main() {
     const token = authorization.substring("Bearer ".length);
     try {
       await authorizationService.authorizeAction(token, url, method);
+      const { user } = await userService.findUserByToken(token);
+      req.body.currentUser = user;
       return next();
     } catch (err) {
       console.error(err);

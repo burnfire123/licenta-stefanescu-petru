@@ -4,6 +4,8 @@ import { EntityName, IService, Service } from "./Service";
 import IRMQService from "./IRMQService";
 import { Channel } from "amqplib";
 import ArticleContentFilterActions from "./ArticleContentFilterActions";
+import NotFoundError from "../models/errors/NotFoundError";
+import ConflictError from "../models/errors/ConflictError";
 
 export interface IArticleService extends IService<Article> {
 
@@ -15,9 +17,16 @@ export class ArticleService extends Service<Article> implements IArticleService,
             const decodedMessage = JSON.parse(msg.content.toString());
             try {
                 await this.create(decodedMessage);
+                console.log(`Added article from RMQ. Additional data: ${JSON.stringify({
+                    decodedMessage
+                })}`);
+                channel.ack(msg);
             } catch (err) {
-                console.error(err);
+                console.error("RMQ Error:", err);
+                channel.reject(msg, false);
             }
+        }, {
+            noAck: false
         });
     }
     entityName: EntityName = "article";
@@ -49,6 +58,21 @@ export class ArticleService extends Service<Article> implements IArticleService,
     dbConnection: PrismaClient<Prisma.PrismaClientOptions, never, Prisma.RejectOnNotFound | Prisma.RejectPerOperation>;
     articleContentFilterActions = new ArticleContentFilterActions(this.dbConnection);
     async create(data: Article): Promise<Article> {
+        const publicationsCrawlerResult = await this.dbConnection.publication.findUnique({
+            where: {
+                id: data?.publicationId
+            },
+            select: {
+                crawler: true
+            }
+        });
+        if (!publicationsCrawlerResult) {
+            throw new NotFoundError("publication", { id: data?.publicationId });
+        }
+        const { crawler } = publicationsCrawlerResult;
+        if (!crawler.active) {
+            throw new ConflictError("Crawler is disabled.", { id: crawler.id, lastUpdated: crawler.updatedAt });
+        }
         const article = await super.create(data);
         const [deleteRules, rejectRules] = await this.articleContentFilterActions.getRulesGroupedByMatchAction();
         for (const rule of deleteRules) {
