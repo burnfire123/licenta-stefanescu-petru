@@ -8,11 +8,11 @@ export default class GatewayService {
         this._rmqChannel = rmqChannel;
     }
 
-    async _asyncHTTPWrapper(path, method, body) {
+    async _asyncHTTPWrapper(path, method, body, headers) {
         return axios.request(this._gatewayHTTPUrl + path, {
-            method: method,
+            method,
             data: JSON.stringify(body),
-            headers: { 'Content-Type': 'application/json' }
+            headers: { ...headers, 'Content-Type': 'application/json' }
         }).then(async res=> {
             if(!res.statusText === "OK") {
                 const responseBody = JSON.stringify(res.data);
@@ -29,9 +29,9 @@ export default class GatewayService {
     }
 
     async addPublication(publication) {
-        const { name, url, crawlerId } = publication;
+        const { name, url, crawlerId, token } = publication;
         Logger.info(`Adding publication ${name} at ${url}`);
-        return this._asyncHTTPWrapper("/publication", "POST", { crawlerId, name, url });
+        return this._asyncHTTPWrapper("/publication", "POST", { crawlerId, name, url }, { 'Authorization': `Bearer ${token}`});
     }
 
     async sendArticle(article) {

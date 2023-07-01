@@ -51,7 +51,7 @@ export class ArticleService extends Service<Article> implements IArticleService,
     dbConnection: PrismaClient<Prisma.PrismaClientOptions, never, Prisma.RejectOnNotFound | Prisma.RejectPerOperation>;
     articleContentFilterActions = new ArticleContentFilterActions(this.dbConnection);
     async create(data: Article): Promise<Article> {
-        const { crawler } = await this.dbConnection.publication.findUnique({
+        const publicationsCrawlerResult = await this.dbConnection.publication.findUnique({
             where: {
                 id: data?.publicationId
             },
@@ -59,9 +59,10 @@ export class ArticleService extends Service<Article> implements IArticleService,
                 crawler: true
             }
         });
-        if (!crawler) {
-            throw new NotFoundError("crawler", { id: data?.publicationId });
+        if (!publicationsCrawlerResult) {
+            throw new NotFoundError("publication", { id: data?.publicationId });
         }
+        const { crawler } = publicationsCrawlerResult;
         if (!crawler.active) {
             throw new ConflictError("Crawler is disabled.", { id: crawler.id, lastUpdated: crawler.updatedAt });
         }
