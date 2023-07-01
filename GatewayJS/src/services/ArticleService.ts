@@ -17,9 +17,16 @@ export class ArticleService extends Service<Article> implements IArticleService,
             const decodedMessage = JSON.parse(msg.content.toString());
             try {
                 await this.create(decodedMessage);
+                console.log(`Added article from RMQ. Additional data: ${JSON.stringify({
+                    decodedMessage
+                })}`);
+                channel.ack(msg);
             } catch (err) {
-                console.error(err);
+                console.error("RMQ Error:", err);
+                channel.reject(msg, false);
             }
+        }, {
+            noAck: false
         });
     }
     entityName: EntityName = "article";

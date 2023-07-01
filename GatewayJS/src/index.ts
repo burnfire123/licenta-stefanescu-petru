@@ -37,6 +37,7 @@ export async function acquireRmqConnection() {
   for (const queue of rmqQueues) {
     await rmqChannel.assertQueue(queue);
   }
+  await rmqChannel.prefetch(1);
   return rmqChannel;
 }
 
