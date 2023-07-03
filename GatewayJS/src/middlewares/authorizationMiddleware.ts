@@ -1,3 +1,4 @@
+import UnauthorizedError from "../models/errors/UnauthorizedError";
 import { AuthorizationService } from "../services/AuthorizationService";
 import { UserService } from "../services/UserService";
 
@@ -26,13 +27,16 @@ export default (
     ) {
       return next();
     }
-    if (!authorization) {
-      return res.status(403).send({ error: "No token provided!" });
-    }
-    const token = authorization.substring("Bearer ".length);
     try {
+      if (!authorization) {
+        throw new UnauthorizedError("");
+      }
+      const token = authorization.substring("Bearer ".length);
       await authorizationService.authorizeAction(token, url, method);
       const { user } = await userService.findUserByToken(token);
+      if (!user) {
+        throw new UnauthorizedError(token);
+      }
       req.body.currentUser = user;
       return next();
     } catch (err) {
