@@ -24,16 +24,17 @@ model Publication {
 }
 
 model Article {
-  id               String            @id @default(uuid())
+  id               String             @id @default(uuid())
   name             String
   description      String?
   content          String[]
   url              String
   publicationId    String
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
-  publication      Publication       @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  publication      Publication        @relation(fields: [publicationId], references: [id], onDelete: Cascade)
   rejectedContents RejectedContent[]
+  occurrences      TargetOccurrence[]
 }
 
 enum CrawlerType {
@@ -154,4 +155,28 @@ model RolePermission {
   role         Role       @relation(fields: [roleId], references: [id])
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @default(now()) @updatedAt
+}
+
+enum TargetType {
+  politician
+  party
+}
+
+model Target {
+  id          String             @id @default(uuid())
+  name        String
+  type        TargetType
+  occurrences TargetOccurrence[]
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @default(now()) @updatedAt
+}
+
+model TargetOccurrence {
+  id        String   @id @default(uuid())
+  targetId  String
+  articleId String
+  target    Target   @relation(fields: [targetId], references: [id])
+  article   Article  @relation(fields: [articleId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
 }
