@@ -31,6 +31,9 @@ interface IChangePasswordData {
 
 export interface IUserService extends IService<User> {
   register(data: IRegisterData): Promise<User & { token: string }>;
+  login(data: ILoginData): Promise<{ token: string }>;
+  changePassword(data: IChangePasswordData): Promise<{ token: string }>;
+  findUserByToken(token: string): Promise<{ user: User }>;
 }
 
 export class UserService extends Service<User> implements IUserService {
@@ -206,6 +209,26 @@ export class UserService extends Service<User> implements IUserService {
       this.changePassword(req.body).then((results) => res.send(results)).catch(
         next,
       );
+    });
+  }
+  async findUserByToken(token: string): Promise<{ user: User }> {
+    if (!token) {
+      throw new ValidationError("", "NO_TOKEN_PROVIDED", "No token provided.");
+    }
+    return this.dbConnection.userPassword.findFirst({
+      where: {
+        AND: [
+          {
+            active: true
+          },
+          {
+            token
+          }
+        ]
+      },
+      select: {
+        user: true
+      }
     });
   }
 }

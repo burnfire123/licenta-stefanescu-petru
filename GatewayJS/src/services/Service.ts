@@ -84,7 +84,7 @@ export class Service<Entity> implements IService<Entity> {
       throw new ValidationError(this.entityName, "", errors);
     }
     return this.entity.create({
-      data,
+      data: {...data, currentUser: undefined },
     });
   }
   async update(id: string, data: Entity): Promise<Entity> {
@@ -100,7 +100,7 @@ export class Service<Entity> implements IService<Entity> {
       where: {
         id,
       },
-      data,
+      data: {...data, currentUser: undefined },
     });
   }
   async delete(id: string): Promise<Entity> {
