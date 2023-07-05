@@ -20,6 +20,7 @@ import RateLimitingService from "./services/RateLimitingService";
 import { InvalidConfigError } from "./models/errors/InvalidConfigError";
 import { CustomHTTPError } from "./models/errors/CustomError";
 import { rateLimitMiddleware, authorizationMiddleware } from "./middlewares/index";
+import PasswordUtils from "./services/operations/User/PasswordUtils";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 let redisConnection;
@@ -88,7 +89,7 @@ async function main() {
   expressApp.use(express.json());
   expressApp.use(morgan("combined"));
   expressApp.use(rateLimitMiddleware(rateLimitingService));
-  expressApp.use(authorizationMiddleware(authorizationService, userService));
+  expressApp.use(authorizationMiddleware(authorizationService, new PasswordUtils(dbConnection)));
   httpServices.forEach((service) => {
     const startTime = moment();
     service.mapHTTPRoutes(expressApp);

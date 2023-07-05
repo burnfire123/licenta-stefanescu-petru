@@ -1,87 +1,61 @@
-import { PrismaClient, Prisma, Article } from "@prisma/client";
+import { Article, PrismaClient, User } from "@prisma/client";
 import IValidatorConstraints from "../models/IValidatorConstraints";
-import { EntityName, IService, Service } from "./Service";
+import { CRUDService, ICRUDService } from "./CRUDService";
 import IRMQService from "./IRMQService";
 import { Channel } from "amqplib";
-import ArticleContentFilterActions from "./ArticleContentFilterActions";
-import NotFoundError from "../models/errors/NotFoundError";
-import ConflictError from "../models/errors/ConflictError";
+import CreateArticleOperation from "./operations/Article/CreateOperation";
 
-export interface IArticleService extends IService<Article> {
-
+export interface IArticleService extends ICRUDService<Article> {
 }
 
-export class ArticleService extends Service<Article> implements IArticleService, IRMQService {
-    mapRMQMethods(channel: Channel) {
-        channel.consume("articles", async (msg) => {
-            const decodedMessage = JSON.parse(msg.content.toString());
-            try {
-                await this.create(decodedMessage);
-                console.log(`Added article from RMQ. Additional data: ${JSON.stringify({
-                    decodedMessage
-                })}`);
-                channel.ack(msg);
-            } catch (err) {
-                console.error("RMQ Error:", err);
-                channel.reject(msg, false);
-            }
-        }, {
-            noAck: false
-        });
-    }
-    entityName: EntityName = "article";
-    constraints: IValidatorConstraints = {
-        name: {
-            presence: true,
-            length: {
-                minimum: 6
-            },
-            type: "string"
+export class ArticleService extends CRUDService<Article>
+  implements IArticleService, IRMQService {
+  mapRMQMethods(channel: Channel) {
+    channel.consume("articles", async (msg) => {
+      const decodedMessage = JSON.parse(msg.content.toString());
+      try {
+        await this.create(decodedMessage);
+        console.log(`Added article from RMQ. Additional data: ${
+          JSON.stringify({
+            decodedMessage,
+          })
+        }`);
+        channel.ack(msg);
+      } catch (err) {
+        console.error("RMQ Error:", err);
+        channel.reject(msg, false);
+      }
+    }, {
+      noAck: false,
+    });
+  }
+  constructor(dbConnection: PrismaClient) {
+    super(dbConnection, "article", {
+      name: {
+        presence: true,
+        length: {
+          minimum: 6,
         },
-        url: {
-            presence: true,
-            length: {
-                minimum: 6
-            },
-            type: "string",
-            url: true
+        type: "string",
+      },
+      url: {
+        presence: true,
+        length: {
+          minimum: 6,
         },
-        content: {
-            presence: true,
-            type: "array"
-        }
-    };
-    includedChildren: { [key: string]: boolean; } = {
-        publication: true,
-        rejectedContents: true
-    };
-    dbConnection: PrismaClient<Prisma.PrismaClientOptions, never, Prisma.RejectOnNotFound | Prisma.RejectPerOperation>;
-    articleContentFilterActions = new ArticleContentFilterActions(this.dbConnection);
-    async create(data: Article): Promise<Article> {
-        const publicationsCrawlerResult = await this.dbConnection.publication.findUnique({
-            where: {
-                id: data?.publicationId
-            },
-            select: {
-                crawler: true
-            }
-        });
-        if (!publicationsCrawlerResult) {
-            throw new NotFoundError("publication", { id: data?.publicationId });
-        }
-        const { crawler } = publicationsCrawlerResult;
-        if (!crawler.active) {
-            throw new ConflictError("Crawler is disabled.", { id: crawler.id, lastUpdated: crawler.updatedAt });
-        }
-        const article = await super.create(data);
-        const [deleteRules, rejectRules] = await this.articleContentFilterActions.getRulesGroupedByMatchAction();
-        for (const rule of deleteRules) {
-            await this.articleContentFilterActions.filterArticleContent({ rule, article });
-        }
-        const newArticle = await this.findById(article.id);
-        for (const rule of rejectRules) {
-            await this.articleContentFilterActions.filterArticleContent({ rule, article: newArticle });
-        }
-        return newArticle;
-    }
+        type: "string",
+        url: true,
+      },
+      content: {
+        presence: true,
+        type: "array",
+      },
+    }, {
+      publication: true,
+      rejectedContents: true,
+    });
+  }
+  createOperation: CreateArticleOperation = new CreateArticleOperation(
+    this.dbConnection,
+  );
 }

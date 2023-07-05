@@ -1,24 +1,17 @@
-import { IService, EntityName, Service } from "./Service";
-import IValidatorConstraints from "../models/IValidatorConstraints";
-import { Permission } from "@prisma/client";
-import { Express } from "express";
+import { CRUDService, ICRUDService } from "./CRUDService";
+import { Permission, PrismaClient } from "@prisma/client";
 
-export interface IPermissionService extends IService<Permission> {
+export interface IPermissionService extends ICRUDService<Permission> {
 }
 
-
-export class PermissionService extends Service<Permission> implements IPermissionService {
-    entityName: EntityName = "permission";
-    constraints: IValidatorConstraints = {
-        name: {
-            presence: true,
-            type: "string"
-        }
-    };
-    includedChildren: { [key: string]: boolean; } = {
-        roles: true
-    };
-    mapHTTPRoutes(app: Express): void {
-        super.mapHTTPRoutes(app);
-    }
+export class PermissionService extends CRUDService<Permission>
+  implements IPermissionService {
+  constructor(dbConnection: PrismaClient) {
+    super(dbConnection, "permission", {
+      name: {
+        presence: true,
+        type: "string",
+      },
+    }, { roles: true });
+  }
 }
