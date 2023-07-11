@@ -30,7 +30,11 @@ export class PublicationService extends CRUDService<Publication>
         type: "string",
       },
     }, {
-      crawler: true,
+      crawler: {
+        include: {
+          configs: true,
+        },
+      },
       articles: true,
     });
   }

@@ -2,9 +2,10 @@
   "dependencies": {
     "amqplib": "^0.10.3",
     "axios": "^0.27.2",
+    "dotenv": "^16.3.1",
     "js-logger": "^1.6.1",
     "mocha": "^10.0.0",
-    "node-html-parser": "^5.3.3"
+    "puppeteer": "^20.8.0"
   },
   "type": "module",
   "devDependencies": {

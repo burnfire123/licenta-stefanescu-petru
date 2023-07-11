@@ -71,7 +71,7 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
     protected dbConnection: PrismaClient,
     protected entityName: EntityName,
     protected constraints: IValidatorConstraints,
-    protected includedChildren: { [key: string]: boolean } = {}
+    protected includedChildren: { [key: string]: any } = {}
   ) {
   }
   mapHTTPRoutes(app: express.Express): void {

@@ -1,67 +1,24 @@
-import axios from 'axios';
-import { parse } from "node-html-parser";
 import Logger from "js-logger";
-import { URLValidator, URLValidatorError } from "./URLValidator.js";
+import { URLValidator } from "./URLValidator.js";
 import { EventEmitter } from 'node:events';
+import puppeteer, { Page } from 'puppeteer';
+import { setTimeout } from "node:timers/promises";
 
 export class RecursiveCrawler {
   static _RECURSION_DEPTH_LIMIT = 100;
   static _DELAY_TIME_MS = 2000;
   static _MIN_PARAGRAPH_LENGTH = 20;
-  constructor(url, payloadQueue, articleSender, id = "") {
-    this._url = url.replace(/^http(s)?/, "http");
+  constructor(url, payloadQueue, articleSender, configs, id = "") {
+    this._url = url;
     this._id = id;
     Logger.info(
       `Created Crawler instance with following parameters: url - ${url}, id - ${id}`
     );
     this._visited = new Set();
-    this._urlValidator = new URLValidator(this._visited, this._url);
+    this._urlValidator = new URLValidator(this._visited, this._url, configs);
     this._eventEmitter = new EventEmitter();
     this._payloadQueue = payloadQueue;
     this._subscribeArticleSender(articleSender);
-  }
-
-  async _fetchURL(url) {
-    Logger.info(`Fetching ${url}`);
-    return axios.get(url)
-      .then((res) => res.data)
-      .catch((err) => {
-        throw err;
-      });
-  }
-
-  async _getDocument(url) {
-    try {
-      if (url.startsWith("/")) {
-        if (this._url.endsWith("/"))
-          url = url.substring(1);
-        url = this._url + url;
-      }
-      const html = await this._fetchURL(url);
-      return parse(html);
-    } catch (err) {
-      console.error(err);
-      throw new Error(`Could not fetch document at ${url}`);
-    }
-  }
-
-  async _extractData(document) {
-    console.log(document);
-    const title = document.querySelector("title").textContent;
-    const links = document
-      .querySelectorAll("a")
-      .map((link) => link.getAttribute("href"));
-    const paragraphs = document.querySelectorAll("p")
-      .map((p) => {
-        return p.textContent;
-      })
-      .filter((p) => p.length > RecursiveCrawler._MIN_PARAGRAPH_LENGTH);
-    
-    return {
-      title,
-      links,
-      content: paragraphs,
-    };
   }
 
   _addVisited(url) {
@@ -79,51 +36,46 @@ export class RecursiveCrawler {
     });
   }
 
-  async _navigate(url, recursionDepth = 1) {
-    if (recursionDepth < RecursiveCrawler._RECURSION_DEPTH_LIMIT) {
-      try {
-        Logger.debug(`Recursion depth: ${recursionDepth}`);
-        await new Promise(resolve => setTimeout(resolve, RecursiveCrawler._DELAY_TIME_MS));
-        await this._getDocument(url).then(async (document) => {
-          const { title, links, content } = await this._extractData(document);
-          this._sendPayload({
-            title,
-            url,
-            content
-          });
-          Logger.info(
-            `Current document: title - ${title}, found links count: ${links.length}`
-          );
-          Logger.debug(`Links visited: ${this._visited.size}`);
-          this._addVisited(url);
-          for (const link of links) {
-            try {
-              this._urlValidator.validate(link);
-              Logger.info(
-                `Picked valid link ${link} that will be navigated through`
-              );
-              await this._navigate(link, recursionDepth + 1);
-            } catch (err) {
-              if (err instanceof URLValidatorError) {
-                Logger.info(`${link} is not valid. Message: ${err.message}`);
-              } else {
-                throw err;
-              }
-            }
-          }
-        });
-      } catch (ex) {
-        Logger.error(ex);
-        return;
-      }
-    } else {
-      Logger.warn(
-        `Hit recursion depth limit of ${_RECURSION_DEPTH_LIMIT} for link ${url}`
-      );
-    }
+  async init() {
+    const browser = await puppeteer.launch({
+      headless: false
+    });
+    const page = await browser.newPage();
+    page.on("close", () => process.exit(0));
+    return page;
   }
 
-  async navigate() {
-    await this._navigate(this._url);
+  /**
+   * 
+   * @param {Page} page 
+   */
+  async navigate(page) {
+    const navigationStack = [this._url];
+    do {
+      const urlToVisit = navigationStack.pop();
+      const validationResult = this._urlValidator.validate(urlToVisit);
+      if (validationResult === true) {
+        this._addVisited(urlToVisit);
+
+        await page.goto(urlToVisit);
+        const links = await page.$$eval("a", elems => elems.map(elem => elem.href));
+        const filteredLinks = new Set(links.filter(link => link.startsWith(this._url)));
+        const paragraphs = await page.$$eval("p", elems => elems.map(elem => elem.innerText));
+        const title = await page.$eval("title", elem => elem.innerText);
+        this._sendPayload({
+          title,
+          url: urlToVisit,
+          content: paragraphs
+        });
+        Logger.log(`Visited ${urlToVisit}`);
+        navigationStack.push(...filteredLinks);
+
+        await setTimeout(3000);
+      } else {
+        Logger.error(validationResult.message);
+      }
+    }
+    while (navigationStack.length !== 0);
+    await page.close();
   }
 }
