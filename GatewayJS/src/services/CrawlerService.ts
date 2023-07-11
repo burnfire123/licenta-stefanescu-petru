@@ -39,9 +39,10 @@ export class CrawlerService extends CRUDService<Crawler>
   }
   private changeCrawlerStatusOperation: ChangeCrawlerStatusOperation =
     new ChangeCrawlerStatusOperation(this.dbConnection);
-    protected createOperation: CreateCrawlerOperation = new CreateCrawlerOperation(
+  protected createOperation: CreateCrawlerOperation =
+    new CreateCrawlerOperation(
       this.dbConnection,
-  );
+    );
 
   mapHTTPRoutes(app: Express): void {
     super.mapHTTPRoutes(app);

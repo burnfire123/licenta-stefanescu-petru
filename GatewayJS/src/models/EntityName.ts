@@ -6,4 +6,5 @@ export type EntityName =
   | "rejectedContent"
   | "user"
   | "permission"
-  | "role";
+  | "role"
+  | "crawlerConfig";
