@@ -26,12 +26,13 @@ export type EntityName =
   | "rejectedContent"
   | "user"
   | "permission"
-  | "role";
-
+  | "role"
+  | "crawlerConfig";
+  
 export class Service<Entity> implements IService<Entity> {
   entityName: EntityName;
   constraints: IValidatorConstraints;
-  includedChildren: { [key: string]: boolean } = {};
+  includedChildren: { [key: string]: any } = {};
   constructor(public dbConnection: PrismaClient) {}
   mapHTTPRoutes(app: express.Express): void {
     app.post(`/${this.entityName}`, async (req, res, next) => {
@@ -84,7 +85,8 @@ export class Service<Entity> implements IService<Entity> {
       throw new ValidationError(this.entityName, "", errors);
     }
     return this.entity.create({
-      data: {...data, currentUser: undefined },
+      data: { ...data, currentUser: undefined },
+      include: this.includedChildren
     });
   }
   async update(id: string, data: Entity): Promise<Entity> {

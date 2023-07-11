@@ -1,4 +1,3 @@
-import blacklisted_links from "./links_blacklist.js";
 import Logger from "js-logger";
 
 export class URLValidatorError extends Error {
@@ -13,35 +12,43 @@ const BlacklistedError = new URLValidatorError("Link contains blacklisted words"
 const AlreadyVisitedError = new URLValidatorError("Link is already visited");
 
 export class URLValidator {
-  constructor(visitedSet, url) {
+  constructor(visitedSet, url, configs) {
     this._url = url;
     this._visitedSet = visitedSet;
+    const urlBlacklistConfig = JSON.parse(configs.find(config => config.name === "url_blacklist")?.value.replace(/'/g, "\"") || []);
+    this._urlBlacklist = urlBlacklistConfig;
   }
 
   _isURLOnSameDomain(url) {
-    url = url.replace(/^http(s)?/, "http");
-    return url.startsWith(this._url);
+    const providedUrlTransformed = url.replace(/^http(s)?/, "http");
+    const rootUrlTransformed = this._url.replace(/^https?/, "http");
+    return providedUrlTransformed.startsWith(rootUrlTransformed);
   }
 
+  /**
+   * 
+   * @param {string} link 
+   * @returns 
+   */
   _isBlacklisted(link) {
-    return !!blacklisted_links.find((l) => link.includes(l));
+    return !!this._urlBlacklist.find((l) => link.includes(l));
   }
 
   validate(link) {
     if (!link)
-      throw NoLinkProvidedError;
+      return NoLinkProvidedError;
     Logger.debug(`${link} validation: link is truthy `);
 
     if (!(this._isURLOnSameDomain(link) || link.startsWith("/")))
-      throw NotSameDomainError;
+      return NotSameDomainError;
     Logger.debug(`${link} validation: link is on same domain`);
 
     if (this._isBlacklisted(link))
-      throw BlacklistedError;
+      return BlacklistedError;
     Logger.debug(`${link} validation: link is not blacklisted`);
 
     if (this._isLinkVisited(link))
-      throw AlreadyVisitedError;
+      return AlreadyVisitedError;
     Logger.debug(`${link} validation: link is not visited. Link is valid.`);
     return true;
   }

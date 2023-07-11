@@ -43,7 +43,8 @@ export class CrawlerService extends Service<Crawler> implements ICrawlerService 
         }
     };
     includedChildren: { [key: string]: boolean; } = {
-        publications: true
+        publications: true,
+        configs: true
     };
 
     async create(data: any): Promise<Crawler & { token: string }> {
