@@ -20,6 +20,7 @@ import RateLimitingService from "./services/RateLimitingService";
 import { InvalidConfigError } from "./models/errors/InvalidConfigError";
 import { CustomHTTPError } from "./models/errors/CustomError";
 import { rateLimitMiddleware, authorizationMiddleware } from "./middlewares/index";
+import { CralwerConfigService } from "./services/CrawlerConfigService";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 let redisConnection;
@@ -64,6 +65,7 @@ async function main() {
   const publicationService = new PublicationService(dbConnection);
   const articleService = new ArticleService(dbConnection);
   const crawlerService = new CrawlerService(dbConnection);
+  const crawlerConfigService = new CralwerConfigService(dbConnection);
   const contentFilterService = new ContentFilterService(dbConnection);
   const rejectedContentService = new RejectedContentService(dbConnection);
   const userService = new UserService(dbConnection);
@@ -78,6 +80,7 @@ async function main() {
     publicationService,
     articleService,
     crawlerService,
+    crawlerConfigService,
     contentFilterService,
     rejectedContentService,
     userService,

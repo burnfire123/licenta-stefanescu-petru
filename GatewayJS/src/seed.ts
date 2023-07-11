@@ -23,6 +23,7 @@ async function seedAuthorization() {
       "user",
       "permission",
       "role",
+      "crawlerConfig"
     ]
   ) {
     for (const action of ["create", "read", "update", "delete", "*"]) {
