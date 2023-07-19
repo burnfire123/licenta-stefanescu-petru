@@ -56,6 +56,26 @@ model Crawler {
   updatedAt    DateTime        @default(now()) @updatedAt
 }
 
+model Learner {
+  id        String          @id @default(uuid())
+  active    Boolean         @default(true)
+  userId    String
+  user      User            @relation(fields: [userId], references: [id])
+  configs   LearnerConfig[]
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @default(now()) @updatedAt
+}
+
+model LearnerConfig {
+  id        String   @id @default(uuid())
+  name      String
+  value     String
+  learnerId String
+  learner   Learner  @relation(fields: [learnerId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
 model CrawlerConfig {
   id        String   @id @default(uuid())
   name      String
@@ -125,6 +145,7 @@ model User {
   passwords UserPassword[]
   roles     UserRole[]
   crawlers  Crawler[]
+  learners  Learner[]
 }
 
 model UserRole {

@@ -1,7 +1,5 @@
 import { PrismaClient } from "@prisma/client";
 import { Channel } from "amqplib";
-import * as amqplib from "amqplib";
-import * as dotenv from "dotenv";
 import morgan from "morgan";
 import express from "express";
 import { PublicationService } from "./services/PublicationService";
@@ -15,46 +13,20 @@ import moment from "moment";
 import { PermissionService } from "./services/PermissionService";
 import { RoleService } from "./services/RoleService";
 import { AuthorizationService } from "./services/AuthorizationService";
-import { createClient } from "redis";
 import RateLimitingService from "./services/RateLimitingService";
 import { InvalidConfigError } from "./models/errors/InvalidConfigError";
 import { CustomHTTPError } from "./models/errors/CustomError";
 import { rateLimitMiddleware, authorizationMiddleware } from "./middlewares/index";
 import PasswordUtils from "./services/operations/User/PasswordUtils";
 import { CralwerConfigService } from "./services/CrawlerConfigService";
+import { acquireDbConnection, acquireRedisConnection, acquireRmqConnection } from "./setup";
 let dbConnection: PrismaClient;
 let rmqChannel: Channel;
 let redisConnection;
 
 const env = "development";
-const rmqQueues = ["articles"];
-
-export async function acquireDbConnection() {
-  const prisma = new PrismaClient();
-  return prisma;
-}
-
-export async function acquireRmqConnection() {
-  const rmqConnection = await amqplib.connect(process.env.RMQ_URL);
-  const rmqChannel = await rmqConnection.createChannel();
-  for (const queue of rmqQueues) {
-    await rmqChannel.assertQueue(queue);
-  }
-  await rmqChannel.prefetch(1);
-  return rmqChannel;
-}
-
-export async function acquireRedisConnection() {
-  const { REDIS_URL } = process.env;
-  const redisConnection = createClient({
-    url: REDIS_URL,
-  });
-  await redisConnection.connect();
-  return redisConnection;
-}
 
 async function main() {
-  dotenv.config();
   if (
     !(["development", "production"].find((val) => val === process.env.NODE_ENV))
   ) {
