@@ -29,70 +29,70 @@ dotenv.config();
 const env = "development";
 
 async function main() {
-  if (
-    !(["development", "production"].find((val) => val === process.env.NODE_ENV))
-  ) {
-    throw new InvalidConfigError();
-  }
-  rmqChannel = await acquireRmqConnection();
-  dbConnection = await acquireDbConnection();
-  mongoDb = dbConnection.db(process.env.MONGO_DB);
-  redisConnection = await acquireRedisConnection();
-  const publicationService = new PublicationService(mongoDb);
-  const articleService = new ArticleService(mongoDb);
-  const crawlerService = new CrawlerService(mongoDb);
-  const crawlerConfigService = new CralwerConfigService(mongoDb);
-  const contentFilterService = new ContentFilterService(mongoDb);
-  const rejectedContentService = new RejectedContentService(mongoDb);
-  const userService = new UserService(mongoDb);
-  const permissionService = new PermissionService(mongoDb);
-  const roleService = new RoleService(mongoDb);
-  const authorizationService = new AuthorizationService(mongoDb);
-  const rateLimitingService = new RateLimitingService(redisConnection);
-  await authorizationService.init();
-  const rmqServices: IRMQService[] = [articleService];
-  rmqServices.forEach((service) => service.mapRMQMethods(rmqChannel));
-  const httpServices = [
-    publicationService,
-    articleService,
-    crawlerService,
-    crawlerConfigService,
-    contentFilterService,
-    rejectedContentService,
-    userService,
-    permissionService,
-    roleService,
-  ];
-  const expressApp = express();
-  expressApp.use(express.json());
-  expressApp.use(morgan("combined"));
-  expressApp.use(rateLimitMiddleware(rateLimitingService));
-  expressApp.use(authorizationMiddleware(authorizationService, new PasswordUtils(mongoDb)));
-  httpServices.forEach((service) => {
-    const startTime = moment();
-    service.mapHTTPRoutes(expressApp);
-    const endTime = moment();
-    console.log(
-      `[${service.constructor.name}]Mapped HTTP routes in ${
-        endTime.diff(startTime, "milliseconds")
-      } milliseconds.`,
-    );
-  });
-  expressApp.use(function (err, _req, res, next) {
-    if (!err) {
-      return next();
-    }
-    console.error(JSON.stringify(err));
-    if (err instanceof CustomHTTPError) {
-      res.status(err.HTTPCode).send(err);
-    }
-    next(err);
-  });
-  expressApp.listen(+process.env.HTTP_PORT, () => {
-    console.log(`App running on port ${process.env.HTTP_PORT}`);
-  });
+	if (
+		!(["development", "production"].find((val) => val === process.env.NODE_ENV))
+	) {
+		throw new InvalidConfigError();
+	}
+	rmqChannel = await acquireRmqConnection();
+	dbConnection = await acquireDbConnection();
+	mongoDb = dbConnection.db(process.env.MONGO_DB);
+	redisConnection = await acquireRedisConnection();
+	const publicationService = new PublicationService(mongoDb);
+	const articleService = new ArticleService(mongoDb);
+	const crawlerService = new CrawlerService(mongoDb);
+	const crawlerConfigService = new CralwerConfigService(mongoDb);
+	const contentFilterService = new ContentFilterService(mongoDb);
+	const rejectedContentService = new RejectedContentService(mongoDb);
+	const userService = new UserService(mongoDb);
+	const permissionService = new PermissionService(mongoDb);
+	const roleService = new RoleService(mongoDb);
+	const authorizationService = new AuthorizationService(mongoDb);
+	const rateLimitingService = new RateLimitingService(redisConnection);
+	await authorizationService.init();
+	const rmqServices: IRMQService[] = [articleService];
+	rmqServices.forEach((service) => service.mapRMQMethods(rmqChannel));
+	const httpServices = [
+		publicationService,
+		articleService,
+		crawlerService,
+		crawlerConfigService,
+		contentFilterService,
+		rejectedContentService,
+		userService,
+		permissionService,
+		roleService,
+	];
+	const expressApp = express();
+	expressApp.use(express.json());
+	expressApp.use(morgan("combined"));
+	expressApp.use(rateLimitMiddleware(rateLimitingService));
+	expressApp.use(authorizationMiddleware(authorizationService, new PasswordUtils(mongoDb)));
+	httpServices.forEach((service) => {
+		const startTime = moment();
+		service.mapHTTPRoutes(expressApp);
+		const endTime = moment();
+		console.log(
+			`[${service.constructor.name}]Mapped HTTP routes in ${
+				endTime.diff(startTime, "milliseconds")
+			} milliseconds.`,
+		);
+	});
+	expressApp.use(function (err, _req, res, next) {
+		if (!err) {
+			return next();
+		}
+		console.error(JSON.stringify(err));
+		if (err instanceof CustomHTTPError) {
+			res.status(err.HTTPCode).send(err);
+		}
+		next(err);
+	});
+	expressApp.listen(+process.env.HTTP_PORT, () => {
+		console.log(`App running on port ${process.env.HTTP_PORT}`);
+	});
 }
 
 main().catch((ex) => {
-  console.error(ex);
+	console.error(ex);
 });

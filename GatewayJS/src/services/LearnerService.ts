@@ -6,13 +6,13 @@ export interface ILearnerService extends ICRUDService<Learner> {
 }
 
 export class LearnerService extends CRUDService<Learner>
-  implements ILearnerService {
-  constructor(dbConnection: Db) {
-    super(dbConnection, "learner", {
-      userId: {
-        presence: true,
-        type: "string",
-      },
-    });
-  }
+	implements ILearnerService {
+	constructor(dbConnection: Db) {
+		super(dbConnection, "learner", {
+			userId: {
+				presence: true,
+				type: "string",
+			},
+		});
+	}
 }

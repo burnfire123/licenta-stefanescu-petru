@@ -5,11 +5,10 @@ import { ObjectId } from "mongodb";
 export interface TrainDataLabel extends BasicEntity {
   name: string;
   value: number;
-  trainData: TrainData;
 }
 
 export interface TrainData extends BasicEntity {
-  sourceArticle: Article;
+  sourceArticle?: Article;
   articleId?: ObjectId;
   sentence: string;
   labels: TrainDataLabel[];

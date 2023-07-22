@@ -6,14 +6,14 @@ export interface IRoleService extends ICRUDService<Role> {
 }
 
 export class RoleService extends CRUDService<Role> implements IRoleService {
-  constructor(dbConnection: Db) {
-    super(dbConnection, "role", {
-      name: {
-        presence: true,
-        type: "string",
-      },
-    }, {
-      permissions: true,
-    });
-  }
+	constructor(dbConnection: Db) {
+		super(dbConnection, "role", {
+			name: {
+				presence: true,
+				type: "string",
+			},
+		}, {
+			permissions: true,
+		});
+	}
 }

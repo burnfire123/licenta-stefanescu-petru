@@ -10,15 +10,15 @@ interface IInput {
 type IOutput = { token: string };
 
 export default class LoginUserOperation extends Operation<IInput, IOutput> {
-  private passwordUtils: PasswordUtils;
-  constructor(dbConnection: Db) {
-    super(dbConnection, null);
-    this.passwordUtils = new PasswordUtils(dbConnection);
-  }
-  async execute(data: IInput): Promise<IOutput> {
-    const currentPassword = await this.passwordUtils.searchUserPassword(data);
-    return {
-      token: currentPassword.token,
-    };
-  }
+	private passwordUtils: PasswordUtils;
+	constructor(dbConnection: Db) {
+		super(dbConnection, null);
+		this.passwordUtils = new PasswordUtils(dbConnection);
+	}
+	async execute(data: IInput): Promise<IOutput> {
+		const currentPassword = await this.passwordUtils.searchUserPassword(data);
+		return {
+			token: currentPassword.token,
+		};
+	}
 }

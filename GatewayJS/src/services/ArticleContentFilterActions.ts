@@ -3,49 +3,49 @@ import { ContentFilterRule, ContentFilterRuleMatchAction, ContentFilterRuleType 
 import { Article } from "../models/Article";
 
 export default class ArticleContentFilterActions {
-  constructor(private dbConnection: Db) {}
-  async filterArticleContent(
-    { rule, article }: { rule: WithId<ContentFilterRule>; article: WithId<Article> },
-  ): Promise<WithId<Article>> {
-    const { type: ruleType, value, matchAction } = rule;
-    const newContent = [], rejectedContent = [];
-    const articleCollection = this.dbConnection.collection<Article>("article");
-    for (const paragraph of article.content) {
-      if (
-        ruleType === ContentFilterRuleType.exact && paragraph === value ||
+	constructor(private dbConnection: Db) {}
+	async filterArticleContent(
+		{ rule, article }: { rule: WithId<ContentFilterRule>; article: WithId<Article> },
+	): Promise<WithId<Article>> {
+		const { type: ruleType, value, matchAction } = rule;
+		const newContent = [], rejectedContent = [];
+		const articleCollection = this.dbConnection.collection<Article>("article");
+		for (const paragraph of article.content) {
+			if (
+				ruleType === ContentFilterRuleType.exact && paragraph === value ||
         ruleType === ContentFilterRuleType.regex && new RegExp(value).test(paragraph)
-      ) {
-        rejectedContent.push(paragraph);
-      } else {
-        newContent.push(paragraph);
-      }
-    }
-    await articleCollection.updateOne({ _id: article._id }, {
-      ...article, content: newContent
-    });
-    const updatedArticle = await articleCollection.findOne({
-      _id: article._id
-    });
-    if (matchAction === ContentFilterRuleMatchAction.reject) {
-      await this.dbConnection.collection("rejectedContent").insertMany(
-        rejectedContent.map((entry) => ({
-          articleId: article._id,
-          content: entry,
-          rejectionRuleId: rule._id,
-        })),
-      );
-    }
-    return updatedArticle;
-  }
+			) {
+				rejectedContent.push(paragraph);
+			} else {
+				newContent.push(paragraph);
+			}
+		}
+		await articleCollection.updateOne({ _id: article._id }, {
+			...article, content: newContent
+		});
+		const updatedArticle = await articleCollection.findOne({
+			_id: article._id
+		});
+		if (matchAction === ContentFilterRuleMatchAction.reject) {
+			await this.dbConnection.collection("rejectedContent").insertMany(
+				rejectedContent.map((entry) => ({
+					articleId: article._id,
+					content: entry,
+					rejectionRuleId: rule._id,
+				})),
+			);
+		}
+		return updatedArticle;
+	}
 
-    async getRulesGroupedByMatchAction() {
-    const rules = await Promise.all(
-      [ContentFilterRuleMatchAction.delete, ContentFilterRuleMatchAction.reject].map((action) =>
-        this.dbConnection.collection<ContentFilterRule>("contentFilterRule").find({
-          matchAction: action
-        })
-      ),
-    );
-    return rules;
-  }
+	async getRulesGroupedByMatchAction() {
+		const rules = await Promise.all(
+			[ContentFilterRuleMatchAction.delete, ContentFilterRuleMatchAction.reject].map((action) =>
+				this.dbConnection.collection<ContentFilterRule>("contentFilterRule").find({
+					matchAction: action
+				})
+			),
+		);
+		return rules;
+	}
 }

@@ -31,34 +31,34 @@ export interface IUserService {
 }
 
 export class UserService implements IUserService {
-  private registerUserOperation: RegisterUserOperation;
-  private loginUserOperation: LoginUserOperation;
-  private changeUserPasswordOperation: ChangeUserPasswordOperation;
-  constructor(dbConnection: Db) {
-    this.registerUserOperation = new RegisterUserOperation(dbConnection);
-    this.loginUserOperation = new LoginUserOperation(dbConnection);
-    this.changeUserPasswordOperation = new ChangeUserPasswordOperation(dbConnection);
-  }
-  async register(data: IRegisterData): Promise<User & { token: string }> {
-    return this.registerUserOperation.execute(data);
-  }
-  async login(data: ILoginData): Promise<{ token: string }> {
-    return this.loginUserOperation.execute(data);
-  }
-  async changePassword(data: IChangePasswordData): Promise<{ token: string }> {
-    return this.changeUserPasswordOperation.execute(data);
-  }
-  mapHTTPRoutes(app: Express): void {
-    app.post("/user.register", (req, res, next) => {
-      this.register(req.body).then((results) => res.send(results)).catch(next);
-    });
-    app.post("/user.login", (req, res, next) => {
-      this.login(req.body).then((results) => res.send(results)).catch(next);
-    });
-    app.patch("/user.password", (req, res, next) => {
-      this.changePassword(req.body).then((results) => res.send(results)).catch(
-        next,
-      );
-    });
-  }
+	private registerUserOperation: RegisterUserOperation;
+	private loginUserOperation: LoginUserOperation;
+	private changeUserPasswordOperation: ChangeUserPasswordOperation;
+	constructor(dbConnection: Db) {
+		this.registerUserOperation = new RegisterUserOperation(dbConnection);
+		this.loginUserOperation = new LoginUserOperation(dbConnection);
+		this.changeUserPasswordOperation = new ChangeUserPasswordOperation(dbConnection);
+	}
+	async register(data: IRegisterData): Promise<User & { token: string }> {
+		return this.registerUserOperation.execute(data);
+	}
+	async login(data: ILoginData): Promise<{ token: string }> {
+		return this.loginUserOperation.execute(data);
+	}
+	async changePassword(data: IChangePasswordData): Promise<{ token: string }> {
+		return this.changeUserPasswordOperation.execute(data);
+	}
+	mapHTTPRoutes(app: Express): void {
+		app.post("/user.register", (req, res, next) => {
+			this.register(req.body).then((results) => res.send(results)).catch(next);
+		});
+		app.post("/user.login", (req, res, next) => {
+			this.login(req.body).then((results) => res.send(results)).catch(next);
+		});
+		app.patch("/user.password", (req, res, next) => {
+			this.changePassword(req.body).then((results) => res.send(results)).catch(
+				next,
+			);
+		});
+	}
 }
