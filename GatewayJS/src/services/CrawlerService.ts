@@ -1,29 +1,30 @@
 import { CRUDService, ICRUDService } from "./CRUDService";
-import { Crawler, PrismaClient } from "@prisma/client";
 import { Express } from "express";
 import ChangeCrawlerStatusOperation from "./operations/Crawler/ChangeCrawlerStatusOperation";
 import CreateCrawlerOperation from "./operations/Crawler/CreateOperation";
+import { Crawler } from "../models/Crawler";
+import { Db, ObjectId } from "mongodb";
 
 export interface ICrawlerService extends ICRUDService<Crawler> {
-  activateCrawler(id: string): Promise<Crawler>;
-  deactivateCrawler(id: string): Promise<Crawler>;
+  activateCrawler(id: ObjectId): Promise<Crawler>;
+  deactivateCrawler(id: ObjectId): Promise<Crawler>;
 }
 
 export class CrawlerService extends CRUDService<Crawler>
   implements ICrawlerService {
   private async changeCrawlerStatus(
-    id: string,
+    id: ObjectId,
     status: boolean,
   ): Promise<Crawler> {
     return this.changeCrawlerStatusOperation.execute({ id, status });
   }
-  async activateCrawler(id: string): Promise<Crawler> {
+  async activateCrawler(id: ObjectId): Promise<Crawler> {
     return this.changeCrawlerStatus(id, true);
   }
-  deactivateCrawler(id: string): Promise<Crawler> {
+  deactivateCrawler(id: ObjectId): Promise<Crawler> {
     return this.changeCrawlerStatus(id, false);
   }
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     super(dbConnection, "crawler", {
       type: {
         type: "string",
@@ -48,7 +49,7 @@ export class CrawlerService extends CRUDService<Crawler>
     super.mapHTTPRoutes(app);
     app.patch(`/${this.entityName}/:id/activate`, async (req, res, next) => {
       try {
-        const results = await this.activateCrawler(req.params.id);
+        const results = await this.activateCrawler(new ObjectId(req.params.id));
         res.send(results);
       } catch (err) {
         next(err);
@@ -56,7 +57,7 @@ export class CrawlerService extends CRUDService<Crawler>
     });
     app.patch(`/${this.entityName}/:id/deactivate`, async (req, res, next) => {
       try {
-        const results = await this.deactivateCrawler(req.params.id);
+        const results = await this.deactivateCrawler(new ObjectId(req.params.id));
         res.send(results);
       } catch (err) {
         next(err);

@@ -1,29 +1,31 @@
-import { PrismaClient } from "@prisma/client";
 import { Channel } from "amqplib";
-import morgan from "morgan";
+import { InvalidConfigError } from "./models/errors/InvalidConfigError";
+import { acquireDbConnection, acquireRedisConnection, acquireRmqConnection } from "./setup";
+import { Db, MongoClient } from "mongodb";
+import * as dotenv from "dotenv";
 import express from "express";
-import { PublicationService } from "./services/PublicationService";
+import moment from "moment";
+import morgan from "morgan";
+import { rateLimitMiddleware, authorizationMiddleware } from "./middlewares";
+import { CustomHTTPError } from "./models/errors/CustomError";
 import { ArticleService } from "./services/ArticleService";
+import { AuthorizationService } from "./services/AuthorizationService";
+import { ContentFilterService } from "./services/ContentFilterService";
+import { CralwerConfigService } from "./services/CrawlerConfigService";
 import { CrawlerService } from "./services/CrawlerService";
 import IRMQService from "./services/IRMQService";
-import { ContentFilterService } from "./services/ContentFilterService";
-import { RejectedContentService } from "./services/RejectedContentService";
-import { UserService } from "./services/UserService";
-import moment from "moment";
 import { PermissionService } from "./services/PermissionService";
-import { RoleService } from "./services/RoleService";
-import { AuthorizationService } from "./services/AuthorizationService";
+import { PublicationService } from "./services/PublicationService";
 import RateLimitingService from "./services/RateLimitingService";
-import { InvalidConfigError } from "./models/errors/InvalidConfigError";
-import { CustomHTTPError } from "./models/errors/CustomError";
-import { rateLimitMiddleware, authorizationMiddleware } from "./middlewares/index";
+import { RejectedContentService } from "./services/RejectedContentService";
+import { RoleService } from "./services/RoleService";
+import { UserService } from "./services/UserService";
 import PasswordUtils from "./services/operations/User/PasswordUtils";
-import { CralwerConfigService } from "./services/CrawlerConfigService";
-import { acquireDbConnection, acquireRedisConnection, acquireRmqConnection } from "./setup";
-let dbConnection: PrismaClient;
+let dbConnection: MongoClient;
+let mongoDb: Db;
 let rmqChannel: Channel;
 let redisConnection;
-
+dotenv.config();
 const env = "development";
 
 async function main() {
@@ -34,17 +36,18 @@ async function main() {
   }
   rmqChannel = await acquireRmqConnection();
   dbConnection = await acquireDbConnection();
+  mongoDb = dbConnection.db(process.env.MONGO_DB);
   redisConnection = await acquireRedisConnection();
-  const publicationService = new PublicationService(dbConnection);
-  const articleService = new ArticleService(dbConnection);
-  const crawlerService = new CrawlerService(dbConnection);
-  const crawlerConfigService = new CralwerConfigService(dbConnection);
-  const contentFilterService = new ContentFilterService(dbConnection);
-  const rejectedContentService = new RejectedContentService(dbConnection);
-  const userService = new UserService(dbConnection);
-  const permissionService = new PermissionService(dbConnection);
-  const roleService = new RoleService(dbConnection);
-  const authorizationService = new AuthorizationService(dbConnection);
+  const publicationService = new PublicationService(mongoDb);
+  const articleService = new ArticleService(mongoDb);
+  const crawlerService = new CrawlerService(mongoDb);
+  const crawlerConfigService = new CralwerConfigService(mongoDb);
+  const contentFilterService = new ContentFilterService(mongoDb);
+  const rejectedContentService = new RejectedContentService(mongoDb);
+  const userService = new UserService(mongoDb);
+  const permissionService = new PermissionService(mongoDb);
+  const roleService = new RoleService(mongoDb);
+  const authorizationService = new AuthorizationService(mongoDb);
   const rateLimitingService = new RateLimitingService(redisConnection);
   await authorizationService.init();
   const rmqServices: IRMQService[] = [articleService];
@@ -64,7 +67,7 @@ async function main() {
   expressApp.use(express.json());
   expressApp.use(morgan("combined"));
   expressApp.use(rateLimitMiddleware(rateLimitingService));
-  expressApp.use(authorizationMiddleware(authorizationService, new PasswordUtils(dbConnection)));
+  expressApp.use(authorizationMiddleware(authorizationService, new PasswordUtils(mongoDb)));
   httpServices.forEach((service) => {
     const startTime = moment();
     service.mapHTTPRoutes(expressApp);
@@ -92,6 +95,4 @@ async function main() {
 
 main().catch((ex) => {
   console.error(ex);
-}).finally(async () => {
-  await dbConnection.$disconnect();
 });

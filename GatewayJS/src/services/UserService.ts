@@ -1,16 +1,16 @@
-import { PrismaClient, User, UserPassword } from "@prisma/client";
 import { Express } from "express";
 import RegisterUserOperation from "./operations/User/RegisterUserOperation";
 import LoginUserOperation from "./operations/User/LoginUserOperation";
 import ChangeUserPasswordOperation from "./operations/User/ChangeUserPasswordOperation";
-import PasswordUtils from "./operations/User/PasswordUtils";
+import { User } from "../models/User";
+import { Db, ObjectId } from "mongodb";
 
 interface IRegisterData {
   firstName: string;
   lastName: string;
   username: string;
   password: string;
-  roleId: string;
+  roleId: ObjectId;
 }
 
 interface ILoginData {
@@ -34,7 +34,7 @@ export class UserService implements IUserService {
   private registerUserOperation: RegisterUserOperation;
   private loginUserOperation: LoginUserOperation;
   private changeUserPasswordOperation: ChangeUserPasswordOperation;
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     this.registerUserOperation = new RegisterUserOperation(dbConnection);
     this.loginUserOperation = new LoginUserOperation(dbConnection);
     this.changeUserPasswordOperation = new ChangeUserPasswordOperation(dbConnection);

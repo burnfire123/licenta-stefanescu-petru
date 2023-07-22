@@ -1,22 +1,19 @@
-import { PrismaClient } from "@prisma/client";
+import { Db, ObjectId } from "mongodb";
 import { EntityName } from "../../models/EntityName";
-import ValidationError from "../../models/errors/ValidationError";
-import IValidatorConstraints from "../../models/IValidatorConstraints";
 import FindByIdOperation from "./FindByIdOperation";
 import { Operation } from "./Operation";
 
-export default class DeleteOperation<Entity> extends Operation<string, Entity> {
+export default class DeleteOperation<Entity> extends Operation<ObjectId, Entity> {
   private findByIdOperation: FindByIdOperation<Entity>;
-  constructor(dbConnection: PrismaClient, entityName: EntityName) {
+  constructor(dbConnection: Db, entityName: EntityName) {
     super(dbConnection, entityName);
     this.findByIdOperation = new FindByIdOperation(dbConnection, entityName);
   }
-  async execute(data: string): Promise<Entity> {
-    await this.findByIdOperation.execute(data);
-    return this.entity.delete({
-      where: {
-        id: data,
-      },
+  async execute(data: ObjectId): Promise<Entity> {
+    const results = await this.findByIdOperation.execute(data);
+    await this.dbConnection.collection(this.entityName).deleteOne({
+      _id: data
     });
+    return results;
   }
 }

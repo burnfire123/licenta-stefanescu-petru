@@ -1,34 +1,39 @@
-import { Article, ContentFilterRule, ContentFilterRuleMatchAction, PrismaClient } from "@prisma/client";
+import { Db, WithId } from "mongodb";
+import { ContentFilterRule, ContentFilterRuleMatchAction, ContentFilterRuleType } from "../models/ContentFilter";
+import { Article } from "../models/Article";
 
 export default class ArticleContentFilterActions {
-  constructor(private dbConnection: PrismaClient) {}
+  constructor(private dbConnection: Db) {}
   async filterArticleContent(
-    { rule, article }: { rule: ContentFilterRule; article: Article },
-  ): Promise<Article> {
+    { rule, article }: { rule: WithId<ContentFilterRule>; article: WithId<Article> },
+  ): Promise<WithId<Article>> {
     const { type: ruleType, value, matchAction } = rule;
     const newContent = [], rejectedContent = [];
+    const articleCollection = this.dbConnection.collection<Article>("article");
     for (const paragraph of article.content) {
       if (
-        ruleType === "exact" && paragraph === value ||
-        ruleType === "regex" && new RegExp(value).test(paragraph)
+        ruleType === ContentFilterRuleType.exact && paragraph === value ||
+        ruleType === ContentFilterRuleType.regex && new RegExp(value).test(paragraph)
       ) {
         rejectedContent.push(paragraph);
       } else {
         newContent.push(paragraph);
       }
     }
-    const updatedArticle = await this.dbConnection.article.update({
-      data: { ...article, content: newContent },
-      where: { id: article.id },
+    await articleCollection.updateOne({ _id: article._id }, {
+      ...article, content: newContent
     });
-    if (matchAction === "reject") {
-      await this.dbConnection.rejectedContent.createMany({
-        data: rejectedContent.map((entry) => ({
-          articleId: article.id,
+    const updatedArticle = await articleCollection.findOne({
+      _id: article._id
+    });
+    if (matchAction === ContentFilterRuleMatchAction.reject) {
+      await this.dbConnection.collection("rejectedContent").insertMany(
+        rejectedContent.map((entry) => ({
+          articleId: article._id,
           content: entry,
-          rejectionRuleId: rule.id,
+          rejectionRuleId: rule._id,
         })),
-      });
+      );
     }
     return updatedArticle;
   }
@@ -36,10 +41,8 @@ export default class ArticleContentFilterActions {
     async getRulesGroupedByMatchAction() {
     const rules = await Promise.all(
       [ContentFilterRuleMatchAction.delete, ContentFilterRuleMatchAction.reject].map((action) =>
-        this.dbConnection.contentFilterRule.findMany({
-          where: {
-            matchAction: action,
-          },
+        this.dbConnection.collection<ContentFilterRule>("contentFilterRule").find({
+          matchAction: action
         })
       ),
     );

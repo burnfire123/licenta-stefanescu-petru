@@ -1,14 +1,12 @@
+import { Db } from "mongodb";
+import { Role } from "../models/Authorization";
 import { CRUDService, ICRUDService } from "./CRUDService";
-import IValidatorConstraints from "../models/IValidatorConstraints";
-import { PrismaClient, Role } from "@prisma/client";
-import { Express } from "express";
-import { EntityName } from "../models/EntityName";
 
 export interface IRoleService extends ICRUDService<Role> {
 }
 
 export class RoleService extends CRUDService<Role> implements IRoleService {
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     super(dbConnection, "role", {
       name: {
         presence: true,

@@ -1,14 +1,17 @@
 import { CRUDService, ICRUDService } from "./CRUDService";
-import { PrismaClient, Publication } from "@prisma/client";
-import NotFoundError from "../models/errors/NotFoundError";
-import ConflictError from "../models/errors/ConflictError";
+import { Db, ObjectId } from "mongodb";
+import { Publication } from "../models/Publication";
+import CreateOperation from "./operations/CreateOperation";
+import CreatePublicationOperation from "./operations/Publication/CreateOperation";
+import UpdateOperation from "./operations/UpdateOperation";
+import UpdatePublicationOperation from "./operations/Publication/UpdateOperation";
 
 export interface IPublicationService extends ICRUDService<Publication> {
 }
 
 export class PublicationService extends CRUDService<Publication>
   implements IPublicationService {
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     super(dbConnection, "publication", {
       name: {
         presence: true,
@@ -27,33 +30,18 @@ export class PublicationService extends CRUDService<Publication>
       },
       crawlerId: {
         presence: true,
-        type: "string",
       },
-    }, {
-      crawler: {
-        include: {
-          configs: true,
-        },
-      },
-      articles: true,
     });
   }
 
+  protected createOperation: CreateOperation<Publication, Publication> = new CreatePublicationOperation(this.dbConnection);
+  protected updateOperation: UpdateOperation<Publication> = new UpdatePublicationOperation(this.dbConnection);
+
   async create(data: Publication): Promise<Publication> {
-    const crawler = await this.dbConnection.crawler.findUnique({
-      where: {
-        id: data?.crawlerId,
-      },
-    });
-    if (!crawler) {
-      throw new NotFoundError("crawler", { id: data?.crawlerId });
-    }
-    if (!crawler.active) {
-      throw new ConflictError("Crawler is disabled.", {
-        id: crawler.id,
-        lastUpdated: crawler.updatedAt,
-      });
-    }
-    return super.create(data);
+    return this.createOperation.execute(data);
+  }
+
+  async update(id: ObjectId, data: Publication & { currentUser?: any; }): Promise<Publication> {
+    return this.updateOperation.execute({ _id: id, ...data });
   }
 }

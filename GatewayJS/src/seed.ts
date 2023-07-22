@@ -1,16 +1,20 @@
-import { PrismaClient } from "@prisma/client";
-const dbConnection = new PrismaClient();
+import { MongoClient, ObjectId } from "mongodb";
+import { acquireDbConnection } from "./setup";
+
+let dbConnection: MongoClient;
+
 async function seedAuthorization() {
+  dbConnection = await acquireDbConnection();
+  const db = dbConnection.db(process.env.MONGO_DB);
   // Create roles
-  const [normalRole, adminRole] = await Promise.all(
-    ["normal", "admin"].map((role) =>
-      dbConnection.role.create({
-        data: {
-          name: role,
-        },
-      })
-    ),
-  );
+  const normalRole = await db.collection("role").insertOne({
+    name: "normal",
+    active: true,
+  });
+  const adminRole = await db.collection("role").insertOne({
+    name: "admin",
+    active: true,
+  });
   //Create CRUD permissions
   const permissions: string[] = [];
   for (
@@ -23,7 +27,7 @@ async function seedAuthorization() {
       "user",
       "permission",
       "role",
-      "crawlerConfig"
+      "crawlerConfig",
     ]
   ) {
     for (const action of ["create", "read", "update", "delete", "*"]) {
@@ -31,43 +35,36 @@ async function seedAuthorization() {
     }
   }
   permissions.push("user.login", "user.register");
-  const permissionIds: Map<string, string> = new Map();
+  const permissionIds: Map<string, ObjectId> = new Map();
   for (const permission of permissions) {
-    const createdPermission = await dbConnection.permission.create({
-      data: {
-        name: permission,
-      },
+    const createdPermission = await db.collection("permission").insertOne({
+      name: permission,
+      active: true,
     });
-    permissionIds.set(permission, createdPermission.id);
+    permissionIds.set(permission, createdPermission.insertedId);
   }
   // Assign roles to permissions
   // To normal role
-  await Promise.all(
+  await db.collection("rolePermission").insertMany(
     permissions
       .filter((permission) =>
         permission.includes(".read") || ["user.login"].includes(permission)
       )
-      .map((permission) =>
-        dbConnection.rolePermission.create({
-          data: {
-            permissionId: permissionIds.get(permission),
-            roleId: normalRole.id,
-          },
-        })
-      ),
+      .map((permission) => ({
+        permissionId: permissionIds.get(permission),
+        roleId: normalRole.insertedId,
+        active: true,
+      })),
   );
   // To admin role
-  await Promise.all(
+  await db.collection("rolePermission").insertMany(
     permissions.filter((permission) => permission.endsWith(".*")).map((
       permission,
-    ) =>
-      dbConnection.rolePermission.create({
-        data: {
-          permissionId: permissionIds.get(permission),
-          roleId: adminRole.id,
-        },
-      })
-    ),
+    ) => ({
+      permissionId: permissionIds.get(permission),
+      roleId: adminRole.insertedId,
+      active: true,
+    })),
   );
 }
 async function main() {
@@ -76,10 +73,9 @@ async function main() {
 
 main()
   .then(async () => {
-    await dbConnection.$disconnect();
+    process.exit(0);
   })
   .catch(async (e) => {
     console.error(e);
-    await dbConnection.$disconnect();
     process.exit(1);
   });

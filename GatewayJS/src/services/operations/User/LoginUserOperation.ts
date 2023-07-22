@@ -1,10 +1,6 @@
-import { PrismaClient, User, UserPassword } from "@prisma/client";
-import constants from "../../../models/constants";
-import ValidationError from "../../../models/errors/ValidationError";
-import IValidatorConstraints from "../../../models/IValidatorConstraints";
+import { Db } from "mongodb";
 import { Operation } from "../Operation";
 import PasswordUtils from "./PasswordUtils";
-import bcrypt from "bcrypt";
 
 interface IInput {
   username: string;
@@ -15,7 +11,7 @@ type IOutput = { token: string };
 
 export default class LoginUserOperation extends Operation<IInput, IOutput> {
   private passwordUtils: PasswordUtils;
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     super(dbConnection, null);
     this.passwordUtils = new PasswordUtils(dbConnection);
   }

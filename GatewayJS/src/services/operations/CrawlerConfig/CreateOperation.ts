@@ -1,4 +1,5 @@
-import { Crawler, CrawlerConfig, PrismaClient } from "@prisma/client";
+import { Db } from "mongodb";
+import { Crawler, CrawlerConfig } from "../../../models/Crawler";
 import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
 
@@ -8,7 +9,7 @@ export default class CreateCrawlerConfigOperation
   extends CreateOperation<IInput, IOutput> {
   private crawlerFindOperation: FindByIdOperation<Crawler> =
     new FindByIdOperation(this.dbConnection, "crawler");
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     super(dbConnection, "crawlerConfig", {
       name: {
         presence: true,

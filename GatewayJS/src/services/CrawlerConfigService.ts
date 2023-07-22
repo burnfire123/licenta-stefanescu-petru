@@ -1,5 +1,6 @@
+import { Db } from "mongodb";
+import { CrawlerConfig } from "../models/Crawler";
 import { CRUDService } from "./CRUDService";
-import { CrawlerConfig, PrismaClient } from "@prisma/client";
 import { ICRUDService } from "./CRUDService";
 import CreateCrawlerConfigOperation from "./operations/CrawlerConfig/CreateOperation";
 
@@ -8,7 +9,7 @@ export interface ICrawlerConfigService extends ICRUDService<CrawlerConfig> {
 
 
 export class CralwerConfigService extends CRUDService<CrawlerConfig> implements ICrawlerConfigService {
-    constructor(dbConnection: PrismaClient) {
+    constructor(dbConnection: Db) {
         super(dbConnection, "crawlerConfig", {
             name: {
                 presence: true,

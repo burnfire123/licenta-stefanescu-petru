@@ -1,12 +1,13 @@
+import { Db } from "mongodb";
+import { Learner } from "../models/Learner";
 import { CRUDService, ICRUDService } from "./CRUDService";
-import { Learner, PrismaClient } from "@prisma/client";
 
 export interface ILearnerService extends ICRUDService<Learner> {
 }
 
 export class LearnerService extends CRUDService<Learner>
   implements ILearnerService {
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     super(dbConnection, "learner", {
       userId: {
         presence: true,

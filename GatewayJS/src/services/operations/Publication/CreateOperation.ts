@@ -1,36 +1,47 @@
-import { Crawler, PrismaClient, Publication } from "@prisma/client";
+import { Db } from "mongodb";
+import { Publication } from "../../../models/Publication";
 import ConflictError from "../../../models/errors/ConflictError";
 import NotFoundError from "../../../models/errors/NotFoundError";
 import CreateOperation from "../CreateOperation";
+import { Crawler } from "../../../models/Crawler";
 
 type IInput = Publication;
 
-export default class CreateCrawlerOperation
+export default class CreatePublicationOperation
   extends CreateOperation<IInput> {
-  constructor(dbConnection: PrismaClient) {
-    super(dbConnection, "crawler", {
-      type: {
-        type: "string",
-        inclusion: ["programatic", "robots_file", "visual", "manual"],
-      },
-      userId: {
+  constructor(dbConnection: Db) {
+    super(dbConnection, "publication", {
+      name: {
         presence: true,
+        length: {
+          minimum: 6,
+        },
         type: "string",
+      },
+      url: {
+        presence: true,
+        length: {
+          minimum: 6,
+        },
+        type: "string",
+        url: true,
+      },
+      crawlerId: {
+        presence: true,
       },
     });
   }
   async execute(data: IInput): Promise<IInput> {
-    const crawler = await this.dbConnection.crawler.findUnique({
-      where: {
-        id: data?.crawlerId,
-      },
-    });
+    const crawler = await this.dbConnection.collection<Crawler>("crawler")
+      .findOne({
+        _id: data?.crawlerId,
+      });
     if (!crawler) {
       throw new NotFoundError("crawler", { id: data?.crawlerId });
     }
     if (!crawler.active) {
       throw new ConflictError("Crawler is disabled.", {
-        id: crawler.id,
+        id: crawler._id,
         lastUpdated: crawler.updatedAt,
       });
     }

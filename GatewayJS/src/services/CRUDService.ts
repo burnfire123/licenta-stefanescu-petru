@@ -1,6 +1,4 @@
-import { PrismaClient } from "@prisma/client";
 import IValidatorConstraints from "../models/IValidatorConstraints";
-import validate from "validate.js";
 import * as express from "express";
 import _ from "lodash";
 import NotFoundError from "../models/errors/NotFoundError";
@@ -10,30 +8,32 @@ import UpdateOperation from "./operations/UpdateOperation";
 import FindByIdOperation from "./operations/FindByIdOperation";
 import GetAllOperation from "./operations/GetAllOperation";
 import DeleteOperation from "./operations/DeleteOperation";
+import { Collection, Db, ObjectId, WithId } from "mongodb";
 
 export interface ICreateService<Entity> {
   create(data: Entity): Promise<Entity>;
 }
 
 export interface IGetAllService<Entity> {
-  getAll(): Promise<Entity[]>;
+  getAll(): Promise<WithId<Entity>[]>;
 }
 
 export interface IFindByIdService<Entity> {
-  findById(id: string): Promise<Entity>;
+  findById(id: ObjectId): Promise<WithId<Entity>>;
 }
 
 export interface IDeleteService<Entity> {
-  delete(id: string): Promise<Entity>;
+  delete(id: ObjectId): Promise<Entity>;
 }
 
 export interface IUpdateService<Entity> {
-  update(id: string, data: Entity): Promise<Entity>;
+  update(id: ObjectId, data: Entity): Promise<Entity>;
 }
 
 export interface ICRUDService<Entity>
   extends
-    ICreateService<Entity>,
+  ICreateService<Entity>,
+  IUpdateService<Entity>,
     IGetAllService<Entity>,
     IFindByIdService<Entity>,
     IDeleteService<Entity> {
@@ -51,7 +51,7 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
     this.entityName,
     this.constraints
   );
-  protected findByIdOperation: FindByIdOperation<Entity> = new FindByIdOperation<Entity>(
+  protected findByIdOperation: FindByIdOperation<WithId<Entity>> = new FindByIdOperation(
     this.dbConnection,
     this.entityName,
     this.constraints,
@@ -67,8 +67,9 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
     this.dbConnection,
     this.entityName
   );
+  protected collection: Collection;
   constructor(
-    protected dbConnection: PrismaClient,
+    protected dbConnection: Db,
     protected entityName: EntityName,
     protected constraints: IValidatorConstraints,
     protected includedChildren: { [key: string]: any } = {}
@@ -93,7 +94,7 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
     });
     app.get(`/${this.entityName}/:id`, async (req, res, next) => {
       try {
-        const results = await this.findById(req.params.id);
+        const results = await this.findById(new ObjectId(req.params.id));
         if (!results) {
           throw new NotFoundError(this.entityName);
         }
@@ -104,7 +105,7 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
     });
     app.delete(`/${this.entityName}/:id`, async (req, res, next) => {
       try {
-        const results = await this.delete(req.params.id);
+        const results = await this.delete(new ObjectId(req.params.id));
         res.send(results);
       } catch (err) {
         next(err);
@@ -112,7 +113,7 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
     });
     app.put(`/${this.entityName}/:id`, async (req, res, next) => {
       try {
-        const results = await this.update(req.params.id, req.body);
+        const results = await this.update(new ObjectId(req.params.id), req.body);
         res.send(results);
       } catch (err) {
         next(err);
@@ -122,16 +123,16 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
   create(data: Entity & { currentUser?: any }): Promise<Entity> {
     return this.createOperation.execute(data);
   }
-  update(id: string, data: Entity & { currentUser?: any }): Promise<Entity> {
-    return this.updateOperation.execute({ ...data, id });
+  update(id: ObjectId, data: Entity & { currentUser?: any }): Promise<Entity> {
+    return this.updateOperation.execute({ ...data, _id: id });
   }
-  delete(id: string): Promise<Entity> {
+  delete(id: ObjectId): Promise<Entity> {
     return this.deleteOperation.execute(id);
   }
-  findById(id: string): Promise<Entity> {
+  findById(id: ObjectId): Promise<WithId<Entity>> {
     return this.findByIdOperation.execute(id);
   }
-  getAll(): Promise<Entity[]> {
+  getAll(): Promise<WithId<Entity>[]> {
     return this.getAllOperation.execute();
   }
 }

@@ -1,20 +1,20 @@
 import { ICRUDService, CRUDService } from "./CRUDService";
-import { PrismaClient, RejectedContent } from "@prisma/client";
 import { Express } from "express";
-import NotFoundError from "../models/errors/NotFoundError";
 import RevertRejectedContentOperation from "./operations/RejectedContent/RevertRejectedContent";
+import { RejectedContent } from "../models/ContentFilter";
+import { Db, ObjectId } from "mongodb";
 
 export interface IRejectedContentService extends ICRUDService<RejectedContent> {
-    revertRejectedContent(id: string): Promise<RejectedContent>;
+    revertRejectedContent(id: ObjectId): Promise<RejectedContent>;
 }
 
 
 export class RejectedContentService extends CRUDService<RejectedContent> implements IRejectedContentService {
-    async revertRejectedContent(id: string): Promise<RejectedContent> {
+    async revertRejectedContent(id: ObjectId): Promise<RejectedContent> {
         return this.revertRejectedContentOperation.execute(id);
     }
     private revertRejectedContentOperation: RevertRejectedContentOperation = new RevertRejectedContentOperation(this.dbConnection);
-    constructor(dbConnection: PrismaClient) {
+    constructor(dbConnection: Db) {
         super(dbConnection, "rejectedContent", {}, {
             article: true,
             rejectionRule: true
@@ -23,7 +23,7 @@ export class RejectedContentService extends CRUDService<RejectedContent> impleme
     mapHTTPRoutes(app: Express): void {
         super.mapHTTPRoutes(app);
         app.post(`/${this.entityName}/:id/revert`, (req, res, next) => {
-            this.revertRejectedContent(req.params.id).then(results => res.send(results)).catch(next);
+            this.revertRejectedContent(new ObjectId(req.params.id)).then(results => res.send(results)).catch(next);
         });
     }
 }

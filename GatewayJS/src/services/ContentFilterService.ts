@@ -1,21 +1,19 @@
 import { Express } from "express";
-import IValidatorConstraints from "../models/IValidatorConstraints";
 import { CRUDService, ICRUDService } from "./CRUDService";
-import { Article, ContentFilterRule, PrismaClient } from "@prisma/client";
-import ArticleContentFilterActions from "./ArticleContentFilterActions";
-import { EntityName } from "../models/EntityName";
 import ApplyFilterOperation from "./operations/ContentFilter/ApplyFilterOperation";
 import ApplyFiltersOperation from "./operations/ContentFilter/ApplyFiltersOperation";
 import CreateContentFilterRuleOperation from "./operations/ContentFilter/CreateOperation";
+import { ContentFilterRule } from "../models/ContentFilter";
+import { Db, ObjectId } from "mongodb";
 
 export interface IContentFilterService extends ICRUDService<ContentFilterRule> {
-  applyFilter({ type, ruleId }: { type: string; ruleId: string }): Promise<any>;
+  applyFilter({ type, ruleId }: { type: string; ruleId: ObjectId }): Promise<any>;
   applyFilters(): Promise<any>;
 }
 
 export class ContentFilterService extends CRUDService<ContentFilterRule>
   implements IContentFilterService {
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     super(dbConnection, "contentFilterRule", {
       type: {
         presence: true,
@@ -38,7 +36,7 @@ export class ContentFilterService extends CRUDService<ContentFilterRule>
   private applyFiltersOperation: ApplyFiltersOperation =
     new ApplyFiltersOperation(this.dbConnection);
   createOperation: CreateContentFilterRuleOperation = new CreateContentFilterRuleOperation(this.dbConnection);
-  async applyFilter(data: { ruleId: string }): Promise<any> {
+  async applyFilter(data: { ruleId: ObjectId }): Promise<any> {
     return this.applyFilterOperation.execute(data);
   }
   async applyFilters(): Promise<any> {

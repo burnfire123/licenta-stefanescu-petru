@@ -1,9 +1,10 @@
-import { Crawler, PrismaClient } from "@prisma/client";
+import { Db, ObjectId } from "mongodb";
+import { Crawler } from "../../../models/Crawler";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
 
 interface IInput {
-    id: string,
+    id: ObjectId,
     status: boolean
 };
 
@@ -11,7 +12,7 @@ type IOutput = Crawler;
 
 export default class ChangeCrawlerStatusOperation extends Operation<IInput, IOutput> {
     private findByIdOperation: FindByIdOperation<Crawler> = new FindByIdOperation(this.dbConnection, this.entityName);
-    constructor(dbConnection: PrismaClient) {
+    constructor(dbConnection: Db) {
         super(dbConnection, "crawler", {
             id: {
                 presence: true,
@@ -28,9 +29,12 @@ export default class ChangeCrawlerStatusOperation extends Operation<IInput, IOut
         const { id, status } = data;
         const foundCrawler = await this.findByIdOperation.execute(id);
         foundCrawler.active = status;
-        return this.dbConnection.crawler.update({
-            where: { id },
-            data: foundCrawler
+        const collection = await this.dbConnection.collection<Crawler>("crawler");
+        await collection.updateOne({
+            _id: id
+        }, foundCrawler);
+        return collection.findOne({
+            _id: id
         });
     }
     

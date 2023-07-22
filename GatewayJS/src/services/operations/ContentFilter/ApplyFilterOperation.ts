@@ -1,17 +1,19 @@
-import { ContentFilterRule, PrismaClient } from "@prisma/client";
+import { Db, ObjectId, WithId } from "mongodb";
+import { ContentFilterRule } from "../../../models/ContentFilter";
 import ValidationError from "../../../models/errors/ValidationError";
 import ArticleContentFilterActions from "../../ArticleContentFilterActions";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
+import { Article } from "../../../models/Article";
 
 interface IInput {
-  ruleId: string;
+  ruleId: ObjectId;
 }
 
 export default class ApplyFilterOperation extends Operation<IInput, void> {
   private contentFilterActions: ArticleContentFilterActions;
-  private findByIdOperation: FindByIdOperation<ContentFilterRule>;
-  constructor(dbConnection: PrismaClient) {
+  private findByIdOperation: FindByIdOperation<WithId<ContentFilterRule>>;
+  constructor(dbConnection: Db) {
     super(dbConnection, "contentFilterRule", {
       ruleId: {
         presence: true,
@@ -19,7 +21,7 @@ export default class ApplyFilterOperation extends Operation<IInput, void> {
       },
     });
     this.contentFilterActions = new ArticleContentFilterActions(dbConnection);
-    this.findByIdOperation = new FindByIdOperation<ContentFilterRule>(
+    this.findByIdOperation = new FindByIdOperation(
       dbConnection,
       this.entityName,
     );
@@ -31,10 +33,10 @@ export default class ApplyFilterOperation extends Operation<IInput, void> {
       throw new ValidationError(this.entityName, "", validationResults);
     }
     const { ruleId } = data;
-    const rule: ContentFilterRule = await this.findByIdOperation.execute(
+    const rule: WithId<ContentFilterRule> = await this.findByIdOperation.execute(
       ruleId,
     );
-    const articles = await this.dbConnection.article.findMany();
+    const articles = await this.dbConnection.collection<Article>("article").find().toArray();
     for (const article of articles) {
       await this.contentFilterActions.filterArticleContent({ rule, article });
     }

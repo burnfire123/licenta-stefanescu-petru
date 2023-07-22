@@ -1,9 +1,10 @@
-import { PrismaClient, User, UserPassword } from "@prisma/client";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 import PasswordValidator from "password-validator";
 import constants from "../../../models/constants";
 import ValidationError from "../../../models/errors/ValidationError";
+import { Db } from "mongodb";
+import { User, UserPassword } from "../../../models/User";
 
 interface ILoginData {
   username: string;
@@ -14,7 +15,7 @@ export default class PasswordUtils {
   passwordValidationSchema = new PasswordValidator().min(
     constants.MIN_PASSWORD_LENGTH,
   ).digits().letters();
-  constructor(private dbConnection: PrismaClient) {
+  constructor(private dbConnection: Db) {
   }
   generateToken() {
     return crypto.randomBytes(128).toString("hex");
@@ -26,21 +27,17 @@ export default class PasswordUtils {
     if (!token) {
       throw new ValidationError("", "NO_TOKEN_PROVIDED", "No token provided.");
     }
-    return this.dbConnection.userPassword.findFirst({
-      where: {
-        AND: [
-          {
-            active: true,
-          },
-          {
-            token,
-          },
-        ],
-      },
-      select: {
-        user: true,
-      },
+    const user = await this.dbConnection.collection("userPassword").findOne<User>({
+      $and: [
+        { 
+          active: true
+        },
+        {
+          token
+        }
+      ]
     });
+    return { user };
   }
   async searchUserPassword(data: ILoginData): Promise<UserPassword> {
     const loginError = new ValidationError("", "LOGIN_ERROR");
@@ -48,25 +45,21 @@ export default class PasswordUtils {
     if (!username || !password) {
       throw loginError;
     }
-    const user = await this.dbConnection.user.findUnique({
-      where: {
-        username,
-      },
+    const user = await this.dbConnection.collection<User>("user").findOne({
+      username
     });
     if (!user) {
       throw loginError;
     }
-    const currentPassword = await this.dbConnection.userPassword.findFirst({
-      where: {
-        AND: [
-          {
-            active: true,
-          },
-          {
-            user,
-          },
-        ],
-      },
+    const currentPassword = await this.dbConnection.collection("userPassword").findOne<UserPassword>({
+      $and: [
+        {
+          active: true,
+        },
+        {
+          userId: user._id,
+        }
+      ]
     });
     if (!bcrypt.compareSync(password, currentPassword.value)) {
       throw loginError;
@@ -74,24 +67,19 @@ export default class PasswordUtils {
     return currentPassword;
   }
   async renewUserPassword(plainTextPassword: string, userId: string) {
-    if (!this.passwordValidationSchema.validate(plainTextPassword)) {
-      throw new ValidationError("", "PASSWORD_ERROR");
-    }
-    await this.dbConnection.userPassword.updateMany({
-      data: {
-        active: false,
-      },
-      where: {
-        userId,
-      },
-    });
-    return this.dbConnection.userPassword.create({
-      data: {
+    this.validatePasswordString(plainTextPassword);
+    const collection = this.dbConnection.collection<UserPassword>("userPassword");
+    await collection.updateMany({
+      userId
+    }, { active: false });
+    const { insertedId: newUserPasswordId } = await collection.insertOne({
         value: this.generatePasswordHash(plainTextPassword),
         token: this.generateToken(),
         active: true,
-        userId: userId,
-      },
+        userId,
+    });
+    return collection.findOne({
+      _id: newUserPasswordId
     });
   }
   validatePasswordString(password: string) {

@@ -1,9 +1,9 @@
-import { Article, PrismaClient, User } from "@prisma/client";
-import IValidatorConstraints from "../models/IValidatorConstraints";
 import { CRUDService, ICRUDService } from "./CRUDService";
 import IRMQService from "./IRMQService";
 import { Channel } from "amqplib";
 import CreateArticleOperation from "./operations/Article/CreateOperation";
+import { Article } from "../models/Article";
+import { Db } from "mongodb";
 
 export interface IArticleService extends ICRUDService<Article> {
 }
@@ -29,7 +29,7 @@ export class ArticleService extends CRUDService<Article>
       noAck: false,
     });
   }
-  constructor(dbConnection: PrismaClient) {
+  constructor(dbConnection: Db) {
     super(dbConnection, "article", {
       name: {
         presence: true,
