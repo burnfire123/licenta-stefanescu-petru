@@ -1,11 +1,11 @@
-import { Db, WithId } from "mongodb";
+import { Db, ObjectId, WithId } from "mongodb";
 import { Crawler } from "../../../models/Crawler";
 import ConflictError from "../../../models/errors/ConflictError";
 import CreateOperation from "../CreateOperation";
 import { User, UserPassword, UserStatus } from "../../../models/User";
 
 type IInput = Crawler & { currentUser?: WithId<User> };
-type IOutput = Crawler & { token: string };
+type IOutput = Crawler & { _id: ObjectId, token: string };
 
 export default class CreateCrawlerOperation
 	extends CreateOperation<IInput, IOutput> {

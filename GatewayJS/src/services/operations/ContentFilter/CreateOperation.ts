@@ -1,4 +1,4 @@
-import { Db } from "mongodb";
+import { Db, WithId } from "mongodb";
 import { ContentFilterRule } from "../../../models/ContentFilter";
 import ArticleContentFilterActions from "../../ArticleContentFilterActions";
 import CreateOperation from "../CreateOperation";
@@ -24,7 +24,7 @@ export default class CreateContentFilterRuleOperation
 			},
 		});
 	}
-	async execute(data: IInput): Promise<IInput> {
+	async execute(data: IInput): Promise<WithId<IInput>> {
 		const rule = await super.execute(data);
 		const articles = await this.dbConnection.collection<Article>("article").find().toArray();
 		for (const article of articles) {

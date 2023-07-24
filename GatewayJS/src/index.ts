@@ -11,7 +11,6 @@ import { CustomHTTPError } from "./models/errors/CustomError";
 import { ArticleService } from "./services/ArticleService";
 import { AuthorizationService } from "./services/AuthorizationService";
 import { ContentFilterService } from "./services/ContentFilterService";
-import { CralwerConfigService } from "./services/CrawlerConfigService";
 import { CrawlerService } from "./services/CrawlerService";
 import IRMQService from "./services/IRMQService";
 import { PermissionService } from "./services/PermissionService";
@@ -42,7 +41,6 @@ async function main() {
 	const publicationService = new PublicationService(mongoDb);
 	const articleService = new ArticleService(mongoDb);
 	const crawlerService = new CrawlerService(mongoDb);
-	const crawlerConfigService = new CralwerConfigService(mongoDb);
 	const contentFilterService = new ContentFilterService(mongoDb);
 	const rejectedContentService = new RejectedContentService(mongoDb);
 	const userService = new UserService(mongoDb);
@@ -58,7 +56,6 @@ async function main() {
 		publicationService,
 		articleService,
 		crawlerService,
-		crawlerConfigService,
 		contentFilterService,
 		rejectedContentService,
 		userService,

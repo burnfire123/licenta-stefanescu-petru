@@ -35,7 +35,7 @@ export default class CreateArticleOperation
 			}
 		});
 	}
-	async execute(data: Article & { _id: ObjectId, currentUser?: any }): Promise<Article & { currentUser?: any }> {
+	async execute(data: Article): Promise<WithId<Article>> {
 		const publication = await this.dbConnection.collection<Publication>("publication").findOne({
 			_id: data?.publicationId
 		});

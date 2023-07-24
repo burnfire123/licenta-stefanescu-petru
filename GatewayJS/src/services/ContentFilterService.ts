@@ -4,7 +4,7 @@ import ApplyFilterOperation from "./operations/ContentFilter/ApplyFilterOperatio
 import ApplyFiltersOperation from "./operations/ContentFilter/ApplyFiltersOperation";
 import CreateContentFilterRuleOperation from "./operations/ContentFilter/CreateOperation";
 import { ContentFilterRule } from "../models/ContentFilter";
-import { Db, ObjectId } from "mongodb";
+import { Db, ObjectId, WithId } from "mongodb";
 
 export interface IContentFilterService extends ICRUDService<ContentFilterRule> {
   applyFilter({ type, ruleId }: { type: string; ruleId: ObjectId }): Promise<any>;
@@ -53,7 +53,7 @@ export class ContentFilterService extends CRUDService<ContentFilterRule>
 			this.applyFilters().then((results) => res.send(results)).catch(next);
 		});
 	}
-	async create(data: ContentFilterRule): Promise<ContentFilterRule> {
+	async create(data: ContentFilterRule): Promise<WithId<ContentFilterRule>> {
 		return this.createOperation.execute(data);
 	}
 }
