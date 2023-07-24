@@ -21,6 +21,7 @@ import { RejectedContentService } from "./services/RejectedContentService";
 import { RoleService } from "./services/RoleService";
 import { UserService } from "./services/UserService";
 import PasswordUtils from "./services/operations/User/PasswordUtils";
+import { TrainDataService } from "./services/TrainDataService";
 let dbConnection: MongoClient;
 let mongoDb: Db;
 let rmqChannel: Channel;
@@ -47,6 +48,7 @@ async function main() {
 	const userService = new UserService(mongoDb);
 	const permissionService = new PermissionService(mongoDb);
 	const roleService = new RoleService(mongoDb);
+	const trainDataService = new TrainDataService(mongoDb);
 	const authorizationService = new AuthorizationService(mongoDb);
 	const rateLimitingService = new RateLimitingService(redisConnection);
 	await authorizationService.init();
@@ -62,6 +64,7 @@ async function main() {
 		userService,
 		permissionService,
 		roleService,
+		trainDataService
 	];
 	const expressApp = express();
 	expressApp.use(express.json());

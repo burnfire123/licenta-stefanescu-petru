@@ -1,22 +1,19 @@
-import { Db, MongoClient, ObjectId } from "mongodb";
-import { EntityName } from "../../models/EntityName";
-import { cleanCollections, insertData } from "../utils";
+import { Db, MongoClient } from "mongodb";
+import { cleanCollections, mockTrainData } from "../utils";
 import { acquireDbConnection } from "../../setup";
-import { IPublicationService, PublicationService } from "../../services/PublicationService";
-import { Publication } from "../../models/Publication";
 import { cleanCollection } from "../utils";
 import { expect } from "chai";
+import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
+import { collections, entityName } from "./common";
 
-describe("Find one publication", () => {
+describe("Get all train data", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: IPublicationService;
-	const collections: EntityName[] = ["publication", "crawler"];
-	const entityName: EntityName = "publication";
+	let service: ITrainDataService;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new PublicationService(dbConnection);
+		service = new TrainDataService(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();
@@ -27,19 +24,12 @@ describe("Find one publication", () => {
 	afterEach(async () => {
 		await cleanCollections(dbConnection, collections);
 	});
-	const mockEntity = async (data?: Partial<Publication>) => {
-		return insertData<Publication>(dbConnection, entityName, {
-			name: "name",
-			url: "url",
-			...data
-		});
-	};
 	it("Should not find any elements at first", async () => {
 		const results = await service.getAll();
 		expect(results.length).to.eq(0);
 	});
 	it("Should find one element if it is inserted", async () => {
-		await mockEntity();
+		await mockTrainData(dbConnection);
 		const results = await service.getAll();
 		expect(results.length).to.eq(1);
 	});

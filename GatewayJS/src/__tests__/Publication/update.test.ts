@@ -1,5 +1,4 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { EntityName } from "../../models/EntityName";
 import { cleanCollections, failTest, mockCrawler, mockPublication } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { IPublicationService, PublicationService } from "../../services/PublicationService";
@@ -7,13 +6,12 @@ import NotFoundError from "../../models/errors/NotFoundError";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
 import ConflictError from "../../models/errors/ConflictError";
+import { collections } from "./common";
 
 describe("Update publication", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
 	let service: IPublicationService;
-	const entityName: EntityName = "publication";
-	const collections: EntityName[] = [entityName, "crawler"];
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
@@ -82,6 +80,19 @@ describe("Update publication", () => {
 			failTest();
 		} catch (err) {
 			expect(err).instanceOf(NotFoundError);
+		}
+	});
+	it("Should update if provided data is correct", async () => {
+		const crawler = await mockCrawler(dbConnection);
+		const publication = await mockPublication(dbConnection);
+		try {
+			await service.update(publication._id, {
+				crawlerId: crawler._id,
+				name: "New publication",
+				url: "http://url.com"
+			});
+		} catch (err) {
+			failTest(false, err);
 		}
 	});
 });

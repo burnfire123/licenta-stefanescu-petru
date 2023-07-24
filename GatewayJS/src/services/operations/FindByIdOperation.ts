@@ -1,11 +1,10 @@
-import _ from "lodash";
 import NotFoundError from "../../models/errors/NotFoundError";
 import { Operation } from "./Operation";
-import { ObjectId } from "mongodb";
+import { ObjectId, WithId } from "mongodb";
 
-export default class FindByIdOperation<Entity> extends Operation<ObjectId, Entity> {
-	async execute(data: ObjectId): Promise<Entity> {
-		const results = await this.dbConnection.collection(this.entityName).findOne<Entity>({
+export default class FindByIdOperation<Entity> extends Operation<ObjectId, WithId<Entity>> {
+	async execute(data: ObjectId): Promise<WithId<Entity>> {
+		const results = await this.dbConnection.collection(this.entityName).findOne<WithId<Entity>>({
 			_id: data
 		});
 		if (!results) {

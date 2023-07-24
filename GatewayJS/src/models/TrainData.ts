@@ -10,6 +10,6 @@ export interface TrainDataLabel extends BasicEntity {
 export interface TrainData extends BasicEntity {
   sourceArticle?: Article;
   articleId?: ObjectId;
-  sentence: string;
+  paragraph: string;
   labels: TrainDataLabel[];
 }

@@ -1,0 +1,54 @@
+import { Db, MongoClient, ObjectId } from "mongodb";
+import { cleanCollections, failTest, mockTrainData } from "../utils";
+import { acquireDbConnection } from "../../setup";
+import { expect } from "chai";
+import NotFoundError from "../../models/errors/NotFoundError";
+import { collections } from "./common";
+import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
+
+describe("Delete test data", () => {
+	let mongoConnection: MongoClient;
+	let dbConnection: Db;
+	let service: ITrainDataService;
+	before(async () => {
+		mongoConnection = await acquireDbConnection();
+		dbConnection = mongoConnection.db(process.env.MONGO_DB);
+		service = new TrainDataService(dbConnection);
+	});
+	after(async () => {
+		return mongoConnection.close();
+	});
+	beforeEach(async () => {
+		return cleanCollections(dbConnection, collections);
+	});
+	afterEach(async () => {
+		return cleanCollections(dbConnection, collections);
+	});
+	it("Should throw an error if train data is not found", async () => {
+		try {
+			await service.delete(new ObjectId(53));
+			failTest();
+		} catch (err) {
+			expect(err).instanceOf(NotFoundError);
+		}
+	});
+	it("Shouldn't find the train data if provided id is wrong", async () => {
+		await mockTrainData(dbConnection);
+		try {
+			await service.delete(new ObjectId(53));
+			failTest();
+		} catch (err) {
+			expect(err).instanceOf(NotFoundError);
+		}
+	});
+	it("Should find the train data if provided id is correct and delete it", async () => {
+		const { _id } = await mockTrainData(dbConnection);
+		try {
+			const result = await service.delete(_id);
+			expect(result?._id.equals(_id)).to.be.true;
+			await service.delete(_id);
+		} catch (err) {
+			expect(err).instanceOf(NotFoundError);
+		}
+	});
+});

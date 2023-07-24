@@ -1,17 +1,15 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { EntityName } from "../../models/EntityName";
 import { cleanCollections, failTest, mockPublication } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { IPublicationService, PublicationService } from "../../services/PublicationService";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
+import { collections } from "./common";
 
 describe("Find one publication", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
 	let service: IPublicationService;
-	const entityName: EntityName = "publication";
-	const collections: EntityName[] = [entityName, "crawler"];
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);

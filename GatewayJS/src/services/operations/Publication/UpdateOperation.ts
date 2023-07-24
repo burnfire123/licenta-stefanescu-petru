@@ -5,7 +5,7 @@ import NotFoundError from "../../../models/errors/NotFoundError";
 import { Crawler } from "../../../models/Crawler";
 import UpdateOperation from "../UpdateOperation";
 
-type IInput = WithId<Publication>;
+type IInput = Publication;
 
 export default class UpdatePublicationOperation
 	extends UpdateOperation<IInput> {
@@ -31,7 +31,7 @@ export default class UpdatePublicationOperation
 			},
 		});
 	}
-	async execute(data: IInput): Promise<IInput> {
+	async execute(data: WithId<IInput>): Promise<WithId<IInput>> {
 		const crawler = await this.dbConnection.collection<Crawler>("crawler")
 			.findOne({
 				_id: data?.crawlerId,

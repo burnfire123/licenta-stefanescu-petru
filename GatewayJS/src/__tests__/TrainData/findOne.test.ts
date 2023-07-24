@@ -1,17 +1,15 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { EntityName } from "../../models/EntityName";
 import { cleanCollections, failTest, mockTrainData } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
 import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
+import { collections } from "./common";
 
 describe("Find one train data", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
 	let service: ITrainDataService;
-	const entityName: EntityName = "trainData";
-	const collections: EntityName[] = [entityName, "article"];
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);

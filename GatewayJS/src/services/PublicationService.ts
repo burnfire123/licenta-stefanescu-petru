@@ -41,7 +41,7 @@ export class PublicationService extends CRUDService<Publication>
 		return this.createOperation.execute(data);
 	}
 
-	async update(id: ObjectId, data: Publication): Promise<Publication> {
+	async update(id: ObjectId, data: Publication): Promise<WithId<Publication>> {
 		return this.updateOperation.execute({ _id: id, ...data });
 	}
 }

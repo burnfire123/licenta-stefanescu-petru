@@ -59,7 +59,7 @@ export async function mockArticle (dbConnection:Db, data?: Partial<Article>) {
 
 export async function mockTrainData(dbConnection:Db, data?: Partial<TrainData>) {
 	return insertData<TrainData>(dbConnection, "trainData", {
-		sentence: "Sentence that comes from an article",
+		paragraph: "Sentence that comes from an article",
 		labels: [
 			{
 				name: "Happy",
@@ -78,6 +78,6 @@ export async function mockTrainData(dbConnection:Db, data?: Partial<TrainData>) 
 	});
 }
 
-export function failTest(should: boolean = true) {
-	throw new Error(`Should${!should?"n't":""} fail!`);
+export function failTest(should: boolean = true, reason?: Error) {
+	throw new Error(`Should${!should?"n't":""} fail!${reason?" Reason: "+JSON.stringify(reason):""}`);
 }

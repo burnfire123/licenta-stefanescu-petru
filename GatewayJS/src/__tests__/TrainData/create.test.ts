@@ -1,5 +1,4 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { EntityName } from "../../models/EntityName";
 import { cleanCollections, failTest, mockArticle } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
@@ -7,13 +6,12 @@ import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
 import ValidationError from "../../models/errors/ValidationError";
 import ConflictError from "../../models/errors/ConflictError";
+import { collections } from "./common";
 
 describe("Create train data", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
 	let service: ITrainDataService;
-	const entityName: EntityName = "trainData";
-	const collections: EntityName[] = [entityName, "crawler"];
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
@@ -32,8 +30,11 @@ describe("Create train data", () => {
 		try {
 			await service.create({
 				articleId: new ObjectId(53),
-				sentence: "",
-				labels: []
+				paragraph: "Some sentence",
+				labels: [{
+					"name": "happy",
+					"value": 1
+				}]
 			});
 			failTest();
 		} catch (err) {
@@ -51,19 +52,21 @@ describe("Create train data", () => {
 			await service.create({
 				articleId: article._id,
 				labels: [],
-				sentence: "Sentence 3"
+				paragraph: "Sentence 3"
 			});
 			failTest();
 		} catch (err) {
-			expect(err).instanceOf(ConflictError);
+			expect(err).instanceOf(ConflictError).not.instanceOf(ValidationError);
 		}
 	});
 	it("Should fail if provided data is invalid", async () => {
-		const article = await mockArticle(dbConnection);
+		const article = await mockArticle(dbConnection, {
+			content: ["Sentence 1"]
+		});
 		try {
 			await service.create({
 				articleId: article._id,
-				sentence: null,
+				paragraph: "Sentence 1",
 				labels: null
 			});
 			failTest();
@@ -78,15 +81,15 @@ describe("Create train data", () => {
 		try {
 			const result = await service.create({
 				articleId: article._id,
-				sentence: "Sentence 1",
+				paragraph: "Sentence 1",
 				labels: [{
 					name: "Liberal",
 					value: 0
 				}]
 			});
-			expect(result.articleId).to.eq(article._id);
+			expect(result.articleId.equals(article._id)).to.be.true;
 		} catch (err) {
-			failTest(false);
+			failTest(false, err);
 		}
 	});
 });

@@ -1,24 +1,23 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { EntityName } from "../../models/EntityName";
-import { cleanCollections, failTest, insertData } from "../utils";
-import { Crawler, CrawlerType } from "../../models/Crawler";
+import { cleanCollections, failTest, mockTrainData} from "../utils";
 import { acquireDbConnection } from "../../setup";
-import { IPublicationService, PublicationService } from "../../services/PublicationService";
-import NotFoundError from "../../models/errors/NotFoundError";
+import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
+import { collections } from "./common";
+import { mockArticle } from "../utils";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
+import NotFoundError from "../../models/errors/NotFoundError";
 import ConflictError from "../../models/errors/ConflictError";
-import { Publication } from "../../models/Publication";
 
-describe("Update publication", () => {
+
+describe("Update train data", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: IPublicationService;
-	const collections: EntityName[] = ["publication", "crawler"];
+	let service: ITrainDataService;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new PublicationService(dbConnection);
+		service = new TrainDataService(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();
@@ -29,76 +28,96 @@ describe("Update publication", () => {
 	afterEach(async () => {
 		await cleanCollections(dbConnection, collections);
 	});
-	const mockCrawler = async (data?: Partial<Crawler>) => {
-		return insertData<Crawler>(dbConnection, "crawler", {
-			active: true,
-			configs: [],
-			publications: [],
-			type: CrawlerType.manual,
-			...data
-		});
-	};
-	const mockPublication = async (data?: Partial<Publication>) => {
-		return insertData<Publication>(dbConnection, "publication", {
-			name: "Publication",
-			url: "http://www.url.com",
-			...data
-		});
-	};
-	it("Should throw an error if provided crawler doesn't exist", async () => {
-		const crawler = await mockCrawler({
-			active: false
-		});
-		const publication = await mockPublication({
-			crawlerId: crawler._id
-		});
+	it("Should throw an error if provided article is invalid", async () => {
+		const trainData = await mockTrainData(dbConnection);
 		try {
-			await service.update(publication._id, {
-				crawlerId: crawler._id,
-				name: "New publication",
-				url: "http://url.com"
-			});
-			failTest();
-		} catch (err) {
-			expect(err).instanceOf(ConflictError);
-		}
-	});
-	it("Should throw an error if provided crawler is disabled", async () => {
-		try {
-			await service.update(new ObjectId(52), {
-				crawlerId: new ObjectId(42),
-				name: "entity name",
-				url: "http://url.com"
+			await service.update(trainData._id, {
+				paragraph: "Some sentence that comes from an article",
+				labels: [{
+					name: "happy",
+					value: 1
+				}],
+				articleId: new ObjectId(52)
 			});
 			failTest();
 		} catch (err) {
 			expect(err).instanceOf(NotFoundError);
 		}
 	});
-	it("Should throw an error if provided data is invalid", async () => {
-		const crawler = await mockCrawler();
+	it("Should fail if provided sentence doesn't appear in the provided article", async () => {
+		const article = await mockArticle(dbConnection, {
+			content: [
+				"Sentence 1",
+				"Sentence 2"
+			]
+		});
+		const trainData = await mockTrainData(dbConnection, {
+			articleId: article._id,
+			paragraph: "Sentence 1",
+			labels: [
+				{
+					"name": "happy",
+					"value": 1
+				}
+			]
+		});
 		try {
-			await service.update(new ObjectId(52), {
-				crawlerId: crawler._id,
-				name: null,
-				url: null
+			await service.update(trainData._id, {
+				articleId: article._id,
+				labels: [],
+				paragraph: "Sentence 3"
+			});
+			failTest();
+		} catch (err) {
+			expect(err).instanceOf(ConflictError).not.instanceOf(ValidationError);
+		}
+	});
+	it("Should throw an error if provided data is invalid", async () => {
+		const article = await mockArticle(dbConnection, {
+			content: ["Sentence 1"]
+		});
+		const trainData = await mockTrainData(dbConnection, {
+			articleId: article._id
+		});
+		try {
+			await service.update(trainData._id, {
+				paragraph: "Sentence 1",
+				labels: null,
+				articleId: article._id
 			});
 			failTest();
 		} catch (err) {
 			expect(err).instanceOf(ValidationError);
 		}
 	});
-	it("Should throw an error if provided publication doesn't exist", async () => {
-		const crawler = await mockCrawler();
+	it("Should throw an error if provided train data doesn't exist", async () => {
+		const article = await mockArticle(dbConnection);
 		try {
-			await service.update(new ObjectId(4), {
-				crawlerId: crawler._id,
-				name: "New publication",
-				url: "http://url.com"
+			await service.update(new ObjectId(52), {
+				articleId: article._id,
+				paragraph: article.content[0],
+				labels: []
 			});
 			failTest();
 		} catch (err) {
 			expect(err).instanceOf(NotFoundError);
+		}
+	});
+	it("Should update if provided data is correct", async () => {
+		const article = await mockArticle(dbConnection, {
+			content: ["Sentence 1"]
+		});
+		const trainData = await mockTrainData(dbConnection, {
+			articleId: article._id
+		});
+		try {
+			await service.update(trainData._id, {
+				paragraph: "Sentence 1",
+				labels: [],
+				articleId: article._id
+			});
+		} catch (err) {
+			failTest(false, err);
 		}
 	});
 });

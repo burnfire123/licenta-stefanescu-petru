@@ -22,11 +22,11 @@ export interface IFindByIdService<Entity> {
 }
 
 export interface IDeleteService<Entity> {
-  delete(id: ObjectId): Promise<Entity>;
+  delete(id: ObjectId): Promise<WithId<Entity>>;
 }
 
 export interface IUpdateService<Entity> {
-  update(id: ObjectId, data: Entity): Promise<Entity>;
+  update(id: ObjectId, data: Entity): Promise<WithId<Entity>>;
 }
 
 export interface ICRUDService<Entity>
@@ -50,7 +50,7 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
 		this.entityName,
 		this.constraints
 	);
-	protected findByIdOperation: FindByIdOperation<WithId<Entity>> = new FindByIdOperation(
+	protected findByIdOperation: FindByIdOperation<Entity> = new FindByIdOperation(
 		this.dbConnection,
 		this.entityName,
 		this.constraints,
@@ -122,10 +122,10 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
 	create(data: Entity): Promise<WithId<Entity>> {
 		return this.createOperation.execute(data);
 	}
-	update(id: ObjectId, data: Entity & { currentUser?: any }): Promise<Entity> {
+	update(id: ObjectId, data: Entity): Promise<WithId<Entity>> {
 		return this.updateOperation.execute({ ...data, _id: id });
 	}
-	delete(id: ObjectId): Promise<Entity> {
+	delete(id: ObjectId): Promise<WithId<Entity>> {
 		return this.deleteOperation.execute(id);
 	}
 	findById(id: ObjectId): Promise<WithId<Entity>> {

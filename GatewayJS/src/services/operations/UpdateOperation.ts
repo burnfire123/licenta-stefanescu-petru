@@ -3,10 +3,10 @@ import ValidationError from "../../models/errors/ValidationError";
 import IValidatorConstraints from "../../models/IValidatorConstraints";
 import FindByIdOperation from "./FindByIdOperation";
 import { Operation } from "./Operation";
-import { Db, ObjectId } from "mongodb";
+import { Db, ObjectId, WithId } from "mongodb";
 
 export default class UpdateOperation<Entity>
-	extends Operation<Entity & { _id: ObjectId, currentUser?: any }, Entity> {
+	extends Operation<Partial<Entity> & { _id: ObjectId }, WithId<Entity>> {
 	private findByIdOperation: FindByIdOperation<Entity>;
 	constructor(
 		dbConnection: Db,
@@ -20,14 +20,13 @@ export default class UpdateOperation<Entity>
 			constraints,
 		);
 	}
-	async execute(data: Entity & { _id: ObjectId, currentUser?: any }): Promise<Entity> {
+	async execute(data: Partial<Entity> & { _id: ObjectId }): Promise<WithId<Entity>> {
 		const errors = this.validate(data);
 		const { _id } = data;
 		if (errors) {
 			throw new ValidationError(this.entityName, "", errors);
 		}
 		const found = await this.findByIdOperation.execute(_id);
-		delete data.currentUser;
 		await this.dbConnection.collection(this.entityName).updateOne({
 			_id,
 		}, {
