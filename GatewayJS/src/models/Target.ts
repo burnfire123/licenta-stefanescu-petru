@@ -1,13 +1,16 @@
 import { BasicEntity } from "./BasicEntity";
 import { Article } from "./Article";
+import { ObjectId } from "mongodb";
 
 export interface TargetOccurrence {
-  target: Target;
-  article: Article;
+  target?: Target;
+  article?: Article;
+  targetId: ObjectId;
+  articleId: ObjectId;
 }
 
 export interface Target extends BasicEntity {
   name: string;
   type: string;
-  occurrences: TargetOccurrence[];
+  occurrences?: TargetOccurrence[];
 }
