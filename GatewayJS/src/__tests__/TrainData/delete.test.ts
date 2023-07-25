@@ -47,6 +47,7 @@ describe("Delete test data", () => {
 			const result = await service.delete(_id);
 			expect(result?._id.equals(_id)).to.be.true;
 			await service.delete(_id);
+			failTest();
 		} catch (err) {
 			expect(err).instanceOf(NotFoundError);
 		}

@@ -16,7 +16,7 @@ async function seedAuthorization() {
 		active: true,
 	});
 	//Create CRUD permissions
-	const permissions: string[] = [];
+	const permissions: string[] = ["user.login", "user.register", "apply.filter", "apply.filters"];
 	for (
 		const entity of [
 			"publication",
@@ -34,7 +34,6 @@ async function seedAuthorization() {
 			permissions.push(`${entity}.${action}`);
 		}
 	}
-	permissions.push("user.login", "user.register");
 	const permissionIds: Map<string, ObjectId> = new Map();
 	for (const permission of permissions) {
 		const createdPermission = await db.collection("permission").insertOne({
@@ -58,7 +57,7 @@ async function seedAuthorization() {
 	);
 	// To admin role
 	await db.collection("rolePermission").insertMany(
-		permissions.filter((permission) => permission.endsWith(".*")).map((
+		permissions.map((
 			permission,
 		) => ({
 			permissionId: permissionIds.get(permission),

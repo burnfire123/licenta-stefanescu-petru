@@ -74,7 +74,7 @@ describe("Create publication", () => {
 			name: "Adevarul",
 			url: "https://www.adevarul.ro/",
 		});
-		expect(result).to.not.be.a("Publication");
+		expect(result.name).to.eq("Adevarul");
 		const all = await getAll<Publication>(dbConnection, entityName);
 		expect(all.length).to.eq(1);
 	});

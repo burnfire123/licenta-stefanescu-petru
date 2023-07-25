@@ -21,7 +21,9 @@ export default class ArticleContentFilterActions {
 			}
 		}
 		await articleCollection.updateOne({ _id: article._id }, {
-			...article, content: newContent
+			$set: {
+				...article, content: newContent
+			}
 		});
 		const updatedArticle = await articleCollection.findOne({
 			_id: article._id

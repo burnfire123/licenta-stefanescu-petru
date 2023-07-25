@@ -32,7 +32,9 @@ export default class ChangeCrawlerStatusOperation extends Operation<IInput, IOut
 		const collection = await this.dbConnection.collection<Crawler>("crawler");
 		await collection.updateOne({
 			_id: id
-		}, foundCrawler);
+		}, {
+			$set: foundCrawler
+		});
 		return collection.findOne({
 			_id: id
 		});

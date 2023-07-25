@@ -15,7 +15,7 @@ export class URLValidator {
   constructor(visitedSet, url, configs) {
     this._url = url;
     this._visitedSet = visitedSet;
-    const urlBlacklistConfig = JSON.parse(configs.find(config => config.name === "url_blacklist")?.value.replace(/'/g, "\"") || []);
+    const urlBlacklistConfig = configs["url_blacklist"];
     this._urlBlacklist = urlBlacklistConfig;
   }
 

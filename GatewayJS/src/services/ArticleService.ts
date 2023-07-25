@@ -4,6 +4,8 @@ import { Channel } from "amqplib";
 import CreateArticleOperation from "./operations/Article/CreateOperation";
 import { Article } from "../models/Article";
 import { Db } from "mongodb";
+import UpdateOperation from "./operations/UpdateOperation";
+import UpdateArticleOperation from "./operations/Article/UpdateOperation";
 
 export interface IArticleService extends ICRUDService<Article> {
 }
@@ -56,6 +58,9 @@ export class ArticleService extends CRUDService<Article>
 		});
 	}
 	createOperation: CreateArticleOperation = new CreateArticleOperation(
-		this.dbConnection,
+		this.dbConnection
+	);
+	protected updateOperation: UpdateOperation<Article> = new UpdateArticleOperation(
+		this.dbConnection
 	);
 }

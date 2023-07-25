@@ -9,7 +9,7 @@ export default class CreateOperation<Entity, IOutput = Entity> extends Operation
 			throw new ValidationError(this.entityName, "", errors);
 		}
 		const { insertedId } = await this.dbConnection.collection(this.entityName).insertOne({
-			...data, currentUser: undefined
+			...data
 		});
 		return this.dbConnection.collection(this.entityName).findOne<WithId<IOutput>>({
 			_id: insertedId

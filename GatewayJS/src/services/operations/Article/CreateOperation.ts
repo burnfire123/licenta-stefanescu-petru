@@ -5,13 +5,15 @@ import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import { Publication } from "../../../models/Publication";
 import { Article } from "../../../models/Article";
-import { Db, ObjectId, WithId } from "mongodb";
+import { Db, WithId } from "mongodb";
 import { Crawler } from "../../../models/Crawler";
 
 export default class CreateArticleOperation
 	extends CreateOperation<Article> {
 	private articleContentFilterActions = new ArticleContentFilterActions(this.dbConnection);
-	private findByIdOperation: FindByIdOperation<WithId<Article>> = new FindByIdOperation(this.dbConnection, "article");
+	private findArticle: FindByIdOperation<WithId<Article>> = new FindByIdOperation(this.dbConnection, "article");
+	private findPublication: FindByIdOperation<Publication> = new FindByIdOperation(this.dbConnection, "publication");
+	private findCrawler: FindByIdOperation<Crawler> = new FindByIdOperation(this.dbConnection, "crawler");
 	constructor(dbConnection: Db) {
 		super(dbConnection, "article", {
 			name: {
@@ -32,16 +34,16 @@ export default class CreateArticleOperation
 			content: {
 				presence: true,
 				type: "array"
+			},
+			publicationId: {
+				presence: true
 			}
 		});
 	}
 	async execute(data: Article): Promise<WithId<Article>> {
-		const publication = await this.dbConnection.collection<Publication>("publication").findOne({
-			_id: data?.publicationId
-		});
-		const crawler = await this.dbConnection.collection<Crawler>("crawler").findOne({
-			_id: publication?.crawlerId
-		});
+		const publication = await this.findPublication.execute(data.publicationId);
+		const crawler = await this.findCrawler.execute(publication?.crawlerId);
+
 		if (!publication) {
 			throw new NotFoundError("publication", { id: data?.publicationId });
 		}
@@ -53,7 +55,7 @@ export default class CreateArticleOperation
 		for (const rule of await deleteRules.toArray()) {
 			await this.articleContentFilterActions.filterArticleContent({ rule, article });
 		}
-		const newArticle = await this.findByIdOperation.execute(article._id);
+		const newArticle = await this.findArticle.execute(article._id);
 		for (const rule of await rejectRules.toArray()) {
 			await this.articleContentFilterActions.filterArticleContent({ rule, article: newArticle });
 		}

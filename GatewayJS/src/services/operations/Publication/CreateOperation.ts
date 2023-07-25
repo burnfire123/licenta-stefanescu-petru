@@ -1,14 +1,15 @@
 import { Db, WithId } from "mongodb";
 import { Publication } from "../../../models/Publication";
 import ConflictError from "../../../models/errors/ConflictError";
-import NotFoundError from "../../../models/errors/NotFoundError";
 import CreateOperation from "../CreateOperation";
 import { Crawler } from "../../../models/Crawler";
+import FindByIdOperation from "../FindByIdOperation";
 
 type IInput = Publication;
+type IOutput = Publication & { crawler: Crawler };
 
 export default class CreatePublicationOperation
-	extends CreateOperation<IInput> {
+	extends CreateOperation<IInput, IOutput> {
 	constructor(dbConnection: Db) {
 		super(dbConnection, "publication", {
 			name: {
@@ -31,20 +32,16 @@ export default class CreatePublicationOperation
 			},
 		});
 	}
-	async execute(data: IInput): Promise<WithId<IInput>> {
-		const crawler = await this.dbConnection.collection<Crawler>("crawler")
-			.findOne({
-				_id: data?.crawlerId,
-			});
-		if (!crawler) {
-			throw new NotFoundError("crawler", { id: data?.crawlerId });
-		}
+	private findCrawler: FindByIdOperation<Crawler> = new FindByIdOperation<Crawler>(this.dbConnection, "crawler");
+	async execute(data: IInput): Promise<WithId<IOutput>> {
+		const crawler = await this.findCrawler.execute(data.crawlerId);
 		if (!crawler.active) {
 			throw new ConflictError("Crawler is disabled.", {
 				id: crawler._id,
 				lastUpdated: crawler.updatedAt,
 			});
 		}
-		return super.execute(data);
+		const results = await super.execute(data);
+		return { ...results, crawler };
 	}
 }

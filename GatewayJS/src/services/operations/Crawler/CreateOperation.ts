@@ -5,7 +5,7 @@ import CreateOperation from "../CreateOperation";
 import { User, UserPassword, UserStatus } from "../../../models/User";
 
 type IInput = Crawler & { currentUser?: WithId<User> };
-type IOutput = Crawler & { _id: ObjectId, token: string };
+type IOutput = Crawler & { _id: ObjectId; token: string };
 
 export default class CreateCrawlerOperation
 	extends CreateOperation<IInput, IOutput> {
@@ -17,30 +17,49 @@ export default class CreateCrawlerOperation
 			},
 			userId: {
 				presence: true,
-				type: "string",
 			},
 		});
 	}
 	async execute(data: IInput): Promise<IOutput> {
-		const { token, user } = await this.dbConnection.collection<UserPassword>("userPassword").aggregate([
+		const authorizationResults: { token: string, user: User }[] = (await this.	dbConnection.collection<
+			UserPassword
+		>("userPassword").aggregate<{ token: string, user: User }>([
 			{
-				$match: {
-					$and: [
-						{
-							active: true
-						}, {
-							userId: data.currentUser._id
-						}
-					]
-				}
-			}
-		]).toArray()[0];
+				"$lookup": {
+					"from": "user",
+					"localField": "userId",
+					"foreignField": "_id",
+					"as": "user",
+				},
+			},
+			{
+				"$unwind": {
+					"path": "$user",
+				},
+			},
+			{
+				"$project": {
+					"token": true,
+					"user": true,
+					"_id": false,
+				},
+			},
+			{
+				"$match": {
+					"user._id": new ObjectId(data.currentUser._id),
+					"user.status": "active",
+				},
+			},
+		]).toArray());
+		const { token, user } = authorizationResults[0];
 		if (user?.status !== UserStatus.active) {
 			throw new ConflictError("User is disabled.", {
 				userId: data.currentUser._id,
 			});
 		}
 		const results = await super.execute({
+			active: true,
+			configs: [],
 			...data,
 			userId: data.currentUser._id,
 			currentUser: undefined,

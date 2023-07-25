@@ -28,11 +28,10 @@ export class CrawlerService extends CRUDService<Crawler>
 		super(dbConnection, "crawler", {
 			type: {
 				type: "string",
-				inclusion: ["programatic", "robots_file", "visual", "manual"],
+				inclusion: ["recursive", "robots_file", "manual"],
 			},
 			userId: {
 				presence: true,
-				type: "string",
 			},
 		}, {
 			publications: true,

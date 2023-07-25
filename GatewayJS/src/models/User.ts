@@ -4,8 +4,8 @@ import { Learner } from "./Learner";
 import { Role } from "./Authorization";
 
 export enum UserStatus {
-  active,
-  disabled,
+  active="active",
+  disabled="disabled",
 }
 
 export interface UserPassword extends BasicEntity {

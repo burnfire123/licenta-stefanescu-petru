@@ -7,6 +7,5 @@ export type EntityName =
   | "user"
   | "permission"
   | "role"
-  | "crawlerConfig"
   | "learner"
   | "trainData";

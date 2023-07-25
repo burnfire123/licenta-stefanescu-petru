@@ -18,7 +18,9 @@ export default class RevertRejectedContentOperation extends Operation<ObjectId, 
 			_id: content.articleId
 		});
 		article.content.push(content.content);
-		await articleCollection.updateOne({ _id: article._id }, article);
+		await articleCollection.updateOne({ _id: article._id }, {
+			$set: article
+		});
 		return this.deleteOperation.execute(id);
 	}
 

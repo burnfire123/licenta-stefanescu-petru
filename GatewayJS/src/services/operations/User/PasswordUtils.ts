@@ -27,16 +27,36 @@ export default class PasswordUtils {
 		if (!token) {
 			throw new ValidationError("", "NO_TOKEN_PROVIDED", "No token provided.");
 		}
-		const user = await this.dbConnection.collection("userPassword").findOne<User>({
-			$and: [
-				{ 
-					active: true
+		const [{user}] = await this.dbConnection.collection("userPassword").aggregate([
+			{
+				"$lookup": {
+					"from": "user",
+					"localField": "userId",
+					"foreignField": "_id",
+					"as": "user",
 				},
-				{
-					token
-				}
-			]
-		});
+			},
+			{
+				"$unwind": {
+					"path": "$user",
+				},
+			},
+			{
+				"$project": {
+					"token": true,
+					"user": true,
+					"activePassword": "$active",
+					"_id": false,
+				},
+			},
+			{
+				"$match": {
+					token,
+					"user.status": "active",
+					"activePassword": true,
+				},
+			},
+		]).toArray();
 		return { user };
 	}
 	async searchUserPassword(data: ILoginData): Promise<UserPassword> {
@@ -46,21 +66,22 @@ export default class PasswordUtils {
 			throw loginError;
 		}
 		const user = await this.dbConnection.collection<User>("user").findOne({
-			username
+			username,
 		});
 		if (!user) {
 			throw loginError;
 		}
-		const currentPassword = await this.dbConnection.collection("userPassword").findOne<UserPassword>({
-			$and: [
-				{
-					active: true,
-				},
-				{
-					userId: user._id,
-				}
-			]
-		});
+		const currentPassword = await this.dbConnection.collection("userPassword")
+			.findOne<UserPassword>({
+				$and: [
+					{
+						active: true,
+					},
+					{
+						userId: user._id,
+					},
+				],
+			});
 		if (!bcrypt.compareSync(password, currentPassword.value)) {
 			throw loginError;
 		}
@@ -68,9 +89,11 @@ export default class PasswordUtils {
 	}
 	async renewUserPassword(plainTextPassword: string, userId: string) {
 		this.validatePasswordString(plainTextPassword);
-		const collection = this.dbConnection.collection<UserPassword>("userPassword");
+		const collection = this.dbConnection.collection<UserPassword>(
+			"userPassword",
+		);
 		await collection.updateMany({
-			userId
+			userId,
 		}, { active: false });
 		const { insertedId: newUserPasswordId } = await collection.insertOne({
 			value: this.generatePasswordHash(plainTextPassword),
@@ -79,7 +102,7 @@ export default class PasswordUtils {
 			userId,
 		});
 		return collection.findOne({
-			_id: newUserPasswordId
+			_id: newUserPasswordId,
 		});
 	}
 	validatePasswordString(password: string) {

@@ -12,7 +12,7 @@ export interface Article extends BasicEntity {
   url: string;
   publication?: Publication;
   publicationId?: ObjectId;
-  occurrences: TargetOccurrence[];
-  rejectedContent: RejectedContent[];
-  trainingData: TrainData[];
+  occurrences?: TargetOccurrence[];
+  rejectedContent?: RejectedContent[];
+  trainingData?: TrainData[];
 }
