@@ -2,7 +2,7 @@ import { Db, WithId } from "mongodb";
 import { EntityName } from "../models/EntityName";
 import { BasicEntity } from "../models/BasicEntity";
 import { Publication } from "../models/Publication";
-import { Crawler, CrawlerType } from "../models/Crawler";
+import { Crawler } from "../models/Crawler";
 import { TrainData } from "../models/TrainData";
 import { Article } from "../models/Article";
 
@@ -38,7 +38,7 @@ export async function mockCrawler (dbConnection:Db, data?: Partial<Crawler>) {
 		active: true,
 		configs: [],
 		publications: [],
-		type: CrawlerType.manual,
+		type: "manual",
 		...data
 	});
 }

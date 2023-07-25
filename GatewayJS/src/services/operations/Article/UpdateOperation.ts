@@ -7,6 +7,7 @@ import { Article } from "../../../models/Article";
 import { Db, WithId } from "mongodb";
 import { Crawler } from "../../../models/Crawler";
 import UpdateOperation from "../UpdateOperation";
+import ValidationError from "../../../models/errors/ValidationError";
 
 export default class UpdateArticleOperation
 	extends UpdateOperation<Article> {
@@ -43,7 +44,9 @@ export default class UpdateArticleOperation
 	async execute(data: WithId<Article>): Promise<WithId<Article>> {
 		const publication = await this.findPublication.execute(data.publicationId);
 		const crawler = await this.findCrawler.execute(publication?.crawlerId);
-
+		if (!data.content || data.content && data.content.length === 0) {
+			throw new ValidationError("article", "EMPTY_CONTENT");
+		}
 		if (!publication) {
 			throw new NotFoundError("publication", { id: data?.publicationId });
 		}

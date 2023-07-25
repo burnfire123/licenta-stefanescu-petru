@@ -3,13 +3,13 @@ import { Article } from "./Article";
 import { ObjectId } from "mongodb";
 
 export enum ContentFilterRuleType {
-  exact,
-  regex,
+  exact = "exact",
+  regex = "regex",
 }
 
 export enum ContentFilterRuleMatchAction {
-  delete,
-  reject,
+  delete = "delete",
+  reject = "reject",
 }
 
 export interface ContentFilterRule extends BasicEntity {

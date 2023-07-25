@@ -27,6 +27,24 @@ describe("Create article", () => {
 	afterEach(async () => {
 		return cleanCollections(dbConnection, collections);
 	});
+	it("Should throw an error if article has no content", async () => {
+		const crawler = await mockCrawler(dbConnection);
+		const publication = await mockPublication(dbConnection, {
+			crawlerId: crawler._id
+		});
+		try {
+			await service.create({
+				name: "Article",
+				content: [],
+				url: "http://url.com",
+				publicationId: publication._id
+			});
+			failTest();
+		} catch (err) {
+			expect(err).instanceOf(ValidationError);
+			expect(err.additionalData.type).to.eq("EMPTY_CONTENT");
+		}
+	});
 	it("Should throw an error if provided publication doesn't exist", async () => {
 		try {
 			await service.create({
@@ -84,7 +102,7 @@ describe("Create article", () => {
 		const result = await service.create({
 			publicationId: publication._id,
 			name: "Article",
-			content: [],
+			content: ["Sentence 1"],
 			url: "http://www.url.com/"
 		});
 		expect(result.name).to.eq("Article");
