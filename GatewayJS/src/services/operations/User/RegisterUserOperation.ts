@@ -1,4 +1,4 @@
-import { Db, ObjectId } from "mongodb";
+import { Db, ObjectId, WithId } from "mongodb";
 import constants from "../../../models/constants";
 import NotFoundError from "../../../models/errors/NotFoundError";
 import UserExistsError from "../../../models/errors/UserExistsError";
@@ -18,7 +18,7 @@ interface IInput {
   roleId: ObjectId;
 }
 
-type IOutput = User & { token: string };
+type IOutput = WithId<User & { token: string }>;
 
 export default class RegisterUserOperation extends Operation<IInput, IOutput> {
 	private passwordUtils: PasswordUtils;
@@ -50,7 +50,6 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
 			},
 			roleId: {
 				presence: true,
-				type: "string",
 			},
 		};
 		super(dbConnection, null, constraints);
@@ -101,6 +100,7 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
 		});
 		return {
 			...createdUser,
+			_id: createdUserId,
 			token,
 		};
 	}

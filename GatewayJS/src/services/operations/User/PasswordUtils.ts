@@ -82,6 +82,9 @@ export default class PasswordUtils {
 					},
 				],
 			});
+		if (!currentPassword) {
+			throw loginError;
+		}
 		if (!bcrypt.compareSync(password, currentPassword.value)) {
 			throw loginError;
 		}

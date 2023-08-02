@@ -3,7 +3,7 @@ import RegisterUserOperation from "./operations/User/RegisterUserOperation";
 import LoginUserOperation from "./operations/User/LoginUserOperation";
 import ChangeUserPasswordOperation from "./operations/User/ChangeUserPasswordOperation";
 import { User } from "../models/User";
-import { Db, ObjectId } from "mongodb";
+import { Db, ObjectId, WithId } from "mongodb";
 
 interface IRegisterData {
   firstName: string;
@@ -25,7 +25,7 @@ interface IChangePasswordData {
 }
 
 export interface IUserService {
-  register(data: IRegisterData): Promise<User & { token: string }>;
+  register(data: IRegisterData): Promise<WithId<User & { token: string }>>;
   login(data: ILoginData): Promise<{ token: string }>;
   changePassword(data: IChangePasswordData): Promise<{ token: string }>;
 }
@@ -39,7 +39,7 @@ export class UserService implements IUserService {
 		this.loginUserOperation = new LoginUserOperation(dbConnection);
 		this.changeUserPasswordOperation = new ChangeUserPasswordOperation(dbConnection);
 	}
-	async register(data: IRegisterData): Promise<User & { token: string }> {
+	async register(data: IRegisterData): Promise<WithId<User & { token: string }>> {
 		return this.registerUserOperation.execute(data);
 	}
 	async login(data: ILoginData): Promise<{ token: string }> {

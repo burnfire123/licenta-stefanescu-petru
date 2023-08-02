@@ -1,11 +1,14 @@
-import { MongoClient, ObjectId } from "mongodb";
+import { Db, MongoClient, ObjectId, WithId } from "mongodb";
 import { acquireDbConnection } from "./setup";
+import { UserService } from "./services/UserService";
+import { Role } from "./models/Authorization";
+import { User } from "./models/User";
+import { Crawler } from "./models/Crawler";
 
 let dbConnection: MongoClient;
+let db: Db;
 
 async function seedAuthorization() {
-	dbConnection = await acquireDbConnection();
-	const db = dbConnection.db(process.env.MONGO_DB);
 	// Create roles
 	const normalRole = await db.collection("role").insertOne({
 		name: "normal",
@@ -16,7 +19,12 @@ async function seedAuthorization() {
 		active: true,
 	});
 	//Create CRUD permissions
-	const permissions: string[] = ["user.login", "user.register", "apply.filter", "apply.filters"];
+	const permissions: string[] = [
+		"user.login",
+		"user.register",
+		"apply.filter",
+		"apply.filters",
+	];
 	for (
 		const entity of [
 			"publication",
@@ -28,6 +36,8 @@ async function seedAuthorization() {
 			"permission",
 			"role",
 			"crawlerConfig",
+			"trainData",
+			"target",
 		]
 	) {
 		for (const action of ["create", "read", "update", "delete", "*"]) {
@@ -66,8 +76,34 @@ async function seedAuthorization() {
 		})),
 	);
 }
+async function seedUser() {
+	const { _id: adminRoleId } = await db.collection<Role>("role").findOne({
+		name: "admin",
+	});
+	const userService = new UserService(db);
+	return userService.register({
+		firstName: "Admin",
+		lastName: "User",
+		username: "adminuser",
+		password: "12345678",
+		roleId: adminRoleId,
+	});
+}
+async function seedCrawler(user: WithId<User>) {
+	await db.collection<Crawler>("crawler").insertOne({
+		active: true,
+		type: "manual",
+		userId: user._id,
+		publications: undefined,
+		configs: undefined
+	});
+}
 async function main() {
+	dbConnection = await acquireDbConnection();
+	db = dbConnection.db(process.env.MONGO_DB);
 	await seedAuthorization();
+	const user = await seedUser();
+	await seedCrawler(user);
 }
 
 main()
