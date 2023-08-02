@@ -21,6 +21,7 @@ import { RoleService } from "./services/RoleService";
 import { UserService } from "./services/UserService";
 import PasswordUtils from "./services/operations/User/PasswordUtils";
 import { TrainDataService } from "./services/TrainDataService";
+import TargetService from "./services/TargetService";
 let dbConnection: MongoClient;
 let mongoDb: Db;
 let rmqChannel: Channel;
@@ -49,6 +50,7 @@ async function main() {
 	const trainDataService = new TrainDataService(mongoDb);
 	const authorizationService = new AuthorizationService(mongoDb);
 	const rateLimitingService = new RateLimitingService(redisConnection);
+	const targetService = new TargetService(mongoDb);
 	await authorizationService.init();
 	const rmqServices: IRMQService[] = [articleService];
 	rmqServices.forEach((service) => service.mapRMQMethods(rmqChannel));
@@ -61,7 +63,8 @@ async function main() {
 		userService,
 		permissionService,
 		roleService,
-		trainDataService
+		trainDataService,
+		targetService
 	];
 	const expressApp = express();
 	expressApp.use(express.json());

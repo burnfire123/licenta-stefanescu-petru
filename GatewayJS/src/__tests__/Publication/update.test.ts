@@ -1,21 +1,20 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
 import { cleanCollections, failTest, mockCrawler, mockPublication } from "../utils";
 import { acquireDbConnection } from "../../setup";
-import { IPublicationService, PublicationService } from "../../services/PublicationService";
 import NotFoundError from "../../models/errors/NotFoundError";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
 import ConflictError from "../../models/errors/ConflictError";
-import { collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections } from "./common";
 
 describe("Update publication", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: IPublicationService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new PublicationService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();

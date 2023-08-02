@@ -1,22 +1,20 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
 import { cleanCollections, failTest, getAll, mockCrawler, mockPublication } from "../utils";
 import { acquireDbConnection } from "../../setup";
-import { Publication } from "../../models/Publication";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
 import ConflictError from "../../models/errors/ConflictError";
 import ValidationError from "../../models/errors/ValidationError";
-import { collections, entityName } from "./common";
-import { ArticleService, IArticleService } from "../../services/ArticleService";
+import { Entity, ServiceImpl, ServiceInterface, collections, entityName } from "./common";
 
 describe("Create article", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: IArticleService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new ArticleService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();
@@ -106,7 +104,7 @@ describe("Create article", () => {
 			url: "http://www.url.com/"
 		});
 		expect(result.name).to.eq("Article");
-		const all = await getAll<Publication>(dbConnection, entityName);
+		const all = await getAll<Entity>(dbConnection, entityName);
 		expect(all.length).to.eq(1);
 	});
 });

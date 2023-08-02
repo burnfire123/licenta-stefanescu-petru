@@ -3,17 +3,16 @@ import { cleanCollections, mockArticle } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { cleanCollection } from "../utils";
 import { expect } from "chai";
-import { collections, entityName } from "./common";
-import { ArticleService, IArticleService } from "../../services/ArticleService";
+import { ServiceImpl, ServiceInterface, collections, entityName } from "./common";
 
 describe("Get all articles", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: IArticleService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new ArticleService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();

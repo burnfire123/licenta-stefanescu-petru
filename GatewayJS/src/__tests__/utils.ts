@@ -1,10 +1,11 @@
-import { Db, WithId } from "mongodb";
+import { Db, ObjectId, WithId } from "mongodb";
 import { EntityName } from "../models/EntityName";
 import { BasicEntity } from "../models/BasicEntity";
 import { Publication } from "../models/Publication";
 import { Crawler } from "../models/Crawler";
 import { TrainData } from "../models/TrainData";
 import { Article } from "../models/Article";
+import { Target } from "../models/Target";
 
 export async function cleanCollection(db: Db, collectionName: EntityName) {
 	return db.collection(collectionName).deleteMany();
@@ -21,8 +22,20 @@ export async function insertData<T extends BasicEntity>(db: Db, collectionName: 
 	});
 }
 
+export async function updateData<T extends BasicEntity>(db: Db, collectionName: EntityName, data: WithId<Partial<T>>) {
+	return db.collection(collectionName).updateOne({
+		_id: data._id
+	}, {
+		$set: data
+	});
+}
+
 export async function getAll<T extends BasicEntity>(db: Db, collectionName: EntityName) {
 	return db.collection<T>(collectionName).find<T>({}).toArray();
+}
+
+export async function findOneById<T extends BasicEntity>(db: Db, collectionName: EntityName, id: ObjectId) {
+	return db.collection(collectionName).findOne<T>({ _id: id });
 }
 
 export async function mockPublication(dbConnection: Db, data?: Partial<Publication>) {
@@ -74,6 +87,17 @@ export async function mockTrainData(dbConnection:Db, data?: Partial<TrainData>) 
 				value: 1
 			}
 		],
+		...data
+	});
+}
+
+export async function mockTarget(dbConnection:Db, data?: Partial<Target>) {
+	return insertData<Target>(dbConnection, "target", {
+		name: "Politician name",
+		type: "politician",
+		data: {
+			birthDate: new Date(2001, 2, 23)
+		},
 		...data
 	});
 }

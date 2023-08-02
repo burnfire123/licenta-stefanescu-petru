@@ -4,7 +4,7 @@ import FindByIdOperation from "./FindByIdOperation";
 import { Operation } from "./Operation";
 
 export default class DeleteOperation<Entity> extends Operation<ObjectId, WithId<Entity>> {
-	private findByIdOperation: FindByIdOperation<Entity>;
+	protected findByIdOperation: FindByIdOperation<Entity>;
 	constructor(dbConnection: Db, entityName: EntityName) {
 		super(dbConnection, entityName);
 		this.findByIdOperation = new FindByIdOperation(dbConnection, entityName);

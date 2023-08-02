@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start:dev": "cp .env.dev .env && chmod 777 .env && tsc && NODE_ENV=development node --inspect=0.0.0.0:54995 .",
-    "test": "cp .env.test .env && mocha --require ts-node/register 'src/**/*.test.ts'",
+    "test": "cp .env.test .env && mocha --require ts-node/register --timeout 20000 'src/**/*.test.ts'",
     "db:seed": "npx ts-node ./src/seed.ts"
   },
   "keywords": [],

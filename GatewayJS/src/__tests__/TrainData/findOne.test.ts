@@ -3,17 +3,16 @@ import { cleanCollections, failTest, mockTrainData } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
-import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
-import { collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections } from "./common";
 
 describe("Find one train data", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: ITrainDataService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new TrainDataService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();
@@ -47,7 +46,7 @@ describe("Find one train data", () => {
 			const result = await service.findById(_id);
 			expect(result?._id.equals(_id)).to.be.true;
 		} catch (err) {
-			failTest(false);
+			failTest(false, err);
 		}
 	});
 });

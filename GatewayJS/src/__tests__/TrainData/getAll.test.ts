@@ -3,17 +3,16 @@ import { cleanCollections, mockTrainData } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { cleanCollection } from "../utils";
 import { expect } from "chai";
-import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
-import { collections, entityName } from "./common";
+import { ServiceImpl, ServiceInterface, collections, entityName } from "./common";
 
 describe("Get all train data", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: ITrainDataService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new TrainDataService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();

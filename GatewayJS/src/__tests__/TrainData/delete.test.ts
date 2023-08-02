@@ -1,19 +1,18 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, mockTrainData } from "../utils";
+import { cleanCollections, failTest, getAll, mockTrainData } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
-import { collections } from "./common";
-import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
+import { Entity, ServiceImpl, ServiceInterface, collections, entityName } from "./common";
 
 describe("Delete test data", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: ITrainDataService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new TrainDataService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();
@@ -46,6 +45,7 @@ describe("Delete test data", () => {
 		try {
 			const result = await service.delete(_id);
 			expect(result?._id.equals(_id)).to.be.true;
+			expect((await getAll<Entity>(dbConnection, entityName)).length).to.eq(0);
 			await service.delete(_id);
 			failTest();
 		} catch (err) {

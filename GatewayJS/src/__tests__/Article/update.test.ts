@@ -5,17 +5,16 @@ import NotFoundError from "../../models/errors/NotFoundError";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
 import ConflictError from "../../models/errors/ConflictError";
-import { collections } from "./common";
-import { ArticleService, IArticleService } from "../../services/ArticleService";
+import { ServiceImpl, ServiceInterface, collections } from "./common";
 
 describe("Update article", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: IArticleService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new ArticleService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();

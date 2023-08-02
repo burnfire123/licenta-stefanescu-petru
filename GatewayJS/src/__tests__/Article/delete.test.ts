@@ -1,19 +1,18 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, mockArticle } from "../utils";
+import { cleanCollections, failTest, getAll, mockArticle } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
-import { collections } from "./common";
-import { ArticleService, IArticleService } from "../../services/ArticleService";
+import { Entity, ServiceImpl, ServiceInterface, collections, entityName } from "./common";
 
 describe("Delete article", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: IArticleService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new ArticleService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();
@@ -46,6 +45,7 @@ describe("Delete article", () => {
 		try {
 			const result = await service.delete(_id);
 			expect(result?._id.equals(_id)).to.be.true;
+			expect((await getAll<Entity>(dbConnection, entityName)).length).to.eq(0);
 			await service.delete(_id);
 			failTest();
 		} catch (err) {

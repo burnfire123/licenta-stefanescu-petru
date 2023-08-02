@@ -1,8 +1,7 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
 import { cleanCollections, failTest, mockTrainData} from "../utils";
 import { acquireDbConnection } from "../../setup";
-import { ITrainDataService, TrainDataService } from "../../services/TrainDataService";
-import { collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections } from "./common";
 import { mockArticle } from "../utils";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
@@ -13,11 +12,11 @@ import ConflictError from "../../models/errors/ConflictError";
 describe("Update train data", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: ITrainDataService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new TrainDataService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();

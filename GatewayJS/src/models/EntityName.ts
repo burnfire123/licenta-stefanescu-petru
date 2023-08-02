@@ -8,4 +8,5 @@ export type EntityName =
   | "permission"
   | "role"
   | "learner"
-  | "trainData";
+  | "trainData"
+  | "target";

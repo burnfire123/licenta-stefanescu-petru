@@ -12,5 +12,10 @@ export interface TargetOccurrence {
 export interface Target extends BasicEntity {
   name: string;
   type: string;
+  data: object;
   occurrences?: TargetOccurrence[];
+  parent?: Target;
+  parentId?: ObjectId;
+  children?: Target[];
+  childrenIds?: ObjectId[];
 }

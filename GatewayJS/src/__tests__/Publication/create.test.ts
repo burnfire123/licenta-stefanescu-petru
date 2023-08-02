@@ -1,22 +1,20 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
 import { cleanCollections, failTest, getAll, mockCrawler } from "../utils";
 import { acquireDbConnection } from "../../setup";
-import { IPublicationService, PublicationService } from "../../services/PublicationService";
-import { Publication } from "../../models/Publication";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
 import ConflictError from "../../models/errors/ConflictError";
 import ValidationError from "../../models/errors/ValidationError";
-import { collections, entityName } from "./common";
+import { Entity, ServiceImpl, ServiceInterface, collections, entityName } from "./common";
 
 describe("Create publication", () => {
 	let mongoConnection: MongoClient;
 	let dbConnection: Db;
-	let service: IPublicationService;
+	let service: ServiceInterface;
 	before(async () => {
 		mongoConnection = await acquireDbConnection();
 		dbConnection = mongoConnection.db(process.env.MONGO_DB);
-		service = new PublicationService(dbConnection);
+		service = new ServiceImpl(dbConnection);
 	});
 	after(async () => {
 		return mongoConnection.close();
@@ -75,7 +73,7 @@ describe("Create publication", () => {
 			url: "https://www.adevarul.ro/",
 		});
 		expect(result.name).to.eq("Adevarul");
-		const all = await getAll<Publication>(dbConnection, entityName);
+		const all = await getAll<Entity>(dbConnection, entityName);
 		expect(all.length).to.eq(1);
 	});
 });
