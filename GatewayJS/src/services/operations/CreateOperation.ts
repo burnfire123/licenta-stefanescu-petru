@@ -4,6 +4,7 @@ import { WithId } from "mongodb";
 
 export default class CreateOperation<Entity, IOutput = Entity> extends Operation<Entity, WithId<IOutput>> {
 	async execute(data: Partial<Entity>): Promise<WithId<IOutput>> {
+		delete data["currentUser"];
 		const errors = this.validate(data);
 		if (errors) {
 			throw new ValidationError(this.entityName, "", errors);

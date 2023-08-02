@@ -21,6 +21,7 @@ export default class UpdateOperation<Entity>
 		);
 	}
 	async execute(data: Partial<Entity> & { _id: ObjectId }): Promise<WithId<Entity>> {
+		delete data["currentUser"];
 		const errors = this.validate(data);
 		const { _id } = data;
 		if (errors) {
