@@ -13,6 +13,7 @@ export interface Target extends BasicEntity {
   name: string;
   type: string;
   data: object;
+  aliases?: string[];
   occurrences?: TargetOccurrence[];
   parent?: Target;
   parentId?: ObjectId;
