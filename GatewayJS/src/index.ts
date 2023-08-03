@@ -1,6 +1,6 @@
 import { Channel } from "amqplib";
 import { InvalidConfigError } from "./models/errors/InvalidConfigError";
-import { acquireDbConnection, acquireRedisConnection, acquireRmqConnection } from "./setup";
+import { acquireDbConnection, acquireRedisConnection, acquireRmqConnection, acquireWebSocketServer } from "./setup";
 import { Db, MongoClient } from "mongodb";
 import * as dotenv from "dotenv";
 import express from "express";
@@ -22,6 +22,7 @@ import { UserService } from "./services/UserService";
 import PasswordUtils from "./services/operations/User/PasswordUtils";
 import { TrainDataService } from "./services/TrainDataService";
 import TargetService from "./services/TargetService";
+import { LearnerService } from "./services/LearnerService";
 let dbConnection: MongoClient;
 let mongoDb: Db;
 let rmqChannel: Channel;
@@ -51,6 +52,13 @@ async function main() {
 	const authorizationService = new AuthorizationService(mongoDb);
 	const rateLimitingService = new RateLimitingService(redisConnection);
 	const targetService = new TargetService(mongoDb);
+	const learnerService = new LearnerService(mongoDb);
+	await acquireWebSocketServer({
+		trainDataService,
+		targetService,
+		learnerService,
+		userService
+	});
 	await authorizationService.init();
 	const rmqServices: IRMQService[] = [articleService];
 	rmqServices.forEach((service) => service.mapRMQMethods(rmqChannel));

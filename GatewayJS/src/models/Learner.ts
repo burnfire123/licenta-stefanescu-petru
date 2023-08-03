@@ -1,3 +1,4 @@
+import { ObjectId } from "mongodb";
 import { BasicEntity } from "./BasicEntity";
 import { User } from "./User";
 
@@ -9,6 +10,7 @@ export interface LearnerConfig extends BasicEntity {
 
 export interface Learner extends BasicEntity {
   active: boolean;
-  user: User;
+  user?: User;
+  userId?: ObjectId;
   configs: LearnerConfig[];
 }

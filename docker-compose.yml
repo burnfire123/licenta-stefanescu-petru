@@ -52,6 +52,7 @@ services:
     build: ./GatewayJS
     ports:
       - "${GATEWAY_PORT}:8080"
+      - "8888:8888"
       - "54995:54995"
     depends_on:
       rmq:
