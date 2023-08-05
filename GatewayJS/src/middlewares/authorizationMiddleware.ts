@@ -1,10 +1,10 @@
 import UnauthorizedError from "../models/errors/UnauthorizedError";
 import { AuthorizationService } from "../services/AuthorizationService";
-import PasswordUtils from "../services/operations/User/PasswordUtils";
+import { UserService } from "../services/UserService";
 
 export default (
 	authorizationService: AuthorizationService,
-	passwordUtils: PasswordUtils,
+	userService: UserService
 ) =>
 	async function (req, res, next) {
 		const { headers: { authorization }, url, method } = req;
@@ -33,7 +33,7 @@ export default (
 			}
 			const token = authorization.substring("Bearer ".length);
 			await authorizationService.authorizeAction(token, url, method);
-			const { user } = await passwordUtils.findUserByToken(token);
+			const user = await userService.findUserByToken(token);
 			if (!user) {
 				throw new UnauthorizedError(token);
 			}

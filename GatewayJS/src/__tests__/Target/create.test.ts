@@ -1,9 +1,9 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, mockTarget } from "../utils";
+import { cleanCollections, failTest } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
-import { ServiceImpl, ServiceInterface, collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections, mockEntity } from "./common";
 import ValidationError from "../../models/errors/ValidationError";
 import ConflictError from "../../models/errors/ConflictError";
 
@@ -39,7 +39,7 @@ describe("Create target", () => {
 		}
 	});
 	it("Should not create a target if any of the provided children don't exist", async () => {
-		const childTarget = await mockTarget(dbConnection);
+		const childTarget = await mockEntity(dbConnection);
 		try {
 			await service.create({
 				name: "Parent target",
@@ -78,7 +78,7 @@ describe("Create target", () => {
 		}
 	});
 	it("Should create the target, and if it has parent id provided, it should update parent too", async () => {
-		const oldParent = await mockTarget(dbConnection);
+		const oldParent = await mockEntity(dbConnection);
 		try {
 			const result = await service.create({
 				name: "Target",
@@ -95,11 +95,11 @@ describe("Create target", () => {
 		}
 	});
 	it("Should not create target if provided children already have a parent", async () => {
-		const oldParent = await mockTarget(dbConnection);
-		const oldChildren1 = await mockTarget(dbConnection, {
+		const oldParent = await mockEntity(dbConnection);
+		const oldChildren1 = await mockEntity(dbConnection, {
 			parentId: oldParent._id
 		});
-		const oldChildren2 = await mockTarget(dbConnection, {
+		const oldChildren2 = await mockEntity(dbConnection, {
 			parentId: oldParent._id
 		});
 		try {
@@ -115,8 +115,8 @@ describe("Create target", () => {
 		}
 	});
 	it("Should create a target otherwise", async () => {
-		const oldChildren1 = await mockTarget(dbConnection);
-		const oldChildren2 = await mockTarget(dbConnection);
+		const oldChildren1 = await mockEntity(dbConnection);
+		const oldChildren2 = await mockEntity(dbConnection);
 		try {
 			const result = await service.create({
 				name: "Target",

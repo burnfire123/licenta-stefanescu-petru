@@ -18,6 +18,10 @@ async function seedAuthorization() {
 		name: "admin",
 		active: true,
 	});
+	const disabledAdminRole = await db.collection("role").insertOne({
+		name: "admin",
+		active: false,
+	});
 	//Create CRUD permissions
 	const permissions: string[] = [
 		"user.login",
@@ -38,6 +42,7 @@ async function seedAuthorization() {
 			"crawlerConfig",
 			"trainData",
 			"target",
+			"learner"
 		]
 	) {
 		for (const action of ["create", "read", "update", "delete", "*"]) {
@@ -72,6 +77,16 @@ async function seedAuthorization() {
 		) => ({
 			permissionId: permissionIds.get(permission),
 			roleId: adminRole.insertedId,
+			active: true,
+		})),
+	);
+	// To disabled admin role
+	await db.collection("rolePermission").insertMany(
+		permissions.map((
+			permission,
+		) => ({
+			permissionId: permissionIds.get(permission),
+			roleId: disabledAdminRole.insertedId,
 			active: true,
 		})),
 	);

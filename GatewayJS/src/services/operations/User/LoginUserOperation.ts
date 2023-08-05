@@ -1,6 +1,6 @@
 import { Db } from "mongodb";
 import { Operation } from "../Operation";
-import PasswordUtils from "./PasswordUtils";
+import FindUserPasswordOperation from "./FindUserPasswordOperation";
 
 interface IInput {
   username: string;
@@ -10,13 +10,12 @@ interface IInput {
 type IOutput = { token: string };
 
 export default class LoginUserOperation extends Operation<IInput, IOutput> {
-	private passwordUtils: PasswordUtils;
+	private findUserPasswordOperation: FindUserPasswordOperation = new FindUserPasswordOperation(this.dbConnection);
 	constructor(dbConnection: Db) {
 		super(dbConnection, null);
-		this.passwordUtils = new PasswordUtils(dbConnection);
 	}
 	async execute(data: IInput): Promise<IOutput> {
-		const currentPassword = await this.passwordUtils.searchUserPassword(data);
+		const currentPassword = await this.findUserPasswordOperation.execute(data);
 		return {
 			token: currentPassword.token,
 		};

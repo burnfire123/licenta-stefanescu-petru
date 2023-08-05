@@ -9,4 +9,5 @@ export type EntityName =
   | "role"
   | "learner"
   | "trainData"
-  | "target";
+  | "target"
+  | "userRole";

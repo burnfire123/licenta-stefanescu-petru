@@ -1,11 +1,11 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, mockArticle, mockCrawler, mockPublication } from "../utils";
+import { cleanCollections, failTest, mockCrawler, mockPublication } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import NotFoundError from "../../models/errors/NotFoundError";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
 import ConflictError from "../../models/errors/ConflictError";
-import { ServiceImpl, ServiceInterface, collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections, mockEntity } from "./common";
 
 describe("Update article", () => {
 	let mongoConnection: MongoClient;
@@ -30,7 +30,7 @@ describe("Update article", () => {
 		const publication = await mockPublication(dbConnection, {
 			crawlerId: crawler._id
 		});
-		const article = await mockArticle(dbConnection, {
+		const article = await mockEntity(dbConnection, {
 			publicationId: publication._id
 		});
 		try {
@@ -47,7 +47,7 @@ describe("Update article", () => {
 		}
 	});
 	it("Should throw an error if provided publication doesn't exist", async () => {
-		const article = await mockArticle(dbConnection);
+		const article = await mockEntity(dbConnection);
 		try {
 			await service.update(article._id, {
 				name: "",
@@ -67,7 +67,7 @@ describe("Update article", () => {
 		const publication = await mockPublication(dbConnection, {
 			crawlerId: crawler._id
 		});
-		const article = await mockArticle(dbConnection, {
+		const article = await mockEntity(dbConnection, {
 			publicationId: publication._id
 		});
 		try {
@@ -121,7 +121,7 @@ describe("Update article", () => {
 		const publication = await mockPublication(dbConnection, {
 			crawlerId: crawler._id
 		});
-		const article = await mockArticle(dbConnection, {
+		const article = await mockEntity(dbConnection, {
 			publicationId: publication._id
 		});
 		try {

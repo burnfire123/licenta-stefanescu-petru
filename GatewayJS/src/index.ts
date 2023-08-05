@@ -56,8 +56,7 @@ async function main() {
 	await acquireWebSocketServer({
 		trainDataService,
 		targetService,
-		learnerService,
-		userService
+		learnerService
 	});
 	await authorizationService.init();
 	const rmqServices: IRMQService[] = [articleService];

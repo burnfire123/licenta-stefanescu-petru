@@ -7,6 +7,7 @@ import { ITrainDataService } from "./services/TrainDataService";
 import { ITargetService } from "./services/TargetService";
 import { ILearnerService } from "./services/LearnerService";
 import { IUserService } from "./services/UserService";
+import PasswordUtils from "./services/operations/User/PasswordUtils";
 
 const rmqQueues = ["articles"];
 
@@ -42,10 +43,9 @@ export async function acquireRedisConnection() {
 export async function acquireWebSocketServer(args: {
 	trainDataService: ITrainDataService,
 	targetService: ITargetService,
-	learnerService: ILearnerService,
-	userService: IUserService
+	learnerService: ILearnerService
 }): Promise<WebSocketServer> {
-	const { trainDataService, targetService, learnerService, userService } = args;
+	const { trainDataService, targetService, learnerService } = args;
 	const wss = new WebSocketServer({
 		port: +process.env.WS_PORT
 	});
@@ -53,7 +53,7 @@ export async function acquireWebSocketServer(args: {
 	wss.on("connection", function connection(ws, req) {
 		const ip = req.socket.remoteAddress;
 		console.log(`[WS] New connection. IP: ${ip}`);
-		ws.send(`Hello! Please provide your token to continue. Example message: {"type": "connect", "token": "your_token"}`);
+		ws.send(`Hello! Please provide your token to continue. Example message: {"type": "connect", "token": "your_token", "learnerId": "id"}`);
 		ws.on("error", function (err) {
 			console.error(`[WS] ${err}`);
 		});

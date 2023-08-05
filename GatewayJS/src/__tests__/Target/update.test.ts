@@ -1,7 +1,7 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, mockTarget} from "../utils";
+import { cleanCollections, failTest} from "../utils";
 import { acquireDbConnection } from "../../setup";
-import { ServiceImpl, ServiceInterface, collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections, mockEntity } from "./common";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
@@ -27,7 +27,7 @@ describe("Update train data", () => {
 		await cleanCollections(dbConnection, collections);
 	});
 	it("Should not update a target if provided parent doesn't exist", async () => {
-		const target = await mockTarget(dbConnection);
+		const target = await mockEntity(dbConnection);
 		try {
 			await service.update(target._id, {
 				name: "Target",
@@ -41,8 +41,8 @@ describe("Update train data", () => {
 		}
 	});
 	it("Should not update a target if any of the provided children don't exist", async () => {
-		const childTarget = await mockTarget(dbConnection);
-		const target = await mockTarget(dbConnection);
+		const childTarget = await mockEntity(dbConnection);
+		const target = await mockEntity(dbConnection);
 		try {
 			await service.update(target._id, {
 				name: "Parent target",
@@ -56,7 +56,7 @@ describe("Update train data", () => {
 		}
 	});
 	it("Should not update a target if provided data is invalid", async () => {
-		const target = await mockTarget(dbConnection);
+		const target = await mockEntity(dbConnection);
 		try {
 			await service.update(target._id, {
 				name: "",
@@ -69,7 +69,7 @@ describe("Update train data", () => {
 		}
 	});
 	it("Should update a target if provided data is correct, even if neither parent or children aren't provided", async () => {
-		const target = await mockTarget(dbConnection);
+		const target = await mockEntity(dbConnection);
 		try {
 			const result = await service.update(target._id, {
 				name: "Target",
@@ -83,8 +83,8 @@ describe("Update train data", () => {
 		}
 	});
 	it("Should update the target, and if it has parent id provided, it should update parent too", async () => {
-		const oldParent = await mockTarget(dbConnection);
-		const target = await mockTarget(dbConnection);
+		const oldParent = await mockEntity(dbConnection);
+		const target = await mockEntity(dbConnection);
 		try {
 			const result = await service.update(target._id, {
 				name: "Target",
@@ -101,14 +101,14 @@ describe("Update train data", () => {
 		}
 	});
 	it("Should not update target if provided children already have a parent", async () => {
-		const oldParent = await mockTarget(dbConnection);
-		const oldChildren1 = await mockTarget(dbConnection, {
+		const oldParent = await mockEntity(dbConnection);
+		const oldChildren1 = await mockEntity(dbConnection, {
 			parentId: oldParent._id
 		});
-		const oldChildren2 = await mockTarget(dbConnection, {
+		const oldChildren2 = await mockEntity(dbConnection, {
 			parentId: oldParent._id
 		});
-		const target = await mockTarget(dbConnection);
+		const target = await mockEntity(dbConnection);
 		try {
 			await service.update(target._id, {
 				name: "Target",
@@ -122,9 +122,9 @@ describe("Update train data", () => {
 		}
 	});
 	it("Should update a target otherwise", async () => {
-		const oldChildren1 = await mockTarget(dbConnection);
-		const oldChildren2 = await mockTarget(dbConnection);
-		const target = await mockTarget(dbConnection);
+		const oldChildren1 = await mockEntity(dbConnection);
+		const oldChildren2 = await mockEntity(dbConnection);
+		const target = await mockEntity(dbConnection);
 		try {
 			const result = await service.update(target._id, {
 				name: "Target",

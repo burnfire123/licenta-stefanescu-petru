@@ -1,11 +1,11 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, mockCrawler, mockPublication } from "../utils";
+import { cleanCollections, failTest, mockCrawler } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import NotFoundError from "../../models/errors/NotFoundError";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
 import ConflictError from "../../models/errors/ConflictError";
-import { ServiceImpl, ServiceInterface, collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections, mockEntity } from "./common";
 
 describe("Update publication", () => {
 	let mongoConnection: MongoClient;
@@ -29,7 +29,7 @@ describe("Update publication", () => {
 		const crawler = await mockCrawler(dbConnection, {
 			active: false
 		});
-		const publication = await mockPublication(dbConnection, {
+		const publication = await mockEntity(dbConnection, {
 			crawlerId: crawler._id
 		});
 		try {
@@ -83,7 +83,7 @@ describe("Update publication", () => {
 	});
 	it("Should update if provided data is correct", async () => {
 		const crawler = await mockCrawler(dbConnection);
-		const publication = await mockPublication(dbConnection);
+		const publication = await mockEntity(dbConnection);
 		try {
 			await service.update(publication._id, {
 				crawlerId: crawler._id,

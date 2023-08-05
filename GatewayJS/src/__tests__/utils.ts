@@ -1,4 +1,4 @@
-import { Db, ObjectId, WithId } from "mongodb";
+import { Db, Filter, ObjectId, WithId } from "mongodb";
 import { EntityName } from "../models/EntityName";
 import { BasicEntity } from "../models/BasicEntity";
 import { Publication } from "../models/Publication";
@@ -6,6 +6,9 @@ import { Crawler } from "../models/Crawler";
 import { TrainData } from "../models/TrainData";
 import { Article } from "../models/Article";
 import { Target } from "../models/Target";
+import { Learner } from "../models/Learner";
+import { User, UserRole, UserStatus } from "../models/User";
+import { Role } from "../models/Authorization";
 
 export async function cleanCollection(db: Db, collectionName: EntityName) {
 	return db.collection(collectionName).deleteMany();
@@ -38,10 +41,52 @@ export async function findOneById<T extends BasicEntity>(db: Db, collectionName:
 	return db.collection(collectionName).findOne<T>({ _id: id });
 }
 
+export async function findOne<T extends BasicEntity>(db: Db, collectionName: EntityName, filter: Filter<T>): Promise<WithId<T>> {
+	return db.collection<T>(collectionName).findOne(filter);
+}
+
+export async function findRole(db: Db, args: Partial<Role>): Promise<WithId<Role>> {
+	const { name } = args;
+	const result = await findOne<Role>(db, "role", args);
+	if (!result) {
+		throw new Error(`Role having name ${name} not found. Make sure you spelled it correctly and you have run the seed script on the test DB`);
+	}
+	return result;
+}
+
 export async function mockPublication(dbConnection: Db, data?: Partial<Publication>) {
 	return insertData<Publication>(dbConnection, "publication", {
 		name: "Publication",
 		url: "http://www.url.com",
+		...data
+	});
+}
+
+export async function mockLearner(dbConnection: Db, data?: Partial<Learner>) {
+	return insertData<Learner>(dbConnection, "learner", {
+		active: true,
+		configs: [],
+		userId: null,
+		...data
+	});
+}
+
+export async function mockUser(dbConnection: Db, data?: Partial<User>) {
+	return insertData<User>(dbConnection, "user", {
+		firstName: "Normal",
+		lastName: "User",
+		username: "normaluser",
+		status: UserStatus.active,
+		passwords: [],
+		...data
+	});
+}
+
+export async function mockUserRole(dbConnection: Db, data?: Partial<UserRole>) {
+	return insertData<UserRole>(dbConnection, "userRole", {
+		active: true,
+		roleId: new ObjectId,
+		userId: new ObjectId,
 		...data
 	});
 }

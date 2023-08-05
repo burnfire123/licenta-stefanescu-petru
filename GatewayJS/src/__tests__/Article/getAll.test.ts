@@ -1,9 +1,9 @@
 import { Db, MongoClient } from "mongodb";
-import { cleanCollections, mockArticle } from "../utils";
+import { cleanCollections } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { cleanCollection } from "../utils";
 import { expect } from "chai";
-import { ServiceImpl, ServiceInterface, collections, entityName } from "./common";
+import { ServiceImpl, ServiceInterface, collections, entityName, mockEntity } from "./common";
 
 describe("Get all articles", () => {
 	let mongoConnection: MongoClient;
@@ -28,7 +28,7 @@ describe("Get all articles", () => {
 		expect(results.length).to.eq(0);
 	});
 	it("Should find one element if it is inserted", async () => {
-		await mockArticle(dbConnection);
+		await mockEntity(dbConnection);
 		const results = await service.getAll();
 		expect(results.length).to.eq(1);
 	});

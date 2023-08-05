@@ -11,6 +11,6 @@ export interface LearnerConfig extends BasicEntity {
 export interface Learner extends BasicEntity {
   active: boolean;
   user?: User;
-  userId?: ObjectId;
+  userId: ObjectId;
   configs: LearnerConfig[];
 }

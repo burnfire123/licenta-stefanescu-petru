@@ -2,6 +2,9 @@ import { Db } from "mongodb";
 import constants from "../../../models/constants";
 import IValidatorConstraints from "../../../models/IValidatorConstraints";
 import { Operation } from "../Operation";
+import FindUserPasswordOperation from "./FindUserPasswordOperation";
+import FindByIdOperation from "../FindByIdOperation";
+import { User } from "../../../models/User";
 import PasswordUtils from "./PasswordUtils";
 
 interface IInput {
@@ -13,7 +16,9 @@ interface IInput {
 type IOutput = { token: string };
 
 export default class ChangeUserPasswordOperation extends Operation<IInput, IOutput> {
-	private passwordUtils: PasswordUtils;
+	private findUserPasswordOperation: FindUserPasswordOperation = new FindUserPasswordOperation(this.dbConnection);
+	private findUserByIdOperation: FindByIdOperation<User> = new FindByIdOperation(this.dbConnection, "user");
+	private passwordUtils: PasswordUtils = new PasswordUtils();
 	constructor(dbConnection: Db) {
 		const constraints: IValidatorConstraints = {
 			firstName: {
@@ -46,17 +51,32 @@ export default class ChangeUserPasswordOperation extends Operation<IInput, IOutp
 			},
 		};
 		super(dbConnection, null, constraints);
-		this.passwordUtils = new PasswordUtils(dbConnection);
 	}
-	async execute({ username, oldPassword, newPassword}: IInput): Promise<IOutput> {
-		const currentPassword = await this.passwordUtils.searchUserPassword({
-			username: username,
+	async execute({ username, oldPassword, newPassword }: IInput): Promise<IOutput> {
+		const { userId } = await this.findUserPasswordOperation.execute({
+			username,
 			password: oldPassword
 		});
-		const { token } = await this.passwordUtils.renewUserPassword(
-			newPassword,
-			currentPassword.userId,
-		);
+		this.passwordUtils.validatePasswordString(oldPassword);
+		this.passwordUtils.validatePasswordString(newPassword);
+		const user = await this.findUserByIdOperation.execute(userId);
+		user.passwords = user.passwords.map(password => ({
+			...password,
+			active: false
+		}));
+		const token = this.passwordUtils.generateToken();
+		user.passwords.push({
+			value: this.passwordUtils.generatePasswordHash(newPassword),
+			active: true,
+			token
+		});
+		await this.dbConnection.collection<User>("user").updateOne({
+			_id: user._id
+		}, {
+			$set: {
+				passwords: user.passwords
+			}
+		});
 		return { token };
 	}
 }

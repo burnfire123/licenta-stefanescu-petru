@@ -1,7 +1,7 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, mockTrainData} from "../utils";
+import { cleanCollections, failTest} from "../utils";
 import { acquireDbConnection } from "../../setup";
-import { ServiceImpl, ServiceInterface, collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections, mockEntity } from "./common";
 import { mockArticle } from "../utils";
 import ValidationError from "../../models/errors/ValidationError";
 import { expect } from "chai";
@@ -28,7 +28,7 @@ describe("Update train data", () => {
 		await cleanCollections(dbConnection, collections);
 	});
 	it("Should throw an error if provided article is invalid", async () => {
-		const trainData = await mockTrainData(dbConnection);
+		const trainData = await mockEntity(dbConnection);
 		try {
 			await service.update(trainData._id, {
 				paragraph: "Some sentence that comes from an article",
@@ -50,7 +50,7 @@ describe("Update train data", () => {
 				"Sentence 2"
 			]
 		});
-		const trainData = await mockTrainData(dbConnection, {
+		const trainData = await mockEntity(dbConnection, {
 			articleId: article._id,
 			paragraph: "Sentence 1",
 			labels: [
@@ -75,7 +75,7 @@ describe("Update train data", () => {
 		const article = await mockArticle(dbConnection, {
 			content: ["Sentence 1"]
 		});
-		const trainData = await mockTrainData(dbConnection, {
+		const trainData = await mockEntity(dbConnection, {
 			articleId: article._id
 		});
 		try {
@@ -106,7 +106,7 @@ describe("Update train data", () => {
 		const article = await mockArticle(dbConnection, {
 			content: ["Sentence 1"]
 		});
-		const trainData = await mockTrainData(dbConnection, {
+		const trainData = await mockEntity(dbConnection, {
 			articleId: article._id
 		});
 		try {

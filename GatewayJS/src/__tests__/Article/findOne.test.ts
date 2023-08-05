@@ -1,9 +1,9 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, mockArticle } from "../utils";
+import { cleanCollections, failTest } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
-import { ServiceImpl, ServiceInterface, collections } from "./common";
+import { ServiceImpl, ServiceInterface, collections, mockEntity } from "./common";
 
 describe("Find one article", () => {
 	let mongoConnection: MongoClient;
@@ -32,7 +32,7 @@ describe("Find one article", () => {
 		}
 	});
 	it("Shouldn't find the article if provided id is wrong", async () => {
-		await mockArticle(dbConnection);
+		await mockEntity(dbConnection);
 		try {
 			await service.findById(new ObjectId(53));
 			failTest();
@@ -41,7 +41,7 @@ describe("Find one article", () => {
 		}
 	});
 	it("Should find the article if provided id is correct", async () => {
-		const { _id } = await mockArticle(dbConnection);
+		const { _id } = await mockEntity(dbConnection);
 		try {
 			const result = await service.findById(_id);
 			expect(result?._id.equals(_id)).to.be.true;

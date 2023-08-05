@@ -1,9 +1,9 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest, findOneById, getAll, mockTarget, mockTrainData, updateData } from "../utils";
+import { cleanCollections, failTest, findOneById, getAll, mockTrainData, updateData } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
-import { Entity, ServiceImpl, ServiceInterface, collections, entityName } from "./common";
+import { Entity, ServiceImpl, ServiceInterface, collections, entityName, mockEntity } from "./common";
 
 describe("Delete target", () => {
 	let mongoConnection: MongoClient;
@@ -41,7 +41,7 @@ describe("Delete target", () => {
 		}
 	});
 	it("Should find the target if provided id is correct and delete it", async () => {
-		const { _id } = await mockTarget(dbConnection);
+		const { _id } = await mockEntity(dbConnection);
 		try {
 			const result = await service.delete(_id);
 			expect(result?._id.equals(_id)).to.be.true;
@@ -53,8 +53,8 @@ describe("Delete target", () => {
 		}
 	});
 	it("Should delete from parent's children when deleting", async () => {
-		const target = await mockTarget(dbConnection);
-		const parentTarget = await mockTarget(dbConnection, {
+		const target = await mockEntity(dbConnection);
+		const parentTarget = await mockEntity(dbConnection, {
 			childrenIds: [target._id]
 		});
 		await updateData<Entity>(dbConnection, entityName, {
@@ -75,8 +75,8 @@ describe("Delete target", () => {
 		}
 	});
 	it("Should delete from children's parents when deleting", async () => {
-		const [{_id: targetChildId1}, {_id: targetChildId2}] = await Promise.all([mockTarget(dbConnection), mockTarget(dbConnection)]);
-		const target = await mockTarget(dbConnection, {
+		const [{_id: targetChildId1}, {_id: targetChildId2}] = await Promise.all([mockEntity(dbConnection), mockEntity(dbConnection)]);
+		const target = await mockEntity(dbConnection, {
 			childrenIds: [targetChildId1, targetChildId2]
 		});
 		const result = await service.delete(target._id);

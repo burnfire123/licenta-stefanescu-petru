@@ -1,14 +1,14 @@
 import { Db, ObjectId, WithId } from "mongodb";
 import constants from "../../../models/constants";
-import NotFoundError from "../../../models/errors/NotFoundError";
 import UserExistsError from "../../../models/errors/UserExistsError";
 import ValidationError from "../../../models/errors/ValidationError";
 import IValidatorConstraints from "../../../models/IValidatorConstraints";
-import { User } from "../../../models/User";
+import { User, UserRole, UserStatus } from "../../../models/User";
 import { Operation } from "../Operation";
 import PasswordUtils from "./PasswordUtils";
-import { UserPassword } from "../../../models/User";
 import { Role } from "../../../models/Authorization";
+import FindByIdOperation from "../FindByIdOperation";
+import ConflictError from "../../../models/errors/ConflictError";
 
 interface IInput {
   firstName: string;
@@ -22,6 +22,8 @@ type IOutput = WithId<User & { token: string }>;
 
 export default class RegisterUserOperation extends Operation<IInput, IOutput> {
 	private passwordUtils: PasswordUtils;
+	private findRoleByIdOperation: FindByIdOperation<Role> = new FindByIdOperation(this.dbConnection, "role");
+	private findUserByIdOperation: FindByIdOperation<User> = new FindByIdOperation(this.dbConnection, "user");
 	constructor(dbConnection: Db) {
 		const constraints: IValidatorConstraints = {
 			firstName: {
@@ -53,7 +55,7 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
 			},
 		};
 		super(dbConnection, null, constraints);
-		this.passwordUtils = new PasswordUtils(dbConnection);
+		this.passwordUtils = new PasswordUtils();
 	}
 	async execute(data: IInput): Promise<IOutput> {
 		const validationErrors = this.validate(data);
@@ -62,46 +64,36 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
 		}
 		const { firstName, lastName, password, username, roleId } = data;
 		const user = await this.dbConnection.collection("user").findOne({
-			where: {
-				username,
-			},
+			username,
 		});
 		if (user) {
 			throw new UserExistsError({ username });
 		}
-		const role = await this.dbConnection.collection<Role>("role").findOne({
-			_id: new ObjectId(roleId),
-		});
-		if (!role) {
-			throw new NotFoundError("role", { id: roleId });
+		const role = await this.findRoleByIdOperation.execute(roleId);
+		if (!role.active) {
+			throw new ConflictError("Provided role is disabled.", { roleId: role._id });
 		}
-		const { insertedId: createdUserId } = await this.dbConnection.collection("user").insertOne({
+		const token = this.passwordUtils.generateToken();
+		const { insertedId: createdUserId } = await this.dbConnection.collection<User>("user").insertOne({
 			firstName,
 			lastName,
 			username,
-			status: "active",
+			status: UserStatus.active,
+			passwords: [{
+				value: this.passwordUtils.generatePasswordHash(password),
+				token,
+				active: true,
+			}]
 		});
-		const createdUser = await this.dbConnection.collection("user").findOne<User>({
-			_id: createdUserId
-		});
-		const { insertedId: createdUserPasswordId } = await this.dbConnection.collection("userPassword").insertOne({
-			value: this.passwordUtils.generatePasswordHash(password),
-			token: this.passwordUtils.generateToken(),
-			active: true,
-			userId: createdUserId,
-		});
-		const { token } = await this.dbConnection.collection("userPassword").findOne<UserPassword>({
-			_id: createdUserPasswordId
-		});
-		await this.dbConnection.collection("userRole").insertOne({
-			active: true,
-			userId: createdUserId,
+		await this.dbConnection.collection<UserRole>("userRole").insertOne({
 			roleId: role._id,
+			userId: createdUserId,
+			active: true
 		});
+		const dbUser = await this.findUserByIdOperation.execute(createdUserId);
 		return {
-			...createdUser,
-			_id: createdUserId,
-			token,
+			...dbUser,
+			token
 		};
 	}
 }

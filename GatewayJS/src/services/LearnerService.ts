@@ -1,8 +1,14 @@
 import { Db } from "mongodb";
 import { Learner } from "../models/Learner";
 import { CRUDService, ICRUDService } from "./CRUDService";
+import CreateOperation from "./operations/CreateOperation";
+import CreateLearnerOperation from "./operations/Learner/CreateOperation";
+import UpdateLearnerOperation from "./operations/Learner/UpdateOperation";
+import UpdateOperation from "./operations/UpdateOperation";
+import AuthorizeLearnerOperation, { IAuthorizeLearnerInput, IAuthorizeLearnerOutput } from "./operations/Learner/AuthorizeLearnerOperation";
 
 export interface ILearnerService extends ICRUDService<Learner> {
+	authorizeLearner(args: IAuthorizeLearnerInput): Promise<IAuthorizeLearnerOutput>;
 }
 
 export class LearnerService extends CRUDService<Learner>
@@ -10,9 +16,22 @@ export class LearnerService extends CRUDService<Learner>
 	constructor(dbConnection: Db) {
 		super(dbConnection, "learner", {
 			userId: {
-				presence: true,
-				type: "string",
+				presence: true
 			},
+			active: {
+				presence: true,
+				type: "boolean"
+			},
+			configs: {
+				presence: true,
+				type: "array"
+			}
 		});
 	}
+	authorizeLearner(args: IAuthorizeLearnerInput): Promise<IAuthorizeLearnerOutput> {
+		return this.authorizeLearnerOperation.execute(args);
+	}
+	protected createOperation: CreateOperation<Learner, Learner> = new CreateLearnerOperation(this.dbConnection, this.entityName, this.constraints);
+	protected updateOperation: UpdateOperation<Learner> = new UpdateLearnerOperation(this.dbConnection, this.entityName, this.constraints);
+	private authorizeLearnerOperation: AuthorizeLearnerOperation = new AuthorizeLearnerOperation(this.dbConnection, this.entityName);
 }
