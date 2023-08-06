@@ -33,6 +33,7 @@ export default class UpdateOperation<Entity>
 		}, {
 			$set: data
 		});
-		return this.findByIdOperation.execute(_id);
+		const found = await this.findByIdOperation.execute(_id);
+		return found;
 	}
 }

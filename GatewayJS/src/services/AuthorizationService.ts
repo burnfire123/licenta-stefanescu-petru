@@ -1,12 +1,16 @@
 import { Db } from "mongodb";
 import UnauthorizedError from "../models/errors/UnauthorizedError";
 import { Role } from "../models/Authorization";
+import FindUserByTokenOperation from "./operations/User/FindUserByTokenOperation";
+import FindUserRolesPermissionsOperation from "./operations/User/FindUserRolesPermissionsOperation";
 
 export interface IAuthorizationService {
 }
 
 export class AuthorizationService implements IAuthorizationService {
 	private rolesPermissions: Map<string, Set<string>> = new Map();
+	private findUserByTokenOperation: FindUserByTokenOperation = new FindUserByTokenOperation(this.dbConnection);
+	private findUserRolesPermissionsOperation: FindUserRolesPermissionsOperation = new FindUserRolesPermissionsOperation(this.dbConnection);
 	constructor(private dbConnection: Db) {}
 	async init() {
 		const rolePermissions = await this.dbConnection.collection<Role>("role")
@@ -81,105 +85,22 @@ export class AuthorizationService implements IAuthorizationService {
 
 	async authorizeAction(userToken: string, routeName: string, action?: string) {
 		const unauthorizedError = new UnauthorizedError(userToken);
-		const [dbPermissionsResults] = await this.dbConnection.collection("userPassword").aggregate([
-			{
-				"$match": {
-					"token": userToken,
-					"active": true
-				}
-			}, {
-				"$lookup": {
-					"from": "user", 
-					"localField": "userId", 
-					"foreignField": "_id", 
-					"as": "user"
-				}
-			}, {
-				"$unwind": {
-					"path": "$user"
-				}
-			}, {
-				"$lookup": {
-					"from": "userRole", 
-					"localField": "user._id", 
-					"foreignField": "userId", 
-					"as": "userRole"
-				}
-			}, {
-				"$unwind": {
-					"path": "$userRole"
-				}
-			}, {
-				"$lookup": {
-					"from": "role", 
-					"localField": "userRole.roleId", 
-					"foreignField": "_id", 
-					"as": "role"
-				}
-			}, {
-				"$unwind": {
-					"path": "$role"
-				}
-			}, {
-				"$lookup": {
-					"from": "rolePermission", 
-					"localField": "role._id", 
-					"foreignField": "roleId", 
-					"as": "rolePermission"
-				}
-			}, {
-				"$unwind": {
-					"path": "$rolePermission"
-				}
-			}, {
-				"$lookup": {
-					"from": "permission", 
-					"localField": "rolePermission.permissionId", 
-					"foreignField": "_id", 
-					"as": "permission"
-				}
-			}, {
-				"$unwind": {
-					"path": "$permission"
-				}
-			}, {
-				"$match": {
-					"userRole.active": true, 
-					"role.active": true, 
-					"rolePermission.active": true, 
-					"permission.active": true
-				}
-			}, {
-				"$project": {
-					"permission": {
-						"name": true
-					}, 
-					"_id": false
-				}
-			}, {
-				"$group": {
-					"_id": "$_id", 
-					"permissions": {
-						"$push": "$permission.name"
-					}
-				}
-			}
-		]).toArray();
-		const foundPermissions = new Set<string>(dbPermissionsResults.permissions);
-		if ( foundPermissions.size === 0) {
+		const user = await this.findUserByTokenOperation.execute(userToken);
+		const { permissions } = await this.findUserRolesPermissionsOperation.execute(user._id);
+		if ( permissions.size === 0) {
 			throw unauthorizedError;
 		}
 		const hasGeneralResourcePermission = this.hasGeneralResourcePermission(
 			routeName,
-			foundPermissions,
+			permissions,
 		);
 		const hasRouteNamePermission = this.hasRouteNamePermission(
 			routeName,
-			foundPermissions,
+			permissions,
 		);
 		const hasResourceActionPermission = this.hasResourceActionPermission(
 			routeName,
-			foundPermissions,
+			permissions,
 			action,
 		);
 		const authorizationStrategies = [

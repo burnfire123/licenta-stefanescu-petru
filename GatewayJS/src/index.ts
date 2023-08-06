@@ -67,7 +67,8 @@ async function main() {
 		permissionService,
 		roleService,
 		trainDataService,
-		targetService
+		targetService,
+		learnerService
 	];
 	const expressApp = express();
 	expressApp.use(express.json());
