@@ -3,11 +3,7 @@ import * as amqplib from "amqplib";
 import * as dotenv from "dotenv";
 import { MongoClient } from "mongodb";
 import { WebSocketServer } from "ws";
-import { ITrainDataService } from "./services/TrainDataService";
-import { ITargetService } from "./services/TargetService";
-import { ILearnerService } from "./services/LearnerService";
-import { IUserService } from "./services/UserService";
-import PasswordUtils from "./services/operations/User/PasswordUtils";
+import { IWSManager } from "./WSManager";
 
 const rmqQueues = ["articles"];
 
@@ -40,12 +36,7 @@ export async function acquireRedisConnection() {
 	return redisConnection;
 }
 
-export async function acquireWebSocketServer(args: {
-	trainDataService: ITrainDataService,
-	targetService: ITargetService,
-	learnerService: ILearnerService
-}): Promise<WebSocketServer> {
-	const { trainDataService, targetService, learnerService } = args;
+export async function acquireWebSocketServer(wsManager: IWSManager): Promise<WebSocketServer> {
 	const wss = new WebSocketServer({
 		port: +process.env.WS_PORT
 	});
@@ -57,8 +48,9 @@ export async function acquireWebSocketServer(args: {
 		ws.on("error", function (err) {
 			console.error(`[WS] ${err}`);
 		});
-		ws.on("message", function message(data) {
+		ws.on("message", async function message(data) {
 			console.log(`[WS] Received data: ${data}`);
+			await wsManager.handleMessage(data, ws);
 		});
 		ws.on("close", function close(code) {
 			console.log(`[WS] Closed connection. IP: ${ip}. Code: ${code}`);

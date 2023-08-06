@@ -19,16 +19,15 @@ import RateLimitingService from "./services/RateLimitingService";
 import { RejectedContentService } from "./services/RejectedContentService";
 import { RoleService } from "./services/RoleService";
 import { UserService } from "./services/UserService";
-import PasswordUtils from "./services/operations/User/PasswordUtils";
 import { TrainDataService } from "./services/TrainDataService";
 import TargetService from "./services/TargetService";
 import { LearnerService } from "./services/LearnerService";
+import WSManger from "./WSManager";
 let dbConnection: MongoClient;
 let mongoDb: Db;
 let rmqChannel: Channel;
 let redisConnection;
 dotenv.config();
-const env = "development";
 
 async function main() {
 	if (
@@ -53,11 +52,8 @@ async function main() {
 	const rateLimitingService = new RateLimitingService(redisConnection);
 	const targetService = new TargetService(mongoDb);
 	const learnerService = new LearnerService(mongoDb);
-	await acquireWebSocketServer({
-		trainDataService,
-		targetService,
-		learnerService
-	});
+	const wsManager = new WSManger(trainDataService, targetService, learnerService);
+	await acquireWebSocketServer(wsManager);
 	await authorizationService.init();
 	const rmqServices: IRMQService[] = [articleService];
 	rmqServices.forEach((service) => service.mapRMQMethods(rmqChannel));
@@ -77,7 +73,7 @@ async function main() {
 	expressApp.use(express.json());
 	expressApp.use(morgan("combined"));
 	expressApp.use(rateLimitMiddleware(rateLimitingService));
-	expressApp.use(authorizationMiddleware(authorizationService, new PasswordUtils(mongoDb)));
+	expressApp.use(authorizationMiddleware(authorizationService, userService));
 	httpServices.forEach((service) => {
 		const startTime = moment();
 		service.mapHTTPRoutes(expressApp);
