@@ -57,6 +57,7 @@ describe("Create learner", () => {
 			userId: user._id
 		});
 		expect(result).to.exist;
+		expect(result.userId.equals(user._id)).to.be.true;
 		const all = await getAll<Entity>(dbConnection, entityName);
 		expect(all.length).to.eq(1);
 	});

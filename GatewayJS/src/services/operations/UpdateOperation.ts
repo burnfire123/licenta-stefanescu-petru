@@ -27,12 +27,12 @@ export default class UpdateOperation<Entity>
 		if (errors) {
 			throw new ValidationError(this.entityName, "", errors);
 		}
-		const found = await this.findByIdOperation.execute(_id);
+		await this.findByIdOperation.execute(_id);
 		await this.dbConnection.collection(this.entityName).updateOne({
 			_id,
 		}, {
 			$set: data
 		});
-		return found;
+		return this.findByIdOperation.execute(_id);
 	}
 }

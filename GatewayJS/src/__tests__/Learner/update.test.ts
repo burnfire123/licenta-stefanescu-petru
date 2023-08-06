@@ -68,11 +68,13 @@ describe("Update learner", () => {
 		const user = await mockUser(dbConnection);
 		const learner = await mockEntity(dbConnection);
 		try {
-			await service.update(learner._id, {
+			const result = await service.update(learner._id, {
 				active: true,
 				configs: [],
 				userId: user._id
 			});
+			expect(result).to.exist;
+			expect(result.userId.equals(user._id)).to.be.true;
 		} catch (err) {
 			failTest(false, err);
 		}
