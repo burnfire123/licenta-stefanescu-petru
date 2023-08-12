@@ -3,6 +3,7 @@ import { ILearnerService } from "./services/LearnerService";
 import { ITargetService } from "./services/TargetService";
 import { ITrainDataService } from "./services/TrainDataService";
 import { IAuthorizeLearnerInput } from "./services/operations/Learner/AuthorizeLearnerOperation";
+import ValidationError from "./models/errors/ValidationError";
 
 export interface IWSManager {
     handleMessage(message: RawData, ws: WebSocket);
@@ -19,13 +20,19 @@ export default class WSManger implements IWSManager {
 		try {
 			const data = JSON.parse(message.toString());
 			if (!data.type) {
-				throw new Error("No message type provided");
+				throw new ValidationError("No message type provided");
+			}
+			if (!data.learnerId) {
+				throw new ValidationError("No learnerId provided");
 			}
 			const { type } = data;
+			const learner = await this.learnerService.findById(data.learnerId);
 			const actions = {
 				connect: () => this.handleLearnerConnection(data)
 			};
-			ws.send(JSON.stringify(await actions[type]()));
+			const results = await actions[type]();
+			results.learner = learner;
+			ws.send(JSON.stringify(results));
 		} catch (err) {
 			ws.send(JSON.stringify(err));
 			console.error(err);
