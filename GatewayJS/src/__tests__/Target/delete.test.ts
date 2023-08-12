@@ -52,42 +52,58 @@ describe("Delete target", () => {
 			expect(err).instanceOf(NotFoundError);
 		}
 	});
-	it("Should delete from parent's children when deleting", async () => {
+	it("Should delete the relations from other targets too", async () => {
 		const target = await mockEntity(dbConnection);
 		const parentTarget = await mockEntity(dbConnection, {
-			childrenIds: [target._id]
+			relations: [
+				{
+					otherId: target._id,
+					active: true,
+					data: null,
+					kind: "parent"
+				}
+			]
+		});
+		const childTarget = await mockEntity(dbConnection, {
+			relations: [
+				{
+					otherId: target._id,
+					active: true,
+					data: null,
+					kind: "child"
+				}
+			]
 		});
 		await updateData<Entity>(dbConnection, entityName, {
 			_id: target._id,
-			parentId: parentTarget._id
-		});
-		const result = await service.delete(target._id);
-		try {
-			expect(result?._id.equals(target._id)).to.be.true;
-			expect((await getAll<Entity>(dbConnection, entityName)).length).to.eq(1);
-			const newParent = await findOneById<Entity>(dbConnection, entityName, parentTarget._id);
-			expect(newParent.childrenIds).to.exist;
-			expect(newParent.childrenIds.length).to.eq(0);
-			await service.delete(target._id);
-			failTest();
-		} catch (err) {
-			expect(err).instanceOf(NotFoundError);
-		}
-	});
-	it("Should delete from children's parents when deleting", async () => {
-		const [{_id: targetChildId1}, {_id: targetChildId2}] = await Promise.all([mockEntity(dbConnection), mockEntity(dbConnection)]);
-		const target = await mockEntity(dbConnection, {
-			childrenIds: [targetChildId1, targetChildId2]
+			relations: [
+				{
+					otherId: parentTarget._id,
+					active: true,
+					data: null,
+					kind: "child"
+				},
+				{
+					otherId: childTarget._id,
+					active: true,
+					data: null,
+					kind: "parent"
+				},
+				
+			]
 		});
 		const result = await service.delete(target._id);
 		try {
 			expect(result?._id.equals(target._id)).to.be.true;
 			expect((await getAll<Entity>(dbConnection, entityName)).length).to.eq(2);
-			const newChildren = await Promise.all([findOneById<Entity>(dbConnection, entityName, targetChildId1), findOneById<Entity>(dbConnection, entityName, targetChildId2)]);
-			for (const child of newChildren) {
-				expect(child.parentId).to.be.null;
-				expect(child.parentId).to.not.be.ok;
-			}
+			const newParent = await findOneById<Entity>(dbConnection, entityName, parentTarget._id);
+			expect(newParent).to.exist;
+			expect(newParent.relations).to.exist;
+			expect(newParent.relations.length).to.eq(0);
+			const newChild = await findOneById<Entity>(dbConnection, entityName, childTarget._id);
+			expect(newChild).to.exist;
+			expect(newChild.relations).to.exist;
+			expect(newChild.relations.length).to.eq(0);
 			await service.delete(target._id);
 			failTest();
 		} catch (err) {

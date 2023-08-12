@@ -141,8 +141,11 @@ export async function mockTarget(dbConnection:Db, data?: Partial<Target>) {
 		name: "Politician name",
 		type: "politician",
 		data: {
-			birthDate: new Date(2001, 2, 23)
+			birthYear: 1999
 		},
+		aliases: ["Politician", "Nickname"],
+		occurrences: [],
+		relations: [],
 		...data
 	});
 }

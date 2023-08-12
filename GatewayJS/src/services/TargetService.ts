@@ -23,6 +23,18 @@ export default class TargetService extends CRUDService<Target> implements ITarge
 				presence: true,
 				type: "string",
 				inclusion: ["party", "politician"]
+			},
+			data: {
+				presence: true
+			},
+			aliases: {
+				type: "array"
+			},
+			occurences: {
+				type: "array"
+			},
+			relations: {
+				type: "array"
 			}
 		});
 	}

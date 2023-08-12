@@ -2,45 +2,35 @@ import { WithId } from "mongodb";
 import { Target } from "../../../models/Target";
 import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
+import FindTargetCyclicDependenciesOperation from "./FindTargetCyclicDependenciesOperation";
 import ConflictError from "../../../models/errors/ConflictError";
+import AddRelationsToRelatedTargetsOperation from "./AddRelationsToRelatedTargetsOperation";
 
 export default class CreateTargetOperation extends CreateOperation<Target> {
-	private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(this.dbConnection, this.entityName);
+	private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(
+		this.dbConnection,
+		this.entityName,
+	);
+	private findTargetCyclicDependenciesOperation: FindTargetCyclicDependenciesOperation = new FindTargetCyclicDependenciesOperation(this.dbConnection, this.entityName);
+	private addRelationsToRelatedTargetsOperation: AddRelationsToRelatedTargetsOperation = new AddRelationsToRelatedTargetsOperation(this.dbConnection, this.entityName);
 	async execute(data: Partial<Target>): Promise<WithId<Target>> {
-		let parent: WithId<Target>, children: WithId<Target>[];
-		if (data.parentId) {
-			parent = await this.findTargetById.execute(data.parentId);
-		}
-		if (data.childrenIds) {
-			children = await Promise.all(data.childrenIds.map(id => this.findTargetById.execute(id)));
-			if (children.some(child => child.parentId)) {
-				throw new ConflictError("Can't create target with children that already have parents");
+		const { relations } = data;
+		if (relations && relations.length) {
+			const foundTargets = await Promise.all(
+				relations.map((r) => this.findTargetById.execute(r.otherId)),
+			);
+			const hasCycles = await this.findTargetCyclicDependenciesOperation.execute({
+				_id: foundTargets[0]?._id,
+				relations
+			});
+			if (hasCycles) {
+				throw new ConflictError(`Creating this target would create a cyclic dependency.`, {
+					relations
+				});
 			}
 		}
-		const result = await super.execute(data);
-		if (parent) {
-			const newChildrenIds = parent.childrenIds ? [...parent.childrenIds] : [];
-			await this.dbConnection.collection(this.entityName).updateOne({
-				_id: parent._id
-			}, {
-				$set: {
-					childrenIds: [...newChildrenIds, result._id]
-				}
-			});
-		}
-		if (children) {
-			const newParentId = result._id;
-			await this.dbConnection.collection(this.entityName).updateMany({
-				_id: {
-					$in: children.map(child => child._id)
-				}
-			}, {
-				$set: {
-					parentId: newParentId
-				}
-			});
-		}
-		const finalTarget = await this.findTargetById.execute(result._id);
-		return finalTarget;
+		const createResult = await super.execute(data);
+		await this.addRelationsToRelatedTargetsOperation.execute(createResult);
+		return createResult;
 	}
 }

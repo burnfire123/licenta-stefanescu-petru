@@ -13,10 +13,17 @@ export interface Target extends BasicEntity {
   name: string;
   type: string;
   data: object;
-  aliases?: string[];
-  occurrences?: TargetOccurrence[];
-  parent?: Target;
-  parentId?: ObjectId;
-  children?: Target[];
-  childrenIds?: ObjectId[];
+  aliases: string[];
+  occurrences: TargetOccurrence[];
+  relations: TargetRelation[];
+}
+
+export type TargetRelationKind = "parent" | "child"; // "this" target has a "parent/child" relation to "other" target
+
+export interface TargetRelation extends BasicEntity {
+  _id?: ObjectId;
+  otherId: ObjectId;
+  active: boolean;
+  kind: TargetRelationKind,
+  data: object
 }

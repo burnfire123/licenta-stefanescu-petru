@@ -1,10 +1,12 @@
 import { Db, MongoClient, ObjectId } from "mongodb";
-import { cleanCollections, failTest } from "../utils";
+import { cleanCollections, failTest, updateData } from "../utils";
 import { acquireDbConnection } from "../../setup";
 import { expect } from "chai";
 import NotFoundError from "../../models/errors/NotFoundError";
-import { ServiceImpl, ServiceInterface, collections, mockEntity } from "./common";
+import { ServiceImpl, ServiceInterface, collections, entityName, mockEntity } from "./common";
 import ValidationError from "../../models/errors/ValidationError";
+import { findOneById } from "../utils";
+import { Target } from "../../models/Target";
 import ConflictError from "../../models/errors/ConflictError";
 
 describe("Create target", () => {
@@ -25,27 +27,20 @@ describe("Create target", () => {
 	afterEach(async () => {
 		await cleanCollections(dbConnection, collections);
 	});
-	it("Should not create a target if provided parent doesn't exist", async () => {
+	it("Should not create a target if any provided target relation doesn't exist", async () => {
 		try {
 			await service.create({
 				name: "Target",
 				type: "party",
-				data: {},
-				parentId: new ObjectId(1)
-			});
-			failTest();
-		} catch (err) {
-			expect(err).instanceOf(NotFoundError);
-		}
-	});
-	it("Should not create a target if any of the provided children don't exist", async () => {
-		const childTarget = await mockEntity(dbConnection);
-		try {
-			await service.create({
-				name: "Parent target",
-				type: "party",
-				data: {},
-				childrenIds: [childTarget._id, new ObjectId(52)]
+				data: undefined,
+				aliases: [],
+				occurrences: [],
+				relations: [{
+					otherId: new ObjectId,
+					active: true,
+					data: undefined,
+					kind: "parent"
+				}]
 			});
 			failTest();
 		} catch (err) {
@@ -55,21 +50,27 @@ describe("Create target", () => {
 	it("Should not create a target if provided data is invalid", async () => {
 		try {
 			await service.create({
-				name: "",
-				type: "",
-				data: undefined
+				name: null,
+				type: null,
+				data: undefined,
+				aliases: null,
+				occurrences: null,
+				relations: null
 			});
 			failTest();
 		} catch (err) {
 			expect(err).instanceOf(ValidationError);
 		}
 	});
-	it("Should create a target if provided data is correct, even if neither parent or children aren't provided", async () => {
+	it("Should create a target if provided data is correct, even if no relations are provided", async () => {
 		try {
 			const result = await service.create({
 				name: "Target",
 				type: "politician",
-				data: {}
+				data: {},
+				aliases: [],
+				occurrences: [],
+				relations: []
 			});
 			expect(result.name).eq("Target");
 			expect(result.type).eq("politician");
@@ -77,64 +78,112 @@ describe("Create target", () => {
 			failTest(false, err);
 		}
 	});
-	it("Should create the target, and if it has parent id provided, it should update parent too", async () => {
-		const oldParent = await mockEntity(dbConnection);
+	it("Should create the target, and if it has relations provided, it should also update targets from the relation", async () => {
+		const childTarget = await mockEntity(dbConnection, {
+			name: "Child target"
+		});
+		const parentTarget = await mockEntity(dbConnection, {
+			name: "Parent target"
+		});
 		try {
-			const result = await service.create({
-				name: "Target",
+			const target = await service.create({
+				name: "Current target",
 				type: "politician",
-				data: undefined,
-				parentId: oldParent._id
+				data: {},
+				aliases: [],
+				occurrences: [],
+				relations: [{
+					otherId: parentTarget._id,
+					active: true,
+					data: undefined,
+					kind: "child"
+				}, {
+					otherId: childTarget._id,
+					active: true,
+					data: undefined,
+					kind: "parent"
+				}]
 			});
-			const newParent = await service.findById(oldParent._id);
-			expect(newParent.childrenIds).to.exist;
-			expect(newParent.childrenIds.find(id=>id.equals(result._id))).to.be.ok;
-			expect(result.parentId.equals(oldParent._id)).to.be.true;
+			expect(target.relations.length).to.eq(2);
+			const newParent = await findOneById<Target>(dbConnection, "target", parentTarget._id);
+			expect(newParent.relations.length).to.eq(1);
+			expect(newParent.relations[0].kind).to.eq("parent");
+			const newChild = await findOneById<Target>(dbConnection, "target", childTarget._id);
+			expect(newChild.relations.length).to.eq(1);
+			expect(newChild.relations[0].kind).to.eq("child");
 		} catch (err) {
 			failTest(false, err);
 		}
 	});
-	it("Should not create target if provided children already have a parent", async () => {
-		const oldParent = await mockEntity(dbConnection);
-		const oldChildren1 = await mockEntity(dbConnection, {
-			parentId: oldParent._id
+	it("Should not create the target if it would create a cyclic dependency", async () => {
+		const target1 = await mockEntity(dbConnection);
+		const target2 = await mockEntity(dbConnection, {
+			relations: [
+				{
+					active: true,
+					kind: "parent",
+					otherId: target1._id,
+					data: {}
+				}
+			]
 		});
-		const oldChildren2 = await mockEntity(dbConnection, {
-			parentId: oldParent._id
+		const target3 = await mockEntity(dbConnection, {
+			relations: [
+				{
+					active: true,
+					kind: "parent",
+					otherId: target2._id,
+					data: {}
+				}
+			]
+		});
+		await updateData<Target>(dbConnection, entityName, {
+			...target1,
+			relations: [
+				{
+					active: true,
+					kind: "child",
+					otherId: target2._id,
+					data: {}
+				}
+			]
+		});
+		await updateData<Target>(dbConnection, entityName, {
+			...target2,
+			relations: [
+				{
+					active: true,
+					kind: "child",
+					otherId: target3._id,
+					data: {}
+				}
+			]
 		});
 		try {
 			await service.create({
+				relations: [
+					{
+						active: true,
+						data: {},
+						kind: "parent",
+						otherId: target3._id
+					},
+					{
+						active: true,
+						data: {},
+						kind: "parent",
+						otherId: target1._id
+					}
+				],
 				name: "Target",
-				type: "politician",
-				data: undefined,
-				childrenIds: [oldChildren1._id, oldChildren2._id]
+				type: "party",
+				data: {},
+				aliases: [],
+				occurrences: []
 			});
 			failTest();
 		} catch (err) {
 			expect(err).instanceOf(ConflictError);
-		}
-	});
-	it("Should create a target otherwise", async () => {
-		const oldChildren1 = await mockEntity(dbConnection);
-		const oldChildren2 = await mockEntity(dbConnection);
-		try {
-			const result = await service.create({
-				name: "Target",
-				type: "politician",
-				data: undefined,
-				childrenIds: [oldChildren1._id, oldChildren2._id]
-			});
-			expect(result.childrenIds.find(id => id.equals(oldChildren1._id))).to.exist;
-			expect(result.childrenIds.find(id => id.equals(oldChildren2._id))).to.exist;
-			const newChildren1 = await service.findById(oldChildren1._id);
-			const newChildren2 = await service.findById(oldChildren2._id);
-			expect(newChildren1.parentId).to.exist;
-			expect(newChildren2.parentId).to.exist;
-			expect(newChildren1.parentId.equals(result._id)).to.be.true;
-			expect(newChildren2.parentId.equals(result._id)).to.be.true;
-		} catch (err) {
-			console.error(err);
-			failTest(false, err);
 		}
 	});
 });

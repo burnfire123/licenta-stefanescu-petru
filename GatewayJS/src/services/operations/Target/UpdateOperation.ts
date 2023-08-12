@@ -1,46 +1,52 @@
-import { ObjectId, WithId } from "mongodb";
-import { Target } from "../../../models/Target";
+import { WithId } from "mongodb";
+import { Target, TargetRelation } from "../../../models/Target";
 import UpdateOperation from "../UpdateOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import ConflictError from "../../../models/errors/ConflictError";
+import FindTargetCyclicDependenciesOperation from "./FindTargetCyclicDependenciesOperation";
+import _ from "lodash";
+import AddRelationsToRelatedTargetsOperation from "./AddRelationsToRelatedTargetsOperation";
+import RemoveRelationsFromRelatedTargetsOperation from "./RemoveRelationsFromRelatedTargetsOperation";
 
 export default class UpdateTargetOperation extends UpdateOperation<Target> {
 	private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(this.dbConnection, this.entityName);
-	async execute(data: Partial<Target> & { _id: ObjectId; }): Promise<WithId<Target>> {
-		let parent: WithId<Target>, children: WithId<Target>[];
-		if (data.parentId) {
-			parent = await this.findTargetById.execute(data.parentId);
-		}
-		if (data.childrenIds) {
-			children = await Promise.all(data.childrenIds.map(id => this.findTargetById.execute(id)));
-			if (children.some(child => child.parentId)) {
-				throw new ConflictError("Can't create target with children that already have parents");
+	private findCyclicDependenciesOperation: FindTargetCyclicDependenciesOperation = new FindTargetCyclicDependenciesOperation(this.dbConnection, this.entityName);
+	private addRelationsToRelatedTargetsOperation: AddRelationsToRelatedTargetsOperation = new AddRelationsToRelatedTargetsOperation(this.dbConnection, this.entityName);
+	private removeRelationsFromRelatedTargetsOperation: RemoveRelationsFromRelatedTargetsOperation = new RemoveRelationsFromRelatedTargetsOperation(this.dbConnection, this.entityName);
+	async execute(data: WithId<Target>): Promise<WithId<Target>> {
+		const { relations } = data;
+		if (relations && relations.length) {
+			await Promise.all(
+				relations.map((r) => this.findTargetById.execute(r.otherId)),
+			);
+			if (relations.some(r => r.otherId.equals(data._id))) {
+				throw new ConflictError("Can't have a target relation with itself");
 			}
+			const hasCycles = await this.findCyclicDependenciesOperation.execute(data);
+			if (hasCycles) {
+				throw new ConflictError(`Updating this target would create a cyclic dependency.`, {
+					targetId: data._id,
+					relations
+				});
+			}
+			await this.updateRelationsFromRelatedTargets(data);
 		}
-		const result = await super.execute(data);
-		if (parent) {
-			const newChildrenIds = parent.childrenIds ? [...parent.childrenIds] : [];
-			await this.dbConnection.collection(this.entityName).updateOne({
-				_id: parent._id
-			}, {
-				$set: {
-					childrenIds: [...newChildrenIds, result._id]
-				}
+		await super.execute(data);
+		return this.findTargetById.execute(data._id);
+	}
+	private async updateRelationsFromRelatedTargets(data: WithId<Pick<Target, "relations">>) {
+		const { relations: dbRelations } = await this.findTargetById.execute(data._id);
+		const { relations: providedRelations } = data;
+		if (providedRelations && dbRelations) {
+			const relationsEqualComparator = (a: WithId<TargetRelation>, b: WithId<TargetRelation>) => a.otherId.equals(b._id);
+			const toBeDeletedRelations = _.differenceWith(dbRelations, providedRelations, relationsEqualComparator);
+			const toBeAddedRelations = _.differenceWith(providedRelations, dbRelations, relationsEqualComparator);
+			// The order matters here
+			await this.removeRelationsFromRelatedTargetsOperation.execute(toBeDeletedRelations);
+			await this.addRelationsToRelatedTargetsOperation.execute({
+				_id: data._id,
+				relations: toBeAddedRelations
 			});
 		}
-		if (children) {
-			const newParentId = result._id;
-			await this.dbConnection.collection(this.entityName).updateMany({
-				_id: {
-					$in: children.map(child => child._id)
-				}
-			}, {
-				$set: {
-					parentId: newParentId
-				}
-			});
-		}
-		const finalTarget = await this.findTargetById.execute(result._id);
-		return finalTarget;
 	}
 }
