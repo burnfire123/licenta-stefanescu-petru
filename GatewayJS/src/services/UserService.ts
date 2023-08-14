@@ -1,4 +1,3 @@
-import { Express } from "express";
 import RegisterUserOperation from "./operations/User/RegisterUserOperation";
 import LoginUserOperation from "./operations/User/LoginUserOperation";
 import ChangeUserPasswordOperation from "./operations/User/ChangeUserPasswordOperation";
@@ -6,7 +5,7 @@ import { ILoginData, User } from "../models/User";
 import { Db, ObjectId, WithId } from "mongodb";
 import FindUserByTokenOperation from "./operations/User/FindUserByTokenOperation";
 
-interface IRegisterData {
+export interface IRegisterData {
   firstName: string;
   lastName: string;
   username: string;
@@ -14,7 +13,7 @@ interface IRegisterData {
   roleId: ObjectId;
 }
 
-interface IChangePasswordData {
+export interface IChangePasswordData {
   username: string;
   oldPassword: string;
   newPassword: string;
@@ -54,17 +53,17 @@ export class UserService implements IUserService {
 	async changePassword(data: IChangePasswordData): Promise<{ token: string }> {
 		return this.changeUserPasswordOperation.execute(data);
 	}
-	mapHTTPRoutes(app: Express): void {
-		app.post("/user.register", (req, res, next) => {
-			this.register(req.body).then((results) => res.send(results)).catch(next);
-		});
-		app.post("/user.login", (req, res, next) => {
-			this.login(req.body).then((results) => res.send(results)).catch(next);
-		});
-		app.patch("/user.password", (req, res, next) => {
-			this.changePassword(req.body).then((results) => res.send(results)).catch(
-				next,
-			);
-		});
-	}
+	// mapHTTPRoutes(app: Express): void {
+	// 	app.post("/user.register", (req, res, next) => {
+	// 		this.register(req.body).then((results) => res.send(results)).catch(next);
+	// 	});
+	// 	app.post("/user.login", (req, res, next) => {
+	// 		this.login(req.body).then((results) => res.send(results)).catch(next);
+	// 	});
+	// 	app.patch("/user.password", (req, res, next) => {
+	// 		this.changePassword(req.body).then((results) => res.send(results)).catch(
+	// 			next,
+	// 		);
+	// 	});
+	// }
 }

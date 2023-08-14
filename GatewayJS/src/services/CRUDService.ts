@@ -1,6 +1,4 @@
 import IValidatorConstraints from "../models/IValidatorConstraints";
-import * as express from "express";
-import NotFoundError from "../models/errors/NotFoundError";
 import { EntityName } from "../models/EntityName";
 import CreateOperation from "./operations/CreateOperation";
 import UpdateOperation from "./operations/UpdateOperation";
@@ -36,7 +34,8 @@ export interface ICRUDService<Entity>
     IGetAllService<Entity>,
     IFindByIdService<Entity>,
     IDeleteService<Entity> {
-  mapHTTPRoutes(app: express.Express): void;
+	// mapHTTPRoutes(app: express.Express): void;
+	entityName: EntityName;
 }
 
 export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
@@ -69,56 +68,56 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
 	protected collection: Collection;
 	constructor(
     protected dbConnection: Db,
-    protected entityName: EntityName,
+    public entityName: EntityName,
     protected constraints: IValidatorConstraints,
     protected includedChildren: { [key: string]: any } = {}
 	) {
 	}
-	mapHTTPRoutes(app: express.Express): void {
-		app.post(`/${this.entityName}`, async (req, res, next) => {
-			try {
-				const results = await this.create(req.body);
-				res.send(results);
-			} catch (err) {
-				next(err);
-			}
-		});
-		app.get(`/${this.entityName}s`, async (_req, res, next) => {
-			try {
-				const results = await this.getAll();
-				res.send(results);
-			} catch (err) {
-				next(err);
-			}
-		});
-		app.get(`/${this.entityName}/:id`, async (req, res, next) => {
-			try {
-				const results = await this.findById(new ObjectId(req.params.id));
-				if (!results) {
-					throw new NotFoundError(this.entityName);
-				}
-				res.send(results);
-			} catch (err) {
-				next(err);
-			}
-		});
-		app.delete(`/${this.entityName}/:id`, async (req, res, next) => {
-			try {
-				const results = await this.delete(new ObjectId(req.params.id));
-				res.send(results);
-			} catch (err) {
-				next(err);
-			}
-		});
-		app.put(`/${this.entityName}/:id`, async (req, res, next) => {
-			try {
-				const results = await this.update(new ObjectId(req.params.id), req.body);
-				res.send(results);
-			} catch (err) {
-				next(err);
-			}
-		});
-	}
+	// mapHTTPRoutes(app: express.Express): void {
+	// 	app.post(`/${this.entityName}`, async (req, res, next) => {
+	// 		try {
+	// 			const results = await this.create(req.body);
+	// 			res.send(results);
+	// 		} catch (err) {
+	// 			next(err);
+	// 		}
+	// 	});
+	// 	app.get(`/${this.entityName}s`, async (_req, res, next) => {
+	// 		try {
+	// 			const results = await this.getAll();
+	// 			res.send(results);
+	// 		} catch (err) {
+	// 			next(err);
+	// 		}
+	// 	});
+	// 	app.get(`/${this.entityName}/:id`, async (req, res, next) => {
+	// 		try {
+	// 			const results = await this.findById(new ObjectId(req.params.id));
+	// 			if (!results) {
+	// 				throw new NotFoundError(this.entityName);
+	// 			}
+	// 			res.send(results);
+	// 		} catch (err) {
+	// 			next(err);
+	// 		}
+	// 	});
+	// 	app.delete(`/${this.entityName}/:id`, async (req, res, next) => {
+	// 		try {
+	// 			const results = await this.delete(new ObjectId(req.params.id));
+	// 			res.send(results);
+	// 		} catch (err) {
+	// 			next(err);
+	// 		}
+	// 	});
+	// 	app.put(`/${this.entityName}/:id`, async (req, res, next) => {
+	// 		try {
+	// 			const results = await this.update(new ObjectId(req.params.id), req.body);
+	// 			res.send(results);
+	// 		} catch (err) {
+	// 			next(err);
+	// 		}
+	// 	});
+	// }
 	create(data: Entity): Promise<WithId<Entity>> {
 		return this.createOperation.execute(data);
 	}

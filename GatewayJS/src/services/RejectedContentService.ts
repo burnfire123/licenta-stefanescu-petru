@@ -1,5 +1,4 @@
 import { ICRUDService, CRUDService } from "./CRUDService";
-import { Express } from "express";
 import RevertRejectedContentOperation from "./operations/RejectedContent/RevertRejectedContent";
 import { RejectedContent } from "../models/ContentFilter";
 import { Db, ObjectId } from "mongodb";
@@ -20,10 +19,10 @@ export class RejectedContentService extends CRUDService<RejectedContent> impleme
 			rejectionRule: true
 		});
 	}
-	mapHTTPRoutes(app: Express): void {
-		super.mapHTTPRoutes(app);
-		app.post(`/${this.entityName}/:id/revert`, (req, res, next) => {
-			this.revertRejectedContent(new ObjectId(req.params.id)).then(results => res.send(results)).catch(next);
-		});
-	}
+	// mapHTTPRoutes(app: Express): void {
+	// 	super.mapHTTPRoutes(app);
+	// 	app.post(`/${this.entityName}/:id/revert`, (req, res, next) => {
+	// 		this.revertRejectedContent(new ObjectId(req.params.id)).then(results => res.send(results)).catch(next);
+	// 	});
+	// }
 }

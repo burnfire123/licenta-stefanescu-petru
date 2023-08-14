@@ -7,6 +7,7 @@ import UpdateOperation from "./operations/UpdateOperation";
 import UpdateTargetOperation from "./operations/Target/UpdateOperation";
 import DeleteOperation from "./operations/DeleteOperation";
 import DeleteTargetOperation from "./operations/Target/DeleteOperation";
+import EmitEventServiceDecorator from "./decorators/EmitEventServiceDecorator";
 
 export interface ITargetService extends ICRUDService<Target> {
 
@@ -34,11 +35,16 @@ export default class TargetService extends CRUDService<Target> implements ITarge
 				type: "array"
 			},
 			relations: {
-				type: "array"
+				type: "array",
+				presence: true
 			}
 		});
 	}
 	protected createOperation: CreateOperation<Target, Target> = new CreateTargetOperation(this.dbConnection, this.entityName, this.constraints);
 	protected updateOperation: UpdateOperation<Target> = new UpdateTargetOperation(this.dbConnection, this.entityName, this.constraints);
 	protected deleteOperation: DeleteOperation<Target> = new DeleteTargetOperation(this.dbConnection, this.entityName);
+}
+
+export class EventEmittingTargetService extends EmitEventServiceDecorator<Target> implements ITargetService {
+	service: ITargetService;
 }

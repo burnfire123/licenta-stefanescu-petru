@@ -6,6 +6,7 @@ import CreateLearnerOperation from "./operations/Learner/CreateOperation";
 import UpdateLearnerOperation from "./operations/Learner/UpdateOperation";
 import UpdateOperation from "./operations/UpdateOperation";
 import AuthorizeLearnerOperation, { IAuthorizeLearnerInput, IAuthorizeLearnerOutput } from "./operations/Learner/AuthorizeLearnerOperation";
+import EmitEventServiceDecorator from "./decorators/EmitEventServiceDecorator";
 
 export interface ILearnerService extends ICRUDService<Learner> {
 	authorizeLearner(args: IAuthorizeLearnerInput): Promise<IAuthorizeLearnerOutput>;
@@ -34,4 +35,12 @@ export class LearnerService extends CRUDService<Learner>
 	protected createOperation: CreateOperation<Learner, Learner> = new CreateLearnerOperation(this.dbConnection, this.entityName, this.constraints);
 	protected updateOperation: UpdateOperation<Learner> = new UpdateLearnerOperation(this.dbConnection, this.entityName, this.constraints);
 	private authorizeLearnerOperation: AuthorizeLearnerOperation = new AuthorizeLearnerOperation(this.dbConnection, this.entityName);
+}
+
+export class EventEmittingLearnerService extends EmitEventServiceDecorator<Learner> implements ILearnerService {
+	service: ILearnerService;
+	authorizeLearner(args: IAuthorizeLearnerInput): Promise<void> {
+		return this.service.authorizeLearner(args);
+	}
+
 }

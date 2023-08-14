@@ -1,5 +1,4 @@
 import { CRUDService, ICRUDService } from "./CRUDService";
-import { Express } from "express";
 import ChangeCrawlerStatusOperation from "./operations/Crawler/ChangeCrawlerStatusOperation";
 import CreateCrawlerOperation from "./operations/Crawler/CreateOperation";
 import { Crawler } from "../models/Crawler";
@@ -44,23 +43,23 @@ export class CrawlerService extends CRUDService<Crawler>
 			this.dbConnection,
 		);
 
-	mapHTTPRoutes(app: Express): void {
-		super.mapHTTPRoutes(app);
-		app.patch(`/${this.entityName}/:id/activate`, async (req, res, next) => {
-			try {
-				const results = await this.activateCrawler(new ObjectId(req.params.id));
-				res.send(results);
-			} catch (err) {
-				next(err);
-			}
-		});
-		app.patch(`/${this.entityName}/:id/deactivate`, async (req, res, next) => {
-			try {
-				const results = await this.deactivateCrawler(new ObjectId(req.params.id));
-				res.send(results);
-			} catch (err) {
-				next(err);
-			}
-		});
-	}
+	// mapHTTPRoutes(app: Express): void {
+	// 	super.mapHTTPRoutes(app);
+	// 	app.patch(`/${this.entityName}/:id/activate`, async (req, res, next) => {
+	// 		try {
+	// 			const results = await this.activateCrawler(new ObjectId(req.params.id));
+	// 			res.send(results);
+	// 		} catch (err) {
+	// 			next(err);
+	// 		}
+	// 	});
+	// 	app.patch(`/${this.entityName}/:id/deactivate`, async (req, res, next) => {
+	// 		try {
+	// 			const results = await this.deactivateCrawler(new ObjectId(req.params.id));
+	// 			res.send(results);
+	// 		} catch (err) {
+	// 			next(err);
+	// 		}
+	// 	});
+	// }
 }

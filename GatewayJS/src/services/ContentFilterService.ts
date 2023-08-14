@@ -1,4 +1,3 @@
-import { Express } from "express";
 import { CRUDService, ICRUDService } from "./CRUDService";
 import ApplyFilterOperation from "./operations/ContentFilter/ApplyFilterOperation";
 import ApplyFiltersOperation from "./operations/ContentFilter/ApplyFiltersOperation";
@@ -42,17 +41,17 @@ export class ContentFilterService extends CRUDService<ContentFilterRule>
 	async applyFilters(): Promise<any> {
 		return this.applyFiltersOperation.execute();
 	}
-	mapHTTPRoutes(app: Express): void {
-		super.mapHTTPRoutes(app);
-		app.post("/apply.filter", (req, res, next) => {
-			this.applyFilter(req.body).then((results) => res.send(results)).catch(
-				next,
-			);
-		});
-		app.post("/apply.filters", (req, res, next) => {
-			this.applyFilters().then((results) => res.send(results)).catch(next);
-		});
-	}
+	// mapHTTPRoutes(app: Express): void {
+	// 	super.mapHTTPRoutes(app);
+	// 	app.post("/apply.filter", (req, res, next) => {
+	// 		this.applyFilter(req.body).then((results) => res.send(results)).catch(
+	// 			next,
+	// 		);
+	// 	});
+	// 	app.post("/apply.filters", (req, res, next) => {
+	// 		this.applyFilters().then((results) => res.send(results)).catch(next);
+	// 	});
+	// }
 	async create(data: ContentFilterRule): Promise<WithId<ContentFilterRule>> {
 		return this.createOperation.execute(data);
 	}

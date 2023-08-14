@@ -5,6 +5,7 @@ import CreateOperation from "./operations/CreateOperation";
 import CreateTrainDataOperation from "./operations/TrainData/CreateOperation";
 import UpdateOperation from "./operations/UpdateOperation";
 import UpdateTrainDataOperation from "./operations/TrainData/UpdateOperation";
+import EmitEventServiceDecorator from "./decorators/EmitEventServiceDecorator";
 
 export interface ITrainDataService extends ICRUDService<TrainData> {
 
@@ -33,4 +34,8 @@ export class TrainDataService extends CRUDService<TrainData> implements ITrainDa
 		return this.updateOperation.execute({ _id: id, ...data });
 	}
 
+}
+
+export class EventEmittingTrainDataService extends EmitEventServiceDecorator<TrainData> implements ITrainDataService {
+	service: ITrainDataService;
 }
