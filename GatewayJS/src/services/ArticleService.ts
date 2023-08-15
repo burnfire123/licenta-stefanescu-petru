@@ -6,10 +6,12 @@ import { Article } from "../models/Article";
 import { Db } from "mongodb";
 import UpdateOperation from "./operations/UpdateOperation";
 import UpdateArticleOperation from "./operations/Article/UpdateOperation";
+import { Injectable } from "@nestjs/common";
 
 export interface IArticleService extends ICRUDService<Article> {
 }
 
+@Injectable()
 export class ArticleService extends CRUDService<Article>
 	implements IArticleService, IRMQService {
 	mapRMQMethods(channel: Channel) {

@@ -2,12 +2,13 @@ import { ICRUDService, CRUDService } from "./CRUDService";
 import RevertRejectedContentOperation from "./operations/RejectedContent/RevertRejectedContent";
 import { RejectedContent } from "../models/ContentFilter";
 import { Db, ObjectId } from "mongodb";
+import { Injectable } from "@nestjs/common";
 
 export interface IRejectedContentService extends ICRUDService<RejectedContent> {
     revertRejectedContent(id: ObjectId): Promise<RejectedContent>;
 }
 
-
+@Injectable()
 export class RejectedContentService extends CRUDService<RejectedContent> implements IRejectedContentService {
 	async revertRejectedContent(id: ObjectId): Promise<RejectedContent> {
 		return this.revertRejectedContentOperation.execute(id);

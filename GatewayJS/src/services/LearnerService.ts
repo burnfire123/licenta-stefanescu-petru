@@ -7,11 +7,13 @@ import UpdateLearnerOperation from "./operations/Learner/UpdateOperation";
 import UpdateOperation from "./operations/UpdateOperation";
 import AuthorizeLearnerOperation, { IAuthorizeLearnerInput, IAuthorizeLearnerOutput } from "./operations/Learner/AuthorizeLearnerOperation";
 import EmitEventServiceDecorator from "./decorators/EmitEventServiceDecorator";
+import { Injectable } from "@nestjs/common";
 
 export interface ILearnerService extends ICRUDService<Learner> {
 	authorizeLearner(args: IAuthorizeLearnerInput): Promise<IAuthorizeLearnerOutput>;
 }
 
+@Injectable()
 export class LearnerService extends CRUDService<Learner>
 	implements ILearnerService {
 	constructor(dbConnection: Db) {

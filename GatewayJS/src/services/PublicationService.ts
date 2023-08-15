@@ -5,10 +5,12 @@ import CreateOperation from "./operations/CreateOperation";
 import CreatePublicationOperation from "./operations/Publication/CreateOperation";
 import UpdateOperation from "./operations/UpdateOperation";
 import UpdatePublicationOperation from "./operations/Publication/UpdateOperation";
+import { Injectable } from "@nestjs/common";
 
 export interface IPublicationService extends ICRUDService<Publication> {
 }
 
+@Injectable()
 export class PublicationService extends CRUDService<Publication>
 	implements IPublicationService {
 	constructor(dbConnection: Db) {

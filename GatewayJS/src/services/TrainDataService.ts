@@ -6,11 +6,13 @@ import CreateTrainDataOperation from "./operations/TrainData/CreateOperation";
 import UpdateOperation from "./operations/UpdateOperation";
 import UpdateTrainDataOperation from "./operations/TrainData/UpdateOperation";
 import EmitEventServiceDecorator from "./decorators/EmitEventServiceDecorator";
+import { Injectable } from "@nestjs/common";
 
 export interface ITrainDataService extends ICRUDService<TrainData> {
 
 }
 
+@Injectable()
 export class TrainDataService extends CRUDService<TrainData> implements ITrainDataService{
 	constructor(dbConnection: Db) {
 		super(dbConnection, "trainData", {
@@ -36,6 +38,7 @@ export class TrainDataService extends CRUDService<TrainData> implements ITrainDa
 
 }
 
+@Injectable()
 export class EventEmittingTrainDataService extends EmitEventServiceDecorator<TrainData> implements ITrainDataService {
 	service: ITrainDataService;
 }

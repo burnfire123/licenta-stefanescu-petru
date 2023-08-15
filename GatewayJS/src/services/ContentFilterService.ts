@@ -3,13 +3,15 @@ import ApplyFilterOperation from "./operations/ContentFilter/ApplyFilterOperatio
 import ApplyFiltersOperation from "./operations/ContentFilter/ApplyFiltersOperation";
 import CreateContentFilterRuleOperation from "./operations/ContentFilter/CreateOperation";
 import { ContentFilterRule } from "../models/ContentFilter";
-import { Db, ObjectId, WithId } from "mongodb";
+import { Db, ObjectId } from "mongodb";
+import { Injectable } from "@nestjs/common";
 
 export interface IContentFilterService extends ICRUDService<ContentFilterRule> {
   applyFilter({ type, ruleId }: { type: string; ruleId: ObjectId }): Promise<any>;
   applyFilters(): Promise<any>;
 }
 
+@Injectable()
 export class ContentFilterService extends CRUDService<ContentFilterRule>
 	implements IContentFilterService {
 	constructor(dbConnection: Db) {
@@ -40,19 +42,5 @@ export class ContentFilterService extends CRUDService<ContentFilterRule>
 	}
 	async applyFilters(): Promise<any> {
 		return this.applyFiltersOperation.execute();
-	}
-	// mapHTTPRoutes(app: Express): void {
-	// 	super.mapHTTPRoutes(app);
-	// 	app.post("/apply.filter", (req, res, next) => {
-	// 		this.applyFilter(req.body).then((results) => res.send(results)).catch(
-	// 			next,
-	// 		);
-	// 	});
-	// 	app.post("/apply.filters", (req, res, next) => {
-	// 		this.applyFilters().then((results) => res.send(results)).catch(next);
-	// 	});
-	// }
-	async create(data: ContentFilterRule): Promise<WithId<ContentFilterRule>> {
-		return this.createOperation.execute(data);
 	}
 }

@@ -3,12 +3,14 @@ import ChangeCrawlerStatusOperation from "./operations/Crawler/ChangeCrawlerStat
 import CreateCrawlerOperation from "./operations/Crawler/CreateOperation";
 import { Crawler } from "../models/Crawler";
 import { Db, ObjectId } from "mongodb";
+import { Injectable } from "@nestjs/common";
 
 export interface ICrawlerService extends ICRUDService<Crawler> {
   activateCrawler(id: ObjectId): Promise<Crawler>;
   deactivateCrawler(id: ObjectId): Promise<Crawler>;
 }
 
+@Injectable()
 export class CrawlerService extends CRUDService<Crawler>
 	implements ICrawlerService {
 	private async changeCrawlerStatus(
@@ -42,24 +44,4 @@ export class CrawlerService extends CRUDService<Crawler>
 		new CreateCrawlerOperation(
 			this.dbConnection,
 		);
-
-	// mapHTTPRoutes(app: Express): void {
-	// 	super.mapHTTPRoutes(app);
-	// 	app.patch(`/${this.entityName}/:id/activate`, async (req, res, next) => {
-	// 		try {
-	// 			const results = await this.activateCrawler(new ObjectId(req.params.id));
-	// 			res.send(results);
-	// 		} catch (err) {
-	// 			next(err);
-	// 		}
-	// 	});
-	// 	app.patch(`/${this.entityName}/:id/deactivate`, async (req, res, next) => {
-	// 		try {
-	// 			const results = await this.deactivateCrawler(new ObjectId(req.params.id));
-	// 			res.send(results);
-	// 		} catch (err) {
-	// 			next(err);
-	// 		}
-	// 	});
-	// }
 }

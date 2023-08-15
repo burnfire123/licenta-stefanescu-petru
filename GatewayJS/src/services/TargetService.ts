@@ -8,11 +8,13 @@ import UpdateTargetOperation from "./operations/Target/UpdateOperation";
 import DeleteOperation from "./operations/DeleteOperation";
 import DeleteTargetOperation from "./operations/Target/DeleteOperation";
 import EmitEventServiceDecorator from "./decorators/EmitEventServiceDecorator";
+import { Injectable } from "@nestjs/common";
 
 export interface ITargetService extends ICRUDService<Target> {
 
 }
 
+@Injectable()
 export default class TargetService extends CRUDService<Target> implements ITargetService {
 	constructor(dbConnection: Db) {
 		super(dbConnection, "target", {
@@ -45,6 +47,7 @@ export default class TargetService extends CRUDService<Target> implements ITarge
 	protected deleteOperation: DeleteOperation<Target> = new DeleteTargetOperation(this.dbConnection, this.entityName);
 }
 
+@Injectable()
 export class EventEmittingTargetService extends EmitEventServiceDecorator<Target> implements ITargetService {
 	service: ITargetService;
 }

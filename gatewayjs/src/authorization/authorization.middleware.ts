@@ -1,0 +1,37 @@
+import { Inject, Injectable, NestMiddleware } from "@nestjs/common";
+import UnauthorizedError from "src/models/errors/UnauthorizedError";
+import { IUserService } from "src/user/user.interface";
+import { UserService } from "src/user/user.service";
+import { AuthorizationService } from "./authorization.service";
+
+@Injectable()
+export class AuthorizationMiddleware implements NestMiddleware {
+  constructor(
+    @Inject(AuthorizationService)
+    private authorizationService: AuthorizationService,
+    @Inject(UserService) private userService: IUserService,
+  ) {}
+  async use(req: any, res: any, next: () => void) {
+    const {
+      headers: { authorization },
+      url,
+      method,
+    } = req;
+    try {
+      if (!authorization) {
+        throw new UnauthorizedError("");
+      }
+      const token = authorization.substring("Bearer ".length);
+      await this.authorizationService.authorizeAction(token, url, method);
+      const user = await this.userService.findUserByToken(token);
+      if (!user) {
+        throw new UnauthorizedError(token);
+      }
+      req.body.currentUser = user;
+      return next();
+    } catch (err) {
+      console.error(err);
+      res.status(403).send({ error: "Provided token is invalid!" });
+    }
+  }
+}

@@ -3,7 +3,6 @@ import { InvalidConfigError } from "./models/errors/InvalidConfigError";
 import { acquireDbConnection, acquireRedisConnection, acquireRmqConnection, acquireWebSocketServer } from "./setup";
 import { Db, MongoClient } from "mongodb";
 import * as dotenv from "dotenv";
-import express from "express";
 import morgan from "morgan";
 import { rateLimitMiddleware, authorizationMiddleware } from "./middlewares";
 import { CustomHTTPError } from "./models/errors/CustomError";
@@ -103,26 +102,26 @@ async function main() {
 	await services.authorizationService.init();
 	const rmqServices: IRMQService[] = [services.articleService];
 	rmqServices.forEach((service) => service.mapRMQMethods(rmqChannel));
-	const expressApp = express();
-	expressApp.use(express.json());
-	expressApp.use(morgan("combined"));
-	expressApp.use(rateLimitMiddleware(services.rateLimitingService));
-	expressApp.use(authorizationMiddleware(services.authorizationService, services.userService));
-	expressApp.use(function (err, _req, res, next) {
-		if (!err) {
-			return next();
-		}
-		console.error(JSON.stringify(err));
-		if (err instanceof CustomHTTPError) {
-			res.status(err.HTTPCode).send(err);
-		}
-		next(err);
-	});
-	const end = moment();
-	console.log(`Took ${end.diff(start, "milliseconds")} milliseconds to init RabbitMQ, WebSockets, and HTTP endpoints.`);
-	expressApp.listen(+process.env.HTTP_PORT, () => {
-		console.log(`App running on port ${process.env.HTTP_PORT}`);
-	});
+	// const expressApp = express();
+	// expressApp.use(express.json());
+	// expressApp.use(morgan("combined"));
+	// expressApp.use(rateLimitMiddleware(services.rateLimitingService));
+	// expressApp.use(authorizationMiddleware(services.authorizationService, services.userService));
+	// expressApp.use(function (err, _req, res, next) {
+	// 	if (!err) {
+	// 		return next();
+	// 	}
+	// 	console.error(JSON.stringify(err));
+	// 	if (err instanceof CustomHTTPError) {
+	// 		res.status(err.HTTPCode).send(err);
+	// 	}
+	// 	next(err);
+	// });
+	// const end = moment();
+	// console.log(`Took ${end.diff(start, "milliseconds")} milliseconds to init RabbitMQ, WebSockets, and HTTP endpoints.`);
+	// expressApp.listen(+process.env.HTTP_PORT, () => {
+	// 	console.log(`App running on port ${process.env.HTTP_PORT}`);
+	// });
 }
 
 main().catch((ex) => {

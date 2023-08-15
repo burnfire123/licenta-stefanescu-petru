@@ -4,6 +4,7 @@ import ChangeUserPasswordOperation from "./operations/User/ChangeUserPasswordOpe
 import { ILoginData, User } from "../models/User";
 import { Db, ObjectId, WithId } from "mongodb";
 import FindUserByTokenOperation from "./operations/User/FindUserByTokenOperation";
+import { Injectable } from "@nestjs/common";
 
 export interface IRegisterData {
   firstName: string;
@@ -26,6 +27,7 @@ export interface IUserService {
   findUserByToken(token: string): Promise<User>;
 }
 
+@Injectable()
 export class UserService implements IUserService {
 	private registerUserOperation: RegisterUserOperation;
 	private loginUserOperation: LoginUserOperation;
@@ -53,17 +55,4 @@ export class UserService implements IUserService {
 	async changePassword(data: IChangePasswordData): Promise<{ token: string }> {
 		return this.changeUserPasswordOperation.execute(data);
 	}
-	// mapHTTPRoutes(app: Express): void {
-	// 	app.post("/user.register", (req, res, next) => {
-	// 		this.register(req.body).then((results) => res.send(results)).catch(next);
-	// 	});
-	// 	app.post("/user.login", (req, res, next) => {
-	// 		this.login(req.body).then((results) => res.send(results)).catch(next);
-	// 	});
-	// 	app.patch("/user.password", (req, res, next) => {
-	// 		this.changePassword(req.body).then((results) => res.send(results)).catch(
-	// 			next,
-	// 		);
-	// 	});
-	// }
 }

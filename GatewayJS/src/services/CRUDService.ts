@@ -34,7 +34,6 @@ export interface ICRUDService<Entity>
     IGetAllService<Entity>,
     IFindByIdService<Entity>,
     IDeleteService<Entity> {
-	// mapHTTPRoutes(app: express.Express): void;
 	entityName: EntityName;
 }
 
