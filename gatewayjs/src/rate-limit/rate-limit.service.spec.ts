@@ -5,8 +5,9 @@ import { RateLimitService } from "./rate-limit.service";
 
 describe("RateLimitService", () => {
   let service: RateLimitService;
+  let redis: any;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [RateLimitService, redisConnection],
       imports: [
@@ -17,6 +18,11 @@ describe("RateLimitService", () => {
     }).compile();
 
     service = module.get<RateLimitService>(RateLimitService);
+    redis = module.get("redisConnection");
+  });
+
+  afterAll(async () => {
+    await redis.quit();
   });
 
   it("should be defined", () => {
