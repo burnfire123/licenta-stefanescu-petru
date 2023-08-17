@@ -3,10 +3,10 @@ import { Operation } from "../Operation";
 import FindByIdOperation from "../FindByIdOperation";
 import FindUserByTokenOperation from "../User/FindUserByTokenOperation";
 import FindUserRolesPermissionsOperation from "../User/FindUserRolesPermissionsOperation";
-import { EntityName } from "src/models/EntityName";
-import { Learner } from "src/models/Learner";
-import { UserStatus } from "src/models/User";
 import { ConflictException } from "@nestjs/common";
+import { EntityName } from "../../models/EntityName";
+import { Learner } from "../../models/Learner";
+import { UserStatus } from "../../models/User";
 
 export type IAuthorizeLearnerInput = { learnerId: ObjectId; token: string };
 export type IAuthorizeLearnerOutput = void;

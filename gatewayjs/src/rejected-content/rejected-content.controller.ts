@@ -1,7 +1,7 @@
 import { Controller, Inject, Param, Post } from "@nestjs/common";
 import { ObjectId } from "mongodb";
-import { RejectedContent } from "src/models/ContentFilter";
-import { BaseController } from "src/presentation/base/base.controller";
+import { RejectedContent } from "../models/ContentFilter";
+import { BaseController } from "../presentation/base/base.controller";
 import { IRejectedContentService } from "./rejected-content.interface";
 import { RejectedContentService } from "./rejected-content.service";
 

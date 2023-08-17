@@ -1,6 +1,6 @@
 import { Db, ObjectId } from "mongodb";
-import { EntityName } from "src/models/EntityName";
-import { TargetRelation, Target } from "src/models/Target";
+import { EntityName } from "../../models/EntityName";
+import { TargetRelation, Target } from "../../models/Target";
 import { Operation } from "../Operation";
 
 type IInput = ObjectId | Array<TargetRelation & { _id?: ObjectId }>;

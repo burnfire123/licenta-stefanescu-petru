@@ -1,8 +1,8 @@
 import { ConflictException } from "@nestjs/common";
 import { Db, ObjectId, WithId } from "mongodb";
-import ArticleContentFilterActions from "src/article/ArticleContentFilterActions";
-import { Article } from "src/models/Article";
-import { ContentFilterRule } from "src/models/ContentFilter";
+import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
+import { Article } from "../../models/Article";
+import { ContentFilterRule } from "../../models/ContentFilter";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
 

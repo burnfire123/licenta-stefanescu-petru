@@ -1,7 +1,8 @@
 import { Controller, Inject } from "@nestjs/common";
-import { Learner } from "src/models/Learner";
-import { IAuthorizeLearnerInput } from "src/operations/Learner/AuthorizeLearnerOperation";
-import { BaseController } from "src/presentation/base/base.controller";
+import { EntityName } from "../models/EntityName";
+import { Learner } from "../models/Learner";
+import { IAuthorizeLearnerInput } from "../operations/Learner/AuthorizeLearnerOperation";
+import { BaseController } from "../presentation/base/base.controller";
 import { ILearnerService } from "./learner.interface";
 import { EventEmittingLearnerService } from "./learner.service";
 
@@ -13,6 +14,7 @@ export class LearnerController
   constructor(@Inject(EventEmittingLearnerService) service: ILearnerService) {
     super(service);
   }
+  entityName: EntityName;
   service: ILearnerService;
   authorizeLearner(args: IAuthorizeLearnerInput): Promise<void> {
     return this.service.authorizeLearner(args);

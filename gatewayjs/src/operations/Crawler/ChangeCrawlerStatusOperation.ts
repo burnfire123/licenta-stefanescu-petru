@@ -1,5 +1,5 @@
 import { Db, ObjectId } from "mongodb";
-import { Crawler } from "src/models/Crawler";
+import { Crawler } from "../../models/Crawler";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
 

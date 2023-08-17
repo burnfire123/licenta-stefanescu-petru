@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { Db } from "mongodb";
-import { CRUDService } from "src/business/crudservice/crudservice";
-import { Role } from "src/models/Authorization";
+import { CRUDService } from "../business/crudservice/crudservice";
+import { Role } from "../models/Authorization";
 import { IRoleService } from "./role.interface";
 
 @Injectable()

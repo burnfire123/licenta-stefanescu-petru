@@ -1,10 +1,10 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { Db, ObjectId } from "mongodb";
-import { CRUDService } from "src/business/crudservice/crudservice";
-import { ContentFilterRule } from "src/models/ContentFilter";
-import ApplyFilterOperation from "src/operations/ContentFilter/ApplyFilterOperation";
-import ApplyFiltersOperation from "src/operations/ContentFilter/ApplyFiltersOperation";
-import CreateContentFilterRuleOperation from "src/operations/ContentFilter/CreateOperation";
+import { CRUDService } from "../business/crudservice/crudservice";
+import { ContentFilterRule } from "../models/ContentFilter";
+import ApplyFilterOperation from "../operations/ContentFilter/ApplyFilterOperation";
+import ApplyFiltersOperation from "../operations/ContentFilter/ApplyFiltersOperation";
+import CreateContentFilterRuleOperation from "../operations/ContentFilter/CreateOperation";
 import { IContentFilterService } from "./content-filter.interface";
 
 @Injectable()

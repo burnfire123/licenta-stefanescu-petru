@@ -7,11 +7,11 @@ import {
 } from "@nestjs/websockets";
 import { IncomingMessage } from "http";
 import { Socket } from "socket.io";
-import { ITargetService } from "src/target/target.interface";
-import { EventEmittingTargetService } from "src/target/target.service";
-import { ITrainDataService } from "src/train-data/train-data.interface";
-import { EventEmittingTrainDataService } from "src/train-data/train-data.service";
 import { EventEmitter } from "stream";
+import { ITargetService } from "../target/target.interface";
+import { EventEmittingTargetService } from "../target/target.service";
+import { ITrainDataService } from "../train-data/train-data.interface";
+import { EventEmittingTrainDataService } from "../train-data/train-data.service";
 import { ILearnerService } from "./learner.interface";
 import { EventEmittingLearnerService } from "./learner.service";
 

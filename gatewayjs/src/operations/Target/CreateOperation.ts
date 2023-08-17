@@ -3,8 +3,8 @@ import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import FindTargetCyclicDependenciesOperation from "./FindTargetCyclicDependenciesOperation";
 import AddRelationsToRelatedTargetsOperation from "./AddRelationsToRelatedTargetsOperation";
-import { Target } from "src/models/Target";
 import { ConflictException } from "@nestjs/common";
+import { Target } from "../../models/Target";
 
 export default class CreateTargetOperation extends CreateOperation<Target> {
   private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(

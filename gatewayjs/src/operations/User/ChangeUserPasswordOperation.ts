@@ -3,9 +3,9 @@ import { Operation } from "../Operation";
 import FindUserPasswordOperation from "./FindUserPasswordOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import PasswordUtils from "./PasswordUtils";
-import { User } from "src/models/User";
-import IValidatorConstraints from "src/validator-constraints/validator-constraints.interface";
-import constants from "src/models/constants";
+import IValidatorConstraints from "../../models/IValidatorConstraints";
+import { User } from "../../models/User";
+import constants from "../../models/constants";
 
 interface IInput {
   username: string;

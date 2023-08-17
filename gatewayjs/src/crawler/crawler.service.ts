@@ -1,9 +1,9 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { ObjectId, Db } from "mongodb";
-import { CRUDService } from "src/business/crudservice/crudservice";
-import { Crawler } from "src/models/Crawler";
-import ChangeCrawlerStatusOperation from "src/operations/Crawler/ChangeCrawlerStatusOperation";
-import CreateCrawlerOperation from "src/operations/Crawler/CreateOperation";
+import { CRUDService } from "../business/crudservice/crudservice";
+import { Crawler } from "../models/Crawler";
+import ChangeCrawlerStatusOperation from "../operations/Crawler/ChangeCrawlerStatusOperation";
+import CreateCrawlerOperation from "../operations/Crawler/CreateOperation";
 import { ICrawlerService } from "./crawler.interface";
 
 @Injectable()

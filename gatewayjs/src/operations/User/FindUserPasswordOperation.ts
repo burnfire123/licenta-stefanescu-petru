@@ -1,7 +1,7 @@
 import { Db, ObjectId } from "mongodb";
 import { Operation } from "../Operation";
 import bcrypt from "bcrypt";
-import { ILoginData, User, UserPassword } from "src/models/User";
+import { ILoginData, User, UserPassword } from "../../models/User";
 import { ConflictException } from "@nestjs/common";
 
 type IInput = ILoginData;

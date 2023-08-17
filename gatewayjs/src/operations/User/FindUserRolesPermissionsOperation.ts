@@ -1,7 +1,7 @@
 import { NotFoundException } from "@nestjs/common";
 import { Db, ObjectId, WithId } from "mongodb";
-import { Role, Permission } from "src/models/Authorization";
-import { UserStatus } from "src/models/User";
+import { Role, Permission } from "../../models/Authorization";
+import { UserStatus } from "../../models/User";
 import { Operation } from "../Operation";
 
 type IInput = ObjectId;

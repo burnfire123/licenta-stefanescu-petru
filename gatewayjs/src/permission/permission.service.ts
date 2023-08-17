@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { Db } from "mongodb";
-import { CRUDService } from "src/business/crudservice/crudservice";
-import { Permission } from "src/models/Authorization";
+import { CRUDService } from "../business/crudservice/crudservice";
+import { Permission } from "../models/Authorization";
 import { IPermissionService } from "./permission.interface";
 
 @Injectable()

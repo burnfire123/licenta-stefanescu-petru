@@ -1,7 +1,7 @@
 import { ConflictException, NotFoundException } from "@nestjs/common";
 import { Db, WithId } from "mongodb";
-import { Crawler } from "src/models/Crawler";
-import { Publication } from "src/models/Publication";
+import { Crawler } from "../../models/Crawler";
+import { Publication } from "../../models/Publication";
 import FindByIdOperation from "../FindByIdOperation";
 import UpdateOperation from "../UpdateOperation";
 

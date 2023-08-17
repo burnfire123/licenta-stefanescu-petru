@@ -1,12 +1,12 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { Channel } from "amqplib";
 import { Db } from "mongodb";
-import { CRUDService } from "src/business/crudservice/crudservice";
-import { IRMQService } from "src/business/rmqservice/rmqservice.interface";
-import { Article } from "src/models/Article";
-import CreateArticleOperation from "src/operations/Article/CreateOperation";
-import UpdateArticleOperation from "src/operations/Article/UpdateOperation";
-import UpdateOperation from "src/operations/UpdateOperation";
+import { CRUDService } from "../business/crudservice/crudservice";
+import { IRMQService } from "../business/rmqservice/rmqservice.interface";
+import { Article } from "../models/Article";
+import CreateArticleOperation from "../operations/Article/CreateOperation";
+import UpdateArticleOperation from "../operations/Article/UpdateOperation";
+import UpdateOperation from "../operations/UpdateOperation";
 import { IArticleService } from "./article.interface";
 
 @Injectable()

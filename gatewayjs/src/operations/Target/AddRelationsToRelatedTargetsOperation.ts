@@ -1,6 +1,6 @@
 import { Db, WithId } from "mongodb";
-import { EntityName } from "src/models/EntityName";
-import { Target, TargetRelationKind } from "src/models/Target";
+import { EntityName } from "../../models/EntityName";
+import { Target, TargetRelationKind } from "../../models/Target";
 import { Operation } from "../Operation";
 
 type IInput = WithId<Pick<Target, "relations">>;

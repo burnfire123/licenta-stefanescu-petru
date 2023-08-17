@@ -1,17 +1,17 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { Db } from "mongodb";
-import { CRUDService } from "src/business/crudservice/crudservice";
-import EmitEventServiceDecorator from "src/business/decorators/EmitEventServiceDecorator";
-import { Learner } from "src/models/Learner";
-import CreateOperation from "src/operations/CreateOperation";
+import { EventEmitter } from "stream";
+import { CRUDService } from "../business/crudservice/crudservice";
+import EmitEventServiceDecorator from "../business/decorators/EmitEventServiceDecorator";
+import { Learner } from "../models/Learner";
+import CreateOperation from "../operations/CreateOperation";
 import AuthorizeLearnerOperation, {
   IAuthorizeLearnerInput,
   IAuthorizeLearnerOutput,
-} from "src/operations/Learner/AuthorizeLearnerOperation";
-import CreateLearnerOperation from "src/operations/Learner/CreateOperation";
-import UpdateLearnerOperation from "src/operations/Learner/UpdateOperation";
-import UpdateOperation from "src/operations/UpdateOperation";
-import { EventEmitter } from "stream";
+} from "../operations/Learner/AuthorizeLearnerOperation";
+import CreateLearnerOperation from "../operations/Learner/CreateOperation";
+import UpdateLearnerOperation from "../operations/Learner/UpdateOperation";
+import UpdateOperation from "../operations/UpdateOperation";
 import { ILearnerService } from "./learner.interface";
 
 @Injectable()

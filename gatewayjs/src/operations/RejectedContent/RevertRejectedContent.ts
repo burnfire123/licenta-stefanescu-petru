@@ -1,6 +1,6 @@
 import { Db, ObjectId } from "mongodb";
-import { Article } from "src/models/Article";
-import { RejectedContent } from "src/models/ContentFilter";
+import { Article } from "../../models/Article";
+import { RejectedContent } from "../../models/ContentFilter";
 import DeleteOperation from "../DeleteOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";

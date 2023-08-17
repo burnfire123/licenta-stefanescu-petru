@@ -1,8 +1,8 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { ObjectId, Db } from "mongodb";
-import { CRUDService } from "src/business/crudservice/crudservice";
-import { RejectedContent } from "src/models/ContentFilter";
-import RevertRejectedContentOperation from "src/operations/RejectedContent/RevertRejectedContent";
+import { CRUDService } from "../business/crudservice/crudservice";
+import { RejectedContent } from "../models/ContentFilter";
+import RevertRejectedContentOperation from "../operations/RejectedContent/RevertRejectedContent";
 import { IRejectedContentService } from "./rejected-content.interface";
 
 @Injectable()

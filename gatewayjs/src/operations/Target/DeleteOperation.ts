@@ -1,5 +1,5 @@
 import { ObjectId, WithId } from "mongodb";
-import { Target } from "src/models/Target";
+import { Target } from "../../models/Target";
 import DeleteOperation from "../DeleteOperation";
 import RemoveRelationsFromRelatedTargetsOperation from "./RemoveRelationsFromRelatedTargetsOperation";
 

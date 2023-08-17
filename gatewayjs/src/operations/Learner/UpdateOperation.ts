@@ -1,9 +1,9 @@
 import { ObjectId, WithId } from "mongodb";
 import UpdateOperation from "../UpdateOperation";
 import FindByIdOperation from "../FindByIdOperation";
-import { WithCurrentUser } from "src/models/BasicEntity";
-import { Learner } from "src/models/Learner";
-import { User } from "src/models/User";
+import { WithCurrentUser } from "../../models/BasicEntity";
+import { Learner } from "../../models/Learner";
+import { User } from "../../models/User";
 
 export default class UpdateLearnerOperation extends UpdateOperation<Learner> {
   private findUserById: FindByIdOperation<User> = new FindByIdOperation<User>(

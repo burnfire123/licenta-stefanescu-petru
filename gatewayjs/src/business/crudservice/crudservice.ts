@@ -1,11 +1,11 @@
 import { Collection, Db, WithId, ObjectId } from "mongodb";
-import { EntityName } from "src/models/EntityName";
-import CreateOperation from "src/operations/CreateOperation";
-import DeleteOperation from "src/operations/DeleteOperation";
-import FindByIdOperation from "src/operations/FindByIdOperation";
-import GetAllOperation from "src/operations/GetAllOperation";
-import UpdateOperation from "src/operations/UpdateOperation";
-import IValidatorConstraints from "src/validator-constraints/validator-constraints.interface";
+import { EntityName } from "../../models/EntityName";
+import IValidatorConstraints from "../../models/IValidatorConstraints";
+import CreateOperation from "../../operations/CreateOperation";
+import DeleteOperation from "../../operations/DeleteOperation";
+import FindByIdOperation from "../../operations/FindByIdOperation";
+import GetAllOperation from "../../operations/GetAllOperation";
+import UpdateOperation from "../../operations/UpdateOperation";
 import { ICRUDService } from "./crudservice.interface";
 
 export abstract class CRUDService<Entity> implements ICRUDService<Entity> {

@@ -2,7 +2,7 @@ import { ConflictException } from "@nestjs/common";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 import PasswordValidator from "password-validator";
-import constants from "src/models/constants";
+import constants from "../../models/constants";
 
 export default class PasswordUtils {
   passwordValidationSchema = new PasswordValidator()

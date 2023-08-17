@@ -1,5 +1,5 @@
 import { ObjectId, WithId } from "mongodb";
-import { User, ILoginData } from "src/models/User";
+import { User, ILoginData } from "../models/User";
 
 export interface IRegisterData {
   firstName: string;

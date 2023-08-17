@@ -1,6 +1,6 @@
 import { Controller, Inject, Patch, Post } from "@nestjs/common";
 import { WithId } from "mongodb";
-import { User, ILoginData } from "src/models/User";
+import { User, ILoginData } from "../models/User";
 import {
   IChangePasswordData,
   IRegisterData,

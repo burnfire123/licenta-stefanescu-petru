@@ -1,7 +1,7 @@
 import { ConflictException } from "@nestjs/common";
 import { Db, ObjectId, WithId } from "mongodb";
-import { Crawler } from "src/models/Crawler";
-import { User, UserPassword, UserStatus } from "src/models/User";
+import { Crawler } from "../../models/Crawler";
+import { User, UserPassword, UserStatus } from "../../models/User";
 import CreateOperation from "../CreateOperation";
 
 type IInput = Crawler & { currentUser?: WithId<User> };

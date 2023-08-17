@@ -1,4 +1,4 @@
-import { ICRUDService } from "src/business/crudservice/crudservice.interface";
-import { Target } from "src/models/Target";
+import { ICRUDService } from "../business/crudservice/crudservice.interface";
+import { Target } from "../models/Target";
 
 export interface ITargetService extends ICRUDService<Target> {}

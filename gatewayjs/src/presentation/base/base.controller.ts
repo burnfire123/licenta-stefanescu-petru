@@ -8,8 +8,8 @@ import {
   Put,
 } from "@nestjs/common";
 import { WithId, ObjectId } from "mongodb";
-import { ICRUDService } from "src/business/crudservice/crudservice.interface";
-import { EntityName } from "src/models/EntityName";
+import { ICRUDService } from "../../business/crudservice/crudservice.interface";
+import { EntityName } from "../../models/EntityName";
 
 @Controller()
 export abstract class BaseController<T> implements ICRUDService<T> {

@@ -1,7 +1,7 @@
 import { Db } from "mongodb";
-import { EntityName } from "src/models/EntityName";
-import IValidatorConstraints from "src/validator-constraints/validator-constraints.interface";
 import validate from "validate.js";
+import { EntityName } from "../models/EntityName";
+import IValidatorConstraints from "../models/IValidatorConstraints";
 
 export interface IOperation<IInput, IOutput> {
   execute(data: IInput): Promise<IOutput>;

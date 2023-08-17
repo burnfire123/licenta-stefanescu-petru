@@ -5,8 +5,8 @@ import FindTargetCyclicDependenciesOperation from "./FindTargetCyclicDependencie
 import _ from "lodash";
 import AddRelationsToRelatedTargetsOperation from "./AddRelationsToRelatedTargetsOperation";
 import RemoveRelationsFromRelatedTargetsOperation from "./RemoveRelationsFromRelatedTargetsOperation";
-import { Target, TargetRelation } from "src/models/Target";
 import { ConflictException } from "@nestjs/common";
+import { Target, TargetRelation } from "../../models/Target";
 
 export default class UpdateTargetOperation extends UpdateOperation<Target> {
   private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(

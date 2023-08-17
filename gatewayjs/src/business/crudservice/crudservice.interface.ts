@@ -1,5 +1,5 @@
 import { WithId, ObjectId } from "mongodb";
-import { EntityName } from "src/models/EntityName";
+import { EntityName } from "../../models/EntityName";
 
 export interface ICreateService<Entity> {
   create(data: Entity): Promise<WithId<Entity>>;

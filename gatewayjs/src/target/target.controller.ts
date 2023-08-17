@@ -1,6 +1,6 @@
 import { Controller, Inject } from "@nestjs/common";
-import { Target } from "src/models/Target";
-import { BaseController } from "src/presentation/base/base.controller";
+import { Target } from "../models/Target";
+import { BaseController } from "../presentation/base/base.controller";
 import { ITargetService } from "./target.interface";
 import { EventEmittingTargetService } from "./target.service";
 

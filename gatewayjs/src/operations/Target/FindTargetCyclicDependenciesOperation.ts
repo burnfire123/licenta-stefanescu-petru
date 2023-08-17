@@ -1,10 +1,10 @@
 import { Db, WithId } from "mongodb";
 import { Operation } from "../Operation";
 import GetAllOperation from "../GetAllOperation";
-import { EntityName } from "src/models/EntityName";
-import { Target } from "src/models/Target";
-import { FindGraphCycle } from "src/utils/graph/GraphAlgorithms";
-import Graph from "src/utils/graph/Graph";
+import { EntityName } from "../../models/EntityName";
+import { Target } from "../../models/Target";
+import { FindGraphCycle } from "../../utils/graph/GraphAlgorithms";
+import Graph from "../../utils/graph/Graph";
 
 type IInput = Pick<WithId<Target>, "_id" | "relations">;
 type IOutput = boolean;

@@ -1,11 +1,11 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { Db, WithId, ObjectId } from "mongodb";
-import { CRUDService } from "src/business/crudservice/crudservice";
-import { Publication } from "src/models/Publication";
-import CreateOperation from "src/operations/CreateOperation";
-import CreatePublicationOperation from "src/operations/Publication/CreateOperation";
-import UpdatePublicationOperation from "src/operations/Publication/UpdateOperation";
-import UpdateOperation from "src/operations/UpdateOperation";
+import { CRUDService } from "../business/crudservice/crudservice";
+import { Publication } from "../models/Publication";
+import CreateOperation from "../operations/CreateOperation";
+import CreatePublicationOperation from "../operations/Publication/CreateOperation";
+import UpdatePublicationOperation from "../operations/Publication/UpdateOperation";
+import UpdateOperation from "../operations/UpdateOperation";
 import { IPublicationService } from "./publication.interface";
 
 @Injectable()

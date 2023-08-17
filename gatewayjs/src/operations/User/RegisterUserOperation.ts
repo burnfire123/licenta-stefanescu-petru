@@ -2,11 +2,11 @@ import { Db, ObjectId, WithId } from "mongodb";
 import { Operation } from "../Operation";
 import PasswordUtils from "./PasswordUtils";
 import FindByIdOperation from "../FindByIdOperation";
-import IValidatorConstraints from "src/validator-constraints/validator-constraints.interface";
-import constants from "src/models/constants";
-import { User, UserRole, UserStatus } from "src/models/User";
-import { Role } from "src/models/Authorization";
 import { ConflictException } from "@nestjs/common";
+import { Role } from "../../models/Authorization";
+import IValidatorConstraints from "../../models/IValidatorConstraints";
+import { User, UserStatus, UserRole } from "../../models/User";
+import constants from "../../models/constants";
 
 interface IInput {
   firstName: string;

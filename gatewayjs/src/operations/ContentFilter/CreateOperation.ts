@@ -1,7 +1,7 @@
 import { Db, WithId } from "mongodb";
-import ArticleContentFilterActions from "src/article/ArticleContentFilterActions";
-import { Article } from "src/models/Article";
-import { ContentFilterRule } from "src/models/ContentFilter";
+import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
+import { Article } from "../../models/Article";
+import { ContentFilterRule } from "../../models/ContentFilter";
 import CreateOperation from "../CreateOperation";
 
 type IInput = ContentFilterRule;

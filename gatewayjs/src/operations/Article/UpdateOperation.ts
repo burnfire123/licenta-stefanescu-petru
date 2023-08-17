@@ -1,11 +1,11 @@
 import FindByIdOperation from "../FindByIdOperation";
 import { Db, WithId } from "mongodb";
 import UpdateOperation from "../UpdateOperation";
-import ArticleContentFilterActions from "src/article/ArticleContentFilterActions";
-import { Article } from "src/models/Article";
-import { Crawler } from "src/models/Crawler";
-import { Publication } from "src/models/Publication";
 import { ConflictException } from "@nestjs/common";
+import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
+import { Article } from "../../models/Article";
+import { Crawler } from "../../models/Crawler";
+import { Publication } from "../../models/Publication";
 
 export default class UpdateArticleOperation extends UpdateOperation<Article> {
   private articleContentFilterActions = new ArticleContentFilterActions(

@@ -1,8 +1,8 @@
 import { Inject, Injectable, UnauthorizedException } from "@nestjs/common";
 import { Db } from "mongodb";
-import { Role } from "src/models/Authorization";
-import FindUserByTokenOperation from "src/operations/User/FindUserByTokenOperation";
-import FindUserRolesPermissionsOperation from "src/operations/User/FindUserRolesPermissionsOperation";
+import { Role } from "../models/Authorization";
+import FindUserByTokenOperation from "../operations/User/FindUserByTokenOperation";
+import FindUserRolesPermissionsOperation from "../operations/User/FindUserRolesPermissionsOperation";
 
 @Injectable()
 export class AuthorizationService {

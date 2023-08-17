@@ -1,7 +1,7 @@
 import { WithId } from "mongodb";
-import { WithCurrentUser } from "src/models/BasicEntity";
-import { Learner } from "src/models/Learner";
-import { User } from "src/models/User";
+import { WithCurrentUser } from "../../models/BasicEntity";
+import { Learner } from "../../models/Learner";
+import { User } from "../../models/User";
 import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
 

@@ -1,7 +1,7 @@
 import { Controller, Inject, Param, Patch } from "@nestjs/common";
 import { ObjectId } from "mongodb";
-import { Crawler } from "src/models/Crawler";
-import { BaseController } from "src/presentation/base/base.controller";
+import { Crawler } from "../models/Crawler";
+import { BaseController } from "../presentation/base/base.controller";
 import { ICrawlerService } from "./crawler.interface";
 import { CrawlerService } from "./crawler.service";
 

@@ -1,6 +1,6 @@
 import { Controller, Inject } from "@nestjs/common";
-import { Article } from "src/models/Article";
-import { BaseController } from "src/presentation/base/base.controller";
+import { Article } from "../models/Article";
+import { BaseController } from "../presentation/base/base.controller";
 import { IArticleService } from "./article.interface";
 import { ArticleService } from "./article.service";
 

@@ -4,8 +4,8 @@ import {
   NestMiddleware,
   UnauthorizedException,
 } from "@nestjs/common";
-import { IUserService } from "src/user/user.interface";
-import { UserService } from "src/user/user.service";
+import { IUserService } from "../user/user.interface";
+import { UserService } from "../user/user.service";
 import { AuthorizationService } from "./authorization.service";
 
 @Injectable()

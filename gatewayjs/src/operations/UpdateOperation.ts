@@ -1,9 +1,9 @@
 import FindByIdOperation from "./FindByIdOperation";
 import { Operation } from "./Operation";
 import { Db, ObjectId, WithId } from "mongodb";
-import { EntityName } from "src/models/EntityName";
-import IValidatorConstraints from "src/validator-constraints/validator-constraints.interface";
 import { ConflictException } from "@nestjs/common";
+import { EntityName } from "../models/EntityName";
+import IValidatorConstraints from "../models/IValidatorConstraints";
 
 export default class UpdateOperation<Entity> extends Operation<
   Partial<Entity> & { _id: ObjectId },

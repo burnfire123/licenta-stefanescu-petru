@@ -1,7 +1,7 @@
 import { ConflictException } from "@nestjs/common";
 import { WithId, ObjectId } from "mongodb";
-import { Article } from "src/models/Article";
-import { TrainData } from "src/models/TrainData";
+import { Article } from "../../models/Article";
+import { TrainData } from "../../models/TrainData";
 import FindByIdOperation from "../FindByIdOperation";
 import UpdateOperation from "../UpdateOperation";
 

@@ -1,18 +1,25 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { RateLimitService } from './rate-limit.service';
+import { ConfigModule } from "@nestjs/config";
+import { Test, TestingModule } from "@nestjs/testing";
+import { redisConnection } from "../providers/redis-connection/redis-connection";
+import { RateLimitService } from "./rate-limit.service";
 
-describe('RateLimitService', () => {
+describe("RateLimitService", () => {
   let service: RateLimitService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [RateLimitService],
+      providers: [RateLimitService, redisConnection],
+      imports: [
+        ConfigModule.forRoot({
+          envFilePath: "test.env",
+        }),
+      ],
     }).compile();
 
     service = module.get<RateLimitService>(RateLimitService);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(service).toBeDefined();
   });
 });
