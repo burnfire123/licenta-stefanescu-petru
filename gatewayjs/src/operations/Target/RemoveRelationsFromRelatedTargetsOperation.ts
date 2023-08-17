@@ -33,6 +33,8 @@ export default class RemoveRelationsFromRelatedTargetsOperation extends Operatio
   async execute(data: IInput): Promise<void> {
     if (data instanceof ObjectId) {
       await this.removeByTargetId(data);
+    } else if (typeof data === "string") {
+      await this.removeByTargetId(new ObjectId(data as unknown as string));
     } else {
       await this.removeByRelations(data);
     }
