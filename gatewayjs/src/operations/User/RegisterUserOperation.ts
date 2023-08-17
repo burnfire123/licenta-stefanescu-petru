@@ -2,13 +2,11 @@ import { Db, ObjectId, WithId } from "mongodb";
 import { Operation } from "../Operation";
 import PasswordUtils from "./PasswordUtils";
 import FindByIdOperation from "../FindByIdOperation";
-import ConflictError from "src/models/errors/ConflictError";
-import UserExistsError from "src/models/errors/UserExistsError";
 import IValidatorConstraints from "src/validator-constraints/validator-constraints.interface";
 import constants from "src/models/constants";
 import { User, UserRole, UserStatus } from "src/models/User";
 import { Role } from "src/models/Authorization";
-import ValidationError from "src/models/errors/ValidationError";
+import { ConflictException } from "@nestjs/common";
 
 interface IInput {
   firstName: string;
@@ -62,18 +60,26 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
   async execute(data: IInput): Promise<IOutput> {
     const validationErrors = this.validate(data);
     if (validationErrors) {
-      throw new ValidationError("user", "", validationErrors);
+      throw new ConflictException({
+        entity: "user",
+        errors: validationErrors,
+      });
     }
     const { firstName, lastName, password, username, roleId } = data;
     const user = await this.dbConnection.collection("user").findOne({
       username,
     });
     if (user) {
-      throw new UserExistsError({ username });
+      throw new ConflictException({
+        error: "User having this username already exists.",
+        username,
+      });
     }
     const role = await this.findRoleByIdOperation.execute(roleId);
     if (!role.active) {
-      throw new ConflictError("Provided role is disabled.", {
+      throw new ConflictException({
+        entity: "role",
+        error: "Provided role is disabled.",
         roleId: role._id,
       });
     }

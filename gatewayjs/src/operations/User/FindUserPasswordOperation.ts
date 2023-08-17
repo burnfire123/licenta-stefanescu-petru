@@ -2,7 +2,7 @@ import { Db, ObjectId } from "mongodb";
 import { Operation } from "../Operation";
 import bcrypt from "bcrypt";
 import { ILoginData, User, UserPassword } from "src/models/User";
-import ValidationError from "src/models/errors/ValidationError";
+import { ConflictException } from "@nestjs/common";
 
 type IInput = ILoginData;
 type IOutput = UserPassword & { userId: ObjectId };
@@ -16,7 +16,9 @@ export default class FindUserPasswordOperation extends Operation<
   }
   async execute(data: IInput): Promise<IOutput> {
     const { username, password } = data;
-    const loginError = new ValidationError("", "LOGIN_ERROR");
+    const loginError = new ConflictException({
+      error: "LOGIN_ERROR",
+    });
     const results = await this.dbConnection
       .collection<User>(this.entityName)
       .aggregate<{ userId: ObjectId; password: UserPassword }>([

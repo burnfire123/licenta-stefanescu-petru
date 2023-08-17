@@ -1,6 +1,6 @@
 import { Operation } from "./Operation";
 import { ObjectId, WithId } from "mongodb";
-import NotFoundError from "src/models/errors/NotFoundError";
+import { NotFoundException } from "@nestjs/common";
 
 export default class FindByIdOperation<Entity> extends Operation<
   ObjectId,
@@ -16,7 +16,10 @@ export default class FindByIdOperation<Entity> extends Operation<
         _id: data,
       });
     if (!results) {
-      throw new NotFoundError(this.entityName, { id: data });
+      throw new NotFoundException({
+        entity: this.entityName,
+        id: data,
+      });
     }
     return results;
   }

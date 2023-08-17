@@ -16,7 +16,10 @@ export default class EmitEventServiceDecorator<T> implements ICRUDService<T> {
     return this.service.findById(id);
   }
   private emitEvent(eventType: string, ...args: unknown[]) {
-    this.eventEmitter.emit(`${this.service.entityName}.${eventType}`, ...args);
+    this.eventEmitter.emit(eventType, {
+      ...args,
+      entityName: this.entityName,
+    });
   }
   async create(data: T): Promise<WithId<T>> {
     const result = await this.service.create(data);

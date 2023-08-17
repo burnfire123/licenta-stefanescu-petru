@@ -1,5 +1,9 @@
-import { Inject, Injectable, NestMiddleware } from "@nestjs/common";
-import UnauthorizedError from "src/models/errors/UnauthorizedError";
+import {
+  Inject,
+  Injectable,
+  NestMiddleware,
+  UnauthorizedException,
+} from "@nestjs/common";
 import { IUserService } from "src/user/user.interface";
 import { UserService } from "src/user/user.service";
 import { AuthorizationService } from "./authorization.service";
@@ -19,13 +23,15 @@ export class AuthorizationMiddleware implements NestMiddleware {
     } = req;
     try {
       if (!authorization) {
-        throw new UnauthorizedError("");
+        throw new UnauthorizedException("No Bearer token provided");
       }
       const token = authorization.substring("Bearer ".length);
       await this.authorizationService.authorizeAction(token, url, method);
       const user = await this.userService.findUserByToken(token);
       if (!user) {
-        throw new UnauthorizedError(token);
+        throw new UnauthorizedException({
+          token,
+        });
       }
       req.body.currentUser = user;
       return next();

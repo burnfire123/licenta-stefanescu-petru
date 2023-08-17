@@ -3,13 +3,13 @@ import { Operation } from "./Operation";
 import { Db, ObjectId, WithId } from "mongodb";
 import { EntityName } from "src/models/EntityName";
 import IValidatorConstraints from "src/validator-constraints/validator-constraints.interface";
-import ValidationError from "src/models/errors/ValidationError";
+import { ConflictException } from "@nestjs/common";
 
 export default class UpdateOperation<Entity> extends Operation<
   Partial<Entity> & { _id: ObjectId },
   WithId<Entity>
 > {
-  private findByIdOperation: FindByIdOperation<Entity>;
+  protected findByIdOperation: FindByIdOperation<Entity>;
   constructor(
     dbConnection: Db,
     entityName: EntityName,
@@ -29,7 +29,10 @@ export default class UpdateOperation<Entity> extends Operation<
     const errors = this.validate(data);
     const { _id } = data;
     if (errors) {
-      throw new ValidationError(this.entityName, "", errors);
+      throw new ConflictException({
+        entity: this.entityName,
+        errors,
+      });
     }
     await this.findByIdOperation.execute(_id);
     await this.dbConnection.collection(this.entityName).updateOne(

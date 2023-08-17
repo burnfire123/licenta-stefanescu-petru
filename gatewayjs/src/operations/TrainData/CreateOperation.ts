@@ -1,6 +1,6 @@
+import { ConflictException } from "@nestjs/common";
 import { WithId } from "mongodb";
 import { Article } from "src/models/Article";
-import ConflictError from "src/models/errors/ConflictError";
 import { TrainData } from "src/models/TrainData";
 import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
@@ -18,7 +18,8 @@ export default class CreateTrainDataOperation extends CreateOperation<TrainData>
   async execute(data: Partial<TrainData>): Promise<WithId<TrainData>> {
     const article = await this.findArticleOperation.execute(data.articleId);
     if (!this.paragraphExistsInArticle(data.paragraph, article)) {
-      throw new ConflictError("Paragraph doesn't exist in provided article", {
+      throw new ConflictException({
+        error: "Paragraph doesn't exist in provided article",
         articleId: article._id,
         paragraph: data.paragraph,
       });

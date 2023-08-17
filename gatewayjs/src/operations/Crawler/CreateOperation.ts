@@ -1,6 +1,6 @@
+import { ConflictException } from "@nestjs/common";
 import { Db, ObjectId, WithId } from "mongodb";
 import { Crawler } from "src/models/Crawler";
-import ConflictError from "src/models/errors/ConflictError";
 import { User, UserPassword, UserStatus } from "src/models/User";
 import CreateOperation from "../CreateOperation";
 
@@ -57,7 +57,8 @@ export default class CreateCrawlerOperation extends CreateOperation<
         .toArray();
     const { token, user } = authorizationResults[0];
     if (user?.status !== UserStatus.active) {
-      throw new ConflictError("User is disabled.", {
+      throw new ConflictException({
+        error: "User is disabled.",
         userId: data.currentUser._id,
       });
     }

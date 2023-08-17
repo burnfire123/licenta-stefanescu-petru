@@ -1,8 +1,8 @@
+import { ConflictException } from "@nestjs/common";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 import PasswordValidator from "password-validator";
 import constants from "src/models/constants";
-import ValidationError from "src/models/errors/ValidationError";
 
 export default class PasswordUtils {
   passwordValidationSchema = new PasswordValidator()
@@ -17,7 +17,9 @@ export default class PasswordUtils {
   }
   validatePasswordString(password: string) {
     if (!this.passwordValidationSchema.validate(password)) {
-      throw new ValidationError("", "PASSWORD_ERROR");
+      throw new ConflictException({
+        error: "PASSWORD_ERROR",
+      });
     }
   }
 }

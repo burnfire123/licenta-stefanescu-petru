@@ -5,9 +5,7 @@ import ArticleContentFilterActions from "src/article/ArticleContentFilterActions
 import { Article } from "src/models/Article";
 import { Crawler } from "src/models/Crawler";
 import { Publication } from "src/models/Publication";
-import ValidationError from "src/models/errors/ValidationError";
-import NotFoundError from "src/models/errors/NotFoundError";
-import ConflictError from "src/models/errors/ConflictError";
+import { ConflictException } from "@nestjs/common";
 
 export default class UpdateArticleOperation extends UpdateOperation<Article> {
   private articleContentFilterActions = new ArticleContentFilterActions(
@@ -51,15 +49,15 @@ export default class UpdateArticleOperation extends UpdateOperation<Article> {
     const publication = await this.findPublication.execute(data.publicationId);
     const crawler = await this.findCrawler.execute(publication?.crawlerId);
     if (!data.content || (data.content && data.content.length === 0)) {
-      throw new ValidationError("article", "EMPTY_CONTENT");
-    }
-    if (!publication) {
-      throw new NotFoundError("publication", { id: data?.publicationId });
+      throw new ConflictException({
+        entity: "article",
+        error: "EMPTY_CONTENT",
+      });
     }
     if (!crawler.active) {
-      throw new ConflictError("Crawler is disabled.", {
+      throw new ConflictException({
+        error: "Crawler is disabled.",
         id: crawler._id,
-        lastUpdated: crawler.updatedAt,
       });
     }
     const article = await super.execute(data);

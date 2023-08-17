@@ -1,6 +1,6 @@
 import { Operation } from "./Operation";
 import { WithId } from "mongodb";
-import ValidationError from "src/models/errors/ValidationError";
+import { ConflictException } from "@nestjs/common";
 
 export default class CreateOperation<
   Entity,
@@ -10,7 +10,10 @@ export default class CreateOperation<
     delete data["currentUser"];
     const errors = this.validate(data);
     if (errors) {
-      throw new ValidationError(this.entityName, "", errors);
+      throw new ConflictException({
+        entity: this.entityName,
+        errors,
+      });
     }
     const { insertedId } = await this.dbConnection
       .collection(this.entityName)

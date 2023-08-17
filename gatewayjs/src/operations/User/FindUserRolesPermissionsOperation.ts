@@ -1,6 +1,6 @@
+import { NotFoundException } from "@nestjs/common";
 import { Db, ObjectId, WithId } from "mongodb";
 import { Role, Permission } from "src/models/Authorization";
-import NotFoundError from "src/models/errors/NotFoundError";
 import { UserStatus } from "src/models/User";
 import { Operation } from "../Operation";
 
@@ -108,7 +108,10 @@ export default class FindUserRolesPermissionsOperation extends Operation<
       ])
       .toArray();
     if (!results) {
-      throw new NotFoundError("user", { id: data });
+      throw new NotFoundException({
+        entity: "user",
+        id: data,
+      });
     }
     const [result] = results;
     const rolesSet = new Set(result.roles);

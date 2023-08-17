@@ -1,6 +1,5 @@
+import { ConflictException, NotFoundException } from "@nestjs/common";
 import { Db, WithId } from "mongodb";
-import NotFoundError from "src/models/errors/NotFoundError";
-import ValidationError from "src/models/errors/ValidationError";
 import { User } from "src/models/User";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
@@ -19,7 +18,10 @@ export default class FindUserByTokenOperation extends Operation<
   }
   async execute(data: string): Promise<WithId<User>> {
     if (!data) {
-      throw new ValidationError("user");
+      throw new ConflictException({
+        entity: "user",
+        error: "No token provided",
+      });
     }
     const results = await this.dbConnection
       .collection("user")
@@ -43,7 +45,10 @@ export default class FindUserByTokenOperation extends Operation<
       ])
       .toArray();
     if (!(results && results?.length)) {
-      throw new NotFoundError("user");
+      throw new NotFoundException({
+        entity: "user",
+        token: data,
+      });
     }
     const { _id: userId } = results[0];
     return this.findUserByIdOperation.execute(userId);

@@ -1,7 +1,6 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Inject, Injectable, UnauthorizedException } from "@nestjs/common";
 import { Db } from "mongodb";
 import { Role } from "src/models/Authorization";
-import UnauthorizedError from "src/models/errors/UnauthorizedError";
 import FindUserByTokenOperation from "src/operations/User/FindUserByTokenOperation";
 import FindUserRolesPermissionsOperation from "src/operations/User/FindUserRolesPermissionsOperation";
 
@@ -87,7 +86,11 @@ export class AuthorizationService {
   }
 
   async authorizeAction(userToken: string, routeName: string, action?: string) {
-    const unauthorizedError = new UnauthorizedError(userToken);
+    const unauthorizedError = new UnauthorizedException({
+      token: userToken,
+      routeName,
+      action,
+    });
     const user = await this.findUserByTokenOperation.execute(userToken);
     const { permissions } =
       await this.findUserRolesPermissionsOperation.execute(user._id);

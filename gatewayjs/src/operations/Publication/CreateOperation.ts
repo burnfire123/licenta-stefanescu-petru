@@ -1,6 +1,6 @@
+import { ConflictException } from "@nestjs/common";
 import { Db, WithId } from "mongodb";
 import { Crawler } from "src/models/Crawler";
-import ConflictError from "src/models/errors/ConflictError";
 import { Publication } from "src/models/Publication";
 import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
@@ -39,9 +39,9 @@ export default class CreatePublicationOperation extends CreateOperation<
   async execute(data: IInput): Promise<WithId<IOutput>> {
     const crawler = await this.findCrawler.execute(data.crawlerId);
     if (!crawler.active) {
-      throw new ConflictError("Crawler is disabled.", {
+      throw new ConflictException({
+        error: "Crawler is disabled.",
         id: crawler._id,
-        lastUpdated: crawler.updatedAt,
       });
     }
     const results = await super.execute(data);

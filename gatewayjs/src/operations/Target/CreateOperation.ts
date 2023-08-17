@@ -3,8 +3,8 @@ import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import FindTargetCyclicDependenciesOperation from "./FindTargetCyclicDependenciesOperation";
 import AddRelationsToRelatedTargetsOperation from "./AddRelationsToRelatedTargetsOperation";
-import ConflictError from "src/models/errors/ConflictError";
 import { Target } from "src/models/Target";
+import { ConflictException } from "@nestjs/common";
 
 export default class CreateTargetOperation extends CreateOperation<Target> {
   private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(
@@ -33,12 +33,10 @@ export default class CreateTargetOperation extends CreateOperation<Target> {
           relations,
         });
       if (hasCycles) {
-        throw new ConflictError(
-          `Creating this target would create a cyclic dependency.`,
-          {
-            relations,
-          },
-        );
+        throw new ConflictException({
+          error: `Creating this target would create a cyclic dependency.`,
+          relations,
+        });
       }
     }
     const createResult = await super.execute(data);

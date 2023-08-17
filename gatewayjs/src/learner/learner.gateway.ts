@@ -11,6 +11,7 @@ import { ITargetService } from "src/target/target.interface";
 import { EventEmittingTargetService } from "src/target/target.service";
 import { ITrainDataService } from "src/train-data/train-data.interface";
 import { EventEmittingTrainDataService } from "src/train-data/train-data.service";
+import { EventEmitter } from "stream";
 import { ILearnerService } from "./learner.interface";
 import { EventEmittingLearnerService } from "./learner.service";
 
@@ -23,7 +24,12 @@ export class LearnerGateway implements OnGatewayInit, OnGatewayConnection {
     private targetService: ITargetService,
     @Inject(EventEmittingTrainDataService)
     private trainDataService: ITrainDataService,
-  ) {}
+    @Inject("learnerEventEmitter") learnerEventEmitter: EventEmitter,
+  ) {
+    learnerEventEmitter.on("create", console.log);
+    learnerEventEmitter.on("update", console.log);
+    learnerEventEmitter.on("delete", console.log);
+  }
   handleConnection(client: Socket, req: IncomingMessage) {
     const ip = req.socket.remoteAddress;
     console.log(`[WS] New connection. IP: ${ip}`);

@@ -1,8 +1,8 @@
+import { ConflictException } from "@nestjs/common";
 import { Db, ObjectId, WithId } from "mongodb";
 import ArticleContentFilterActions from "src/article/ArticleContentFilterActions";
 import { Article } from "src/models/Article";
 import { ContentFilterRule } from "src/models/ContentFilter";
-import ValidationError from "src/models/errors/ValidationError";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
 
@@ -30,7 +30,10 @@ export default class ApplyFilterOperation extends Operation<IInput, void> {
   async execute(data: IInput): Promise<void> {
     const validationResults = this.validate(data);
     if (validationResults) {
-      throw new ValidationError(this.entityName, "", validationResults);
+      throw new ConflictException({
+        entity: this.entityName,
+        errors: validationResults,
+      });
     }
     const { ruleId } = data;
     const rule: WithId<ContentFilterRule> =

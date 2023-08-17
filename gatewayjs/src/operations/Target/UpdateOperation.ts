@@ -5,8 +5,8 @@ import FindTargetCyclicDependenciesOperation from "./FindTargetCyclicDependencie
 import _ from "lodash";
 import AddRelationsToRelatedTargetsOperation from "./AddRelationsToRelatedTargetsOperation";
 import RemoveRelationsFromRelatedTargetsOperation from "./RemoveRelationsFromRelatedTargetsOperation";
-import ConflictError from "src/models/errors/ConflictError";
 import { Target, TargetRelation } from "src/models/Target";
+import { ConflictException } from "@nestjs/common";
 
 export default class UpdateTargetOperation extends UpdateOperation<Target> {
   private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(
@@ -35,19 +35,19 @@ export default class UpdateTargetOperation extends UpdateOperation<Target> {
         relations.map((r) => this.findTargetById.execute(r.otherId)),
       );
       if (relations.some((r) => r.otherId.equals(data._id))) {
-        throw new ConflictError("Can't have a target relation with itself");
+        throw new ConflictException({
+          error: "Can't have a target relation with itself",
+        });
       }
       const hasCycles = await this.findCyclicDependenciesOperation.execute(
         data,
       );
       if (hasCycles) {
-        throw new ConflictError(
-          `Updating this target would create a cyclic dependency.`,
-          {
-            targetId: data._id,
-            relations,
-          },
-        );
+        throw new ConflictException({
+          error: "Updating this target would create a cyclic dependency.",
+          targetId: data._id,
+          relations,
+        });
       }
       await this.updateRelationsFromRelatedTargets(data);
     }

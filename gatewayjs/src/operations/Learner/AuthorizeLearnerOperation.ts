@@ -4,10 +4,9 @@ import FindByIdOperation from "../FindByIdOperation";
 import FindUserByTokenOperation from "../User/FindUserByTokenOperation";
 import FindUserRolesPermissionsOperation from "../User/FindUserRolesPermissionsOperation";
 import { EntityName } from "src/models/EntityName";
-import ConflictError from "src/models/errors/ConflictError";
 import { Learner } from "src/models/Learner";
 import { UserStatus } from "src/models/User";
-import ValidationError from "src/models/errors/ValidationError";
+import { ConflictException } from "@nestjs/common";
 
 export type IAuthorizeLearnerInput = { learnerId: ObjectId; token: string };
 export type IAuthorizeLearnerOutput = void;
@@ -40,20 +39,30 @@ export default class AuthorizeLearnerOperation extends Operation<
   ): Promise<IAuthorizeLearnerOutput> {
     const errors = this.validate(data);
     if (errors) {
-      throw new ValidationError(this.entityName, "", errors);
+      throw new ConflictException({
+        entity: this.entityName,
+        errors,
+      });
     }
     const learner = await this.findLearnerById.execute(data.learnerId);
     if (!learner.active) {
-      throw new ConflictError("Learner is disabled.");
+      throw new ConflictException({
+        error: "Learner is disabled.",
+        id: data.learnerId,
+      });
     }
     const user = await this.findUserByTokenOperation.execute(data.token);
     if (user.status !== UserStatus.active) {
-      throw new ConflictError("User isn't active", { id: user._id });
+      throw new ConflictException({
+        error: "User isn't active",
+        id: user._id,
+      });
     }
     const { permissions } =
       await this.findUserRolesPermissionsOperation.execute(user._id);
     if (!permissions.has("learner.*")) {
-      throw new ConflictError("User doesn't have the required permission", {
+      throw new ConflictException({
+        error: "User doesn't have the required permission",
         userId: user._id,
         permission: "learner.*",
       });
