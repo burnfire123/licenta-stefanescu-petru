@@ -99,15 +99,21 @@ export class AppModule implements NestModule {
       method: RequestMethod.ALL,
       path: "*",
     });
-    consumer.apply(AuthorizationMiddleware).exclude(
-      {
-        path: "/user/register",
+    consumer
+      .apply(AuthorizationMiddleware)
+      .exclude(
+        {
+          path: "/user/register",
+          method: RequestMethod.ALL,
+        },
+        {
+          path: "/user/login",
+          method: RequestMethod.ALL,
+        },
+      )
+      .forRoutes({
         method: RequestMethod.ALL,
-      },
-      {
-        path: "/user/login",
-        method: RequestMethod.ALL,
-      },
-    );
+        path: "*",
+      });
   }
 }
