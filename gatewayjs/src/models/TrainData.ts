@@ -1,6 +1,5 @@
 import { BasicEntity } from "./BasicEntity";
 import { Article } from "./Article";
-import { ObjectId } from "mongodb";
 
 export interface TrainDataLabel extends BasicEntity {
   name: string;
@@ -9,7 +8,7 @@ export interface TrainDataLabel extends BasicEntity {
 
 export interface TrainData extends BasicEntity {
   sourceArticle?: Article;
-  articleId?: ObjectId;
+  articleId?: string;
   paragraph: string;
   labels: TrainDataLabel[];
 }

@@ -1,4 +1,4 @@
-import { WithId, ObjectId } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { EntityName } from "../../models/EntityName";
 
 export interface ICreateService<Entity> {
@@ -10,15 +10,15 @@ export interface IGetAllService<Entity> {
 }
 
 export interface IFindByIdService<Entity> {
-  findById(id: ObjectId): Promise<WithId<Entity>>;
+  findById(id: string): Promise<WithId<Entity>>;
 }
 
 export interface IDeleteService<Entity> {
-  delete(id: ObjectId): Promise<WithId<Entity>>;
+  delete(id: string): Promise<WithId<Entity>>;
 }
 
 export interface IUpdateService<Entity> {
-  update(id: ObjectId, data: Entity): Promise<WithId<Entity>>;
+  update(id: string, data: Entity): Promise<WithId<Entity>>;
 }
 export interface ICRUDService<T>
   extends ICreateService<T>,

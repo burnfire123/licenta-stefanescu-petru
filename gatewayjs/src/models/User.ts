@@ -1,4 +1,3 @@
-import { ObjectId } from "mongodb";
 import { BasicEntity } from "./BasicEntity";
 import { Crawler } from "./Crawler";
 import { Learner } from "./Learner";
@@ -16,8 +15,8 @@ export interface UserPassword extends BasicEntity {
 
 export interface UserRole extends BasicEntity {
   active: boolean;
-  roleId: ObjectId;
-  userId: ObjectId;
+  roleId: string;
+  userId: string;
 }
 
 export interface User extends BasicEntity {

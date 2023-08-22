@@ -1,11 +1,12 @@
 import { ConflictException } from "@nestjs/common";
-import { Db, ObjectId, WithId } from "mongodb";
+import { Db, ObjectId } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { Crawler } from "../../models/Crawler";
 import { User, UserPassword, UserStatus } from "../../models/User";
 import CreateOperation from "../CreateOperation";
 
 type IInput = Crawler & { currentUser?: WithId<User> };
-type IOutput = Crawler & { _id: ObjectId; token: string };
+type IOutput = WithId<Crawler & { token: string }>;
 
 export default class CreateCrawlerOperation extends CreateOperation<
   IInput,

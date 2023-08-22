@@ -1,6 +1,6 @@
 import { Operation } from "./Operation";
-import { WithId } from "mongodb";
 import { ConflictException } from "@nestjs/common";
+import { WithId } from "../models/WithId";
 
 export default class CreateOperation<
   Entity,

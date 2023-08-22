@@ -4,7 +4,7 @@ import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
 
 interface IInput {
-  id: ObjectId;
+  id: string;
   status: boolean;
 }
 
@@ -35,17 +35,15 @@ export default class ChangeCrawlerStatusOperation extends Operation<
     const { id, status } = data;
     const foundCrawler = await this.findByIdOperation.execute(id);
     foundCrawler.active = status;
-    const collection = await this.dbConnection.collection<Crawler>("crawler");
+    const collection = this.dbConnection.collection<Crawler>("crawler");
     await collection.updateOne(
       {
-        _id: id,
+        _id: new ObjectId(id),
       },
       {
         $set: foundCrawler,
       },
     );
-    return collection.findOne({
-      _id: id,
-    });
+    return this.findByIdOperation.execute(id);
   }
 }

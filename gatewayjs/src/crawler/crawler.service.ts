@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { ObjectId, Db } from "mongodb";
+import { Db } from "mongodb";
 import { CRUDService } from "../business/crudservice/crudservice";
 import { Crawler } from "../models/Crawler";
 import ChangeCrawlerStatusOperation from "../operations/Crawler/ChangeCrawlerStatusOperation";
@@ -12,15 +12,15 @@ export class CrawlerService
   implements ICrawlerService
 {
   private async changeCrawlerStatus(
-    id: ObjectId,
+    id: string,
     status: boolean,
   ): Promise<Crawler> {
     return this.changeCrawlerStatusOperation.execute({ id, status });
   }
-  async activateCrawler(id: ObjectId): Promise<Crawler> {
+  async activateCrawler(id: string): Promise<Crawler> {
     return this.changeCrawlerStatus(id, true);
   }
-  deactivateCrawler(id: ObjectId): Promise<Crawler> {
+  deactivateCrawler(id: string): Promise<Crawler> {
     return this.changeCrawlerStatus(id, false);
   }
   constructor(@Inject("dbConnection") dbConnection: Db) {

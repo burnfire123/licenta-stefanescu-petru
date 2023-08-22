@@ -1,4 +1,5 @@
-import { Collection, Db, WithId, ObjectId } from "mongodb";
+import { Collection, Db } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { EntityName } from "../../models/EntityName";
 import IValidatorConstraints from "../../models/IValidatorConstraints";
 import CreateOperation from "../../operations/CreateOperation";
@@ -40,13 +41,13 @@ export abstract class CRUDService<Entity> implements ICRUDService<Entity> {
   create(data: Entity): Promise<WithId<Entity>> {
     return this.createOperation.execute(data);
   }
-  update(id: ObjectId, data: Entity): Promise<WithId<Entity>> {
+  update(id: string, data: Entity): Promise<WithId<Entity>> {
     return this.updateOperation.execute({ ...data, _id: id });
   }
-  delete(id: ObjectId): Promise<WithId<Entity>> {
+  delete(id: string): Promise<WithId<Entity>> {
     return this.deleteOperation.execute(id);
   }
-  findById(id: ObjectId): Promise<WithId<Entity>> {
+  findById(id: string): Promise<WithId<Entity>> {
     return this.findByIdOperation.execute(id);
   }
   getAll(): Promise<WithId<Entity>[]> {

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Db, ObjectId } from "mongodb";
+import { Db } from "mongodb";
 import { CRUDService } from "../business/crudservice/crudservice";
 import { ContentFilterRule } from "../models/ContentFilter";
 import ApplyFilterOperation from "../operations/ContentFilter/ApplyFilterOperation";
@@ -34,7 +34,7 @@ export class ContentFilterService
     new ApplyFiltersOperation(this.dbConnection);
   createOperation: CreateContentFilterRuleOperation =
     new CreateContentFilterRuleOperation(this.dbConnection);
-  async applyFilter(data: { ruleId: ObjectId }): Promise<any> {
+  async applyFilter(data: { ruleId: string }): Promise<any> {
     return this.applyFilterOperation.execute(data);
   }
   async applyFilters(): Promise<any> {

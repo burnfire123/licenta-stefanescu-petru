@@ -1,9 +1,10 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Db, WithId, ObjectId } from "mongodb";
+import { Db } from "mongodb";
 import { EventEmitter } from "stream";
 import { CRUDService } from "../business/crudservice/crudservice";
 import EmitEventServiceDecorator from "../business/decorators/EmitEventServiceDecorator";
 import { TrainData } from "../models/TrainData";
+import { WithId } from "../models/WithId";
 import CreateOperation from "../operations/CreateOperation";
 import CreateTrainDataOperation from "../operations/TrainData/CreateOperation";
 import UpdateTrainDataOperation from "../operations/TrainData/UpdateOperation";
@@ -45,7 +46,7 @@ export class TrainDataService
   create(data: Partial<TrainData>): Promise<WithId<TrainData>> {
     return this.createOperation.execute(data);
   }
-  update(id: ObjectId, data: TrainData): Promise<WithId<TrainData>> {
+  update(id: string, data: TrainData): Promise<WithId<TrainData>> {
     return this.updateOperation.execute({ _id: id, ...data });
   }
 }

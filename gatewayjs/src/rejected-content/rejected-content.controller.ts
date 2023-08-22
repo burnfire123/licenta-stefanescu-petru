@@ -1,5 +1,4 @@
 import { Controller, Inject, Param, Post } from "@nestjs/common";
-import { ObjectId } from "mongodb";
 import { RejectedContent } from "../models/ContentFilter";
 import { BaseController } from "../presentation/base/base.controller";
 import { IRejectedContentService } from "./rejected-content.interface";
@@ -12,7 +11,7 @@ export class RejectedContentController
 {
   service: IRejectedContentService;
   @Post(":id/revert")
-  revertRejectedContent(@Param("id") id: ObjectId): Promise<RejectedContent> {
+  revertRejectedContent(@Param("id") id: string): Promise<RejectedContent> {
     return this.service.revertRejectedContent(id);
   }
   constructor(

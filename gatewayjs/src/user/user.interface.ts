@@ -1,12 +1,12 @@
-import { ObjectId, WithId } from "mongodb";
 import { User, ILoginData } from "../models/User";
+import { WithId } from "../models/WithId";
 
 export interface IRegisterData {
   firstName: string;
   lastName: string;
   username: string;
   password: string;
-  roleId: ObjectId;
+  roleId: string;
 }
 
 export interface IChangePasswordData {

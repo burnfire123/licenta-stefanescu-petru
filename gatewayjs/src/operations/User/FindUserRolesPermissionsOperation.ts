@@ -1,10 +1,11 @@
 import { NotFoundException } from "@nestjs/common";
-import { Db, ObjectId, WithId } from "mongodb";
+import { Db } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { Role, Permission } from "../../models/Authorization";
 import { UserStatus } from "../../models/User";
 import { Operation } from "../Operation";
 
-type IInput = ObjectId;
+type IInput = string;
 type IOutput = {
   roles: Set<Role>;
   permissions: Set<string>;
@@ -17,7 +18,7 @@ export default class FindUserRolesPermissionsOperation extends Operation<
   constructor(dbConnection: Db) {
     super(dbConnection, "user");
   }
-  async execute(data: ObjectId): Promise<IOutput> {
+  async execute(data: string): Promise<IOutput> {
     const results = await this.dbConnection
       .collection(this.entityName)
       .aggregate<

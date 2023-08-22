@@ -1,4 +1,3 @@
-import { WithId } from "mongodb";
 import UpdateOperation from "../UpdateOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import FindTargetCyclicDependenciesOperation from "./FindTargetCyclicDependenciesOperation";
@@ -7,6 +6,7 @@ import AddRelationsToRelatedTargetsOperation from "./AddRelationsToRelatedTarget
 import RemoveRelationsFromRelatedTargetsOperation from "./RemoveRelationsFromRelatedTargetsOperation";
 import { ConflictException } from "@nestjs/common";
 import { Target, TargetRelation } from "../../models/Target";
+import { WithId } from "src/src/models/WithId";
 
 export default class UpdateTargetOperation extends UpdateOperation<Target> {
   private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(
@@ -34,7 +34,7 @@ export default class UpdateTargetOperation extends UpdateOperation<Target> {
       await Promise.all(
         relations.map((r) => this.findTargetById.execute(r.otherId)),
       );
-      if (relations.some((r) => r.otherId.equals(data._id))) {
+      if (relations.some((r) => r.otherId === data._id)) {
         throw new ConflictException({
           error: "Can't have a target relation with itself",
         });
@@ -65,7 +65,7 @@ export default class UpdateTargetOperation extends UpdateOperation<Target> {
       const relationsEqualComparator = (
         a: WithId<TargetRelation>,
         b: WithId<TargetRelation>,
-      ) => a.otherId.equals(b._id);
+      ) => a.otherId === b._id;
       const toBeDeletedRelations = _.differenceWith(
         dbRelations,
         providedRelations,

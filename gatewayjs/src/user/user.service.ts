@@ -1,6 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Db, WithId } from "mongodb";
+import { Db } from "mongodb";
 import { User, ILoginData } from "../models/User";
+import { WithId } from "../models/WithId";
 import ChangeUserPasswordOperation from "../operations/User/ChangeUserPasswordOperation";
 import FindUserByTokenOperation from "../operations/User/FindUserByTokenOperation";
 import LoginUserOperation from "../operations/User/LoginUserOperation";

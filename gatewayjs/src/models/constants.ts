@@ -3,3 +3,5 @@ export default {
   MIN_USERNAME_LENGTH: 8,
   MIN_PASSWORD_LENGTH: 8,
 };
+
+export const envFilePath = "test.env";

@@ -44,7 +44,9 @@ export default class AuthorizeLearnerOperation extends Operation<
         errors,
       });
     }
-    const learner = await this.findLearnerById.execute(data.learnerId);
+    const learner = await this.findLearnerById.execute(
+      data.learnerId.toString(),
+    );
     if (!learner.active) {
       throw new ConflictException({
         error: "Learner is disabled.",

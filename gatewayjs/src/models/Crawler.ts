@@ -7,7 +7,7 @@ export interface CrawlerConfig extends BasicEntity {
   name: string;
   value: string;
   crawler: Crawler;
-  crawlerId?: ObjectId;
+  crawlerId?: string;
 }
 
 export interface Crawler extends BasicEntity {
@@ -16,5 +16,5 @@ export interface Crawler extends BasicEntity {
   publications: Publication[];
   configs: CrawlerConfig[];
   user?: User;
-  userId?: ObjectId;
+  userId?: string;
 }

@@ -1,4 +1,3 @@
-import { ObjectId } from "mongodb";
 import { Article } from "./Article";
 import { BasicEntity } from "./BasicEntity";
 import { Crawler } from "./Crawler";
@@ -9,5 +8,5 @@ export interface Publication extends BasicEntity {
   url: string;
   articles?: Article[];
   crawler?: Crawler;
-  crawlerId?: ObjectId;
+  crawlerId?: string;
 }

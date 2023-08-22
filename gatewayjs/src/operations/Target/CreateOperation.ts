@@ -1,10 +1,10 @@
-import { WithId } from "mongodb";
 import CreateOperation from "../CreateOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import FindTargetCyclicDependenciesOperation from "./FindTargetCyclicDependenciesOperation";
 import AddRelationsToRelatedTargetsOperation from "./AddRelationsToRelatedTargetsOperation";
 import { ConflictException } from "@nestjs/common";
 import { Target } from "../../models/Target";
+import { WithId } from "src/src/models/WithId";
 
 export default class CreateTargetOperation extends CreateOperation<Target> {
   private findTargetById: FindByIdOperation<Target> = new FindByIdOperation(

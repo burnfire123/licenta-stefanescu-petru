@@ -1,7 +1,8 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Db, WithId, ObjectId } from "mongodb";
+import { Db } from "mongodb";
 import { CRUDService } from "../business/crudservice/crudservice";
 import { Publication } from "../models/Publication";
+import { WithId } from "../models/WithId";
 import CreateOperation from "../operations/CreateOperation";
 import CreatePublicationOperation from "../operations/Publication/CreateOperation";
 import UpdatePublicationOperation from "../operations/Publication/UpdateOperation";
@@ -45,7 +46,7 @@ export class PublicationService
     return this.createOperation.execute(data);
   }
 
-  async update(id: ObjectId, data: Publication): Promise<WithId<Publication>> {
+  async update(id: string, data: Publication): Promise<WithId<Publication>> {
     return this.updateOperation.execute({ _id: id, ...data });
   }
 }

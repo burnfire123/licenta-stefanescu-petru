@@ -1,4 +1,4 @@
-import { Db, ObjectId, WithId } from "mongodb";
+import { Db } from "mongodb";
 import { Operation } from "../Operation";
 import PasswordUtils from "./PasswordUtils";
 import FindByIdOperation from "../FindByIdOperation";
@@ -7,13 +7,14 @@ import { Role } from "../../models/Authorization";
 import IValidatorConstraints from "../../models/IValidatorConstraints";
 import { User, UserStatus, UserRole } from "../../models/User";
 import constants from "../../models/constants";
+import { WithId } from "src/src/models/WithId";
 
 interface IInput {
   firstName: string;
   lastName: string;
   username: string;
   password: string;
-  roleId: ObjectId;
+  roleId: string;
 }
 
 type IOutput = WithId<User & { token: string }>;
@@ -101,10 +102,12 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
       });
     await this.dbConnection.collection<UserRole>("userRole").insertOne({
       roleId: role._id,
-      userId: createdUserId,
+      userId: createdUserId.toString(),
       active: true,
     });
-    const dbUser = await this.findUserByIdOperation.execute(createdUserId);
+    const dbUser = await this.findUserByIdOperation.execute(
+      createdUserId.toString(),
+    );
     return {
       ...dbUser,
       token,

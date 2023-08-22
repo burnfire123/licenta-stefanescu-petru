@@ -1,5 +1,4 @@
 import { Controller, Inject, Param, Patch } from "@nestjs/common";
-import { ObjectId } from "mongodb";
 import { Crawler } from "../models/Crawler";
 import { BaseController } from "../presentation/base/base.controller";
 import { ICrawlerService } from "./crawler.interface";
@@ -15,11 +14,11 @@ export class CrawlerController
     super(service);
   }
   @Patch(":id/activate")
-  activateCrawler(@Param("id") id: ObjectId): Promise<Crawler> {
+  activateCrawler(@Param("id") id: string): Promise<Crawler> {
     return this.service.activateCrawler(id);
   }
   @Patch(":id/deactivate")
-  deactivateCrawler(@Param("id") id: ObjectId): Promise<Crawler> {
+  deactivateCrawler(@Param("id") id: string): Promise<Crawler> {
     return this.service.deactivateCrawler(id);
   }
 }

@@ -8,7 +8,7 @@ import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import { ArticleService } from "./article/article.service";
 import { ConfigModule } from "@nestjs/config";
-import { dbProvider } from "./providers/db-provider/db-provider";
+import { dbConnectionProvider } from "./providers/db-provider/db-provider";
 import { ArticleController } from "./article/article.controller";
 import { rmqProvider } from "./providers/rmqprovider/rmqprovider";
 import { CrawlerService } from "./crawler/crawler.service";
@@ -71,7 +71,7 @@ import { LearnerGateway } from "./learner/learner.gateway";
   providers: [
     AppService,
     ArticleService,
-    dbProvider,
+    dbConnectionProvider,
     rmqProvider,
     CrawlerService,
     ContentFilterService,

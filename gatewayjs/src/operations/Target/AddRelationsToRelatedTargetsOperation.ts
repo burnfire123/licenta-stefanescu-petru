@@ -1,4 +1,5 @@
-import { Db, WithId } from "mongodb";
+import { Db, ObjectId } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { EntityName } from "../../models/EntityName";
 import { Target, TargetRelationKind } from "../../models/Target";
 import { Operation } from "../Operation";
@@ -21,7 +22,7 @@ export default class AddRelationsToRelatedTargetsOperation extends Operation<
         .map((r) =>
           this.dbConnection.collection<Target>(this.entityName).updateOne(
             {
-              _id: r.otherId,
+              _id: new ObjectId(r.otherId),
             },
             {
               $addToSet: {
@@ -29,7 +30,7 @@ export default class AddRelationsToRelatedTargetsOperation extends Operation<
                   active: true,
                   data: r.data,
                   kind: oppositeKind,
-                  otherId: data._id,
+                  otherId: data._id.toString(),
                 },
               },
             },

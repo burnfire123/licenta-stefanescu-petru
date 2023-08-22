@@ -1,5 +1,5 @@
 import { ConflictException } from "@nestjs/common";
-import { WithId, ObjectId } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { Article } from "../../models/Article";
 import { TrainData } from "../../models/TrainData";
 import FindByIdOperation from "../FindByIdOperation";
@@ -15,9 +15,7 @@ export default class UpdateTrainDataOperation extends UpdateOperation<TrainData>
     const { content } = article;
     return !!content.find((p) => p === paragraph);
   }
-  async execute(
-    data: Partial<TrainData> & { _id: ObjectId },
-  ): Promise<WithId<TrainData>> {
+  async execute(data: WithId<Partial<TrainData>>): Promise<WithId<TrainData>> {
     const article = await this.findArticleOperation.execute(data.articleId);
     if (!this.paragraphExistsInArticle(data.paragraph, article)) {
       throw new ConflictException({

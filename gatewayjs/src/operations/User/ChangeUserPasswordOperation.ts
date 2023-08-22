@@ -1,4 +1,4 @@
-import { Db } from "mongodb";
+import { Db, ObjectId } from "mongodb";
 import { Operation } from "../Operation";
 import FindUserPasswordOperation from "./FindUserPasswordOperation";
 import FindByIdOperation from "../FindByIdOperation";
@@ -68,7 +68,7 @@ export default class ChangeUserPasswordOperation extends Operation<
     });
     this.passwordUtils.validatePasswordString(oldPassword);
     this.passwordUtils.validatePasswordString(newPassword);
-    const user = await this.findUserByIdOperation.execute(userId);
+    const user = await this.findUserByIdOperation.execute(userId.toString());
     user.passwords = user.passwords.map((password) => ({
       ...password,
       active: false,
@@ -81,7 +81,7 @@ export default class ChangeUserPasswordOperation extends Operation<
     });
     await this.dbConnection.collection<User>("user").updateOne(
       {
-        _id: user._id,
+        _id: new ObjectId(user._id),
       },
       {
         $set: {

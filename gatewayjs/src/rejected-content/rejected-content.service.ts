@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { ObjectId, Db } from "mongodb";
+import { Db } from "mongodb";
 import { CRUDService } from "../business/crudservice/crudservice";
 import { RejectedContent } from "../models/ContentFilter";
 import RevertRejectedContentOperation from "../operations/RejectedContent/RevertRejectedContent";
@@ -10,7 +10,7 @@ export class RejectedContentService
   extends CRUDService<RejectedContent>
   implements IRejectedContentService
 {
-  async revertRejectedContent(id: ObjectId): Promise<RejectedContent> {
+  async revertRejectedContent(id: string): Promise<RejectedContent> {
     return this.revertRejectedContentOperation.execute(id);
   }
   private revertRejectedContentOperation: RevertRejectedContentOperation =

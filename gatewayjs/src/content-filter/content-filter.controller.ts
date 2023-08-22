@@ -1,5 +1,4 @@
 import { Body, Controller, Inject, Post } from "@nestjs/common";
-import { ObjectId } from "mongodb";
 import { ContentFilterRule } from "../models/ContentFilter";
 import { BaseController } from "../presentation/base/base.controller";
 import { IContentFilterService } from "./content-filter.interface";
@@ -13,7 +12,7 @@ export class ContentFilterController
   service: IContentFilterService;
   @Post("/apply.filter")
   applyFilter(
-    @Body() { type, ruleId }: { type: string; ruleId: ObjectId },
+    @Body() { type, ruleId }: { type: string; ruleId: string },
   ): Promise<any> {
     return this.service.applyFilter({ type, ruleId });
   }

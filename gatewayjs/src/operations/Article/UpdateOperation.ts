@@ -1,11 +1,12 @@
 import FindByIdOperation from "../FindByIdOperation";
-import { Db, WithId } from "mongodb";
+import { Db } from "mongodb";
 import UpdateOperation from "../UpdateOperation";
 import { ConflictException } from "@nestjs/common";
 import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
 import { Article } from "../../models/Article";
 import { Crawler } from "../../models/Crawler";
 import { Publication } from "../../models/Publication";
+import { WithId } from "src/src/models/WithId";
 
 export default class UpdateArticleOperation extends UpdateOperation<Article> {
   private articleContentFilterActions = new ArticleContentFilterActions(
@@ -65,14 +66,20 @@ export default class UpdateArticleOperation extends UpdateOperation<Article> {
       await this.articleContentFilterActions.getRulesGroupedByMatchAction();
     for (const rule of await deleteRules.toArray()) {
       await this.articleContentFilterActions.filterArticleContent({
-        rule,
+        rule: {
+          ...rule,
+          _id: rule._id.toString(),
+        },
         article,
       });
     }
     const newArticle = await this.findArticle.execute(article._id);
     for (const rule of await rejectRules.toArray()) {
       await this.articleContentFilterActions.filterArticleContent({
-        rule,
+        rule: {
+          ...rule,
+          _id: rule._id.toString(),
+        },
         article: newArticle,
       });
     }

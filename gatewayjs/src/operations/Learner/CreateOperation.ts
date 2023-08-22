@@ -1,4 +1,4 @@
-import { WithId } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { WithCurrentUser } from "../../models/BasicEntity";
 import { Learner } from "../../models/Learner";
 import { User } from "../../models/User";
@@ -20,7 +20,7 @@ export default class CreateLearnerOperation extends CreateOperation<
     if (data?.currentUser) {
       data.userId = data.currentUser._id;
     }
-    await this.findUserById.execute(data.userId);
+    await this.findUserById.execute(data.userId.toString());
     return super.execute(data);
   }
 }

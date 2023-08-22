@@ -3,7 +3,6 @@ import { Publication } from "./Publication";
 import { TargetOccurrence } from "./Target";
 import { RejectedContent } from "./ContentFilter";
 import { TrainData } from "./TrainData";
-import { ObjectId } from "mongodb";
 
 export interface Article extends BasicEntity {
   name: string;
@@ -11,7 +10,7 @@ export interface Article extends BasicEntity {
   content: string[];
   url: string;
   publication?: Publication;
-  publicationId?: ObjectId;
+  publicationId?: string;
   occurrences?: TargetOccurrence[];
   rejectedContent?: RejectedContent[];
   trainingData?: TrainData[];

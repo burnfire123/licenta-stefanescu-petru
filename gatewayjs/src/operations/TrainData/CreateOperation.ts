@@ -1,5 +1,5 @@
 import { ConflictException } from "@nestjs/common";
-import { WithId } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { Article } from "../../models/Article";
 import { TrainData } from "../../models/TrainData";
 import CreateOperation from "../CreateOperation";

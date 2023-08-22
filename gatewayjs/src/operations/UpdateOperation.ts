@@ -1,12 +1,13 @@
 import FindByIdOperation from "./FindByIdOperation";
 import { Operation } from "./Operation";
-import { Db, ObjectId, WithId } from "mongodb";
+import { Db, ObjectId } from "mongodb";
 import { ConflictException } from "@nestjs/common";
 import { EntityName } from "../models/EntityName";
 import IValidatorConstraints from "../models/IValidatorConstraints";
+import { WithId } from "../models/WithId";
 
 export default class UpdateOperation<Entity> extends Operation<
-  Partial<Entity> & { _id: ObjectId },
+  WithId<Partial<Entity>>,
   WithId<Entity>
 > {
   protected findByIdOperation: FindByIdOperation<Entity>;
@@ -22,9 +23,7 @@ export default class UpdateOperation<Entity> extends Operation<
       constraints,
     );
   }
-  async execute(
-    data: Partial<Entity> & { _id: ObjectId },
-  ): Promise<WithId<Entity>> {
+  async execute(data: WithId<Partial<Entity>>): Promise<WithId<Entity>> {
     delete data["currentUser"];
     const errors = this.validate(data);
     const { _id } = data;
@@ -37,7 +36,7 @@ export default class UpdateOperation<Entity> extends Operation<
     await this.findByIdOperation.execute(_id);
     await this.dbConnection.collection(this.entityName).updateOne(
       {
-        _id,
+        _id: new ObjectId(_id),
       },
       {
         $set: data,

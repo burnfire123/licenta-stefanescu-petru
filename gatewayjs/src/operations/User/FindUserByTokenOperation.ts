@@ -1,5 +1,6 @@
 import { ConflictException, NotFoundException } from "@nestjs/common";
-import { Db, WithId } from "mongodb";
+import { Db } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import { User } from "../../models/User";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";

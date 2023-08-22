@@ -1,18 +1,24 @@
 import { ConflictException } from "@nestjs/common";
-import { Db, ObjectId, WithId } from "mongodb";
+import { Db } from "mongodb";
+import { WithId } from "src/src/models/WithId";
 import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
 import { Article } from "../../models/Article";
 import { ContentFilterRule } from "../../models/ContentFilter";
 import FindByIdOperation from "../FindByIdOperation";
+import GetAllOperation from "../GetAllOperation";
 import { Operation } from "../Operation";
 
 interface IInput {
-  ruleId: ObjectId;
+  ruleId: string;
 }
 
 export default class ApplyFilterOperation extends Operation<IInput, void> {
   private contentFilterActions: ArticleContentFilterActions;
-  private findByIdOperation: FindByIdOperation<WithId<ContentFilterRule>>;
+  private findContentFilterByIdOperation: FindByIdOperation<
+    WithId<ContentFilterRule>
+  >;
+  private getAllArticlesOperation: GetAllOperation<Article> =
+    new GetAllOperation(this.dbConnection, "article");
   constructor(dbConnection: Db) {
     super(dbConnection, "contentFilterRule", {
       ruleId: {
@@ -21,7 +27,7 @@ export default class ApplyFilterOperation extends Operation<IInput, void> {
       },
     });
     this.contentFilterActions = new ArticleContentFilterActions(dbConnection);
-    this.findByIdOperation = new FindByIdOperation(
+    this.findContentFilterByIdOperation = new FindByIdOperation(
       dbConnection,
       this.entityName,
     );
@@ -37,11 +43,8 @@ export default class ApplyFilterOperation extends Operation<IInput, void> {
     }
     const { ruleId } = data;
     const rule: WithId<ContentFilterRule> =
-      await this.findByIdOperation.execute(ruleId);
-    const articles = await this.dbConnection
-      .collection<Article>("article")
-      .find()
-      .toArray();
+      await this.findContentFilterByIdOperation.execute(ruleId);
+    const articles = await this.getAllArticlesOperation.execute();
     for (const article of articles) {
       await this.contentFilterActions.filterArticleContent({ rule, article });
     }

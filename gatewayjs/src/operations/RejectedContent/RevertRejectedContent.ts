@@ -1,4 +1,4 @@
-import { Db, ObjectId } from "mongodb";
+import { Db } from "mongodb";
 import { Article } from "../../models/Article";
 import { RejectedContent } from "../../models/ContentFilter";
 import DeleteOperation from "../DeleteOperation";
@@ -6,7 +6,7 @@ import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
 
 export default class RevertRejectedContentOperation extends Operation<
-  ObjectId,
+  string,
   RejectedContent
 > {
   constructor(dbConnection: Db) {
@@ -16,7 +16,7 @@ export default class RevertRejectedContentOperation extends Operation<
     new FindByIdOperation(this.dbConnection, this.entityName);
   private deleteOperation: DeleteOperation<RejectedContent> =
     new DeleteOperation(this.dbConnection, this.entityName);
-  async execute(id: ObjectId): Promise<RejectedContent> {
+  async execute(id: string): Promise<RejectedContent> {
     const content = await this.findByIdOperation.execute(id);
     const articleCollection = this.dbConnection.collection<Article>("article");
     const article = await articleCollection.findOne({
