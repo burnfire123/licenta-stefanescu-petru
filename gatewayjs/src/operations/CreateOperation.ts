@@ -20,10 +20,14 @@ export default class CreateOperation<
       .insertOne({
         ...data,
       });
-    return this.dbConnection
+    const dbResult = await this.dbConnection
       .collection(this.entityName)
       .findOne<WithId<IOutput>>({
         _id: insertedId,
       });
+    return {
+      ...dbResult,
+      _id: insertedId.toString(),
+    };
   }
 }

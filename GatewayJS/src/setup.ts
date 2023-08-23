@@ -31,7 +31,7 @@ export async function acquireRedisConnection() {
 	const { REDIS_URL } = process.env;
 	const redisConnection = createClient({
 		url: REDIS_URL,
-	});args
+	});
 	await redisConnection.connect();
 	return redisConnection;
 }

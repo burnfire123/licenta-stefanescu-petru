@@ -27,6 +27,7 @@ export default class UpdateOperation<Entity> extends Operation<
     delete data["currentUser"];
     const errors = this.validate(data);
     const { _id } = data;
+    delete data["_id"];
     if (errors) {
       throw new ConflictException({
         entity: this.entityName,

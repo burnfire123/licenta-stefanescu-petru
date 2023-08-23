@@ -9,17 +9,21 @@ export default class FindByIdOperation<Entity> extends Operation<
 > {
   async execute(data: string): Promise<WithId<Entity>> {
     const _id = new ObjectId(data);
-    const results = await this.dbConnection
+    const dbResults = await this.dbConnection
       .collection(this.entityName)
-      .findOne<WithId<Entity>>({
+      .findOne<Entity>({
         _id,
       });
-    if (!results) {
+    if (!dbResults) {
       throw new NotFoundException({
         entity: this.entityName,
         id: data,
       });
     }
+    const results = {
+      ...dbResults,
+      _id: data,
+    };
     return results;
   }
 }
