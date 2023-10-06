@@ -1,17 +1,16 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Db } from "mongodb";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 import { EventEmitter } from "stream";
-import { CRUDService } from "../business/crudservice/crudservice";
+import CRUDService from "../business/crudservice/crudservice.service";
 import EmitEventServiceDecorator from "../business/decorators/EmitEventServiceDecorator";
 import { Learner } from "../models/Learner";
-import CreateOperation from "../operations/CreateOperation";
+import { User, UserRole, WithCurrentUser } from "../models/User";
+import FindByIdOperation from "../operations/FindByIdOperation";
 import AuthorizeLearnerOperation, {
   IAuthorizeLearnerInput,
   IAuthorizeLearnerOutput,
 } from "../operations/Learner/AuthorizeLearnerOperation";
-import CreateLearnerOperation from "../operations/Learner/CreateOperation";
-import UpdateLearnerOperation from "../operations/Learner/UpdateOperation";
-import UpdateOperation from "../operations/UpdateOperation";
 import { ILearnerService } from "./learner.interface";
 
 @Injectable()
@@ -19,40 +18,38 @@ export class LearnerService
   extends CRUDService<Learner>
   implements ILearnerService
 {
-  constructor(@Inject("dbConnection") dbConnection: Db) {
-    super(dbConnection, "learner", {
-      userId: {
-        presence: true,
-      },
-      active: {
-        presence: true,
-        type: "boolean",
-      },
-      configs: {
-        presence: true,
-        type: "array",
-      },
-    });
+  constructor(
+    @InjectModel(Learner.name) model,
+    @InjectModel(User.name) private userModel: Model<User>,
+    @InjectModel(UserRole.name) private userRoleModel: Model<UserRole>,
+  ) {
+    super(model);
   }
   authorizeLearner(
     args: IAuthorizeLearnerInput,
   ): Promise<IAuthorizeLearnerOutput> {
     return this.authorizeLearnerOperation.execute(args);
   }
-  protected createOperation: CreateOperation<Learner, Learner> =
-    new CreateLearnerOperation(
-      this.dbConnection,
-      this.entityName,
-      this.constraints,
-    );
-  protected updateOperation: UpdateOperation<Learner> =
-    new UpdateLearnerOperation(
-      this.dbConnection,
-      this.entityName,
-      this.constraints,
-    );
+  private findUserByIdOperation: FindByIdOperation<User> =
+    new FindByIdOperation(this.userModel);
   private authorizeLearnerOperation: AuthorizeLearnerOperation =
-    new AuthorizeLearnerOperation(this.dbConnection, this.entityName);
+    new AuthorizeLearnerOperation(
+      this.model,
+      this.userModel,
+      this.userRoleModel,
+    );
+  async create(data: WithCurrentUser<Learner>): Promise<Learner> {
+    if (data?.currentUser) {
+      data.userId = data.currentUser._id.toString();
+    }
+    await this.findUserByIdOperation.execute(data.userId.toString());
+    return super.create(data);
+  }
+
+  async update(id: string, data: WithCurrentUser<Learner>): Promise<Learner> {
+    delete data["currentUser"];
+    return super.update(id, data);
+  }
 }
 
 @Injectable()
@@ -65,7 +62,7 @@ export class EventEmittingLearnerService
     @Inject(LearnerService) service: ILearnerService,
     @Inject("learnerEventEmitter") eventEmitter: EventEmitter,
   ) {
-    super(service, eventEmitter);
+    super(service, eventEmitter, Learner.name);
   }
   authorizeLearner(args: IAuthorizeLearnerInput): Promise<void> {
     return this.service.authorizeLearner(args);

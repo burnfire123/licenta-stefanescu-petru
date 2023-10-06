@@ -1,22 +1,17 @@
-import { WithId } from "../models/WithId";
+import { Model, Document } from "mongoose";
 import { Operation } from "./Operation";
 
-export default class GetAllOperation<Entity> extends Operation<
+export default class GetAllOperation<Entity extends Document> extends Operation<
   void,
-  WithId<Entity>[]
+  Entity[]
 > {
-  async execute(): Promise<WithId<Entity>[]> {
-    const dbResult = await this.dbConnection
-      .collection<Entity>(this.entityName)
-      .find()
-      .toArray();
-    const result = [];
-    for (const r of dbResult) {
-      result.push({
-        ...r,
-        _id: r._id.toString(),
-      });
-    }
-    return result;
+  constructor(
+    private model: Model<Entity>,
+    private fieldsToPopulate: string[] = [],
+  ) {
+    super();
+  }
+  async execute(): Promise<Entity[]> {
+    return this.model.find().populate(this.fieldsToPopulate).exec();
   }
 }

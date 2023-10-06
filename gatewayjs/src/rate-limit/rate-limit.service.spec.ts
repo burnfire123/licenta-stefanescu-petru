@@ -1,6 +1,6 @@
 import { ConfigModule } from "@nestjs/config";
 import { Test, TestingModule } from "@nestjs/testing";
-import { envFilePath } from "../models/constants";
+import { testEnvFilePath } from "../models/constants";
 import { redisConnection } from "../providers/redis-connection/redis-connection";
 import { RateLimitService } from "./rate-limit.service";
 
@@ -13,7 +13,7 @@ describe("RateLimitService", () => {
       providers: [RateLimitService, redisConnection],
       imports: [
         ConfigModule.forRoot({
-          envFilePath,
+          envFilePath: testEnvFilePath,
         }),
       ],
     }).compile();

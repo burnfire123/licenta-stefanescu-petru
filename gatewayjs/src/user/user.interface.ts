@@ -1,5 +1,4 @@
 import { User, ILoginData } from "../models/User";
-import { WithId } from "../models/WithId";
 
 export interface IRegisterData {
   firstName: string;
@@ -16,7 +15,7 @@ export interface IChangePasswordData {
 }
 
 export interface IUserService {
-  register(data: IRegisterData): Promise<WithId<User & { token: string }>>;
+  register(data: IRegisterData): Promise<User & { token: string }>;
   login(data: ILoginData): Promise<{ token: string }>;
   changePassword(data: IChangePasswordData): Promise<{ token: string }>;
   findUserByToken(token: string): Promise<User>;

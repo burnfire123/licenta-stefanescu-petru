@@ -1,28 +1,32 @@
-import { Db, ObjectId } from "mongodb";
+import { ObjectId } from "mongodb";
 import {
   ContentFilterRule,
   ContentFilterRuleMatchAction,
   ContentFilterRuleType,
+  RejectedContent,
 } from "../models/ContentFilter";
 import { Article } from "../models/Article";
-import { WithId } from "../models/WithId";
 import FindByIdOperation from "../operations/FindByIdOperation";
+import { Model } from "mongoose";
 
 export default class ArticleContentFilterActions {
   private findArticleByIdOperation: FindByIdOperation<Article> =
-    new FindByIdOperation(this.dbConnection, "article");
-  constructor(private dbConnection: Db) {}
+    new FindByIdOperation(this.articleModel);
+  constructor(
+    private articleModel: Model<Article>,
+    private rejectedContentModel: Model<RejectedContent>,
+    private contentFilterModel: Model<ContentFilterRule>,
+  ) {}
   async filterArticleContent({
     rule,
     article,
   }: {
-    rule: WithId<ContentFilterRule>;
-    article: WithId<Article>;
-  }): Promise<WithId<Article>> {
+    rule: ContentFilterRule;
+    article: Article;
+  }): Promise<Article> {
     const { type: ruleType, value, matchAction } = rule;
     const newContent = [],
       rejectedContent = [];
-    const articleCollection = this.dbConnection.collection<Article>("article");
     for (const paragraph of article.content) {
       if (
         (ruleType === ContentFilterRuleType.exact && paragraph === value) ||
@@ -34,7 +38,7 @@ export default class ArticleContentFilterActions {
         newContent.push(paragraph);
       }
     }
-    await articleCollection.updateOne(
+    await this.articleModel.updateOne(
       { _id: new ObjectId(article._id) },
       {
         $set: {
@@ -47,7 +51,7 @@ export default class ArticleContentFilterActions {
       article._id,
     );
     if (matchAction === ContentFilterRuleMatchAction.reject) {
-      await this.dbConnection.collection("rejectedContent").insertMany(
+      await this.rejectedContentModel.insertMany(
         rejectedContent.map((entry) => ({
           articleId: article._id,
           content: entry,
@@ -64,11 +68,9 @@ export default class ArticleContentFilterActions {
         ContentFilterRuleMatchAction.delete,
         ContentFilterRuleMatchAction.reject,
       ].map((action) =>
-        this.dbConnection
-          .collection<ContentFilterRule>("contentFilterRule")
-          .find({
-            matchAction: action,
-          }),
+        this.contentFilterModel.find({
+          matchAction: action,
+        }),
       ),
     );
     return rules;

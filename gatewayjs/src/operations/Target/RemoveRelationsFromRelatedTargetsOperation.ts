@@ -1,20 +1,18 @@
-import { Db, ObjectId } from "mongodb";
-import { WithId } from "src/src/models/WithId";
-import { EntityName } from "../../models/EntityName";
+import { Model } from "mongoose";
 import { TargetRelation, Target } from "../../models/Target";
 import { Operation } from "../Operation";
 
-type IInput = string | Array<WithId<TargetRelation>>;
+type IInput = string | Array<TargetRelation>;
 type IOutput = void;
 export default class RemoveRelationsFromRelatedTargetsOperation extends Operation<
   IInput,
   IOutput
 > {
-  constructor(dbConnection: Db, entityName: EntityName) {
-    super(dbConnection, entityName);
+  constructor(private readonly targetModel: Model<Target>) {
+    super();
   }
-  private async removeByTargetId(data: ObjectId) {
-    return this.dbConnection.collection<Target>(this.entityName).updateMany(
+  private async removeByTargetId(data: string) {
+    return this.targetModel.updateMany(
       {
         relations: {
           $elemMatch: {
@@ -33,18 +31,18 @@ export default class RemoveRelationsFromRelatedTargetsOperation extends Operatio
   }
   async execute(data: IInput): Promise<void> {
     if (typeof data === "string") {
-      await this.removeByTargetId(new ObjectId(data as unknown as string));
+      await this.removeByTargetId(data);
     } else {
       await this.removeByRelations(data);
     }
   }
-  async removeByRelations(data: Array<WithId<TargetRelation>>) {
+  async removeByRelations(data: Array<TargetRelation>) {
     const ids = data.map((r) => r._id);
-    return this.dbConnection.collection<Target>(this.entityName).updateMany(
+    return this.targetModel.updateMany(
       {
         relations: {
           $elemMatch: {
-            _id: {
+            id: {
               $in: ids,
             },
           },
@@ -53,7 +51,7 @@ export default class RemoveRelationsFromRelatedTargetsOperation extends Operatio
       {
         $pull: {
           relations: {
-            _id: {
+            id: {
               $in: ids,
             },
           },

@@ -1,10 +1,8 @@
-import { Db, ObjectId } from "mongodb";
-import { WithId } from "src/src/models/WithId";
-import { EntityName } from "../../models/EntityName";
+import { Model } from "mongoose";
 import { Target, TargetRelationKind } from "../../models/Target";
 import { Operation } from "../Operation";
 
-type IInput = WithId<Pick<Target, "relations">>;
+type IInput = Pick<Target, "relations" | "id">;
 
 export default class AddRelationsToRelatedTargetsOperation extends Operation<
   IInput,
@@ -20,9 +18,9 @@ export default class AddRelationsToRelatedTargetsOperation extends Operation<
       data.relations
         .filter((r) => r.kind === kind)
         .map((r) =>
-          this.dbConnection.collection<Target>(this.entityName).updateOne(
+          this.targetModel.updateOne(
             {
-              _id: new ObjectId(r.otherId),
+              id: r.otherId,
             },
             {
               $addToSet: {
@@ -30,7 +28,7 @@ export default class AddRelationsToRelatedTargetsOperation extends Operation<
                   active: true,
                   data: r.data,
                   kind: oppositeKind,
-                  otherId: data._id.toString(),
+                  otherId: data.id.toString(),
                 },
               },
             },
@@ -42,7 +40,7 @@ export default class AddRelationsToRelatedTargetsOperation extends Operation<
     await this.addRelationsByKind(data, "child");
     await this.addRelationsByKind(data, "parent");
   }
-  constructor(dbConnection: Db, entityName: EntityName) {
-    super(dbConnection, entityName);
+  constructor(private readonly targetModel: Model<Target>) {
+    super();
   }
 }

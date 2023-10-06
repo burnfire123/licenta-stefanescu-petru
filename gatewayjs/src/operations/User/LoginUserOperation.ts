@@ -1,4 +1,5 @@
-import { Db } from "mongodb";
+import { Model } from "mongoose";
+import { User } from "src/src/models/User";
 import { Operation } from "../Operation";
 import FindUserPasswordOperation from "./FindUserPasswordOperation";
 
@@ -11,9 +12,9 @@ type IOutput = { token: string };
 
 export default class LoginUserOperation extends Operation<IInput, IOutput> {
   private findUserPasswordOperation: FindUserPasswordOperation =
-    new FindUserPasswordOperation(this.dbConnection);
-  constructor(dbConnection: Db) {
-    super(dbConnection, null);
+    new FindUserPasswordOperation(this.userModel);
+  constructor(private readonly userModel: Model<User>) {
+    super();
   }
   async execute(data: IInput): Promise<IOutput> {
     const currentPassword = await this.findUserPasswordOperation.execute(data);

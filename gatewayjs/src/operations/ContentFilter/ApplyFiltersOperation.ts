@@ -1,55 +1,52 @@
-import { Db } from "mongodb";
-import { WithId } from "src/src/models/WithId";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
 import { Article } from "../../models/Article";
-import { ContentFilterRule } from "../../models/ContentFilter";
+import { ContentFilterRule, RejectedContent } from "../../models/ContentFilter";
 import FindByIdOperation from "../FindByIdOperation";
 import GetAllOperation from "../GetAllOperation";
 import { Operation } from "../Operation";
 
 export default class ApplyFiltersOperation extends Operation<void, void> {
-  private contentFilterActions: ArticleContentFilterActions;
-  private findContentFilterByIdOperation: FindByIdOperation<ContentFilterRule>;
+  private contentFilterActions: ArticleContentFilterActions =
+    new ArticleContentFilterActions(
+      this.articleModel,
+      this.rejectedContentModel,
+      this.contentFilterModel,
+    );
+  private findContentFilterByIdOperation: FindByIdOperation<ContentFilterRule> =
+    new FindByIdOperation(this.contentFilterModel);
   private getAllArticlesOperation: GetAllOperation<Article> =
-    new GetAllOperation(this.dbConnection, "article");
-  constructor(dbConnection: Db) {
-    super(dbConnection, "contentFilterRule", {
-      ruleId: {
-        presence: true,
-        type: "string",
-      },
-    });
-    this.contentFilterActions = new ArticleContentFilterActions(dbConnection);
-    this.findContentFilterByIdOperation =
-      new FindByIdOperation<ContentFilterRule>(dbConnection, this.entityName);
+    new GetAllOperation(this.articleModel);
+  constructor(
+    @InjectModel(Article.name) private articleModel: Model<Article>,
+    @InjectModel(ContentFilterRule.name)
+    private contentFilterModel: Model<ContentFilterRule>,
+    @InjectModel(RejectedContent.name)
+    private rejectedContentModel: Model<RejectedContent>,
+  ) {
+    super();
   }
 
   async execute(): Promise<void> {
     const [deleteRules, rejectRules] =
       await this.contentFilterActions.getRulesGroupedByMatchAction();
-    const articles: WithId<Article>[] =
-      await this.getAllArticlesOperation.execute();
-    const newArticles: WithId<Article>[] = [];
-    for (const rule of await deleteRules.toArray()) {
+    const articles: Article[] = await this.getAllArticlesOperation.execute();
+    const newArticles: Article[] = [];
+    for (const rule of deleteRules) {
       for (const article of articles) {
         newArticles.push(
           await this.contentFilterActions.filterArticleContent({
-            rule: {
-              ...rule,
-              _id: rule._id.toString(),
-            },
+            rule,
             article,
           }),
         );
       }
     }
-    for (const rule of await rejectRules.toArray()) {
+    for (const rule of rejectRules) {
       for (const article of newArticles) {
         await this.contentFilterActions.filterArticleContent({
-          rule: {
-            ...rule,
-            _id: rule._id.toString(),
-          },
+          rule,
           article,
         });
       }

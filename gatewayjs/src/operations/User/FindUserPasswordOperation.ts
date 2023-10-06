@@ -1,52 +1,41 @@
-import { Db, ObjectId } from "mongodb";
 import { Operation } from "../Operation";
 import bcrypt from "bcrypt";
 import { ILoginData, User, UserPassword } from "../../models/User";
 import { ConflictException } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
 type IInput = ILoginData;
-type IOutput = UserPassword & { userId: ObjectId };
+type IOutput = UserPassword & { userId: string };
 
 export default class FindUserPasswordOperation extends Operation<
   IInput,
   IOutput
 > {
-  constructor(dbConnection: Db) {
-    super(dbConnection, "user");
+  constructor(@InjectModel(User.name) private readonly userModel: Model<User>) {
+    super();
   }
   async execute(data: IInput): Promise<IOutput> {
     const { username, password } = data;
     const loginError = new ConflictException({
       error: "LOGIN_ERROR",
     });
-    const results = await this.dbConnection
-      .collection<User>(this.entityName)
-      .aggregate<{ userId: ObjectId; password: UserPassword }>([
-        {
-          $unwind: {
-            path: "$passwords",
+    const results = await this.userModel
+      .findOne({
+        username,
+        status: "active",
+        passwords: {
+          $elemMatch: {
+            active: true,
           },
         },
-        {
-          $match: {
-            status: "active",
-            username,
-            "passwords.active": true,
-          },
-        },
-        {
-          $project: {
-            _id: false,
-            userId: "$_id",
-            password: "$passwords",
-          },
-        },
-      ])
-      .toArray();
-    if (!results?.length) {
+      })
+      .exec();
+    if (!results) {
       throw loginError;
     }
-    const [{ password: passwordResult, userId }] = results;
+    const { id: userId } = results;
+    const passwordResult = results.passwords.at(-1);
     if (!bcrypt.compareSync(password, passwordResult.value)) {
       throw loginError;
     }

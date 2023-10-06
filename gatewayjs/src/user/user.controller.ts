@@ -1,6 +1,5 @@
-import { Controller, Inject, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Inject, Patch, Post } from "@nestjs/common";
 import { User, ILoginData } from "../models/User";
-import { WithId } from "../models/WithId";
 import {
   IChangePasswordData,
   IRegisterData,
@@ -12,11 +11,11 @@ import { UserService } from "./user.service";
 export class UserController implements IUserService {
   constructor(@Inject(UserService) private service: IUserService) {}
   @Post("register")
-  register(data: IRegisterData): Promise<WithId<User & { token: string }>> {
+  register(data: IRegisterData): Promise<User & { token: string }> {
     return this.service.register(data);
   }
   @Post("login")
-  login(data: ILoginData): Promise<{ token: string }> {
+  login(@Body() data: ILoginData): Promise<{ token: string }> {
     return this.service.login(data);
   }
   @Patch("changePassword")

@@ -1,13 +1,16 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { ConflictException, Inject, Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
 import { Channel } from "amqplib";
-import { Db } from "mongodb";
-import { CRUDService } from "../business/crudservice/crudservice";
+import { Model } from "mongoose";
+import CRUDService from "../business/crudservice/crudservice.service";
 import { IRMQService } from "../business/rmqservice/rmqservice.interface";
 import { Article } from "../models/Article";
-import CreateArticleOperation from "../operations/Article/CreateOperation";
-import UpdateArticleOperation from "../operations/Article/UpdateOperation";
-import UpdateOperation from "../operations/UpdateOperation";
+import { ContentFilterRule, RejectedContent } from "../models/ContentFilter";
+import { Crawler } from "../models/Crawler";
+import { Publication } from "../models/Publication";
+import FindByIdOperation from "../operations/FindByIdOperation";
 import { IArticleService } from "./article.interface";
+import ArticleContentFilterActions from "./ArticleContentFilterActions";
 
 @Injectable()
 export class ArticleService
@@ -38,34 +41,94 @@ export class ArticleService
     );
   }
   constructor(
-    @Inject("dbConnection") dbConnection: Db,
+    @InjectModel(Article.name) model: Model<Article>,
+    @InjectModel(Publication.name) private publicationModel: Model<Publication>,
+    @InjectModel(Crawler.name) private crawlerModel: Model<Crawler>,
+    @InjectModel(RejectedContent.name)
+    private rejectedContentModel: Model<RejectedContent>,
+    @InjectModel(ContentFilterRule.name)
+    private contentFilterModel: Model<ContentFilterRule>,
     @Inject("rmqConnection") public rmqConnection: Channel,
   ) {
-    super(dbConnection, "article", {
-      name: {
-        presence: true,
-        length: {
-          minimum: 6,
-        },
-        type: "string",
-      },
-      url: {
-        presence: true,
-        length: {
-          minimum: 6,
-        },
-        type: "string",
-        url: true,
-      },
-      content: {
-        presence: true,
-        type: "array",
-      },
-    });
+    super(model);
   }
-  createOperation: CreateArticleOperation = new CreateArticleOperation(
-    this.dbConnection,
-  );
-  protected updateOperation: UpdateOperation<Article> =
-    new UpdateArticleOperation(this.dbConnection);
+
+  private findPublication: FindByIdOperation<Publication> =
+    new FindByIdOperation(this.publicationModel);
+  private findCrawler: FindByIdOperation<Crawler> =
+    new FindByIdOperation<Crawler>(this.crawlerModel);
+  private articleContentFilterActions: ArticleContentFilterActions =
+    new ArticleContentFilterActions(
+      this.model,
+      this.rejectedContentModel,
+      this.contentFilterModel,
+    );
+
+  async create(data: Article): Promise<Article> {
+    const publication = await this.findPublication.execute(data.publicationId);
+    const crawler = await this.findCrawler.execute(publication?.crawlerId);
+    if (!data.content || (data.content && data.content.length === 0)) {
+      throw new ConflictException({
+        entity: "article",
+        error: "EMPTY_CONTENT",
+      });
+    }
+    if (!crawler.active) {
+      throw new ConflictException({
+        error: "Crawler is disabled.",
+        id: crawler._id,
+      });
+    }
+    const article = await super.create(data);
+    const [deleteRules, rejectRules] =
+      await this.articleContentFilterActions.getRulesGroupedByMatchAction();
+    for (const rule of deleteRules) {
+      await this.articleContentFilterActions.filterArticleContent({
+        rule,
+        article,
+      });
+    }
+    const newArticle = await this.findById(article.id);
+    for (const rule of rejectRules) {
+      await this.articleContentFilterActions.filterArticleContent({
+        rule,
+        article: newArticle,
+      });
+    }
+    return newArticle;
+  }
+
+  async update(id: string, data: Article): Promise<Article> {
+    const publication = await this.findPublication.execute(data.publicationId);
+    const crawler = await this.findCrawler.execute(publication?.crawlerId);
+    if (!data.content || (data.content && data.content.length === 0)) {
+      throw new ConflictException({
+        entity: "article",
+        error: "EMPTY_CONTENT",
+      });
+    }
+    if (!crawler.active) {
+      throw new ConflictException({
+        error: "Crawler is disabled.",
+        id: crawler._id,
+      });
+    }
+    const article = await super.update(id, data);
+    const [deleteRules, rejectRules] =
+      await this.articleContentFilterActions.getRulesGroupedByMatchAction();
+    for (const rule of deleteRules) {
+      await this.articleContentFilterActions.filterArticleContent({
+        rule,
+        article,
+      });
+    }
+    const newArticle = await this.findById(article.id);
+    for (const rule of rejectRules) {
+      await this.articleContentFilterActions.filterArticleContent({
+        rule,
+        article: newArticle,
+      });
+    }
+    return newArticle;
+  }
 }

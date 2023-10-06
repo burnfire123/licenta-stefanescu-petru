@@ -1,13 +1,15 @@
-import time
-from typing import List
+import asyncio
+
 
 def run():
-    print("Hello world!")
+    ...
 
-def main():
+
+async def main():
     while True:
         run()
-        time.sleep(10)
+        await asyncio.sleep(1)
+
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

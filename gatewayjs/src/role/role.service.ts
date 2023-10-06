@@ -1,17 +1,13 @@
-import { Inject, Injectable } from "@nestjs/common";
-import { Db } from "mongodb";
-import { CRUDService } from "../business/crudservice/crudservice";
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
+import CRUDService from "../business/crudservice/crudservice.service";
 import { Role } from "../models/Authorization";
 import { IRoleService } from "./role.interface";
 
 @Injectable()
 export class RoleService extends CRUDService<Role> implements IRoleService {
-  constructor(@Inject("dbConnection") dbConnection: Db) {
-    super(dbConnection, "role", {
-      name: {
-        presence: true,
-        type: "string",
-      },
-    });
+  constructor(@InjectModel(Role.name) roleModel: Model<Role>) {
+    super(roleModel);
   }
 }

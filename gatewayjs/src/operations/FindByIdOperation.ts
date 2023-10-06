@@ -1,29 +1,30 @@
 import { Operation } from "./Operation";
-import { ObjectId } from "mongodb";
+import { Document, Model } from "mongoose";
 import { NotFoundException } from "@nestjs/common";
-import { WithId } from "../models/WithId";
 
-export default class FindByIdOperation<Entity> extends Operation<
-  string,
-  WithId<Entity>
-> {
-  async execute(data: string): Promise<WithId<Entity>> {
-    const _id = new ObjectId(data);
-    const dbResults = await this.dbConnection
-      .collection(this.entityName)
-      .findOne<Entity>({
-        _id,
-      });
-    if (!dbResults) {
+export default class FindByIdOperation<
+  Entity extends Document,
+> extends Operation<string, Entity> {
+  constructor(
+    private readonly model: Model<Entity>,
+    private readonly fieldsToPopulate: string[] = [],
+  ) {
+    super();
+  }
+  async execute(data: string): Promise<Entity> {
+    const result = await this.model.findById(
+      data,
+      {},
+      {
+        populate: this.fieldsToPopulate,
+      },
+    );
+    if (!result) {
       throw new NotFoundException({
-        entity: this.entityName,
+        entity: this.model.name,
         id: data,
       });
     }
-    const results = {
-      ...dbResults,
-      _id: data,
-    };
-    return results;
+    return result;
   }
 }

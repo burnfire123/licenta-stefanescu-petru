@@ -1,9 +1,7 @@
-import { ConflictException } from "@nestjs/common";
-import { Db } from "mongodb";
-import { WithId } from "src/src/models/WithId";
+import { Model } from "mongoose";
 import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
 import { Article } from "../../models/Article";
-import { ContentFilterRule } from "../../models/ContentFilter";
+import { ContentFilterRule, RejectedContent } from "../../models/ContentFilter";
 import FindByIdOperation from "../FindByIdOperation";
 import GetAllOperation from "../GetAllOperation";
 import { Operation } from "../Operation";
@@ -13,36 +11,27 @@ interface IInput {
 }
 
 export default class ApplyFilterOperation extends Operation<IInput, void> {
-  private contentFilterActions: ArticleContentFilterActions;
-  private findContentFilterByIdOperation: FindByIdOperation<
-    WithId<ContentFilterRule>
-  >;
-  private getAllArticlesOperation: GetAllOperation<Article> =
-    new GetAllOperation(this.dbConnection, "article");
-  constructor(dbConnection: Db) {
-    super(dbConnection, "contentFilterRule", {
-      ruleId: {
-        presence: true,
-        type: "string",
-      },
-    });
-    this.contentFilterActions = new ArticleContentFilterActions(dbConnection);
-    this.findContentFilterByIdOperation = new FindByIdOperation(
-      dbConnection,
-      this.entityName,
+  private contentFilterActions: ArticleContentFilterActions =
+    new ArticleContentFilterActions(
+      this.articleModel,
+      this.rejectedContentModel,
+      this.contentFilterModel,
     );
+  private findContentFilterByIdOperation: FindByIdOperation<ContentFilterRule> =
+    new FindByIdOperation(this.contentFilterModel);
+  private getAllArticlesOperation: GetAllOperation<Article> =
+    new GetAllOperation(this.articleModel);
+  constructor(
+    private articleModel: Model<Article>,
+    private contentFilterModel: Model<ContentFilterRule>,
+    private rejectedContentModel: Model<RejectedContent>,
+  ) {
+    super();
   }
 
   async execute(data: IInput): Promise<void> {
-    const validationResults = this.validate(data);
-    if (validationResults) {
-      throw new ConflictException({
-        entity: this.entityName,
-        errors: validationResults,
-      });
-    }
     const { ruleId } = data;
-    const rule: WithId<ContentFilterRule> =
+    const rule: ContentFilterRule =
       await this.findContentFilterByIdOperation.execute(ruleId);
     const articles = await this.getAllArticlesOperation.execute();
     for (const article of articles) {

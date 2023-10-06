@@ -1,6 +1,7 @@
-import { Inject, Injectable } from "@nestjs/common";
-import { Db } from "mongodb";
-import { CRUDService } from "../business/crudservice/crudservice";
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
+import CRUDService from "../business/crudservice/crudservice.service";
 import { Permission } from "../models/Authorization";
 import { IPermissionService } from "./permission.interface";
 
@@ -9,12 +10,9 @@ export class PermissionService
   extends CRUDService<Permission>
   implements IPermissionService
 {
-  constructor(@Inject("dbConnection") dbConnection: Db) {
-    super(dbConnection, "permission", {
-      name: {
-        presence: true,
-        type: "string",
-      },
-    });
+  constructor(
+    @InjectModel(Permission.name) permissionModel: Model<Permission>,
+  ) {
+    super(permissionModel);
   }
 }

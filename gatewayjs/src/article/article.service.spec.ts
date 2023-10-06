@@ -1,16 +1,18 @@
 import { ConflictException, NotFoundException } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { Test, TestingModule } from "@nestjs/testing";
-import { Db, MongoClient } from "mongodb";
+import { Connection, Model } from "mongoose";
 import { Article } from "../models/Article";
-import { envFilePath } from "../models/constants";
-import { EntityName } from "../models/EntityName";
-import { testDbConnectionProvider } from "../providers/db-provider/db-provider";
+import { testEnvFilePath } from "../models/constants";
+import { ContentFilterRule, RejectedContent } from "../models/ContentFilter";
+import { Crawler } from "../models/Crawler";
+import { Publication } from "../models/Publication";
 import {
   cleanCollection,
   cleanCollections,
   failTest,
   getAll,
+  initTestEnv,
   mockArticle,
   mockCrawler,
   mockPublication,
@@ -21,54 +23,83 @@ import { ArticleService } from "./article.service";
 
 describe("ArticleService", () => {
   type serviceInterface = IArticleService;
-  type Entity = Article;
+  type EntityType = Article;
+  const Entity = Article;
   const mockEntity = mockArticle;
   const serviceImplementation = ArticleService;
-  const entityName: EntityName = "article";
-  const collections: EntityName[] = [entityName, "publication", "crawler"];
+  let models;
   let service: serviceInterface;
-  let dbClient: MongoClient;
-  let dbConnection: Db;
+  let connection: Connection;
 
   beforeAll(async () => {
-    type DbAndClient = {
-      client: MongoClient;
-      db: Db;
-    };
+    const dbData = await initTestEnv();
+    connection = dbData.connection;
+    models = dbData.models;
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         {
           provide: "serviceImplementation",
-          useFactory: (dbConnection: DbAndClient) => {
-            return new serviceImplementation(dbConnection.db, null);
+          useFactory: (
+            articleModel: Model<Article>,
+            publicationModel: Model<Publication>,
+            crawlerModel: Model<Crawler>,
+            rejectedContentModel: Model<RejectedContent>,
+            contentFilterModel: Model<ContentFilterRule>,
+          ) => {
+            return new serviceImplementation(
+              articleModel,
+              publicationModel,
+              crawlerModel,
+              rejectedContentModel,
+              contentFilterModel,
+              null,
+            );
           },
-          inject: ["testDbConnection"],
+          inject: [
+            "articleModel",
+            "publicationModel",
+            "crawlerModel",
+            "rejectedContentModel",
+            "contentFilterModel",
+          ],
         },
-        testDbConnectionProvider,
+        {
+          provide: "articleModel",
+          useValue: models.Article,
+        },
+        {
+          provide: "crawlerModel",
+          useValue: models.Crawler,
+        },
+        {
+          provide: "rejectedContentModel",
+          useValue: models.RejectedContent,
+        },
+        {
+          provide: "contentFilterModel",
+          useValue: models.ContentFilterRule,
+        },
       ],
       imports: [
         ConfigModule.forRoot({
-          envFilePath,
+          envFilePath: testEnvFilePath,
         }),
       ],
     }).compile();
 
     service = module.get<serviceInterface>("serviceImplementation");
-    const dbAndClient = module.get<DbAndClient>("testDbConnection");
-    dbClient = dbAndClient.client;
-    dbConnection = dbAndClient.db;
   });
 
   afterAll(async () => {
-    await dbClient.close();
+    await connection.close();
   });
 
   beforeEach(async () => {
-    await cleanCollections(dbConnection, collections);
+    await cleanCollections(Object.values(models));
   });
 
   afterEach(async () => {
-    await cleanCollections(dbConnection, collections);
+    await cleanCollections(Object.values(models));
   });
 
   it("should be defined", () => {
@@ -77,17 +108,19 @@ describe("ArticleService", () => {
 
   describe("Create", () => {
     it("Should throw an error if article has no content", async () => {
-      const crawler = await mockCrawler(dbConnection);
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const crawler = await mockCrawler(models.Crawler);
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
       try {
-        await service.create({
-          name: "Article",
-          content: [],
-          url: "http://url.com",
-          publicationId: publication._id.toString(),
-        });
+        await service.create(
+          new Entity({
+            name: "Article",
+            content: [],
+            url: "http://url.com",
+            publicationId: publication.id,
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(ConflictException);
@@ -96,67 +129,75 @@ describe("ArticleService", () => {
     });
     it("Should throw an error if provided publication doesn't exist", async () => {
       try {
-        await service.create({
-          name: "Article",
-          content: ["Sentence 1"],
-          url: "http://url.com",
-          publicationId: randomValidMongoId,
-        });
+        await service.create(
+          new Article({
+            name: "Article",
+            content: ["Sentence 1"],
+            url: "http://url.com",
+            publicationId: randomValidMongoId,
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(NotFoundException);
       }
     });
     it("Should throw an error if publication's crawler is disabled", async () => {
-      const crawler = await mockCrawler(dbConnection, {
+      const crawler = await mockCrawler(models.Crawler, {
         active: false,
       });
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
       try {
-        await service.create({
-          name: "Article",
-          content: [],
-          url: "",
-          publicationId: publication._id.toString(),
-        });
+        await service.create(
+          new Article({
+            name: "Article",
+            content: [],
+            url: "",
+            publicationId: publication.id,
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(ConflictException);
       }
     });
     it("Should throw an error if provided data is invalid", async () => {
-      const crawler = await mockCrawler(dbConnection);
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const crawler = await mockCrawler(models.Crawler);
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
       try {
-        await service.create({
-          publicationId: publication._id.toString(),
-          name: "",
-          content: [],
-          url: "",
-        });
+        await service.create(
+          new Entity({
+            publicationId: publication.id,
+            name: "",
+            content: [],
+            url: "",
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(ConflictException);
       }
     });
     it("Should create the article if all data is valid", async () => {
-      const crawler = await mockCrawler(dbConnection);
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const crawler = await mockCrawler(models.Crawler);
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
-      const result = await service.create({
-        publicationId: publication._id.toString(),
-        name: "Article",
-        content: ["Sentence 1"],
-        url: "http://www.url.com/",
-      });
-      expect(typeof result._id).toEqual("string");
+      const result = await service.create(
+        new Entity({
+          publicationId: publication.id,
+          name: "Article",
+          content: ["Sentence 1"],
+          url: "http://www.url.com/",
+        }),
+      );
+      expect(typeof result.id).toEqual("string");
       expect(result.name).toEqual("Article");
-      const all = await getAll<Entity>(dbConnection, entityName);
+      const all = await getAll<EntityType>(models.Article);
       expect(all.length).toEqual(1);
     });
   });
@@ -171,7 +212,7 @@ describe("ArticleService", () => {
       }
     });
     it("Shouldn't find the article if provided id is wrong", async () => {
-      await mockEntity(dbConnection);
+      await mockEntity(models.Article);
       try {
         await service.delete(randomValidMongoId);
         failTest();
@@ -180,13 +221,13 @@ describe("ArticleService", () => {
       }
     });
     it("Should find the article if provided id is correct and delete it", async () => {
-      const { _id } = await mockEntity(dbConnection);
+      const { id } = await mockEntity(models.Article);
       try {
-        const result = await service.delete(_id.toString());
-        expect(typeof result._id).toBe("string");
-        expect(result._id).toEqual(_id.toString());
-        expect(await getAll<Entity>(dbConnection, entityName)).toHaveLength(0);
-        await service.delete(_id.toString());
+        const result = await service.delete(id);
+        expect(typeof result.id).toBe("string");
+        expect(result.id).toEqual(id);
+        expect(await getAll<EntityType>(models.Article)).toHaveLength(0);
+        await service.delete(id);
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(NotFoundException);
@@ -204,7 +245,7 @@ describe("ArticleService", () => {
       }
     });
     it("Shouldn't find the article if provided id is wrong", async () => {
-      await mockEntity(dbConnection);
+      await mockEntity(models.Article);
       try {
         await service.findById(randomValidMongoId);
         failTest();
@@ -213,11 +254,11 @@ describe("ArticleService", () => {
       }
     });
     it("Should find the article if provided id is correct", async () => {
-      const { _id } = await mockEntity(dbConnection);
+      const { id } = await mockEntity(models.Article);
       try {
-        const result = await service.findById(_id.toString());
-        expect(typeof result._id).toBe("string");
-        expect(result._id).toEqual(_id.toString());
+        const result = await service.findById(id);
+        expect(typeof result.id).toBe("string");
+        expect(result.id).toEqual(id);
       } catch (err) {
         failTest(false, err);
       }
@@ -230,13 +271,13 @@ describe("ArticleService", () => {
       expect(results).toHaveLength(0);
     });
     it("Should find one element if it is inserted", async () => {
-      await mockEntity(dbConnection);
+      await mockEntity(models.Article);
       const results = await service.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r._id === "object")).toBeFalsy();
+      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
-      await cleanCollection(dbConnection, entityName);
+      await cleanCollection(models.Article);
       const results = await service.getAll();
       expect(results).toHaveLength(0);
     });
@@ -244,20 +285,23 @@ describe("ArticleService", () => {
 
   describe("Update", () => {
     it("Should throw an error if article has no content", async () => {
-      const crawler = await mockCrawler(dbConnection);
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const crawler = await mockCrawler(models.Crawler);
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
-      const article = await mockEntity(dbConnection, {
-        publicationId: publication._id.toString(),
+      const article = await mockEntity(models.Article, {
+        publicationId: publication.id,
       });
       try {
-        await service.update(article._id.toString(), {
-          name: "Article",
-          content: [],
-          url: "http://url.com",
-          publicationId: publication._id.toString(),
-        });
+        await service.update(
+          article.id,
+          new Article({
+            name: "Article",
+            content: [],
+            url: "http://url.com",
+            publicationId: publication.id,
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(ConflictException);
@@ -265,91 +309,106 @@ describe("ArticleService", () => {
       }
     });
     it("Should throw an error if provided publication doesn't exist", async () => {
-      const article = await mockEntity(dbConnection);
+      const article = await mockEntity(models.Article);
       try {
-        await service.update(article._id.toString(), {
-          name: "",
-          content: [],
-          url: "",
-          publicationId: randomValidMongoId,
-        });
+        await service.update(
+          article.id,
+          new Article({
+            name: "",
+            content: [],
+            url: "",
+            publicationId: randomValidMongoId,
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(NotFoundException);
       }
     });
     it("Should throw an error if provided crawler is disabled", async () => {
-      const crawler = await mockCrawler(dbConnection, {
+      const crawler = await mockCrawler(models.Crawler, {
         active: false,
       });
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
-      const article = await mockEntity(dbConnection, {
-        publicationId: publication._id.toString(),
+      const article = await mockEntity(models.Article, {
+        publicationId: publication.id,
       });
       try {
-        await service.update(article._id.toString(), {
-          name: "Article",
-          content: [],
-          url: "http://url.com",
-          publicationId: publication._id.toString(),
-        });
+        await service.update(
+          article.id,
+          new Article({
+            name: "Article",
+            content: [],
+            url: "http://url.com",
+            publicationId: publication.id,
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(ConflictException);
       }
     });
     it("Should throw an error if provided data is invalid", async () => {
-      const crawler = await mockCrawler(dbConnection);
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const crawler = await mockCrawler(models.Crawler);
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
       try {
-        await service.update(randomValidMongoId, {
-          name: "",
-          content: [],
-          url: "",
-          publicationId: publication._id.toString(),
-        });
+        await service.update(
+          randomValidMongoId,
+          new Article({
+            name: "",
+            content: [],
+            url: "",
+            publicationId: publication.id,
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(ConflictException);
       }
     });
     it("Should throw an error if provided article doesn't exist", async () => {
-      const crawler = await mockCrawler(dbConnection);
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const crawler = await mockCrawler(models.Crawler);
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
       try {
-        await service.update(randomValidMongoId, {
-          name: "Article",
-          content: ["Sentence 1"],
-          url: "http://url.com",
-          publicationId: publication._id.toString(),
-        });
+        await service.update(
+          randomValidMongoId,
+          new Article({
+            name: "Article",
+            content: ["Sentence 1"],
+            url: "http://url.com",
+            publicationId: publication.id,
+          }),
+        );
         failTest();
       } catch (err) {
         expect(err).toBeInstanceOf(NotFoundException);
       }
     });
     it("Should update if provided data is correct", async () => {
-      const crawler = await mockCrawler(dbConnection);
-      const publication = await mockPublication(dbConnection, {
-        crawlerId: crawler._id.toString(),
+      const crawler = await mockCrawler(models.Crawler);
+      const publication = await mockPublication(models.Publication, {
+        crawlerId: crawler.id,
       });
-      const article = await mockEntity(dbConnection, {
-        publicationId: publication._id.toString(),
+      const article = await mockEntity(models.Publication, {
+        publicationId: publication.id,
       });
       try {
-        const result = await service.update(article._id.toString(), {
-          name: "New publication",
-          url: "http://url.com",
-          content: ["Sentence 1"],
-          publicationId: publication._id.toString(),
-        });
-        expect(typeof result._id).toBe("string");
+        const result = await service.update(
+          article.id,
+          new Article({
+            name: "New publication",
+            url: "http://url.com",
+            content: ["Sentence 1"],
+            publicationId: publication.id,
+          }),
+        );
+        expect(typeof result.id).toBe("string");
       } catch (err) {
         console.error(err);
         failTest(false, err);

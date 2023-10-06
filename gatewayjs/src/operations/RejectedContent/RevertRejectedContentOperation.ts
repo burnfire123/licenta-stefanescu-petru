@@ -1,4 +1,4 @@
-import { Db } from "mongodb";
+import { Model } from "mongoose";
 import { Article } from "../../models/Article";
 import { RejectedContent } from "../../models/ContentFilter";
 import DeleteOperation from "../DeleteOperation";
@@ -9,26 +9,25 @@ export default class RevertRejectedContentOperation extends Operation<
   string,
   RejectedContent
 > {
-  constructor(dbConnection: Db) {
-    super(dbConnection, "rejectedContent");
+  constructor(
+    private rejectedContentModel: Model<RejectedContent>,
+    private articleModel: Model<Article>,
+  ) {
+    super();
   }
   private findByIdOperation: FindByIdOperation<RejectedContent> =
-    new FindByIdOperation(this.dbConnection, this.entityName);
+    new FindByIdOperation(this.rejectedContentModel);
   private deleteOperation: DeleteOperation<RejectedContent> =
-    new DeleteOperation(this.dbConnection, this.entityName);
+    new DeleteOperation(this.rejectedContentModel);
   async execute(id: string): Promise<RejectedContent> {
     const content = await this.findByIdOperation.execute(id);
-    const articleCollection = this.dbConnection.collection<Article>("article");
-    const article = await articleCollection.findOne({
-      _id: content.articleId,
+    const article = await this.articleModel.findOne({
+      id: content.articleId,
     });
     article.content.push(content.content);
-    await articleCollection.updateOne(
-      { _id: article._id },
-      {
-        $set: article,
-      },
-    );
+    await this.articleModel.findByIdAndUpdate(article.id, {
+      $set: article,
+    });
     return this.deleteOperation.execute(id);
   }
 }

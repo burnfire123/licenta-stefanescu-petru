@@ -1,7 +1,8 @@
-import { Inject, Injectable } from "@nestjs/common";
-import { Db } from "mongodb";
-import { User, ILoginData } from "../models/User";
-import { WithId } from "../models/WithId";
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
+import { Role } from "../models/Authorization";
+import { User, ILoginData, UserRole } from "../models/User";
 import ChangeUserPasswordOperation from "../operations/User/ChangeUserPasswordOperation";
 import FindUserByTokenOperation from "../operations/User/FindUserByTokenOperation";
 import LoginUserOperation from "../operations/User/LoginUserOperation";
@@ -18,20 +19,28 @@ export class UserService implements IUserService {
   private loginUserOperation: LoginUserOperation;
   private changeUserPasswordOperation: ChangeUserPasswordOperation;
   private findUserByTokenOperation: FindUserByTokenOperation;
-  constructor(@Inject("dbConnection") dbConnection: Db) {
-    this.registerUserOperation = new RegisterUserOperation(dbConnection);
-    this.loginUserOperation = new LoginUserOperation(dbConnection);
-    this.changeUserPasswordOperation = new ChangeUserPasswordOperation(
-      dbConnection,
+  constructor(
+    @InjectModel(User.name) private readonly userModel: Model<User>,
+    @InjectModel(Role.name) private readonly roleModel: Model<Role>,
+    @InjectModel(UserRole.name) private readonly userRoleModel: Model<UserRole>,
+  ) {
+    this.registerUserOperation = new RegisterUserOperation(
+      this.userModel,
+      this.roleModel,
+      this.userRoleModel,
     );
-    this.findUserByTokenOperation = new FindUserByTokenOperation(dbConnection);
+    this.loginUserOperation = new LoginUserOperation(this.userModel);
+    this.changeUserPasswordOperation = new ChangeUserPasswordOperation(
+      this.userModel,
+    );
+    this.findUserByTokenOperation = new FindUserByTokenOperation(
+      this.userModel,
+    );
   }
   findUserByToken(token: string): Promise<User> {
     return this.findUserByTokenOperation.execute(token);
   }
-  async register(
-    data: IRegisterData,
-  ): Promise<WithId<User & { token: string }>> {
+  async register(data: IRegisterData): Promise<User & { token: string }> {
     return this.registerUserOperation.execute(data);
   }
   async login(data: ILoginData): Promise<{ token: string }> {

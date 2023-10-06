@@ -1,82 +1,75 @@
-import { Db, WithId, ObjectId, Filter } from "mongodb";
-import { Article } from "../../models/Article";
-import { Role } from "../../models/Authorization";
-import { BasicEntity } from "../../models/BasicEntity";
-import { Crawler } from "../../models/Crawler";
-import { EntityName } from "../../models/EntityName";
-import { Learner } from "../../models/Learner";
-import { Publication } from "../../models/Publication";
+import { MongoMemoryServer } from "mongodb-memory-server";
+import mongoose, {
+  connect,
+  Connection,
+  Document,
+  FilterQuery,
+  Model,
+  Schema,
+} from "mongoose";
+import { ContentFilterRule, ContentFilterRuleSchema, RejectedContent, RejectedContentSchema } from "src/src/models/ContentFilter";
+import { Article, ArticleSchema } from "../../models/Article";
+import { Role, RoleSchema } from "../../models/Authorization";
+import { Crawler, CrawlerSchema } from "../../models/Crawler";
+import { Learner, LearnerSchema } from "../../models/Learner";
+import { Publication, PublicationSchema } from "../../models/Publication";
 import { Target } from "../../models/Target";
 import { TrainData } from "../../models/TrainData";
-import { User, UserStatus, UserRole } from "../../models/User";
+import { User, UserStatus, UserRole, UserSchema, UserRoleSchema } from "../../models/User";
 
 export const randomValidMongoId = "5ce819935e539c343f141ece";
 
-export async function cleanCollection(db: Db, collectionName: EntityName) {
-  return db.collection(collectionName).deleteMany();
+export async function cleanCollection(model: Model<any>) {
+  return model.deleteMany();
 }
 
-export async function cleanCollections(db: Db, collections: EntityName[]) {
-  return Promise.all(
-    collections.map((collection) => cleanCollection(db, collection)),
-  );
+export async function cleanCollections(models: Model<any>[]) {
+  return Promise.all(models.map((model) => cleanCollection(model)));
 }
 
-export async function insertData<T extends BasicEntity>(
-  db: Db,
-  collectionName: EntityName,
-  data: T,
+export async function insertData<T extends Document>(
+  model: Model<T>,
+  data: Partial<T>,
 ) {
-  const { insertedId } = await db.collection(collectionName).insertOne(data);
-  return db.collection(collectionName).findOne<WithId<T>>({
-    _id: insertedId,
+  const { id } = await model.create(data);
+  return model.findOne<T>({
+    id,
   });
 }
 
-export async function updateData<T extends BasicEntity>(
-  db: Db,
-  collectionName: EntityName,
-  data: WithId<Partial<T>>,
+export async function updateData<T extends Document>(
+  model: Model<T>,
+  data: Partial<T>,
 ) {
-  return db.collection(collectionName).updateOne(
-    {
-      _id: data._id,
-    },
-    {
-      $set: data,
-    },
-  );
+  return model.findByIdAndUpdate(data.id, {
+    $set: data,
+  });
 }
 
-export async function getAll<T extends BasicEntity>(
-  db: Db,
-  collectionName: EntityName,
-) {
-  return db.collection<T>(collectionName).find<T>({}).toArray();
+export async function getAll<T extends Document>(model: Model<T>) {
+  return model.find<T>({}).exec();
 }
 
-export async function findOneById<T extends BasicEntity>(
-  db: Db,
-  collectionName: EntityName,
-  id: ObjectId,
+export async function findOneById<T extends Document>(
+  model: Model<T>,
+  id: string,
 ) {
-  return db.collection(collectionName).findOne<T>({ _id: id });
+  return model.findById<T>(id);
 }
 
-export async function findOne<T extends BasicEntity>(
-  db: Db,
-  collectionName: EntityName,
-  filter: Filter<T>,
-): Promise<WithId<T>> {
-  return db.collection<T>(collectionName).findOne(filter);
+export async function findOne<T extends Document>(
+  model: Model<T>,
+  filter: FilterQuery<T>,
+): Promise<T> {
+  return model.findOne(filter);
 }
 
 export async function findRole(
-  db: Db,
-  args: Partial<Role>,
-): Promise<WithId<Role>> {
+  model: Model<Role>,
+  args: FilterQuery<Role>,
+): Promise<Role> {
   const { name } = args;
-  const result = await findOne<Role>(db, "role", args);
+  const result = await findOne<Role>(model, args);
   if (!result) {
     throw new Error(
       `Role having name ${name} not found. Make sure you spelled it correctly and you have run the seed script on the test DB`,
@@ -86,27 +79,40 @@ export async function findRole(
 }
 
 export async function mockPublication(
-  dbConnection: Db,
+  model: Model<Publication>,
   data?: Partial<Publication>,
 ) {
-  return insertData<Publication>(dbConnection, "publication", {
-    name: "Publication",
-    url: "http://www.url.com",
-    ...data,
-  });
+  return insertData<Publication>(
+    model,
+    Object.assign(
+      {
+        name: "Publication",
+        url: "http://www.url.com",
+      },
+      data,
+    ),
+  );
 }
 
-export async function mockLearner(dbConnection: Db, data?: Partial<Learner>) {
-  return insertData<Learner>(dbConnection, "learner", {
-    active: true,
-    configs: [],
-    userId: null,
-    ...data,
-  });
+export async function mockLearner(
+  model: Model<Learner>,
+  data?: Partial<Learner>,
+) {
+  return insertData<Learner>(
+    model,
+    Object.assign(
+      {
+        active: true,
+        configs: [],
+        userId: null,
+      },
+      data,
+    ),
+  );
 }
 
-export async function mockUser(dbConnection: Db, data?: Partial<User>) {
-  return insertData<User>(dbConnection, "user", {
+export async function mockUser(model: Model<User>, data?: Partial<User>) {
+  return insertData<User>(model, {
     firstName: "Normal",
     lastName: "User",
     username: "normaluser",
@@ -116,8 +122,11 @@ export async function mockUser(dbConnection: Db, data?: Partial<User>) {
   });
 }
 
-export async function mockUserRole(dbConnection: Db, data?: Partial<UserRole>) {
-  return insertData<UserRole>(dbConnection, "userRole", {
+export async function mockUserRole(
+  model: Model<UserRole>,
+  data?: Partial<UserRole>,
+) {
+  return insertData<UserRole>(model, {
     active: true,
     roleId: "5ce819935e539c343f141ece",
     userId: "5ce819935e539c343f141ece",
@@ -125,8 +134,11 @@ export async function mockUserRole(dbConnection: Db, data?: Partial<UserRole>) {
   });
 }
 
-export async function mockCrawler(dbConnection: Db, data?: Partial<Crawler>) {
-  return insertData<Crawler>(dbConnection, "crawler", {
+export async function mockCrawler(
+  model: Model<Crawler>,
+  data?: Partial<Crawler>,
+) {
+  return insertData<Crawler>(model, {
     active: true,
     configs: [],
     publications: [],
@@ -135,8 +147,11 @@ export async function mockCrawler(dbConnection: Db, data?: Partial<Crawler>) {
   });
 }
 
-export async function mockArticle(dbConnection: Db, data?: Partial<Article>) {
-  return insertData<Article>(dbConnection, "article", {
+export async function mockArticle(
+  model: Model<Article>,
+  data?: Partial<Article>,
+) {
+  return insertData<Article>(model, {
     name: "Article",
     content: ["Sentence that comes from an article"],
     url: "http://www.url.com",
@@ -148,10 +163,10 @@ export async function mockArticle(dbConnection: Db, data?: Partial<Article>) {
 }
 
 export async function mockTrainData(
-  dbConnection: Db,
+  model: Model<TrainData>,
   data?: Partial<TrainData>,
 ) {
-  return insertData<TrainData>(dbConnection, "trainData", {
+  return insertData<TrainData>(model, {
     paragraph: "Sentence that comes from an article",
     labels: [
       {
@@ -171,8 +186,8 @@ export async function mockTrainData(
   });
 }
 
-export async function mockTarget(dbConnection: Db, data?: Partial<Target>) {
-  return insertData<Target>(dbConnection, "target", {
+export async function mockTarget(model: Model<Target>, data?: Partial<Target>) {
+  return insertData<Target>(model, {
     name: "Politician name",
     type: "politician",
     data: {
@@ -191,4 +206,32 @@ export function failTest(should: boolean = true, reason?: Error) {
       reason ? " Reason: " + JSON.stringify(reason) : ""
     }`,
   );
+}
+
+export async function initTestEnv(): Promise<{
+  models: { [key: string]: Model<any> };
+  connection: Connection;
+}> {
+  const models = {};
+  const mongod = await MongoMemoryServer.create();
+  const uri = mongod.getUri();
+  const connection = (await connect(uri)).connection;
+  const entitiesAndSchemas: [string, Schema][] = [
+    [Article.name, ArticleSchema],
+    [Crawler.name, CrawlerSchema],
+    [Publication.name, PublicationSchema],
+    [RejectedContent.name, RejectedContentSchema],
+    [ContentFilterRule.name, ContentFilterRuleSchema],
+    [User.name, UserSchema],
+    [UserRole.name, UserRoleSchema],
+    [Learner.name, LearnerSchema],
+    [Role.name, RoleSchema],
+  ];
+  for (const [entityName, schema] of entitiesAndSchemas) {
+    models[entityName] = connection.model(entityName, schema);
+  }
+  return {
+    models,
+    connection,
+  };
 }

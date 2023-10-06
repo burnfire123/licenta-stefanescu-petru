@@ -1,11 +1,9 @@
-import { Db, ObjectId } from "mongodb";
 import { Operation } from "../Operation";
 import FindUserPasswordOperation from "./FindUserPasswordOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import PasswordUtils from "./PasswordUtils";
-import IValidatorConstraints from "../../models/IValidatorConstraints";
 import { User } from "../../models/User";
-import constants from "../../models/constants";
+import { Model } from "mongoose";
 
 interface IInput {
   username: string;
@@ -20,42 +18,12 @@ export default class ChangeUserPasswordOperation extends Operation<
   IOutput
 > {
   private findUserPasswordOperation: FindUserPasswordOperation =
-    new FindUserPasswordOperation(this.dbConnection);
+    new FindUserPasswordOperation(this.userModel);
   private findUserByIdOperation: FindByIdOperation<User> =
-    new FindByIdOperation(this.dbConnection, "user");
+    new FindByIdOperation(this.userModel);
   private passwordUtils: PasswordUtils = new PasswordUtils();
-  constructor(dbConnection: Db) {
-    const constraints: IValidatorConstraints = {
-      firstName: {
-        presence: true,
-        length: {
-          maximum: constants.MAX_NAME_LENGTH,
-        },
-        type: "string",
-      },
-      lastName: {
-        presence: true,
-        length: {
-          maximum: constants.MAX_NAME_LENGTH,
-        },
-        type: "string",
-      },
-      username: {
-        presence: true,
-        length: {
-          minimum: constants.MIN_USERNAME_LENGTH,
-        },
-        format: {
-          pattern: `^[a-zA-Z0-9]{${constants.MIN_USERNAME_LENGTH},}$`,
-        },
-        type: "string",
-      },
-      roleId: {
-        presence: true,
-        type: "string",
-      },
-    };
-    super(dbConnection, null, constraints);
+  constructor(private readonly userModel: Model<User>) {
+    super();
   }
   async execute({
     username,
@@ -68,7 +36,7 @@ export default class ChangeUserPasswordOperation extends Operation<
     });
     this.passwordUtils.validatePasswordString(oldPassword);
     this.passwordUtils.validatePasswordString(newPassword);
-    const user = await this.findUserByIdOperation.execute(userId.toString());
+    const user = await this.findUserByIdOperation.execute(userId);
     user.passwords = user.passwords.map((password) => ({
       ...password,
       active: false,
@@ -79,9 +47,9 @@ export default class ChangeUserPasswordOperation extends Operation<
       active: true,
       token,
     });
-    await this.dbConnection.collection<User>("user").updateOne(
+    await this.userModel.updateOne(
       {
-        _id: new ObjectId(user._id),
+        id: user.id,
       },
       {
         $set: {

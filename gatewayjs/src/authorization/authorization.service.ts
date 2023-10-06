@@ -1,6 +1,8 @@
-import { Inject, Injectable, UnauthorizedException } from "@nestjs/common";
-import { Db } from "mongodb";
+import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 import { Role } from "../models/Authorization";
+import { User, UserRole } from "../models/User";
 import FindUserByTokenOperation from "../operations/User/FindUserByTokenOperation";
 import FindUserRolesPermissionsOperation from "../operations/User/FindUserRolesPermissionsOperation";
 
@@ -8,41 +10,28 @@ import FindUserRolesPermissionsOperation from "../operations/User/FindUserRolesP
 export class AuthorizationService {
   private rolesPermissions: Map<string, Set<string>> = new Map();
   private findUserByTokenOperation: FindUserByTokenOperation =
-    new FindUserByTokenOperation(this.dbConnection);
+    new FindUserByTokenOperation(this.userModel);
   private findUserRolesPermissionsOperation: FindUserRolesPermissionsOperation =
-    new FindUserRolesPermissionsOperation(this.dbConnection);
-  constructor(@Inject("dbConnection") private dbConnection: Db) {}
+    new FindUserRolesPermissionsOperation(this.userRoleModel);
+  constructor(
+    @InjectModel(UserRole.name) private userRoleModel: Model<UserRole>,
+    @InjectModel(User.name) private userModel: Model<User>,
+    @InjectModel(Role.name) private roleModel: Model<Role>,
+  ) {}
   async init() {
-    const rolePermissions = await this.dbConnection
-      .collection<Role>("role")
-      .aggregate([
-        {
-          $lookup: {
-            from: "rolePermission",
-            localField: "_id",
-            foreignField: "roleId",
-            as: "rolePermissionAssignments",
-          },
-        },
-        {
-          $lookup: {
-            from: "permission",
-            localField: "rolePermissionAssignments.permissionId",
-            foreignField: "_id",
-            as: "permissions",
-          },
-        },
-      ])
-      .toArray();
-    for (const role of rolePermissions) {
-      const { name: roleName } = role;
-      const currentRolePermissions = new Set<string>();
-      for (const permission of role.permissions) {
-        const { name: permissionName } = permission;
-        currentRolePermissions.add(permissionName);
-      }
-      this.rolesPermissions.set(roleName, currentRolePermissions);
-    }
+    // const rolePermissions = await this.roleModel
+    //   .find({})
+    //   .populate(["rolePermission", "permission"])
+    //   .exec();
+    // for (const role of rolePermissions) {
+    //   const { name: roleName } = role;
+    //   const currentRolePermissions = new Set<string>();
+    //   for (const permission of role.permissions) {
+    //     const { name: permissionName } = permission;
+    //     currentRolePermissions.add(permissionName);
+    //   }
+    //   this.rolesPermissions.set(roleName, currentRolePermissions);
+    // }
   }
   private hasGeneralResourcePermission(
     routeName: string,

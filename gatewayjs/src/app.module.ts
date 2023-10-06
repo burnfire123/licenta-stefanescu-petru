@@ -8,7 +8,6 @@ import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import { ArticleService } from "./article/article.service";
 import { ConfigModule } from "@nestjs/config";
-import { dbConnectionProvider } from "./providers/db-provider/db-provider";
 import { ArticleController } from "./article/article.controller";
 import { rmqProvider } from "./providers/rmqprovider/rmqprovider";
 import { CrawlerService } from "./crawler/crawler.service";
@@ -47,12 +46,94 @@ import { RateLimitMiddleware } from "./rate-limit/rate-limit.middleware";
 import { AuthorizationService } from "./authorization/authorization.service";
 import { AuthorizationMiddleware } from "./authorization/authorization.middleware";
 import { LearnerGateway } from "./learner/learner.gateway";
+import { MongooseModule } from "@nestjs/mongoose";
+import { databaseConfig } from "src/database.config";
+import { Article, ArticleSchema } from "./models/Article";
+import { Publication, PublicationSchema } from "./models/Publication";
+import { Crawler, CrawlerSchema } from "./models/Crawler";
+import {
+  ContentFilterRule,
+  ContentFilterRuleSchema,
+  RejectedContent,
+  RejectedContentSchema,
+} from "./models/ContentFilter";
+import { User, UserRole, UserRoleSchema, UserSchema } from "./models/User";
+import { Learner, LearnerSchema } from "./models/Learner";
+import {
+  Permission,
+  PermissionSchema,
+  Role,
+  RolePermission,
+  RolePermissionSchema,
+  RoleSchema,
+} from "./models/Authorization";
+import { Target, TargetSchema } from "./models/Target";
+import { TrainData, TrainDataSchema } from "./models/TrainData";
+import { DBCommand } from "./cli/db.command";
+import { CommandModule } from "nestjs-command";
+import { RolePermissionService } from "./role-permission/role-permission.service";
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    MongooseModule.forFeature([
+      {
+        name: Article.name,
+        schema: ArticleSchema,
+      },
+      {
+        name: Publication.name,
+        schema: PublicationSchema,
+      },
+      {
+        name: Crawler.name,
+        schema: CrawlerSchema,
+      },
+      {
+        name: RejectedContent.name,
+        schema: RejectedContentSchema,
+      },
+      {
+        name: User.name,
+        schema: UserSchema,
+      },
+      {
+        name: ContentFilterRule.name,
+        schema: ContentFilterRuleSchema,
+      },
+      {
+        name: Learner.name,
+        schema: LearnerSchema,
+      },
+      {
+        name: UserRole.name,
+        schema: UserRoleSchema,
+      },
+      {
+        name: Permission.name,
+        schema: PermissionSchema,
+      },
+      {
+        name: Role.name,
+        schema: RoleSchema,
+      },
+      {
+        name: Target.name,
+        schema: TargetSchema,
+      },
+      {
+        name: TrainData.name,
+        schema: TrainDataSchema,
+      },
+      {
+        name: RolePermission.name,
+        schema: RolePermissionSchema,
+      },
+    ]),
+    MongooseModule.forRoot(databaseConfig.uri),
+    CommandModule,
   ],
   controllers: [
     AppController,
@@ -71,7 +152,6 @@ import { LearnerGateway } from "./learner/learner.gateway";
   providers: [
     AppService,
     ArticleService,
-    dbConnectionProvider,
     rmqProvider,
     CrawlerService,
     ContentFilterService,
@@ -91,6 +171,8 @@ import { LearnerGateway } from "./learner/learner.gateway";
     RateLimitService,
     AuthorizationService,
     LearnerGateway,
+    DBCommand,
+    RolePermissionService,
   ],
 })
 export class AppModule implements NestModule {
@@ -99,21 +181,15 @@ export class AppModule implements NestModule {
       method: RequestMethod.ALL,
       path: "*",
     });
-    consumer
-      .apply(AuthorizationMiddleware)
-      .exclude(
-        {
-          path: "/user/register",
-          method: RequestMethod.ALL,
-        },
-        {
-          path: "/user/login",
-          method: RequestMethod.ALL,
-        },
-      )
-      .forRoutes({
+    consumer.apply(AuthorizationMiddleware).exclude(
+      {
+        path: "/user/register",
         method: RequestMethod.ALL,
-        path: "*",
-      });
+      },
+      {
+        path: "/user/login",
+        method: RequestMethod.ALL,
+      },
+    );
   }
 }

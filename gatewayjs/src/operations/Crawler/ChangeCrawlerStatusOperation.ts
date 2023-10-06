@@ -1,4 +1,5 @@
-import { Db, ObjectId } from "mongodb";
+import { ObjectId } from "mongodb";
+import { Model } from "mongoose";
 import { Crawler } from "../../models/Crawler";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
@@ -15,28 +16,16 @@ export default class ChangeCrawlerStatusOperation extends Operation<
   IOutput
 > {
   private findByIdOperation: FindByIdOperation<Crawler> = new FindByIdOperation(
-    this.dbConnection,
-    this.entityName,
+    this.crawlerModel,
   );
-  constructor(dbConnection: Db) {
-    super(dbConnection, "crawler", {
-      id: {
-        presence: true,
-        type: "string",
-      },
-      status: {
-        presence: true,
-        type: "boolean",
-      },
-    });
+  constructor(private crawlerModel: Model<Crawler>) {
+    super();
   }
   async execute(data: IInput): Promise<Crawler> {
-    this.validate(data);
     const { id, status } = data;
     const foundCrawler = await this.findByIdOperation.execute(id);
     foundCrawler.active = status;
-    const collection = this.dbConnection.collection<Crawler>("crawler");
-    await collection.updateOne(
+    await this.crawlerModel.updateOne(
       {
         _id: new ObjectId(id),
       },

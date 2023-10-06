@@ -1,30 +1,25 @@
-import { WithId } from "src/src/models/WithId";
-import { EntityName } from "../../models/EntityName";
-
 export interface ICreateService<Entity> {
-  create(data: Entity): Promise<WithId<Entity>>;
+  create(data: Entity): Promise<Entity>;
 }
 
 export interface IGetAllService<Entity> {
-  getAll(): Promise<WithId<Entity>[]>;
+  getAll(): Promise<Entity[]>;
 }
 
 export interface IFindByIdService<Entity> {
-  findById(id: string): Promise<WithId<Entity>>;
+  findById(id: string): Promise<Entity>;
 }
 
 export interface IDeleteService<Entity> {
-  delete(id: string): Promise<WithId<Entity>>;
+  delete(id: string): Promise<Entity>;
 }
 
 export interface IUpdateService<Entity> {
-  update(id: string, data: Entity): Promise<WithId<Entity>>;
+  update(id: string, data: Entity): Promise<Entity>;
 }
 export interface ICRUDService<T>
   extends ICreateService<T>,
     IUpdateService<T>,
     IGetAllService<T>,
     IFindByIdService<T>,
-    IDeleteService<T> {
-  entityName: EntityName;
-}
+    IDeleteService<T> {}
