@@ -1,4 +1,5 @@
-import { Document, Model } from "mongoose";
+import { ConflictException } from "@nestjs/common";
+import mongoose, { Document, Model } from "mongoose";
 import FindByIdOperation from "../../operations/FindByIdOperation";
 import GetAllOperation from "../../operations/GetAllOperation";
 import { ICRUDService } from "./crudservice.interface";
@@ -6,26 +7,43 @@ import { ICRUDService } from "./crudservice.interface";
 export default abstract class CRUDService<T extends Document>
   implements ICRUDService<T>
 {
-  private getAllOperation: GetAllOperation<T> = new GetAllOperation(
-    this.model,
-    this.fieldsToPopulate,
-  );
+  private getAllOperation: GetAllOperation<T> = new GetAllOperation(this.model);
   private findByIdOperation: FindByIdOperation<T> = new FindByIdOperation(
     this.model,
-    this.fieldsToPopulate,
   );
-  constructor(
-    protected readonly model: Model<T>,
-    protected readonly fieldsToPopulate: string[] = [],
-  ) {}
-  create(data: T): Promise<T> {
-    return this.model.create(data);
+  constructor(protected readonly model: Model<T>) {}
+  private async validationErrorWrapper(fn: () => Promise<any>): Promise<T> {
+    try {
+      const result = await fn();
+      return result;
+    } catch (err) {
+      if (err instanceof mongoose.Error.ValidationError) {
+        throw new ConflictException({
+          error: err.errors,
+          entity: this.model.name,
+        });
+      }
+    }
+  }
+  async create(data: T): Promise<T> {
+    return this.validationErrorWrapper(() => this.model.create(data));
   }
   async update(id: string, data: T): Promise<T> {
     await this.findById(id);
-    return this.model.findByIdAndUpdate(id, {
-      $set: data,
-    });
+    await this.validationErrorWrapper(() =>
+      this.model.updateOne(
+        {
+          _id: id,
+        },
+        {
+          $set: data,
+        },
+        {
+          runValidators: true,
+        },
+      ),
+    );
+    return this.findById(id);
   }
   getAll(): Promise<T[]> {
     return this.getAllOperation.execute();
@@ -34,7 +52,8 @@ export default abstract class CRUDService<T extends Document>
     return this.findByIdOperation.execute(id);
   }
   async delete(id: string): Promise<T> {
-    await this.findById(id);
-    return this.model.findByIdAndDelete(id);
+    const result = await this.findById(id);
+    await result.deleteOne();
+    return result;
   }
 }

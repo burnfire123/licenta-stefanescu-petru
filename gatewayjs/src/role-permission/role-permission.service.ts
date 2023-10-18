@@ -14,6 +14,6 @@ export class RolePermissionService
     @InjectModel(RolePermission.name)
     rolePermissionModel: Model<RolePermission>,
   ) {
-    super(rolePermissionModel, ["role", "permission"]);
+    super(rolePermissionModel);
   }
 }

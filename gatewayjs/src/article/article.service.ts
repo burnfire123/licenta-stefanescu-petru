@@ -65,8 +65,8 @@ export class ArticleService
     );
 
   async create(data: Article): Promise<Article> {
-    const publication = await this.findPublication.execute(data.publicationId);
-    const crawler = await this.findCrawler.execute(publication?.crawlerId);
+    const publication = await this.findPublication.execute(data?.publicationId);
+    const crawler = await this.findCrawler.execute(publication.crawler.id);
     if (!data.content || (data.content && data.content.length === 0)) {
       throw new ConflictException({
         entity: "article",
@@ -76,10 +76,10 @@ export class ArticleService
     if (!crawler.active) {
       throw new ConflictException({
         error: "Crawler is disabled.",
-        id: crawler._id,
+        id: crawler.id,
       });
     }
-    const article = await super.create(data);
+    const article = await super.create(Object.assign(data, { publication }));
     const [deleteRules, rejectRules] =
       await this.articleContentFilterActions.getRulesGroupedByMatchAction();
     for (const rule of deleteRules) {
@@ -95,12 +95,12 @@ export class ArticleService
         article: newArticle,
       });
     }
-    return newArticle;
+    return this.findById(article.id);
   }
 
   async update(id: string, data: Article): Promise<Article> {
     const publication = await this.findPublication.execute(data.publicationId);
-    const crawler = await this.findCrawler.execute(publication?.crawlerId);
+    const crawler = await this.findCrawler.execute(publication?.crawler.id);
     if (!data.content || (data.content && data.content.length === 0)) {
       throw new ConflictException({
         entity: "article",
@@ -110,7 +110,7 @@ export class ArticleService
     if (!crawler.active) {
       throw new ConflictException({
         error: "Crawler is disabled.",
-        id: crawler._id,
+        id: crawler.id,
       });
     }
     const article = await super.update(id, data);
@@ -129,6 +129,6 @@ export class ArticleService
         article: newArticle,
       });
     }
-    return newArticle;
+    return this.findById(article.id);
   }
 }

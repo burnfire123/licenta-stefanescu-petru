@@ -11,10 +11,8 @@ export class ContentFilterController
 {
   service: IContentFilterService;
   @Post("/apply.filter")
-  applyFilter(
-    @Body() { type, ruleId }: { type: string; ruleId: string },
-  ): Promise<any> {
-    return this.service.applyFilter({ type, ruleId });
+  applyFilter(@Body() { ruleId }: { ruleId: string }): Promise<any> {
+    return this.service.applyFilter({ ruleId });
   }
   @Post("/apply.filters")
   applyFilters(): Promise<any> {

@@ -25,8 +25,10 @@ export default class FindUserByTokenOperation extends Operation<
     }
     const results = await this.userModel.findOne<User>({
       passwords: {
-        active: true,
-        token: data,
+        $elemMatch: {
+          active: true,
+          token: data,
+        },
       },
     });
     if (!results) {

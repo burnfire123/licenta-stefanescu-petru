@@ -1,11 +1,11 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { ConflictException, Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 import { EventEmitter } from "stream";
 import CRUDService from "../business/crudservice/crudservice.service";
 import EmitEventServiceDecorator from "../business/decorators/EmitEventServiceDecorator";
 import { Learner } from "../models/Learner";
-import { User, UserRole, WithCurrentUser } from "../models/User";
+import { User, UserRole, UserStatus, WithCurrentUser } from "../models/User";
 import FindByIdOperation from "../operations/FindByIdOperation";
 import AuthorizeLearnerOperation, {
   IAuthorizeLearnerInput,
@@ -39,16 +39,46 @@ export class LearnerService
       this.userRoleModel,
     );
   async create(data: WithCurrentUser<Learner>): Promise<Learner> {
-    if (data?.currentUser) {
-      data.userId = data.currentUser._id.toString();
+    if (!data.currentUser) {
+      throw new ConflictException({
+        error: "User not provided",
+      });
     }
-    await this.findUserByIdOperation.execute(data.userId.toString());
-    return super.create(data);
+    if (data.currentUser.status === UserStatus.disabled) {
+      throw new ConflictException({
+        error: "User is disabled",
+      });
+    }
+    const user = await this.findUserByIdOperation.execute(data.currentUser.id);
+    delete data.currentUser;
+    return super.create(
+      Object.assign({
+        ...data,
+        user,
+      }),
+    );
   }
 
   async update(id: string, data: WithCurrentUser<Learner>): Promise<Learner> {
-    delete data["currentUser"];
-    return super.update(id, data);
+    if (!data.currentUser) {
+      throw new ConflictException({
+        error: "User not provided",
+      });
+    }
+    if (data.currentUser.status === UserStatus.disabled) {
+      throw new ConflictException({
+        error: "User is disabled",
+      });
+    }
+    const user = await this.findUserByIdOperation.execute(data.currentUser.id);
+    delete data.currentUser;
+    return super.update(
+      id,
+      Object.assign({
+        ...data,
+        user,
+      }),
+    );
   }
 }
 

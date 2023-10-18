@@ -60,6 +60,6 @@ export class ContentFilterService
         article,
       });
     }
-    return rule;
+    return this.findById(rule.id);
   }
 }

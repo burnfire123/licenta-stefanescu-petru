@@ -1,4 +1,3 @@
-import { ObjectId } from "mongodb";
 import {
   ContentFilterRule,
   ContentFilterRuleMatchAction,
@@ -39,23 +38,22 @@ export default class ArticleContentFilterActions {
       }
     }
     await this.articleModel.updateOne(
-      { _id: new ObjectId(article._id) },
+      { _id: article._id },
       {
         $set: {
-          ...article,
           content: newContent,
         },
       },
     );
     const updatedArticle = await this.findArticleByIdOperation.execute(
-      article._id,
+      article.id,
     );
     if (matchAction === ContentFilterRuleMatchAction.reject) {
-      await this.rejectedContentModel.insertMany(
+      await this.rejectedContentModel.create(
         rejectedContent.map((entry) => ({
-          articleId: article._id,
+          article,
           content: entry,
-          rejectionRuleId: rule._id,
+          rejectionRule: rule,
         })),
       );
     }

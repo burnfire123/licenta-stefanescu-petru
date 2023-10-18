@@ -37,21 +37,52 @@ export class CrawlerService
     this.userModel,
   );
   async create(data: WithCurrentUser<Crawler>): Promise<Crawler> {
-    const user = await this.findUserById.execute(data.userId);
-    if (user.status !== UserStatus.active) {
+    if (!data?.currentUser) {
       throw new ConflictException({
-        error: "User is disabled.",
-        userId: data.currentUser.id,
+        error: "No user provided",
       });
     }
     const { id: userId } = data.currentUser;
+    const user = await this.findUserById.execute(userId);
+    if (user.status !== UserStatus.active) {
+      throw new ConflictException({
+        error: "User is disabled.",
+        userId,
+      });
+    }
     delete data.currentUser;
     const results = await super.create(
-      new Crawler({
+      Object.assign({
         active: true,
-        configs: [],
         ...data,
+        user,
+      }),
+    );
+    results["token"] = user.passwords.at(-1).token;
+    return results;
+  }
+
+  async update(id: string, data: WithCurrentUser<Crawler>): Promise<Crawler> {
+    if (!data?.currentUser) {
+      throw new ConflictException({
+        error: "No user provided",
+      });
+    }
+    const { id: userId } = data.currentUser;
+    const user = await this.findUserById.execute(userId);
+    if (user.status !== UserStatus.active) {
+      throw new ConflictException({
+        error: "User is disabled.",
         userId,
+      });
+    }
+    delete data.currentUser;
+    const results = await super.update(
+      id,
+      Object.assign({
+        active: true,
+        ...data,
+        user,
       }),
     );
     results["token"] = user.passwords.at(-1).token;

@@ -2,7 +2,7 @@ import { Operation } from "../Operation";
 import FindByIdOperation from "../FindByIdOperation";
 import FindUserByTokenOperation from "../User/FindUserByTokenOperation";
 import FindUserRolesPermissionsOperation from "../User/FindUserRolesPermissionsOperation";
-import { ConflictException } from "@nestjs/common";
+import { UnauthorizedException } from "@nestjs/common";
 import { Learner } from "../../models/Learner";
 import { User, UserRole, UserStatus } from "../../models/User";
 import { Model } from "mongoose";
@@ -31,28 +31,51 @@ export default class AuthorizeLearnerOperation extends Operation<
   async execute(
     data: Partial<IAuthorizeLearnerInput>,
   ): Promise<IAuthorizeLearnerOutput> {
-    const learner = await this.findLearnerById.execute(data.learnerId);
+    let learner: Learner;
+    try {
+      learner = await this.findLearnerById.execute(data.learnerId);
+    } catch {
+      throw new UnauthorizedException({
+        error: "Learner not found.",
+        id: data.learnerId,
+      });
+    }
     if (!learner.active) {
-      throw new ConflictException({
+      throw new UnauthorizedException({
         error: "Learner is disabled.",
         id: data.learnerId,
       });
     }
-    const user = await this.findUserByTokenOperation.execute(data.token);
+    let user: User;
+    try {
+      user = await this.findUserByTokenOperation.execute(data.token);
+    } catch {
+      throw new UnauthorizedException({
+        error: "User not found",
+        token: data.token,
+      });
+    }
     if (user.status !== UserStatus.active) {
-      throw new ConflictException({
+      throw new UnauthorizedException({
         error: "User isn't active",
         id: user.id,
       });
     }
-    const { permissions } =
-      await this.findUserRolesPermissionsOperation.execute(user.id);
+    let permissions: Set<string>;
+    const noPermissionException = new UnauthorizedException({
+      error: "User doesn't have the required permission",
+      userId: user.id,
+      permission: "learner.*",
+    });
+    try {
+      ({ permissions } = await this.findUserRolesPermissionsOperation.execute(
+        user.id,
+      ));
+    } catch {
+      throw noPermissionException;
+    }
     if (!permissions.has("learner.*")) {
-      throw new ConflictException({
-        error: "User doesn't have the required permission",
-        userId: user.id,
-        permission: "learner.*",
-      });
+      throw noPermissionException;
     }
     return;
   }

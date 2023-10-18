@@ -1,23 +1,19 @@
-import { MongoMemoryServer } from "mongodb-memory-server";
-import mongoose, {
-  connect,
-  Connection,
-  Document,
-  FilterQuery,
-  Model,
-  Schema,
-} from "mongoose";
-import { ContentFilterRule, ContentFilterRuleSchema, RejectedContent, RejectedContentSchema } from "src/src/models/ContentFilter";
-import { Article, ArticleSchema } from "../../models/Article";
-import { Role, RoleSchema } from "../../models/Authorization";
-import { Crawler, CrawlerSchema } from "../../models/Crawler";
-import { Learner, LearnerSchema } from "../../models/Learner";
-import { Publication, PublicationSchema } from "../../models/Publication";
+import { Connection, Document, FilterQuery, Model } from "mongoose";
+import {
+  ContentFilterRule,
+  ContentFilterRuleMatchAction,
+  ContentFilterRuleType,
+} from "../../models/ContentFilter";
+import { Article } from "../../models/Article";
+import { Permission, Role, RolePermission } from "../../models/Authorization";
+import { Crawler } from "../../models/Crawler";
+import { Learner } from "../../models/Learner";
+import { Publication } from "../../models/Publication";
 import { Target } from "../../models/Target";
 import { TrainData } from "../../models/TrainData";
-import { User, UserStatus, UserRole, UserSchema, UserRoleSchema } from "../../models/User";
-
-export const randomValidMongoId = "5ce819935e539c343f141ece";
+import { User, UserStatus, UserRole } from "../../models/User";
+import PasswordUtils from "../../operations/User/PasswordUtils";
+import { faker } from "@faker-js/faker";
 
 export async function cleanCollection(model: Model<any>) {
   return model.deleteMany();
@@ -32,9 +28,7 @@ export async function insertData<T extends Document>(
   data: Partial<T>,
 ) {
   const { id } = await model.create(data);
-  return model.findOne<T>({
-    id,
-  });
+  return model.findById<T>(id);
 }
 
 export async function updateData<T extends Document>(
@@ -47,7 +41,7 @@ export async function updateData<T extends Document>(
 }
 
 export async function getAll<T extends Document>(model: Model<T>) {
-  return model.find<T>({}).exec();
+  return model.find<T>({});
 }
 
 export async function findOneById<T extends Document>(
@@ -79,85 +73,138 @@ export async function findRole(
 }
 
 export async function mockPublication(
-  model: Model<Publication>,
+  connection: Connection,
   data?: Partial<Publication>,
+  crawlerData?: Partial<Crawler>,
 ) {
-  return insertData<Publication>(
-    model,
-    Object.assign(
-      {
-        name: "Publication",
-        url: "http://www.url.com",
-      },
-      data,
-    ),
-  );
-}
-
-export async function mockLearner(
-  model: Model<Learner>,
-  data?: Partial<Learner>,
-) {
-  return insertData<Learner>(
-    model,
-    Object.assign(
-      {
-        active: true,
-        configs: [],
-        userId: null,
-      },
-      data,
-    ),
-  );
-}
-
-export async function mockUser(model: Model<User>, data?: Partial<User>) {
-  return insertData<User>(model, {
-    firstName: "Normal",
-    lastName: "User",
-    username: "normaluser",
-    status: UserStatus.active,
-    passwords: [],
+  const crawler = data?.crawler || (await mockCrawler(connection, crawlerData));
+  return insertData<Publication>(connection.models[Publication.name], {
+    name: "Publication",
+    url: "http://www.url.com",
+    crawler,
     ...data,
   });
 }
 
+export async function mockLearner(
+  connection: Connection,
+  data?: Partial<Learner>,
+  userData?: Partial<User>,
+) {
+  const user = data?.user || (await mockUser(connection, userData));
+  return insertData<Learner>(
+    connection.models[Learner.name],
+    Object.assign(
+      {
+        active: true,
+        configs: [],
+        user,
+      },
+      data,
+    ),
+  );
+}
+
+export async function mockUser(connection: Connection, data?: Partial<User>) {
+  const passwordUtils = new PasswordUtils();
+  return insertData<User>(connection.models[User.name], {
+    firstName: "Normal",
+    lastName: "User",
+    username: `normaluser${Math.random()}`,
+    status: UserStatus.active,
+    passwords: [
+      {
+        active: true,
+        token: passwordUtils.generateToken(),
+        value: passwordUtils.generatePasswordHash("password"),
+      },
+    ],
+    ...data,
+  });
+}
+
+export async function mockRole(connection: Connection, data?: Partial<Role>) {
+  return insertData<Role>(connection.models[Role.name], {
+    active: true,
+    name: "Role name",
+    ...data,
+  });
+}
+
+export async function mockPermission(
+  connection: Connection,
+  data?: Partial<Permission>,
+) {
+  return insertData<Permission>(connection.models[Permission.name], {
+    active: true,
+    name: "permission.name",
+    ...data,
+  });
+}
+
+export async function mockRolePermission(
+  connection: Connection,
+  data?: Partial<RolePermission>,
+  roleData?: Partial<Role>,
+  permissionData?: Partial<Permission>,
+) {
+  const role = data?.role || (await mockRole(connection, roleData));
+  const permission =
+    data?.permission || (await mockPermission(connection, permissionData));
+  return insertData<RolePermission>(connection.models[RolePermission.name], {
+    active: true,
+    role,
+    permission,
+  });
+}
+
 export async function mockUserRole(
-  model: Model<UserRole>,
+  connection: Connection,
   data?: Partial<UserRole>,
 ) {
-  return insertData<UserRole>(model, {
+  return insertData<UserRole>(connection.models[UserRole.name], {
     active: true,
-    roleId: "5ce819935e539c343f141ece",
-    userId: "5ce819935e539c343f141ece",
+    roleId: faker.database.mongodbObjectId(),
+    userId: faker.database.mongodbObjectId(),
     ...data,
   });
 }
 
 export async function mockCrawler(
-  model: Model<Crawler>,
+  connection: Connection,
   data?: Partial<Crawler>,
+  userData?: Partial<User>,
 ) {
-  return insertData<Crawler>(model, {
+  const user = await mockUser(connection, userData);
+  return insertData<Crawler>(connection.models[Crawler.name], {
     active: true,
     configs: [],
     publications: [],
     type: "manual",
+    user,
     ...data,
   });
 }
 
 export async function mockArticle(
-  model: Model<Article>,
+  connection: Connection,
   data?: Partial<Article>,
+  publicationData?: Partial<Publication>,
+  crawlerData?: Partial<Crawler>,
 ) {
-  return insertData<Article>(model, {
+  const publication = await mockPublication(
+    connection,
+    publicationData,
+    crawlerData,
+  );
+  return insertData<Article>(connection.models[Article.name], {
     name: "Article",
     content: ["Sentence that comes from an article"],
     url: "http://www.url.com",
     occurrences: [],
     rejectedContent: [],
     trainingData: [],
+    publication,
     ...data,
   });
 }
@@ -200,38 +247,29 @@ export async function mockTarget(model: Model<Target>, data?: Partial<Target>) {
   });
 }
 
-export function failTest(should: boolean = true, reason?: Error) {
-  throw new Error(
-    `Should${!should ? "n't" : ""} fail!${
-      reason ? " Reason: " + JSON.stringify(reason) : ""
-    }`,
+export async function mockContentFilter(
+  connection: Connection,
+  data?: Partial<ContentFilterRule>,
+) {
+  return insertData<ContentFilterRule>(
+    connection.models[ContentFilterRule.name],
+    {
+      name: "Mock content filter",
+      value: "Mock value",
+      type: ContentFilterRuleType.exact,
+      matchAction: ContentFilterRuleMatchAction.delete,
+      ...data,
+    },
   );
 }
 
-export async function initTestEnv(): Promise<{
-  models: { [key: string]: Model<any> };
-  connection: Connection;
-}> {
-  const models = {};
-  const mongod = await MongoMemoryServer.create();
-  const uri = mongod.getUri();
-  const connection = (await connect(uri)).connection;
-  const entitiesAndSchemas: [string, Schema][] = [
-    [Article.name, ArticleSchema],
-    [Crawler.name, CrawlerSchema],
-    [Publication.name, PublicationSchema],
-    [RejectedContent.name, RejectedContentSchema],
-    [ContentFilterRule.name, ContentFilterRuleSchema],
-    [User.name, UserSchema],
-    [UserRole.name, UserRoleSchema],
-    [Learner.name, LearnerSchema],
-    [Role.name, RoleSchema],
-  ];
-  for (const [entityName, schema] of entitiesAndSchemas) {
-    models[entityName] = connection.model(entityName, schema);
+export function failTest(should: boolean = true, reason?: any) {
+  if (reason?.matcherResult) {
+    throw reason;
   }
-  return {
-    models,
-    connection,
-  };
+  throw new Error(
+    `Should${!should ? "n't" : ""} fail!${
+      reason ? ` Reason: ${reason}. ${JSON.stringify(reason)}` : ""
+    }`,
+  );
 }

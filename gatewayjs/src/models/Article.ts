@@ -32,6 +32,16 @@ export class Article extends Document {
   publication?: Publication;
   publicationId?: string;
   occurrences?: TargetOccurrence[];
+  @Prop({
+    required: true,
+    type: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "RejectedContent",
+      },
+    ],
+    default: [],
+  })
   rejectedContent?: RejectedContent[];
   trainingData?: TrainData[];
 }
