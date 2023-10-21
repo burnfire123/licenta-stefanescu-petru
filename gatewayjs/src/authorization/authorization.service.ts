@@ -1,14 +1,16 @@
-import { Injectable, UnauthorizedException } from "@nestjs/common";
+import {
+  ConflictException,
+  Injectable,
+  UnauthorizedException,
+} from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
-import { Role } from "../models/Authorization";
 import { User, UserRole } from "../models/User";
 import FindUserByTokenOperation from "../operations/User/FindUserByTokenOperation";
 import FindUserRolesPermissionsOperation from "../operations/User/FindUserRolesPermissionsOperation";
 
 @Injectable()
 export class AuthorizationService {
-  private rolesPermissions: Map<string, Set<string>> = new Map();
   private findUserByTokenOperation: FindUserByTokenOperation =
     new FindUserByTokenOperation(this.userModel);
   private findUserRolesPermissionsOperation: FindUserRolesPermissionsOperation =
@@ -16,29 +18,13 @@ export class AuthorizationService {
   constructor(
     @InjectModel(UserRole.name) private userRoleModel: Model<UserRole>,
     @InjectModel(User.name) private userModel: Model<User>,
-    @InjectModel(Role.name) private roleModel: Model<Role>,
   ) {}
-  async init() {
-    // const rolePermissions = await this.roleModel
-    //   .find({})
-    //   .populate(["rolePermission", "permission"])
-    //   .exec();
-    // for (const role of rolePermissions) {
-    //   const { name: roleName } = role;
-    //   const currentRolePermissions = new Set<string>();
-    //   for (const permission of role.permissions) {
-    //     const { name: permissionName } = permission;
-    //     currentRolePermissions.add(permissionName);
-    //   }
-    //   this.rolesPermissions.set(roleName, currentRolePermissions);
-    // }
-  }
   private hasGeneralResourcePermission(
     routeName: string,
     foundPermissions: Set<string>,
   ) {
     let resource = routeName.match(/^\/(\w+)/)?.[1];
-    if (resource.endsWith("s")) {
+    if (resource?.endsWith("s")) {
       resource = resource.substring(0, resource.length - 1);
     }
     return foundPermissions.has(`${resource}.*`);
@@ -75,6 +61,11 @@ export class AuthorizationService {
   }
 
   async authorizeAction(userToken: string, routeName: string, action?: string) {
+    if (!routeName) {
+      throw new ConflictException({
+        error: "Route name not provided",
+      });
+    }
     const unauthorizedError = new UnauthorizedException({
       token: userToken,
       routeName,
