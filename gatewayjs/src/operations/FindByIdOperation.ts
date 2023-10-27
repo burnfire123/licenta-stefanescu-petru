@@ -12,7 +12,7 @@ export default class FindByIdOperation<
     const result = await this.model.findById(data);
     if (!result) {
       throw new NotFoundException({
-        entity: this.model.name,
+        entity: this.model.collection.name,
         id: data,
       });
     }

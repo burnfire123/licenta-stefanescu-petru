@@ -29,7 +29,12 @@ export class PublicationService
         id: crawler.id,
       });
     }
-    return super.create(data);
+    return super.create(
+      Object.assign({
+        ...data,
+        crawler,
+      }),
+    );
   }
 
   async update(id: string, data: Publication): Promise<Publication> {
@@ -40,6 +45,12 @@ export class PublicationService
         id: crawler.id,
       });
     }
-    return super.update(id, data);
+    return super.update(
+      id,
+      Object.assign({
+        ...data,
+        crawler,
+      }),
+    );
   }
 }

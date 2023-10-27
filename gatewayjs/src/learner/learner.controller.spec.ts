@@ -10,7 +10,6 @@ import EventEmitter from "events";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
 import { commonModuleImports } from "../models/constants";
-import { Crawler } from "../models/Crawler";
 import { Learner } from "../models/Learner";
 import { User, UserStatus } from "../models/User";
 import PasswordUtils from "../operations/User/PasswordUtils";
@@ -113,17 +112,16 @@ describe(Learner.name, () => {
     });
     it("Should create the learner if provided data is correct", async () => {
       const user = await mockUser(connection);
-      await expect(
-        controller.create(
-          Object.assign({
-            currentUser: user,
-          }),
-        ),
-      ).resolves.toMatchObject({
-        configs: [],
+      const result = await controller.create(
+        Object.assign({
+          currentUser: user,
+        }),
+      );
+      expect(result).toMatchObject({
         active: true,
-        user,
       });
+      expect(result.configs).toHaveLength(0);
+      expect(result.user.id).toEqual(user.id);
     });
   });
   describe("Find one", () => {
@@ -243,7 +241,7 @@ describe(Learner.name, () => {
         const result = await controller.delete(id);
         expect(typeof result.id).toBe("string");
         expect(result.id).toEqual(id);
-        expect(await getAll(connection.models[Crawler.name])).toHaveLength(0);
+        expect(await getAll(connection.models[Learner.name])).toHaveLength(0);
         await controller.delete(id);
         failTest();
       } catch (err) {

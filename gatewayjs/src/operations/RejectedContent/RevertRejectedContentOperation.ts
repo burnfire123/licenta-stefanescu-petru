@@ -17,17 +17,24 @@ export default class RevertRejectedContentOperation extends Operation<
   }
   private findByIdOperation: FindByIdOperation<RejectedContent> =
     new FindByIdOperation(this.rejectedContentModel);
+  private findArticleByIdOperation: FindByIdOperation<Article> =
+    new FindByIdOperation(this.articleModel);
   private deleteOperation: DeleteOperation<RejectedContent> =
     new DeleteOperation(this.rejectedContentModel);
   async execute(id: string): Promise<RejectedContent> {
-    const content = await this.findByIdOperation.execute(id);
-    const article = await this.articleModel.findOne({
-      id: content.articleId,
-    });
-    article.content.push(content.content);
-    await this.articleModel.findByIdAndUpdate(article.id, {
-      $set: article,
-    });
+    const rejectedContent = await this.findByIdOperation.execute(id);
+    const article = await this.findArticleByIdOperation.execute(
+      rejectedContent.article.id,
+    );
+    article.content.push(rejectedContent.content);
+    await this.articleModel.updateOne(
+      {
+        _id: article.id,
+      },
+      {
+        $set: article,
+      },
+    );
     return this.deleteOperation.execute(id);
   }
 }

@@ -13,7 +13,6 @@ export default class DeleteOperation<Entity extends Document> extends Operation<
   }
   async execute(data: string): Promise<Entity> {
     const results = await this.findByIdOperation.execute(data);
-    await this.model.findByIdAndDelete(data);
-    return results;
+    return results.deleteOne();
   }
 }

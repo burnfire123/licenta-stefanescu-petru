@@ -3,6 +3,7 @@ import {
   ContentFilterRule,
   ContentFilterRuleMatchAction,
   ContentFilterRuleType,
+  RejectedContent,
 } from "../../models/ContentFilter";
 import { Article } from "../../models/Article";
 import { Permission, Role, RolePermission } from "../../models/Authorization";
@@ -179,7 +180,7 @@ export async function mockCrawler(
   return insertData<Crawler>(connection.models[Crawler.name], {
     active: true,
     configs: [],
-    publications: [],
+    publicationCrawlers: [],
     type: "manual",
     user,
     ...data,
@@ -245,6 +246,27 @@ export async function mockTarget(model: Model<Target>, data?: Partial<Target>) {
     relations: [],
     ...data,
   });
+}
+
+export async function mockRejectedContent(
+  connection: Connection,
+  data?: Partial<RejectedContent>,
+  articleData?: Partial<Article>,
+  rejectionRuleData?: Partial<ContentFilterRule>,
+) {
+  const article = data?.article || (await mockArticle(connection, articleData));
+  const rejectionRule =
+    data?.rejectionRule ||
+    (await mockContentFilter(connection, rejectionRuleData));
+  return insertData<RejectedContent>(
+    connection.models[RejectedContent.name],
+    Object.assign({
+      content: faker.lorem.sentence(),
+      article,
+      rejectionRule,
+      ...data,
+    }),
+  );
 }
 
 export async function mockContentFilter(

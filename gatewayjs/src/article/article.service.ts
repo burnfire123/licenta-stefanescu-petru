@@ -66,7 +66,9 @@ export class ArticleService
 
   async create(data: Article): Promise<Article> {
     const publication = await this.findPublication.execute(data?.publicationId);
-    const crawler = await this.findCrawler.execute(publication.crawler.id);
+    const crawler = await this.findCrawler.execute(
+      publication.publicationCrawler?.crawler.id,
+    );
     if (!data.content || (data.content && data.content.length === 0)) {
       throw new ConflictException({
         entity: "article",
@@ -100,7 +102,9 @@ export class ArticleService
 
   async update(id: string, data: Article): Promise<Article> {
     const publication = await this.findPublication.execute(data.publicationId);
-    const crawler = await this.findCrawler.execute(publication?.crawler.id);
+    const crawler = await this.findCrawler.execute(
+      publication.publicationCrawler?.crawler.id,
+    );
     if (!data.content || (data.content && data.content.length === 0)) {
       throw new ConflictException({
         entity: "article",

@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose, { Document } from "mongoose";
 import { Article } from "./Article";
 import { Crawler } from "./Crawler";
+import { PublicationCrawler } from "./PublicationCrawler";
 
 @Schema({
   timestamps: true,
@@ -29,29 +30,12 @@ export class Publication extends Document {
   })
   articles: Article[];
   @Prop({
-    required: true,
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Crawler",
+    ref: PublicationCrawler.name,
   })
+  publicationCrawler: PublicationCrawler;
   crawler: Crawler;
   crawlerId?: string;
 }
 
 export const PublicationSchema = SchemaFactory.createForClass(Publication);
-
-// export const PublicationSchema = new mongoose.Schema(
-//   {
-//     name: { type: String, required: true },
-//     description: { type: String },
-//     url: { type: String, required: true },
-//     crawler: { type: mongoose.SchemaTypes.ObjectId, required: true },
-//   },
-//   {
-//     timestamps: true,
-//   },
-// );
-
-// export const PublicationModel = mongoose.model(
-//   "publication",
-//   PublicationSchema,
-// );

@@ -23,6 +23,10 @@ import {
 import { Crawler, CrawlerSchema } from "./Crawler";
 import { Learner, LearnerSchema } from "./Learner";
 import { Publication, PublicationSchema } from "./Publication";
+import {
+  PublicationCrawler,
+  PublicationCrawlerSchema,
+} from "./PublicationCrawler";
 import { Target, TargetSchema } from "./Target";
 import { TrainData, TrainDataSchema } from "./TrainData";
 import { User, UserSchema, UserRole, UserRoleSchema } from "./User";
@@ -33,7 +37,7 @@ export default {
   MIN_PASSWORD_LENGTH: 8,
 };
 
-export const testEnvFilePath = "test.env";
+export const testEnvFilePath = "../configs/test/test.env";
 
 export const commonModuleImports = (
   envFilePath: string,
@@ -42,6 +46,11 @@ export const commonModuleImports = (
   ConfigModule.forRoot({
     isGlobal: true,
     envFilePath,
+    load: [
+      () => ({
+        REDIS_URL: "redis://default:redis@localhost:6379/0",
+      }),
+    ],
   }),
   MongooseModule.forFeatureAsync([
     {
@@ -114,16 +123,119 @@ export const commonModuleImports = (
       },
     },
     {
+      name: PublicationCrawler.name,
+      useFactory: () => {
+        const schema = PublicationCrawlerSchema;
+        schema.index(
+          {
+            crawler: 1,
+            publication: 1,
+          },
+          {
+            unique: true,
+          },
+        );
+        schema.pre(
+          "deleteOne",
+          { document: true, query: false },
+          async function () {
+            await this.$model(Crawler.name).updateMany(
+              {},
+              {
+                $pull: {
+                  publicationCrawlers: this._id,
+                },
+              },
+            );
+            await this.$model(Publication.name).updateMany(
+              {
+                publicationCrawler: this._id,
+              },
+              {
+                $set: {
+                  publicationCrawler: null,
+                },
+              },
+            );
+          },
+        );
+        return schema;
+      },
+    },
+    {
       name: Publication.name,
-      useFactory: () => PublicationSchema,
+      useFactory: (publicationCrawlerModel: Model<PublicationCrawler>) => {
+        const schema = PublicationSchema;
+        schema.virtual("crawler");
+        schema.pre("find", async function () {
+          this.populate([
+            {
+              path: "publicationCrawler",
+              justOne: true,
+              populate: {
+                path: "crawler",
+              },
+            },
+            {
+              path: "articles",
+            },
+          ]);
+        });
+        schema.pre("findOne", async function () {
+          this.populate([
+            {
+              path: "publicationCrawler",
+              justOne: true,
+              populate: {
+                path: "crawler",
+              },
+            },
+            {
+              path: "articles",
+            },
+          ]);
+        });
+        schema.post("save", async function () {
+          const publicationCrawler = await publicationCrawlerModel.create({
+            publication: this,
+            crawler: this.crawler,
+          });
+          await this.$model(Crawler.name).updateOne(
+            {
+              _id: this.crawler.id,
+            },
+            {
+              $addToSet: {
+                publicationCrawlers: publicationCrawler,
+              },
+            },
+          );
+          await this.updateOne({
+            publicationCrawler,
+          });
+        });
+        schema.pre(
+          "deleteOne",
+          { document: true, query: false },
+          async function () {
+            const result = await publicationCrawlerModel.findOne({
+              publication: this._id,
+            });
+            await result.deleteOne();
+          },
+        );
+        return schema;
+      },
+      inject: [getModelToken(PublicationCrawler.name)],
     },
     {
       name: Crawler.name,
       useFactory: (
         userModel: Model<User>,
-        publicationModel: Model<Publication>,
+        publicationCrawlerModel: Model<PublicationCrawler>,
       ) => {
         const schema = CrawlerSchema;
+        schema.virtual("publications");
         schema.post("save", async function () {
           return userModel.updateOne(
             {
@@ -135,6 +247,19 @@ export const commonModuleImports = (
               },
             },
           );
+        });
+        schema.pre("findOne", async function () {
+          this.populate([
+            {
+              path: "user",
+            },
+            {
+              path: "publicationCrawlers",
+              populate: {
+                path: "publication",
+              },
+            },
+          ]);
         });
         schema.pre(
           "deleteOne",
@@ -150,19 +275,17 @@ export const commonModuleImports = (
                 },
               },
             );
-            await publicationModel.updateMany(
-              {},
-              {
-                $set: {
-                  crawler: null,
-                },
-              },
-            );
+            await publicationCrawlerModel.deleteMany({
+              crawler: this._id,
+            });
           },
         );
         return schema;
       },
-      inject: [getModelToken(User.name), getModelToken(Publication.name)],
+      inject: [
+        getModelToken(User.name),
+        getModelToken(PublicationCrawler.name),
+      ],
     },
     {
       name: User.name,
@@ -200,6 +323,9 @@ export const commonModuleImports = (
               },
             },
           );
+        });
+        schema.pre("findOne", async function () {
+          this.populate(["user"]);
         });
         schema.pre(
           "deleteOne",
@@ -259,7 +385,22 @@ export const commonModuleImports = (
     },
     {
       name: Permission.name,
-      useFactory: () => PermissionSchema,
+      useFactory: () => {
+        const schema = PermissionSchema;
+        schema.pre(
+          "deleteOne",
+          {
+            document: true,
+            query: false,
+          },
+          async function () {
+            await this.$model(RolePermission.name).deleteMany({
+              permission: this._id,
+            });
+          },
+        );
+        return schema;
+      },
     },
     {
       name: Role.name,

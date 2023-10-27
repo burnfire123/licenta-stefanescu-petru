@@ -75,27 +75,3 @@ export class RejectedContent extends Document {
 
 export const RejectedContentSchema =
   SchemaFactory.createForClass(RejectedContent);
-
-// export const RejectedContentSchema = new mongoose.Schema(
-//   {
-//     content: { type: String, required: true },
-//     article: {
-//       type: mongoose.SchemaTypes.ObjectId,
-//       required: true,
-//       ref: "article",
-//     },
-//     rejectionRule: {
-//       type: mongoose.SchemaTypes.ObjectId,
-//       required: true,
-//       ref: "contentFilterRule",
-//     },
-//   },
-//   {
-//     timestamps: true,
-//   },
-// );
-
-// export const RejectedContentModel = mongoose.model<RejectedContent>(
-//   "rejectedContent",
-//   RejectedContentSchema,
-// );

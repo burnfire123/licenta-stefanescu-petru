@@ -80,19 +80,18 @@ describe(Crawler.name, () => {
       const user = await mockUser(connection, {
         status: UserStatus.active,
       });
-      await expect(
-        controller.create(
-          Object.assign({
-            type: "aaa",
-            active: false,
-            currentUser: user,
-          }),
-        ),
-      ).resolves.toMatchObject({
+      const result = await controller.create(
+        Object.assign({
+          type: "aaa",
+          active: false,
+          currentUser: user,
+        }),
+      );
+      expect(result).toMatchObject({
         type: "aaa",
         active: false,
-        user,
       });
+      expect(result.user.id).toEqual(user.id);
     });
   });
   describe("Find one", () => {
@@ -250,11 +249,15 @@ describe(Crawler.name, () => {
         connection.models[Publication.name],
       );
       expect(
-        publications.some((p) => p.crawler.toString() !== crawler.id),
+        publications.some(
+          (p) => p.publicationCrawler?.crawler.id !== crawler.id,
+        ),
       ).toBe(false);
       await expect(controller.delete(crawler.id)).resolves.toBeTruthy();
       publications = await getAll(connection.models[Publication.name]);
-      expect(publications.some((p) => p.crawler !== null)).toBe(false);
+      expect(publications.some((p) => p.publicationCrawler !== null)).toBe(
+        false,
+      );
     });
   });
   describe("Update crawler status", () => {

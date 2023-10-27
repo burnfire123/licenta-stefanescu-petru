@@ -23,10 +23,14 @@ export default abstract class CRUDService<T extends Document>
           entity: this.model.name,
         });
       }
+      throw err;
     }
   }
   async create(data: T): Promise<T> {
-    return this.validationErrorWrapper(() => this.model.create(data));
+    const result = await this.validationErrorWrapper(() =>
+      this.model.create(data),
+    );
+    return this.findById(result.id);
   }
   async update(id: string, data: T): Promise<T> {
     await this.findById(id);
