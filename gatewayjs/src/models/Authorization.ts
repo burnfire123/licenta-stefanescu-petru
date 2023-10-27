@@ -64,24 +64,6 @@ export class Permission extends Document {
 
 export const PermissionSchema = SchemaFactory.createForClass(Permission);
 
-// export const PermissionSchema = new mongoose.Schema(
-//   {
-//     name: { type: String, required: true },
-//     active: { type: Boolean, required: true, default: true },
-//     roleAssignments: [
-//       { type: mongoose.Schema.Types.ObjectId, ref: "rolePermission" },
-//     ],
-//   },
-//   {
-//     timestamps: true,
-//   },
-// );
-
-// export const PermissionModel = mongoose.model<Permission>(
-//   "permission",
-//   PermissionSchema,
-// );
-
 @Schema({
   timestamps: true,
 })

@@ -404,7 +404,25 @@ export const commonModuleImports = (
     },
     {
       name: Role.name,
-      useFactory: () => RoleSchema,
+      useFactory: () => {
+        const schema = RoleSchema;
+        schema.pre(
+          "deleteOne",
+          {
+            document: true,
+            query: false,
+          },
+          async function () {
+            await this.$model(RolePermission.name).deleteMany({
+              role: this._id,
+            });
+            await this.$model(UserRole.name).deleteMany({
+              role: this._id,
+            });
+          },
+        );
+        return schema;
+      },
     },
     {
       name: Target.name,

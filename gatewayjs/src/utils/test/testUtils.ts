@@ -162,11 +162,14 @@ export async function mockRolePermission(
 export async function mockUserRole(
   connection: Connection,
   data?: Partial<UserRole>,
+  roleData?: Partial<Role>,
 ) {
+  const role = data?.role || (await mockRole(connection, roleData));
+  const user = data?.user || (await mockUser(connection));
   return insertData<UserRole>(connection.models[UserRole.name], {
     active: true,
-    roleId: faker.database.mongodbObjectId(),
-    userId: faker.database.mongodbObjectId(),
+    role,
+    user,
     ...data,
   });
 }
