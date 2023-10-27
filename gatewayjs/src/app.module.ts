@@ -50,6 +50,7 @@ import { RolePermissionService } from "./role-permission/role-permission.service
 import { commonModuleImports } from "./models/constants";
 import { databaseConfig } from "src/configs/dev/database.config";
 import { AuthorizationMiddleware } from "./authorization/authorization.middleware";
+import { RolePermissionController } from './role-permission/role-permission.controller';
 
 @Module({
   imports: [
@@ -69,6 +70,7 @@ import { AuthorizationMiddleware } from "./authorization/authorization.middlewar
     TargetController,
     TrainDataController,
     UserController,
+    RolePermissionController,
   ],
   providers: [
     AppService,

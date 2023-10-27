@@ -85,6 +85,8 @@ export class RolePermission extends Document {
     type: mongoose.Schema.Types.ObjectId,
   })
   role: Role;
+  roleId?: string;
+  permissionId?: string;
 }
 
 export const RolePermissionSchema =
