@@ -7,9 +7,11 @@ import { databaseConfig } from "../../configs/test/test.database.config";
 import { Article } from "../models/Article";
 import { commonModuleImports } from "../models/constants";
 import { ContentFilterRuleMatchAction } from "../models/ContentFilter";
+import { Publication } from "../models/Publication";
 import {
   cleanCollections,
   failTest,
+  findOneById,
   getAll,
   mockArticle,
   mockContentFilter,
@@ -156,7 +158,7 @@ describe(ArticleController.name, () => {
       );
       expect(result.content).toHaveLength(2);
     });
-    it("Should create the article if all data is valid, and it should apply content filter rules on its content for reject action", async () => {
+    it("Should create the article if all data is valid, it should add a reference to publication, and it should apply content filter rules on its content for reject action", async () => {
       await mockContentFilter(connection, {
         value: "Content that will be removed",
         matchAction: ContentFilterRuleMatchAction.reject,
@@ -176,6 +178,12 @@ describe(ArticleController.name, () => {
       );
       expect(result.content).toHaveLength(2);
       expect(result.rejectedContent).toHaveLength(1);
+      expect(result.publication.id).toBe(publication.id);
+      const newPublication = await findOneById<Publication>(
+        connection.models[Publication.name],
+        publication.id,
+      );
+      expect(newPublication.articles).toHaveLength(1);
     });
   });
   describe("Find one", () => {
@@ -404,6 +412,15 @@ describe(ArticleController.name, () => {
       } catch (err) {
         expect(err).toBeInstanceOf(NotFoundException);
       }
+    });
+    it("Should find the article if provided id is correct and delete it, and its reference from publication", async () => {
+      const article = await mockEntity(connection);
+      await expect(controller.delete(article.id)).resolves.toBeTruthy();
+      const newPublication = await findOneById<Publication>(
+        connection.models[Publication.name],
+        article.publication.id,
+      );
+      expect(newPublication.articles).toHaveLength(0);
     });
   });
 });

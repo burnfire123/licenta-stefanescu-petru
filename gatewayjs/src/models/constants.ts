@@ -119,6 +119,34 @@ export const commonModuleImports = (
             },
           ]);
         });
+        schema.post("save", async function () {
+          await this.$model(Publication.name).updateOne(
+            {
+              _id: this.publication.id,
+            },
+            {
+              $addToSet: {
+                articles: this._id,
+              },
+            },
+          );
+        });
+        schema.pre(
+          "deleteOne",
+          { document: true, query: false },
+          async function () {
+            await this.$model(Publication.name).updateMany(
+              {
+                _id: this.publication.id,
+              },
+              {
+                $pull: {
+                  articles: this._id,
+                },
+              },
+            );
+          },
+        );
         return schema;
       },
     },
