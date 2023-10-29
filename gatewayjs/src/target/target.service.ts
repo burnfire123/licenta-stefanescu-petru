@@ -18,6 +18,7 @@ export class TargetService
 {
   private findTargetCyclicDependenciesOperation: FindTargetCyclicDependenciesOperation =
     new FindTargetCyclicDependenciesOperation(this.model);
+  // TODO: move this logic to MongoDB
   private addRelationsToRelatedTargetsOperation: AddRelationsToRelatedTargetsOperation =
     new AddRelationsToRelatedTargetsOperation(this.model);
   private removeRelationsFromRelatedTargetsOperation: RemoveRelationsFromRelatedTargetsOperation =

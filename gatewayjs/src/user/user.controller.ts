@@ -10,6 +10,9 @@ import { UserService } from "./user.service";
 @Controller("user")
 export class UserController implements IUserService {
   constructor(@Inject(UserService) private service: IUserService) {}
+  findUserByToken(): Promise<User> {
+    throw new Error("Method not implemented.");
+  }
   @Post("register")
   register(data: IRegisterData): Promise<User & { token: string }> {
     return this.service.register(data);
@@ -21,8 +24,5 @@ export class UserController implements IUserService {
   @Patch("changePassword")
   changePassword(data: IChangePasswordData): Promise<{ token: string }> {
     return this.service.changePassword(data);
-  }
-  findUserByToken(token: string): Promise<User> {
-    return this.service.findUserByToken(token);
   }
 }

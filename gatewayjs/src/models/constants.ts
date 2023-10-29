@@ -317,7 +317,18 @@ export const commonModuleImports = (
     },
     {
       name: User.name,
-      useFactory: () => UserSchema,
+      useFactory: () => {
+        const schema = UserSchema;
+        schema.index(
+          {
+            username: -1,
+          },
+          {
+            unique: true,
+          },
+        );
+        return schema;
+      },
     },
     {
       name: ContentFilterRule.name,

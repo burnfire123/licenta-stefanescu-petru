@@ -24,34 +24,9 @@ export class TrainData extends Document {
   paragraph: string;
   @Prop({
     required: true,
+    default: [],
   })
   labels: TrainDataLabel[];
 }
 
 export const TrainDataSchema = SchemaFactory.createForClass(TrainData);
-
-// export const TrainDataSchema = new mongoose.Schema(
-//   {
-//     sourceArticle: {
-//       type: mongoose.SchemaTypes.ObjectId,
-//       ref: "article",
-//       required: true,
-//     },
-//     paragraph: {
-//       type: String,
-//       required: true,
-//     },
-//     labels: {
-//       type: [
-//         {
-//           name: { type: String, required: true },
-//           value: { type: Number, required: true },
-//         },
-//       ],
-//       required: true,
-//     },
-//   },
-//   { timestamps: true },
-// );
-
-// export const TrainDataModel = mongoose.model("trainData", TrainDataSchema);

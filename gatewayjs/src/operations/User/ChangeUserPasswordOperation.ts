@@ -37,6 +37,7 @@ export default class ChangeUserPasswordOperation extends Operation<
     this.passwordUtils.validatePasswordString(oldPassword);
     this.passwordUtils.validatePasswordString(newPassword);
     const user = await this.findUserByIdOperation.execute(userId);
+    // TODO: optimize this so that it uses mongo to add the new password
     user.passwords = user.passwords.map((password) => ({
       ...password,
       active: false,

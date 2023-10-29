@@ -240,7 +240,7 @@ describe(RolePermission.name, () => {
         expect(err).toBeInstanceOf(NotFoundException);
       }
     });
-    it("Should find the role if provided id is correct and delete it", async () => {
+    it("Should find the role permission if provided id is correct and delete it", async () => {
       const { id } = await mockEntity(connection);
       try {
         const result = await controller.delete(id);

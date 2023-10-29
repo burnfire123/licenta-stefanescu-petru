@@ -41,7 +41,9 @@ export class TrainDataService
     return super.create(data);
   }
   async update(id: string, data: TrainData): Promise<TrainData> {
-    const article = await this.findArticleByIdOperation.execute(data.articleId);
+    const article = await this.findArticleByIdOperation.execute(
+      data?.articleId,
+    );
     if (!this.paragraphExistsInArticle(data.paragraph, article)) {
       throw new ConflictException({
         error: "Paragraph doesn't exist in provided article",

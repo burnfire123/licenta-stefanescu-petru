@@ -214,11 +214,18 @@ export async function mockArticle(
 }
 
 export async function mockTrainData(
-  model: Model<TrainData>,
+  connection: Connection,
   data?: Partial<TrainData>,
 ) {
-  return insertData<TrainData>(model, {
-    paragraph: "Sentence that comes from an article",
+  const paragraph = faker.lorem.paragraph();
+  const sourceArticle =
+    data?.sourceArticle ||
+    (await mockArticle(connection, {
+      content: [paragraph],
+    }));
+  return insertData<TrainData>(connection.models[TrainData.name], {
+    paragraph,
+    sourceArticle,
     labels: [
       {
         name: "Happy",
@@ -237,14 +244,14 @@ export async function mockTrainData(
   });
 }
 
-export async function mockTarget(model: Model<Target>, data?: Partial<Target>) {
-  return insertData<Target>(model, {
-    name: "Politician name",
+export async function mockTarget(connection, data?: Partial<Target>) {
+  return insertData<Target>(connection.models[Target.name], {
+    name: faker.person.fullName(),
     type: "politician",
     data: {
-      birthYear: 1999,
+      birthYear: faker.date.anytime().getFullYear(),
     },
-    aliases: ["Politician", "Nickname"],
+    aliases: [faker.person.jobTitle(), faker.person.middleName()],
     occurrences: [],
     relations: [],
     ...data,
@@ -288,6 +295,7 @@ export async function mockContentFilter(
   );
 }
 
+// TODO: remove this
 export function failTest(should: boolean = true, reason?: any) {
   if (reason?.matcherResult) {
     throw reason;

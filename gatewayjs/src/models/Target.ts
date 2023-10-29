@@ -15,12 +15,11 @@ export class Target extends Document {
   })
   type: string;
   @Prop({
-    required: true,
     type: "object",
   })
   data: object;
   @Prop({
-    required: true,
+    default: [],
   })
   aliases: string[];
   occurrences: TargetOccurrence[];
