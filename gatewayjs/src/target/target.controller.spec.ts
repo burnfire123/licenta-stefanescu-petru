@@ -10,6 +10,7 @@ import { Target } from "../models/Target";
 import {
   cleanCollections,
   failTest,
+  findOneById,
   getAll,
   mockTarget,
 } from "../utils/test/testUtils";
@@ -65,11 +66,56 @@ describe(Target.name, () => {
         ),
       ).rejects.toThrow(ConflictException);
     });
-    it.todo(
-      "Should not create the target if provided relations point to inexistent targets");
-    it.todo(
-      "Should not create the target if provided relations would create a cyclic dependency",
-    );
+    it("Should not create the target if provided relations point to inexistent targets", async () => {
+      await expect(
+        controller.create(
+          Object.assign({
+            name: faker.person.fullName(),
+            type: "politician",
+            relations: [
+              {
+                otherId: faker.database.mongodbObjectId(),
+                active: true,
+                kind: "parent",
+              },
+            ],
+          }),
+        ),
+      ).rejects.toThrowError(NotFoundException);
+    });
+    it("Should not create the target if provided relations would create a cyclic dependency", async () => {
+      const target1 = await mockTarget(connection);
+      const target2 = await mockTarget(connection, {
+        relations: [
+          {
+            kind: "child",
+            otherId: target1.id,
+            active: true,
+            data: {},
+          },
+        ],
+      });
+      await expect(
+        controller.create(
+          Object.assign({
+            name: faker.person.fullName(),
+            type: "politician",
+            relations: [
+              {
+                otherId: target2.id,
+                active: true,
+                kind: "child",
+              },
+              {
+                otherId: target1.id,
+                active: true,
+                kind: "child",
+              },
+            ],
+          }),
+        ),
+      ).rejects.toThrow(ConflictException);
+    });
     it("Should create the target if provided data is correct", async () => {
       const name = faker.person.fullName();
       const birthYear = faker.date.anytime().getFullYear();
@@ -91,9 +137,42 @@ describe(Target.name, () => {
         },
       });
     });
-    it.todo(
-      "Should create the target if provided data is correct and update relations for involved targets",
-    );
+    it("Should create the target if provided data is correct and update relations for involved targets", async () => {
+      const target1 = await mockTarget(connection);
+      const target2 = await mockTarget(connection);
+      const target3 = await mockTarget(connection);
+      const name = faker.person.fullName();
+      const birthYear = faker.date.anytime().getFullYear();
+      await expect(
+        controller.create(
+          Object.assign({
+            name,
+            type: "party",
+            data: {
+              birthYear,
+            },
+            relations: [
+              {
+                otherId: target1.id,
+                kind: "parent",
+              },
+              {
+                otherId: target2.id,
+                kind: "parent",
+              },
+              {
+                otherId: target3.id,
+                kind: "parent",
+              },
+            ],
+          }),
+        ),
+      ).resolves.toBeTruthy();
+      const all = await getAll<Target>(connection.models[Target.name]);
+      expect(
+        all.some((t) => t.relations.length !== 1 && t.relations.length !== 3),
+      ).toBe(false);
+    });
   });
   describe("Find one", () => {
     it("Should throw an error if target is not found", async () => {
@@ -164,12 +243,61 @@ describe(Target.name, () => {
         ),
       ).rejects.toThrow(NotFoundException);
     });
-    it.todo(
-      "Should not update the target if provided relations point to inexistent targets",
-    );
-    it.todo(
-      "Should not update the target if provided relations would create a cyclic dependency",
-    );
+    it("Should not update the target if provided relations point to inexistent targets", async () => {
+      const target = await mockTarget(connection);
+      await expect(
+        controller.update(
+          target.id,
+          Object.assign({
+            name: faker.person.fullName(),
+            type: "politician",
+            relations: [
+              {
+                otherId: faker.database.mongodbObjectId(),
+                active: true,
+                kind: "parent",
+              },
+            ],
+          }),
+        ),
+      ).rejects.toThrowError(NotFoundException);
+    });
+    it("Should not update the target if provided relations would create a cyclic dependency", async () => {
+      const target1 = await mockTarget(connection);
+      const target2 = await mockTarget(connection, {
+        relations: [
+          {
+            kind: "child",
+            otherId: target1.id,
+            active: true,
+            data: {},
+          },
+        ],
+      });
+      const targetToUpdate = await mockTarget(connection);
+      await expect(
+        controller.update(
+          targetToUpdate.id,
+          Object.assign({
+            ...targetToUpdate,
+            name: faker.person.fullName(),
+            type: "politician",
+            relations: [
+              {
+                otherId: target2.id,
+                active: true,
+                kind: "child",
+              },
+              {
+                otherId: target1.id,
+                active: true,
+                kind: "child",
+              },
+            ],
+          }),
+        ),
+      ).rejects.toThrow(ConflictException);
+    });
     it("Should update if provided data is correct", async () => {
       const target = await mockEntity(connection);
       try {
@@ -186,9 +314,6 @@ describe(Target.name, () => {
         failTest(false, err);
       }
     });
-    it.todo(
-      "Should update if provided data is correct and update all involved targets by relation",
-    );
   });
   describe("Delete", () => {
     it("Should throw an error if target is not found", async () => {
@@ -221,8 +346,39 @@ describe(Target.name, () => {
         expect(err).toBeInstanceOf(NotFoundException);
       }
     });
-    it.todo(
-      "Should find the target if provided id is correct, delete it, and delete references based on relations",
-    );
+    it("Should find the target if provided id is correct, delete it, and delete references based on relations", async () => {
+      const target1 = await mockTarget(connection);
+      const target2 = await mockTarget(connection, {
+        relations: [
+          {
+            active: true,
+            data: {},
+            kind: "parent",
+            otherId: target1.id,
+          },
+        ],
+      });
+      const target3 = await mockTarget(connection, {
+        relations: [
+          {
+            active: true,
+            data: {},
+            kind: "parent",
+            otherId: target1.id,
+          },
+        ],
+      });
+      await expect(controller.delete(target1.id)).resolves.toBeTruthy();
+      const newTarget2 = await findOneById<Target>(
+        connection.models[Target.name],
+        target2.id,
+      );
+      const newTarget3 = await findOneById<Target>(
+        connection.models[Target.name],
+        target3.id,
+      );
+      expect(newTarget2.relations).toHaveLength(0);
+      expect(newTarget3.relations).toHaveLength(0);
+    });
   });
 });

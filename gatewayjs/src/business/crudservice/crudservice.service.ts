@@ -33,12 +33,9 @@ export default abstract class CRUDService<T extends Document>
     return this.findById(result.id);
   }
   async update(id: string, data: T): Promise<T> {
-    await this.findById(id);
+    const result = await this.findById(id);
     await this.validationErrorWrapper(() =>
-      this.model.updateOne(
-        {
-          _id: id,
-        },
+      result.updateOne(
         {
           $set: data,
         },

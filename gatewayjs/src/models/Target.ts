@@ -26,6 +26,26 @@ export class Target extends Document {
   @Prop({
     required: true,
     default: [],
+    type: [
+      {
+        otherId: {
+          type: mongoose.Schema.Types.ObjectId,
+          required: true,
+          ref: Target.name,
+        },
+        active: {
+          required: true,
+          type: mongoose.Schema.Types.Boolean,
+          default: true,
+        },
+        kind: {
+          required: true,
+          type: mongoose.Schema.Types.String,
+          enum: ["parent", "child"],
+        },
+        data: { type: "object" },
+      },
+    ],
   })
   relations: TargetRelation[];
 }
@@ -58,7 +78,6 @@ export const TargetOccurrenceSchema =
 export type TargetRelationKind = "parent" | "child"; // "this" target has a "parent/child" relation to "other" target
 
 export interface TargetRelation {
-  _id?: string;
   otherId: string;
   active: boolean;
   kind: TargetRelationKind;

@@ -465,7 +465,52 @@ export const commonModuleImports = (
     },
     {
       name: Target.name,
-      useFactory: () => TargetSchema,
+      useFactory: () => {
+        const schema = TargetSchema;
+        schema.pre("save", async function () {
+          for (const relation of this.relations) {
+            await this.$model(Target.name).updateOne(
+              {
+                _id: relation.otherId,
+              },
+              {
+                $addToSet: {
+                  relations: {
+                    active: true,
+                    kind: relation.kind === "parent" ? "child" : "parent",
+                    otherId: this.id,
+                    data: relation.data,
+                  },
+                },
+              },
+            );
+          }
+        });
+        schema.pre(
+          "deleteOne",
+          {
+            document: true,
+            query: false,
+          },
+          async function () {
+            for (const relation of this.relations) {
+              await this.$model(Target.name).updateOne(
+                {
+                  _id: relation.otherId,
+                },
+                {
+                  $pull: {
+                    relations: {
+                      otherId: this._id,
+                    },
+                  },
+                },
+              );
+            }
+          },
+        );
+        return schema;
+      },
     },
     {
       name: TrainData.name,
