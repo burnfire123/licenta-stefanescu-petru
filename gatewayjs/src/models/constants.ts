@@ -117,6 +117,9 @@ export const commonModuleImports = (
             {
               path: "publication",
             },
+            {
+              path: "trainingData",
+            },
           ]);
         });
         schema.post("save", async function () {
@@ -514,7 +517,44 @@ export const commonModuleImports = (
     },
     {
       name: TrainData.name,
-      useFactory: () => TrainDataSchema,
+      useFactory: () => {
+        const schema = TrainDataSchema;
+        schema.post("save", async function () {
+          await this.$model(Article.name).updateOne(
+            {
+              _id: this.sourceArticle.id,
+            },
+            {
+              $addToSet: {
+                trainingData: this,
+              },
+            },
+          );
+        });
+        schema.pre("findOne", async function () {
+          this.populate(["sourceArticle"]);
+        });
+        schema.pre(
+          "deleteOne",
+          {
+            document: true,
+            query: false,
+          },
+          async function () {
+            await this.$model(Article.name).updateOne(
+              {
+                _id: this.sourceArticle.id,
+              },
+              {
+                $pull: {
+                  trainingData: this._id,
+                },
+              },
+            );
+          },
+        );
+        return schema;
+      },
     },
     {
       name: RolePermission.name,

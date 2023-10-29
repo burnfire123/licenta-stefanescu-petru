@@ -43,24 +43,17 @@ export class Article extends Document {
     default: [],
   })
   rejectedContent?: RejectedContent[];
+  @Prop({
+    required: true,
+    type: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: TrainData.name,
+      },
+    ],
+    default: [],
+  })
   trainingData?: TrainData[];
 }
 
 export const ArticleSchema = SchemaFactory.createForClass(Article);
-
-// export const ArticleSchema = new mongoose.Schema(
-//   {
-//     name: { type: String, required: true },
-//     description: { type: String },
-//     content: { type: [String], required: true },
-//     url: { type: String, required: true },
-//     publication: {
-//       type: mongoose.SchemaTypes.ObjectId,
-//       ref: "publication",
-//       required: true,
-//     },
-//   },
-//   {
-//     timestamps: true,
-//   },
-// );

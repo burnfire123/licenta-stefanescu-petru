@@ -30,28 +30,41 @@ export class TrainDataService
     return !!content.find((p) => p === paragraph);
   }
   async create(data: TrainData): Promise<TrainData> {
-    const article = await this.findArticleByIdOperation.execute(data.articleId);
-    if (!this.paragraphExistsInArticle(data.paragraph, article)) {
+    const sourceArticle = await this.findArticleByIdOperation.execute(
+      data.articleId,
+    );
+    if (!this.paragraphExistsInArticle(data.paragraph, sourceArticle)) {
       throw new ConflictException({
         error: "Paragraph doesn't exist in provided article",
-        articleId: article.id,
+        articleId: sourceArticle.id,
         paragraph: data.paragraph,
       });
     }
-    return super.create(data);
+    return super.create(
+      Object.assign({
+        ...data,
+        sourceArticle,
+      }),
+    );
   }
   async update(id: string, data: TrainData): Promise<TrainData> {
-    const article = await this.findArticleByIdOperation.execute(
+    const sourceArticle = await this.findArticleByIdOperation.execute(
       data?.articleId,
     );
-    if (!this.paragraphExistsInArticle(data.paragraph, article)) {
+    if (!this.paragraphExistsInArticle(data.paragraph, sourceArticle)) {
       throw new ConflictException({
         error: "Paragraph doesn't exist in provided article",
-        articleId: article.id,
+        articleId: sourceArticle.id,
         paragraph: data.paragraph,
       });
     }
-    return super.update(id, data);
+    return super.update(
+      id,
+      Object.assign({
+        ...data,
+        sourceArticle,
+      }),
+    );
   }
 }
 

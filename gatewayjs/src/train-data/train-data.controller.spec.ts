@@ -5,11 +5,13 @@ import { Test, TestingModule } from "@nestjs/testing";
 import EventEmitter from "events";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
+import { Article } from "../models/Article";
 import { commonModuleImports } from "../models/constants";
 import { TrainData } from "../models/TrainData";
 import {
   cleanCollections,
   failTest,
+  findOneById,
   getAll,
   mockArticle,
   mockTrainData,
@@ -70,12 +72,27 @@ describe(TrainData.name, () => {
         ),
       ).rejects.toThrow(ConflictException);
     });
-    it.todo(
-      "Should not create the train data if provided article doesn't exist",
-    );
-    it.todo(
-      "Should not create the train data if provided paragraph doesn't exist in article's content",
-    );
+    it("Should not create the train data if provided article doesn't exist", async () => {
+      await expect(
+        controller.create(
+          Object.assign({
+            articleId: faker.database.mongodbObjectId(),
+            paragraph: faker.lorem.paragraph(),
+          }),
+        ),
+      ).rejects.toThrow(NotFoundException);
+    });
+    it("Should not create the train data if provided paragraph doesn't exist in article's content", async () => {
+      const article = await mockArticle(connection);
+      await expect(
+        controller.create(
+          Object.assign({
+            articleId: article.id,
+            paragraph: faker.lorem.paragraph(),
+          }),
+        ),
+      ).rejects.toThrow(ConflictException);
+    });
     it("Should create the train data if provided data is correct", async () => {
       const paragraph = faker.lorem.paragraph();
       const article = await mockArticle(connection, {
@@ -92,7 +109,23 @@ describe(TrainData.name, () => {
         paragraph,
       });
     });
-    it.todo("Should create the train data and update article's references");
+    it("Should create the train data and update article's references", async () => {
+      const paragraph = faker.lorem.paragraph();
+      const article = await mockArticle(connection, {
+        content: [paragraph],
+      });
+      await controller.create(
+        Object.assign({
+          articleId: article.id,
+          paragraph,
+        }),
+      );
+      const newArticle = await findOneById<Article>(
+        connection.models[Article.name],
+        article.id,
+      );
+      expect(newArticle.trainingData).toHaveLength(1);
+    });
   });
   describe("Find one", () => {
     it("Should throw an error if train data is not found", async () => {
@@ -164,12 +197,31 @@ describe(TrainData.name, () => {
         ),
       ).rejects.toThrow(NotFoundException);
     });
-    it.todo(
-      "Should not update the train data if provided article doesn't exist",
-    );
-    it.todo(
-      "Should not update the train data if provided paragraph doesn't exist in article's content",
-    );
+    it("Should not update the train data if provided article doesn't exist", async () => {
+      const trainData = await mockTrainData(connection);
+      await expect(
+        controller.update(
+          trainData.id,
+          Object.assign({
+            articleId: faker.database.mongodbObjectId(),
+            paragraph: faker.lorem.paragraph(),
+          }),
+        ),
+      ).rejects.toThrow(NotFoundException);
+    });
+    it("Should not update the train data if provided paragraph doesn't exist in article's content", async () => {
+      const article = await mockArticle(connection);
+      const trainData = await mockTrainData(connection);
+      await expect(
+        controller.update(
+          trainData.id,
+          Object.assign({
+            articleId: article.id,
+            paragraph: faker.lorem.paragraph(),
+          }),
+        ),
+      ).rejects.toThrow(ConflictException);
+    });
     it("Should update if provided data is correct", async () => {
       const trainData = await mockEntity(connection);
       try {
@@ -186,7 +238,6 @@ describe(TrainData.name, () => {
         failTest(false, err);
       }
     });
-    it.todo("Should create the train data and update article's references");
   });
   describe("Delete", () => {
     it("Should throw an error if train data is not found", async () => {
@@ -219,8 +270,14 @@ describe(TrainData.name, () => {
         expect(err).toBeInstanceOf(NotFoundException);
       }
     });
-    it.todo(
-      "Should find the train data if provided id is correct, delete it, and delete reference from article",
-    );
+    it("Should find the train data if provided id is correct, delete it, and delete reference from article", async () => {
+      const trainData = await mockTrainData(connection);
+      await expect(controller.delete(trainData.id)).resolves.toBeTruthy();
+      const newArticle = await findOneById<Article>(
+        connection.models[Article.name],
+        trainData.sourceArticle.id,
+      );
+      expect(newArticle.trainingData).toHaveLength(0);
+    });
   });
 });
