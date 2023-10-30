@@ -1,6 +1,7 @@
 import { Inject } from "@nestjs/common";
 import {
   OnGatewayConnection,
+  OnGatewayDisconnect,
   OnGatewayInit,
   SubscribeMessage,
   WebSocketGateway,
@@ -16,7 +17,10 @@ import { ILearnerService } from "./learner.interface";
 import { EventEmittingLearnerService } from "./learner.service";
 
 @WebSocketGateway(8888)
-export class LearnerGateway implements OnGatewayInit, OnGatewayConnection {
+export class LearnerGateway
+  implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
+{
+  private webSocketClients: Set<Socket> = new Set();
   constructor(
     @Inject(EventEmittingLearnerService)
     private learnerService: ILearnerService,
@@ -26,9 +30,28 @@ export class LearnerGateway implements OnGatewayInit, OnGatewayConnection {
     private trainDataService: ITrainDataService,
     @Inject("learnerEventEmitter") learnerEventEmitter: EventEmitter,
   ) {
-    learnerEventEmitter.on("create", console.log);
-    learnerEventEmitter.on("update", console.log);
-    learnerEventEmitter.on("delete", console.log);
+    learnerEventEmitter.on("create", (data) =>
+      this.broadcastEventToClients("create", data),
+    );
+    learnerEventEmitter.on("update", (data) =>
+      this.broadcastEventToClients("update", data),
+    );
+    learnerEventEmitter.on("delete", (data) =>
+      this.broadcastEventToClients("delete", data),
+    );
+  }
+  handleDisconnect(client: Socket) {
+    this.webSocketClients.delete(client);
+  }
+  private broadcastEventToClients(eventType: string, data: any) {
+    const payload = {
+      eventType,
+      ...data,
+    };
+    for (const client of this.webSocketClients.values()) {
+      client.send(JSON.stringify(payload));
+    }
+    console.log("Broadcasted event: ", payload);
   }
   handleConnection(client: Socket, req: IncomingMessage) {
     const ip = req.socket.remoteAddress;
@@ -45,6 +68,7 @@ export class LearnerGateway implements OnGatewayInit, OnGatewayConnection {
   async handleLearnerConnection(client: Socket, payload: any) {
     try {
       await this.learnerService.authorizeLearner(payload);
+      this.webSocketClients.add(client);
       const trainData = await this.trainDataService.getAll();
       const targets = await this.targetService.getAll();
       return {
