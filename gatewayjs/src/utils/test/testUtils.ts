@@ -15,6 +15,7 @@ import { TrainData } from "../../models/TrainData";
 import { User, UserStatus, UserRole } from "../../models/User";
 import PasswordUtils from "../../operations/User/PasswordUtils";
 import { faker } from "@faker-js/faker";
+import { NotFoundException } from "@nestjs/common";
 
 export async function cleanCollection(model: Model<any>) {
   return model.deleteMany();
@@ -295,14 +296,27 @@ export async function mockContentFilter(
   );
 }
 
-// TODO: remove this
-export function failTest(should: boolean = true, reason?: any) {
-  if (reason?.matcherResult) {
-    throw reason;
-  }
-  throw new Error(
-    `Should${!should ? "n't" : ""} fail!${
-      reason ? ` Reason: ${reason}. ${JSON.stringify(reason)}` : ""
-    }`,
+export async function expectControllerToNotFindById(controller, id) {
+  return expect(controller.findById(id)).rejects.toThrow(NotFoundException);
+}
+export async function expectControllerToNotFindRandomId(controller) {
+  return expectControllerToNotFindById(
+    controller,
+    faker.database.mongodbObjectId(),
   );
+}
+
+export async function expectControllerToNotDeleteById(controller, id) {
+  return expect(controller.delete(id)).rejects.toThrow(NotFoundException);
+}
+
+export async function expectControllerToNotDeleteByRandomId(controller) {
+  return expectControllerToNotDeleteById(
+    controller,
+    faker.database.mongodbObjectId(),
+  );
+}
+
+export async function expectControllerToNotFindAnyElements(controller) {
+  return expect(controller.getAll()).resolves.toHaveLength(0);
 }

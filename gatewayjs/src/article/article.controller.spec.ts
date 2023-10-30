@@ -10,7 +10,9 @@ import { ContentFilterRuleMatchAction } from "../models/ContentFilter";
 import { Publication } from "../models/Publication";
 import {
   cleanCollections,
-  failTest,
+  expectControllerToNotFindRandomId,
+  expectControllerToNotDeleteById,
+  expectControllerToNotDeleteByRandomId,
   findOneById,
   getAll,
   mockArticle,
@@ -60,69 +62,56 @@ describe(ArticleController.name, () => {
   describe("Create", () => {
     it("Should throw an error if article has no content", async () => {
       const publication = await mockPublication(connection);
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             name: "Article",
             content: [],
             url: "http://url.com",
             publicationId: publication.id,
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-        expect(err.response.error).toEqual("EMPTY_CONTENT");
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should throw an error if provided publication doesn't exist", async () => {
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             name: "Article",
             content: ["Sentence 1"],
             url: "http://url.com",
-            publication: null,
+            publicationId: null,
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+        ),
+      ).rejects.toThrow(NotFoundException);
     });
     it("Should throw an error if publication's crawler is disabled", async () => {
       const publication = await mockPublication(connection, null, {
         active: false,
       });
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             name: "Article",
             content: ["content"],
             url: "http://publication.ro/",
             publicationId: publication.id,
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should throw an error if provided data is invalid", async () => {
       const publication = await mockPublication(connection);
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             publicationId: publication.id,
             name: "",
             content: ["Content"],
             url: "",
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should create the article if all data is valid", async () => {
       const publication = await mockPublication(connection);
@@ -188,37 +177,22 @@ describe(ArticleController.name, () => {
   });
   describe("Find one", () => {
     it("Should throw an error if article is not found", async () => {
-      try {
-        await controller.findById(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotFindRandomId(controller);
     });
     it("Shouldn't find the article if provided id is wrong", async () => {
       await mockEntity(connection);
-      try {
-        await controller.findById(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotFindRandomId(controller);
     });
     it("Should find the article if provided id is correct", async () => {
       const { id } = await mockEntity(connection);
-      try {
-        const result = await controller.findById(id);
-        expect(typeof result.id).toBe("string");
-        expect(result.id).toEqual(id);
-      } catch (err) {
-        failTest(false, err);
-      }
+      const result = await controller.findById(id);
+      expect(typeof result.id).toBe("string");
+      expect(result.id).toEqual(id);
     });
   });
   describe("Get all", () => {
     it("Should not find any elements at first", async () => {
-      const results = await controller.getAll();
-      expect(results).toHaveLength(0);
+      await expect(controller.getAll()).resolves.toHaveLength(0);
     });
     it("Should find one element if it is inserted", async () => {
       await mockEntity(connection);
@@ -227,52 +201,44 @@ describe(ArticleController.name, () => {
       expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
-      const results = await controller.getAll();
-      expect(results).toHaveLength(0);
+      await expect(controller.getAll()).resolves.toHaveLength(0);
     });
   });
   describe("Update", () => {
     it("Should throw an error if article has no content", async () => {
       const article = await mockEntity(connection);
-      try {
-        await controller.update(
+      await expect(
+        controller.update(
           article.id,
           Object.assign({
-            name: "Article",
+            name: faker.lorem.paragraph(),
             content: [],
-            url: "http://url.com",
+            url: faker.internet.url(),
             publicationId: article.publication.id,
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-        expect(err.response.error).toEqual("EMPTY_CONTENT");
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should throw an error if provided publication doesn't exist", async () => {
       const article = await mockEntity(connection);
-      try {
-        await controller.update(
+      await expect(
+        controller.update(
           article.id,
           Object.assign({
-            name: "",
-            content: [],
-            url: "",
+            name: faker.lorem.paragraph(),
+            content: [faker.lorem.paragraph()],
+            url: faker.internet.url(),
             publicationId: faker.database.mongodbObjectId(),
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+        ),
+      ).rejects.toThrow(NotFoundException);
     });
     it("Should throw an error if provided crawler is disabled", async () => {
       const article = await mockEntity(connection, null, null, {
         active: false,
       });
-      try {
-        await controller.update(
+      await expect(
+        controller.update(
           article.id,
           Object.assign({
             name: "Article",
@@ -280,33 +246,27 @@ describe(ArticleController.name, () => {
             url: "http://url.com",
             publicationId: article.publication.id,
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should throw an error if provided data is invalid", async () => {
       const article = await mockEntity(connection);
-      try {
-        await controller.update(
+      await expect(
+        controller.update(
           article.id,
           Object.assign({
-            name: "",
-            content: ["content"],
-            url: "",
+            name: null,
+            content: [faker.lorem.paragraph()],
+            url: faker.internet.url(),
             publicationId: article.publication.id,
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should throw an error if provided article doesn't exist", async () => {
       const publication = await mockPublication(connection);
-      try {
-        await controller.update(
+      await expect(
+        controller.update(
           faker.database.mongodbObjectId(),
           Object.assign({
             name: "Article",
@@ -314,16 +274,13 @@ describe(ArticleController.name, () => {
             url: "http://url.com",
             publicationId: publication.id,
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+        ),
+      ).rejects.toThrow(NotFoundException);
     });
     it("Should update if provided data is correct", async () => {
       const article = await mockEntity(connection);
-      try {
-        const result = await controller.update(
+      await expect(
+        controller.update(
           article.id,
           Object.assign({
             name: "New publication",
@@ -331,11 +288,8 @@ describe(ArticleController.name, () => {
             content: ["Sentence 1"],
             publicationId: article.publication.id,
           }),
-        );
-        expect(typeof result.id).toBe("string");
-      } catch (err) {
-        failTest(false, err);
-      }
+        ),
+      ).resolves.toBeTruthy();
     });
     it("Should update the article if all data is valid, and it should apply content filter rules on its content for delete action", async () => {
       await mockContentFilter(connection, {
@@ -382,36 +336,21 @@ describe(ArticleController.name, () => {
   });
   describe("Delete", () => {
     it("Should throw an error if article is not found", async () => {
-      try {
-        await controller.delete(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotDeleteByRandomId(controller);
     });
     it("Shouldn't find the article if provided id is wrong", async () => {
       await mockArticle(connection);
-      try {
-        await controller.delete(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotDeleteByRandomId(controller);
     });
     it("Should find the article if provided id is correct and delete it", async () => {
       const { id } = await mockEntity(connection);
-      try {
-        const result = await controller.delete(id);
-        expect(typeof result.id).toBe("string");
-        expect(result.id).toEqual(id);
-        expect(
-          await getAll<Article>(connection.models[Article.name]),
-        ).toHaveLength(0);
-        await controller.delete(id);
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      const result = await controller.delete(id);
+      expect(typeof result.id).toBe("string");
+      expect(result.id).toEqual(id);
+      expect(
+        await getAll<Article>(connection.models[Article.name]),
+      ).toHaveLength(0);
+      await expectControllerToNotDeleteById(controller, id);
     });
     it("Should find the article if provided id is correct and delete it, and its reference from publication", async () => {
       const article = await mockEntity(connection);

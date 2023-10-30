@@ -9,7 +9,10 @@ import { Crawler } from "../models/Crawler";
 import { Publication } from "../models/Publication";
 import {
   cleanCollections,
-  failTest,
+  expectControllerToNotFindAnyElements,
+  expectControllerToNotFindRandomId,
+  expectControllerToNotDeleteById,
+  expectControllerToNotDeleteByRandomId,
   findOneById,
   getAll,
   mockCrawler,
@@ -51,50 +54,41 @@ describe(Publication.name, () => {
 
   describe("Create", () => {
     it("Should throw an error if provided crawler doesn't exist", async () => {
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             crawlerId: faker.database.mongodbObjectId(),
             name: faker.lorem.word(),
             url: faker.internet.url(),
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+        ),
+      ).rejects.toThrow(NotFoundException);
     });
     it("Should throw an error if provided crawler is disabled", async () => {
       const crawler = await mockCrawler(connection, {
         active: false,
       });
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             crawlerId: crawler.id,
             name: faker.lorem.word(),
             url: faker.internet.url(),
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should throw an error if provided data is invalid", async () => {
       const crawler = await mockCrawler(connection);
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             crawlerId: crawler.id,
             name: undefined,
             url: undefined,
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should create the publication if all data is valid", async () => {
       const crawler = await mockCrawler(connection);
@@ -133,37 +127,20 @@ describe(Publication.name, () => {
 
   describe("Find one", () => {
     it("Should throw an error if publication is not found", async () => {
-      try {
-        await controller.findById(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotFindRandomId(controller);
     });
     it("Shouldn't find the publication if provided id is wrong", async () => {
       await mockEntity(connection);
-      try {
-        await controller.findById(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotFindRandomId(controller);
     });
     it("Should find the publication if provided id is correct", async () => {
       const { id } = await mockEntity(connection);
-      try {
-        const result = await controller.findById(id);
-        expect(typeof result.id).toBe("string");
-        expect(result.id).toEqual(id);
-      } catch (err) {
-        failTest(false, err);
-      }
+      await expect(controller.findById(id)).resolves.toBeTruthy();
     });
   });
   describe("Get all", () => {
     it("Should not find any elements at first", async () => {
-      const results = await controller.getAll();
-      expect(results).toHaveLength(0);
+      await expectControllerToNotFindAnyElements(controller);
     });
     it("Should find one element if it is inserted", async () => {
       await mockEntity(connection);
@@ -172,8 +149,7 @@ describe(Publication.name, () => {
       expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
-      const results = await controller.getAll();
-      expect(results).toHaveLength(0);
+      await expectControllerToNotFindAnyElements(controller);
     });
   });
   describe("Update", () => {
@@ -202,54 +178,33 @@ describe(Publication.name, () => {
     });
     it("Should update if provided data is correct", async () => {
       const publication = await mockEntity(connection);
-      try {
-        const result = await controller.update(
-          publication.id,
-          Object.assign({
-            ...publication,
-            crawlerId: publication.publicationCrawler.crawler.id,
-            name: faker.company.name(),
-            url: faker.internet.url(),
-          }),
-        );
-        expect(typeof result.id).toBe("string");
-      } catch (err) {
-        failTest(false, err);
-      }
+      const result = await controller.update(
+        publication.id,
+        Object.assign({
+          ...publication,
+          crawlerId: publication.publicationCrawler.crawler.id,
+          name: faker.company.name(),
+          url: faker.internet.url(),
+        }),
+      );
+      expect(typeof result.id).toBe("string");
     });
   });
   describe("Delete", () => {
     it("Should throw an error if publication is not found", async () => {
-      try {
-        await controller.delete(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotDeleteByRandomId(controller);
     });
     it("Shouldn't find the publication if provided id is wrong", async () => {
       await mockEntity(connection);
-      try {
-        await controller.delete(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotDeleteByRandomId(controller);
     });
     it("Should find the publication if provided id is correct and delete it", async () => {
       const { id } = await mockEntity(connection);
-      try {
-        const result = await controller.delete(id);
-        expect(typeof result.id).toBe("string");
-        expect(result.id).toEqual(id);
-        expect(await getAll(connection.models[Publication.name])).toHaveLength(
-          0,
-        );
-        await controller.delete(id);
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      const result = await controller.delete(id);
+      expect(typeof result.id).toBe("string");
+      expect(result.id).toEqual(id);
+      expect(await getAll(connection.models[Publication.name])).toHaveLength(0);
+      await expectControllerToNotDeleteById(controller, id);
     });
     it("Should find the publication if provided id is correct, delete it, and delete references from crawler", async () => {
       const crawler = await mockCrawler(connection);

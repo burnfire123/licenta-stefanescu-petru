@@ -50,7 +50,7 @@ import { RolePermissionService } from "./role-permission/role-permission.service
 import { commonModuleImports } from "./models/constants";
 import { databaseConfig } from "src/configs/dev/database.config";
 import { AuthorizationMiddleware } from "./authorization/authorization.middleware";
-import { RolePermissionController } from './role-permission/role-permission.controller';
+import { RolePermissionController } from "./role-permission/role-permission.controller";
 
 @Module({
   imports: [

@@ -14,7 +14,10 @@ import {
 } from "../models/ContentFilter";
 import {
   cleanCollections,
-  failTest,
+  expectControllerToNotFindAnyElements,
+  expectControllerToNotFindRandomId,
+  expectControllerToNotDeleteById,
+  expectControllerToNotDeleteByRandomId,
   findOneById,
   getAll,
   mockArticle,
@@ -56,32 +59,28 @@ describe(ContentFilterController.name, () => {
 
   describe("Create", () => {
     it("Should throw an error if provided data is invalid", async () => {
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             name: "filter",
             type: "aaa",
             value: "bbb",
             matchAction: "ccc",
           }),
-        );
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should create the content filter if provided data is correct", async () => {
-      try {
-        await controller.create(
+      await expect(
+        controller.create(
           Object.assign({
             name: "filter",
             type: "exact",
             value: "content",
             matchAction: "delete",
           }),
-        );
-      } catch (err) {
-        failTest(false, err);
-      }
+        ),
+      ).resolves.toBeTruthy();
     });
     it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should add rejected contents for type exact", async () => {
       const article1 = await mockArticle(connection, {
@@ -90,21 +89,17 @@ describe(ContentFilterController.name, () => {
       const article2 = await mockArticle(connection, {
         content: ["Content to remove", "One content to stay"],
       });
-      try {
-        const result = await controller.create(
-          Object.assign({
-            name: "filter",
-            type: "exact",
-            value: "Content to remove",
-            matchAction: "reject",
-          }),
-        );
-        expect(result.rejectedContent).toHaveLength(2);
-        expect(result.rejectedContent[0].article.id).toEqual(article1.id);
-        expect(result.rejectedContent[1].article.id).toEqual(article2.id);
-      } catch (err) {
-        failTest(false, err);
-      }
+      const result = await controller.create(
+        Object.assign({
+          name: "filter",
+          type: "exact",
+          value: "Content to remove",
+          matchAction: "reject",
+        }),
+      );
+      expect(result.rejectedContent).toHaveLength(2);
+      expect(result.rejectedContent[0].article.id).toEqual(article1.id);
+      expect(result.rejectedContent[1].article.id).toEqual(article2.id);
     });
     it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should add rejected contents for type regex", async () => {
       const article1 = await mockArticle(connection, {
@@ -113,21 +108,17 @@ describe(ContentFilterController.name, () => {
       const article2 = await mockArticle(connection, {
         content: ["Content to 4444 remove", "One content to stay"],
       });
-      try {
-        const result = await controller.create(
-          Object.assign({
-            name: "filter",
-            type: "regex",
-            value: "[a-z] [0-9]{3,5}",
-            matchAction: "reject",
-          }),
-        );
-        expect(result.rejectedContent).toHaveLength(2);
-        expect(result.rejectedContent[0].article.id).toEqual(article1.id);
-        expect(result.rejectedContent[1].article.id).toEqual(article2.id);
-      } catch (err) {
-        failTest(false, err);
-      }
+      const result = await controller.create(
+        Object.assign({
+          name: "filter",
+          type: "regex",
+          value: "[a-z] [0-9]{3,5}",
+          matchAction: "reject",
+        }),
+      );
+      expect(result.rejectedContent).toHaveLength(2);
+      expect(result.rejectedContent[0].article.id).toEqual(article1.id);
+      expect(result.rejectedContent[1].article.id).toEqual(article2.id);
     });
     it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should delete contents for type exact", async () => {
       const article1 = await mockArticle(connection, {
@@ -136,31 +127,27 @@ describe(ContentFilterController.name, () => {
       const article2 = await mockArticle(connection, {
         content: ["Content to remove", "One content to stay"],
       });
-      try {
-        const result = await controller.create(
-          Object.assign({
-            name: "filter",
-            type: "exact",
-            value: "Content to remove",
-            matchAction: ContentFilterRuleMatchAction.delete,
-          }),
-        );
-        expect(result.rejectedContent).toHaveLength(0);
-        const newArticle1 = await findOneById<Article>(
-          connection.models[Article.name],
-          article1.id,
-        );
-        const newArticle2 = await findOneById<Article>(
-          connection.models[Article.name],
-          article2.id,
-        );
-        expect(newArticle1.content).toHaveLength(1);
-        expect(newArticle1.rejectedContent).toHaveLength(0);
-        expect(newArticle2.content).toHaveLength(1);
-        expect(newArticle2.rejectedContent).toHaveLength(0);
-      } catch (err) {
-        failTest(false, err);
-      }
+      const result = await controller.create(
+        Object.assign({
+          name: "filter",
+          type: "exact",
+          value: "Content to remove",
+          matchAction: ContentFilterRuleMatchAction.delete,
+        }),
+      );
+      expect(result.rejectedContent).toHaveLength(0);
+      const newArticle1 = await findOneById<Article>(
+        connection.models[Article.name],
+        article1.id,
+      );
+      const newArticle2 = await findOneById<Article>(
+        connection.models[Article.name],
+        article2.id,
+      );
+      expect(newArticle1.content).toHaveLength(1);
+      expect(newArticle1.rejectedContent).toHaveLength(0);
+      expect(newArticle2.content).toHaveLength(1);
+      expect(newArticle2.rejectedContent).toHaveLength(0);
     });
     it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should delete contents for type regex", async () => {
       const article1 = await mockArticle(connection, {
@@ -169,66 +156,45 @@ describe(ContentFilterController.name, () => {
       const article2 = await mockArticle(connection, {
         content: ["@!4444 content to remove", "One content to stay"],
       });
-      try {
-        const result = await controller.create(
-          Object.assign({
-            name: "filter",
-            type: "regex",
-            value: "^[^a-z]![0-9]+",
-            matchAction: ContentFilterRuleMatchAction.delete,
-          }),
-        );
-        expect(result.rejectedContent).toHaveLength(0);
-        const newArticle1 = await findOneById<Article>(
-          connection.models[Article.name],
-          article1.id,
-        );
-        const newArticle2 = await findOneById<Article>(
-          connection.models[Article.name],
-          article2.id,
-        );
-        expect(newArticle1.content).toHaveLength(1);
-        expect(newArticle1.rejectedContent).toHaveLength(0);
-        expect(newArticle2.content).toHaveLength(1);
-        expect(newArticle2.rejectedContent).toHaveLength(0);
-      } catch (err) {
-        failTest(false, err);
-      }
+      const result = await controller.create(
+        Object.assign({
+          name: "filter",
+          type: "regex",
+          value: "^[^a-z]![0-9]+",
+          matchAction: ContentFilterRuleMatchAction.delete,
+        }),
+      );
+      expect(result.rejectedContent).toHaveLength(0);
+      const newArticle1 = await findOneById<Article>(
+        connection.models[Article.name],
+        article1.id,
+      );
+      const newArticle2 = await findOneById<Article>(
+        connection.models[Article.name],
+        article2.id,
+      );
+      expect(newArticle1.content).toHaveLength(1);
+      expect(newArticle1.rejectedContent).toHaveLength(0);
+      expect(newArticle2.content).toHaveLength(1);
+      expect(newArticle2.rejectedContent).toHaveLength(0);
     });
   });
   describe("Find one", () => {
     it("Should throw an error if content filter is not found", async () => {
-      try {
-        await controller.findById(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotFindRandomId(controller);
     });
     it("Shouldn't find the content filter if provided id is wrong", async () => {
       await mockEntity(connection);
-      try {
-        await controller.findById(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotFindRandomId(controller);
     });
     it("Should find the content filter if provided id is correct", async () => {
       const { id } = await mockEntity(connection);
-      try {
-        const result = await controller.findById(id);
-        expect(typeof result.id).toBe("string");
-        expect(result.id).toEqual(id);
-      } catch (err) {
-        failTest(false, err);
-      }
+      await expect(controller.findById(id)).resolves.toBeTruthy();
     });
   });
   describe("Get all", () => {
     it("Should not find any elements at first", async () => {
-      const results = await controller.getAll();
-      expect(results).toHaveLength(0);
+      await expectControllerToNotFindAnyElements(controller);
     });
     it("Should find one element if it is inserted", async () => {
       await mockEntity(connection);
@@ -237,15 +203,14 @@ describe(ContentFilterController.name, () => {
       expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
-      const results = await controller.getAll();
-      expect(results).toHaveLength(0);
+      await expectControllerToNotFindAnyElements(controller);
     });
   });
   describe("Update", () => {
     it("Should throw an error if provided data is invalid", async () => {
       const contentFilter = await mockEntity(connection);
-      try {
-        await controller.update(
+      await expect(
+        controller.update(
           contentFilter.id,
           Object.assign({
             name: "",
@@ -253,15 +218,12 @@ describe(ContentFilterController.name, () => {
             matchAction: "blabla",
             type: "abc",
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(ConflictException);
-      }
+        ),
+      ).rejects.toThrow(ConflictException);
     });
     it("Should throw an error if provided article doesn't exist", async () => {
-      try {
-        await controller.update(
+      await expect(
+        controller.update(
           faker.database.mongodbObjectId(),
           Object.assign({
             name: "Content filter",
@@ -269,28 +231,21 @@ describe(ContentFilterController.name, () => {
             matchAction: "delete",
             type: "exact",
           }),
-        );
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+        ),
+      ).rejects.toThrow(NotFoundException);
     });
     it("Should update if provided data is correct", async () => {
       const contentFilter = await mockEntity(connection);
-      try {
-        const result = await controller.update(
-          contentFilter.id,
-          Object.assign({
-            name: "Content filter",
-            value: "Content to remove",
-            matchAction: "delete",
-            type: "exact",
-          }),
-        );
-        expect(typeof result.id).toBe("string");
-      } catch (err) {
-        failTest(false, err);
-      }
+      const result = await controller.update(
+        contentFilter.id,
+        Object.assign({
+          name: "Content filter",
+          value: "Content to remove",
+          matchAction: "delete",
+          type: "exact",
+        }),
+      );
+      expect(typeof result.id).toBe("string");
     });
   });
   describe("Apply filter", () => {
@@ -464,36 +419,21 @@ describe(ContentFilterController.name, () => {
   });
   describe("Delete", () => {
     it("Should throw an error if content filter is not found", async () => {
-      try {
-        await controller.delete(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotDeleteByRandomId(controller);
     });
     it("Shouldn't find the content filter if provided id is wrong", async () => {
       await mockEntity(connection);
-      try {
-        await controller.delete(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotDeleteByRandomId(controller);
     });
     it("Should find the content filter if provided id is correct and delete it", async () => {
       const { id } = await mockEntity(connection);
-      try {
-        const result = await controller.delete(id);
-        expect(typeof result.id).toBe("string");
-        expect(result.id).toEqual(id);
-        expect(
-          await getAll(connection.models[ContentFilterRule.name]),
-        ).toHaveLength(0);
-        await controller.delete(id);
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      const result = await controller.delete(id);
+      expect(typeof result.id).toBe("string");
+      expect(result.id).toEqual(id);
+      expect(
+        await getAll(connection.models[ContentFilterRule.name]),
+      ).toHaveLength(0);
+      await expectControllerToNotDeleteById(controller, id);
     });
   });
 });

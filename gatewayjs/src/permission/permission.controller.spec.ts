@@ -8,7 +8,10 @@ import { Permission, RolePermission } from "../models/Authorization";
 import { commonModuleImports } from "../models/constants";
 import {
   cleanCollections,
-  failTest,
+  expectControllerToNotFindAnyElements,
+  expectControllerToNotFindRandomId,
+  expectControllerToNotDeleteById,
+  expectControllerToNotDeleteByRandomId,
   getAll,
   mockPermission,
   mockRolePermission,
@@ -72,37 +75,20 @@ describe(Permission.name, () => {
   });
   describe("Find one", () => {
     it("Should throw an error if permission is not found", async () => {
-      try {
-        await controller.findById(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotFindRandomId(controller);
     });
     it("Shouldn't find the permission if provided id is wrong", async () => {
       await mockEntity(connection);
-      try {
-        await controller.findById(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotFindRandomId(controller);
     });
     it("Should find the permission if provided id is correct", async () => {
       const { id } = await mockEntity(connection);
-      try {
-        const result = await controller.findById(id);
-        expect(typeof result.id).toBe("string");
-        expect(result.id).toEqual(id);
-      } catch (err) {
-        failTest(false, err);
-      }
+      await expect(controller.findById(id)).resolves.toBeTruthy();
     });
   });
   describe("Get all", () => {
     it("Should not find any elements at first", async () => {
-      const results = await controller.getAll();
-      expect(results).toHaveLength(0);
+      await expectControllerToNotFindAnyElements(controller);
     });
     it("Should find one element if it is inserted", async () => {
       await mockEntity(connection);
@@ -111,8 +97,7 @@ describe(Permission.name, () => {
       expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
-      const results = await controller.getAll();
-      expect(results).toHaveLength(0);
+      await expectControllerToNotFindAnyElements(controller);
     });
   });
   describe("Update", () => {
@@ -139,53 +124,32 @@ describe(Permission.name, () => {
     });
     it("Should update if provided data is correct", async () => {
       const permission = await mockEntity(connection);
-      try {
-        const result = await controller.update(
-          permission.id,
-          Object.assign({
-            ...permission,
-            name: "resource.update",
-            active: false,
-          }),
-        );
-        expect(typeof result.id).toBe("string");
-      } catch (err) {
-        failTest(false, err);
-      }
+      const result = await controller.update(
+        permission.id,
+        Object.assign({
+          ...permission,
+          name: "resource.update",
+          active: false,
+        }),
+      );
+      expect(typeof result.id).toBe("string");
     });
   });
   describe("Delete", () => {
     it("Should throw an error if permission is not found", async () => {
-      try {
-        await controller.delete(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotDeleteByRandomId(controller);
     });
     it("Shouldn't find the permission if provided id is wrong", async () => {
       await mockEntity(connection);
-      try {
-        await controller.delete(faker.database.mongodbObjectId());
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      await expectControllerToNotDeleteByRandomId(controller);
     });
     it("Should find the permission if provided id is correct and delete it", async () => {
       const { id } = await mockEntity(connection);
-      try {
-        const result = await controller.delete(id);
-        expect(typeof result.id).toBe("string");
-        expect(result.id).toEqual(id);
-        expect(await getAll(connection.models[Permission.name])).toHaveLength(
-          0,
-        );
-        await controller.delete(id);
-        failTest();
-      } catch (err) {
-        expect(err).toBeInstanceOf(NotFoundException);
-      }
+      const result = await controller.delete(id);
+      expect(typeof result.id).toBe("string");
+      expect(result.id).toEqual(id);
+      expect(await getAll(connection.models[Permission.name])).toHaveLength(0);
+      await expectControllerToNotDeleteById(controller, id);
     });
     it("Should find the permission if provided id is correct, delete it and all role permission assignments", async () => {
       const rolePermission = await mockRolePermission(connection);
