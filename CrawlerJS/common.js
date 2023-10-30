@@ -42,7 +42,7 @@ export default async function initApp(params) {
     crawlerId,
     token
   });
-  const { crawler: { configs } } = currentPublication;
+  const { publicationCrawler: { crawler: { configs } } } = currentPublication;
   const articleSender = new ArticleSender(
     payloadQueue,
     gatewayService,

@@ -18,7 +18,7 @@ export class AuthorizationMiddleware implements NestMiddleware {
   async use(req: any, res: any, next: () => void) {
     const {
       headers: { authorization },
-      url,
+      baseUrl: url,
       method,
     } = req;
     try {

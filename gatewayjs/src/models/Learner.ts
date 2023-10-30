@@ -37,24 +37,3 @@ export class Learner extends Document {
 }
 
 export const LearnerSchema = SchemaFactory.createForClass(Learner);
-
-// export const LearnerSchema = new mongoose.Schema(
-//   {
-//     active: { type: Boolean, required: true, default: true },
-//     user: { type: mongoose.SchemaTypes.ObjectId, required: true, ref: "user" },
-//     configs: {
-//       type: [
-//         {
-//           name: { type: String, required: true },
-//           value: { type: String, required: true },
-//         },
-//       ],
-//       required: true,
-//     },
-//   },
-//   {
-//     timestamps: true,
-//   },
-// );
-
-// export const LearnerModel = mongoose.model<Learner>("learner", LearnerSchema);

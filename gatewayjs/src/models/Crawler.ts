@@ -40,7 +40,7 @@ export class Crawler extends Document {
     type: [
       {
         name: { type: String, required: true },
-        value: { type: String, required: true },
+        value: { type: mongoose.Schema.Types.Mixed, required: true },
       },
     ],
   })

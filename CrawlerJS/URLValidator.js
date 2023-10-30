@@ -15,8 +15,11 @@ export class URLValidator {
   constructor(visitedSet, url, configs) {
     this._url = url;
     this._visitedSet = visitedSet;
-    const urlBlacklistConfig = configs["url_blacklist"];
-    this._urlBlacklist = urlBlacklistConfig;
+    const urlBlacklistConfig = configs.find(c => c.name === "url_blacklist");
+    if (!urlBlacklistConfig) {
+      throw new Error("Provided crawler lacks the url_blacklist config");
+    }
+    this._urlBlacklist = urlBlacklistConfig.value;
   }
 
   _isURLOnSameDomain(url) {

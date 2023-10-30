@@ -51,6 +51,7 @@ export class ArticleService
     @Inject("rmqConnection") public rmqConnection: Channel,
   ) {
     super(model);
+    this.mapRMQMethods();
   }
 
   private findPublication: FindByIdOperation<Publication> =

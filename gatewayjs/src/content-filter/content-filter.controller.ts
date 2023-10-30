@@ -4,7 +4,7 @@ import { BaseController } from "../presentation/base/base.controller";
 import { IContentFilterService } from "./content-filter.interface";
 import { ContentFilterService } from "./content-filter.service";
 
-@Controller("contentFilterRules")
+@Controller("contentFilterRule")
 export class ContentFilterController
   extends BaseController<ContentFilterRule>
   implements IContentFilterService
