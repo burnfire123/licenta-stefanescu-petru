@@ -330,6 +330,16 @@ export const commonModuleImports = (
             unique: true,
           },
         );
+        schema.pre("findOne", async function () {
+          this.populate({
+            path: "roleAssignments",
+            populate: [
+              {
+                path: "role",
+              },
+            ],
+          });
+        });
         return schema;
       },
     },
@@ -404,6 +414,16 @@ export const commonModuleImports = (
               },
             },
           );
+          await this.$model(User.name).updateOne(
+            {
+              _id: this.user,
+            },
+            {
+              $addToSet: {
+                roleAssignments: this,
+              },
+            },
+          );
         });
         schema.pre(
           "deleteOne",
@@ -416,6 +436,16 @@ export const commonModuleImports = (
               {
                 $pull: {
                   users: this.id,
+                },
+              },
+            );
+            await this.$model(User.name).updateOne(
+              {
+                _id: this.user,
+              },
+              {
+                $pull: {
+                  roleAssignments: this.id,
                 },
               },
             );

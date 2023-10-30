@@ -65,6 +65,17 @@ export class User extends Document {
     ],
   })
   learners?: Learner[];
+  @Prop({
+    required: true,
+    default: [],
+    type: [
+      {
+        type: mongoose.Schema.ObjectId,
+        ref: "UserRole",
+      },
+    ],
+  })
+  roleAssignments: UserRole[];
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

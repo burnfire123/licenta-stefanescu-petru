@@ -37,27 +37,23 @@ export default class ChangeUserPasswordOperation extends Operation<
     this.passwordUtils.validatePasswordString(oldPassword);
     this.passwordUtils.validatePasswordString(newPassword);
     const user = await this.findUserByIdOperation.execute(userId);
-    // TODO: optimize this so that it uses mongo to add the new password
-    user.passwords = user.passwords.map((password) => ({
-      ...password,
-      active: false,
-    }));
     const token = this.passwordUtils.generateToken();
-    user.passwords.push({
-      value: this.passwordUtils.generatePasswordHash(newPassword),
-      active: true,
-      token,
-    });
-    await this.userModel.updateOne(
-      {
-        id: user.id,
-      },
-      {
-        $set: {
-          passwords: user.passwords,
+    await user.updateOne({
+      $set: {
+        passwords: {
+          active: false,
         },
       },
-    );
+    });
+    await user.updateOne({
+      $addToSet: {
+        passwords: {
+          active: true,
+          token,
+          value: this.passwordUtils.generatePasswordHash(newPassword),
+        },
+      },
+    });
     return { token };
   }
 }

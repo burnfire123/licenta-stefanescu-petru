@@ -109,15 +109,15 @@ export async function mockLearner(
 export async function mockUser(connection: Connection, data?: Partial<User>) {
   const passwordUtils = new PasswordUtils();
   return insertData<User>(connection.models[User.name], {
-    firstName: "Normal",
-    lastName: "User",
-    username: `normaluser${Math.random()}`,
+    firstName: faker.person.firstName(),
+    lastName: faker.person.lastName(),
+    username: faker.internet.userName(),
     status: UserStatus.active,
     passwords: [
       {
         active: true,
         token: passwordUtils.generateToken(),
-        value: passwordUtils.generatePasswordHash("password"),
+        value: passwordUtils.generatePasswordHash(faker.internet.password()),
       },
     ],
     ...data,

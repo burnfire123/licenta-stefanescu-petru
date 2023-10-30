@@ -1,9 +1,10 @@
 import { Operation } from "../Operation";
 import bcrypt from "bcrypt";
-import { ILoginData, User, UserPassword } from "../../models/User";
+import { ILoginData, User, UserPassword, UserStatus } from "../../models/User";
 import { ConflictException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
+import PasswordUtils from "./PasswordUtils";
 
 type IInput = ILoginData;
 type IOutput = UserPassword & { userId: string };
@@ -12,6 +13,7 @@ export default class FindUserPasswordOperation extends Operation<
   IInput,
   IOutput
 > {
+  private passwordUtils: PasswordUtils = new PasswordUtils();
   constructor(@InjectModel(User.name) private readonly userModel: Model<User>) {
     super();
   }
@@ -23,7 +25,7 @@ export default class FindUserPasswordOperation extends Operation<
     const results = await this.userModel
       .findOne({
         username,
-        status: "active",
+        status: UserStatus.active,
         passwords: {
           $elemMatch: {
             active: true,
