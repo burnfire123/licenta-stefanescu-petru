@@ -17,3 +17,5 @@ GatewayJS/**/*.js
 **/*.env.*/**
 .env.*
 *.config.*
+*.pyc
+*.yaml

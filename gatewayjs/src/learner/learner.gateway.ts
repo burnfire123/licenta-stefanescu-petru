@@ -41,6 +41,7 @@ export class LearnerGateway
     );
   }
   handleDisconnect(client: Socket) {
+    console.log(`[WS] Client disconnected.`);
     this.webSocketClients.delete(client);
   }
   private broadcastEventToClients(eventType: string, data: any) {
