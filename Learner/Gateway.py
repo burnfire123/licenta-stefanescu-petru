@@ -15,7 +15,6 @@ class Gateway:
 		self.__ws_port = ws_port
 		self.__http_port = http_port
 		self.__configs: list = self.__acquire_gateway_data()
-		self.__socket = None
 		self.__repositories: dict[str, Repository] = repositories
 		self.__messages_queue: queue.SimpleQueue = queue.SimpleQueue()
 	
@@ -24,7 +23,18 @@ class Gateway:
 			"Authorization": f"Bearer {self.__learner_token}"
 		})
 		learner_db_data = gateway_request.json()
-		return learner_db_data["configs"]
+		configs = learner_db_data["configs"]
+		self.__validate_learner_configs(configs)
+		return configs
+	
+	def __validate_learner_configs(self, configs):
+		config_names = set()
+		for config in configs:
+			config_names.add(config["name"])
+		required_configs = ["accepted_labels"]
+		for rc in required_configs:
+			if rc not in config_names:
+				raise Exception(f"Missing required config: {rc}")
 	
 	def __get_websocket_connection(self) -> ClientConnection:
 		return connect(f"ws://{self.__host}:{self.__ws_port}/")
