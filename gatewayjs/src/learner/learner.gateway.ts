@@ -69,6 +69,7 @@ export class LearnerGateway
   async handleLearnerConnection(client: Socket, payload: any) {
     try {
       await this.learnerService.authorizeLearner(payload);
+      console.log("Authorized learner with the following payload:", payload);
       this.webSocketClients.add(client);
       const trainData = await this.trainDataService.getAll();
       const targets = await this.targetService.getAll();

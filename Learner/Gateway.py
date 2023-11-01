@@ -1,4 +1,5 @@
-from typing import List
+import queue
+import threading
 import requests
 import json
 from websockets.sync.client import connect, ClientConnection
@@ -13,9 +14,10 @@ class Gateway:
 		self.__host = host
 		self.__ws_port = ws_port
 		self.__http_port = http_port
-		self.__configs: List = self.__acquire_gateway_data()
+		self.__configs: list = self.__acquire_gateway_data()
 		self.__socket = None
 		self.__repositories: dict[str, Repository] = repositories
+		self.__messages_queue: queue.SimpleQueue = queue.SimpleQueue()
 	
 	def __acquire_gateway_data(self):
 		gateway_request = requests.get(f"http://{self.__host}:{self.__http_port}/learner/{self.__learner_id}", headers={
@@ -24,10 +26,11 @@ class Gateway:
 		learner_db_data = gateway_request.json()
 		return learner_db_data["configs"]
 	
-	def __get_websocket_connection(self):
+	def __get_websocket_connection(self) -> ClientConnection:
 		return connect(f"ws://{self.__host}:{self.__ws_port}/")
 	
-	def authenticate_websocket(self, socket: ClientConnection):
+	def __authenticate_websocket(self, socket: ClientConnection):
+		socket.recv()
 		socket.send(json.dumps({
 			"event": "learnerConnection",
 			"data": {
@@ -40,12 +43,31 @@ class Gateway:
 			self.__repositories["trainData"].add(tD)
 		for t in initial_data["targets"]:
 			self.__repositories["target"].add(t)
-		print(list(map(lambda x: list(x.getall().values()), self.__repositories.values())))
+	
+	def __messages_receiver(self, socket: ClientConnection):
+		while True:
+			print("Waiting for message from gateway")
+			print(socket.recv())
+	
+	def __messages_sender(self, socket: ClientConnection):
+		while True:
+			message_to_send = self.__messages_queue.get()
+			print(f"Sending message: {message_to_send}")
+			socket.send(message_to_send)
+	
+	def send_message(self, message: str):
+		self.__messages_queue.put(message)
 	
 	def start(self):
 		with self.__get_websocket_connection() as socket:
-			print(socket.recv())
-			self.authenticate_websocket(socket)
+			self.__authenticate_websocket(socket)
+			print("Authenticated client successfully")
+			receiver_thread = threading.Thread(target=self.__messages_receiver, args=(socket,))
+			sender_thread = threading.Thread(target=self.__messages_sender, args=(socket,))
+			receiver_thread.start()
+			sender_thread.start()
+			receiver_thread.join()
+			sender_thread.join()
 	
 
 
