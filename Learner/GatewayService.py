@@ -3,6 +3,7 @@ import threading
 import requests
 import json
 from websockets.sync.client import connect, ClientConnection
+from timeit import default_timer as timer
 
 from Repository import Repository
 
@@ -70,8 +71,9 @@ class GatewayService:
 	
 	def start(self):
 		with self.__get_websocket_connection() as socket:
+			first_timer = timer()
 			self.__authenticate_websocket(socket)
-			print("Authenticated client successfully")
+			print(f"Authenticated client successfully. It took {timer()-first_timer} seconds.")
 			receiver_thread = threading.Thread(target=self.__messages_receiver, args=(socket,))
 			sender_thread = threading.Thread(target=self.__messages_sender, args=(socket,))
 			receiver_thread.start()
