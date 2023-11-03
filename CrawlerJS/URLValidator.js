@@ -12,14 +12,10 @@ const BlacklistedError = new URLValidatorError("Link contains blacklisted words"
 const AlreadyVisitedError = new URLValidatorError("Link is already visited");
 
 export class URLValidator {
-  constructor(visitedSet, url, configs) {
+  constructor(visitedSet, url, urlBlacklist) {
     this._url = url;
     this._visitedSet = visitedSet;
-    const urlBlacklistConfig = configs.find(c => c.name === "url_blacklist");
-    if (!urlBlacklistConfig) {
-      throw new Error("Provided crawler lacks the url_blacklist config");
-    }
-    this._urlBlacklist = urlBlacklistConfig.value;
+    this._urlBlacklist = urlBlacklist;
   }
 
   _isURLOnSameDomain(url) {

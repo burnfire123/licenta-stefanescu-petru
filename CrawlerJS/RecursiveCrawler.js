@@ -5,9 +5,6 @@ import puppeteer, { Page } from 'puppeteer';
 import { setTimeout } from "node:timers/promises";
 
 export class RecursiveCrawler {
-  static _RECURSION_DEPTH_LIMIT = 100;
-  static _DELAY_TIME_MS = 2000;
-  static _MIN_PARAGRAPH_LENGTH = 20;
   constructor(url, payloadQueue, articleSender, configs, id = "") {
     this._url = url;
     this._id = id;
@@ -15,10 +12,25 @@ export class RecursiveCrawler {
       `Created Crawler instance with following parameters: url - ${url}, id - ${id}`
     );
     this._visited = new Set();
-    this._urlValidator = new URLValidator(this._visited, this._url, configs);
+    this._configs = this._parseConfigs(configs);
+    this._urlValidator = new URLValidator(this._visited, this._url, this._configs.url_blacklist);
     this._eventEmitter = new EventEmitter();
     this._payloadQueue = payloadQueue;
     this._subscribeArticleSender(articleSender);
+  }
+
+  _parseConfigs(configs) {
+    const requiredConfigs = ["url_blacklist", "delay_time_ms"];
+    const providedConfigsSet = new Set(configs.map(config => config.name));
+    const hasAllRequiredConfigs = !requiredConfigs.some(rc => providedConfigsSet.has(rc) === false);
+    if (!hasAllRequiredConfigs) {
+      throw new Error("Missing requried configs");
+    }
+    const result = {};
+    for (const config of configs) {
+      result[config.name] = config.value;
+    }
+    return result;
   }
 
   _addVisited(url) {
@@ -70,7 +82,7 @@ export class RecursiveCrawler {
         Logger.log(`Visited ${urlToVisit}`);
         navigationStack.push(...filteredLinks);
 
-        await setTimeout(3000);
+        await setTimeout(this._configs.delay_time_ms);
       } else {
         Logger.error(validationResult.message);
       }
