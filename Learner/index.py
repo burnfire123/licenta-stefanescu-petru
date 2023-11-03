@@ -1,11 +1,11 @@
 from ConfigManager import ConfigManager
-from Gateway import Gateway
+from GatewayService import GatewayService
 from Repository import Repository
 
 def run():
     ...
 
-def handle_gateway(gateway: Gateway):
+def handle_gateway(gateway: GatewayService):
     gateway.start()
 
 
@@ -17,7 +17,7 @@ def main():
         "trainData": Repository(),
         "target": Repository(),
     }
-    gateway = Gateway(learner_config["id"], learner_config["token"], gateway_config["host"], gateway_config["ws_port"], gateway_config["http_port"], repositories)
+    gateway = GatewayService(learner_config["id"], learner_config["token"], gateway_config["host"], gateway_config["ws_port"], gateway_config["http_port"], repositories)
     handle_gateway(gateway)
 
 

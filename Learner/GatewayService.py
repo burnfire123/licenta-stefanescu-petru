@@ -7,7 +7,7 @@ from websockets.sync.client import connect, ClientConnection
 from Repository import Repository
 
 
-class Gateway:
+class GatewayService:
 	def __init__(self, learner_id, learner_token, host, ws_port, http_port, repositories) -> None:
 		self.__learner_id = learner_id
 		self.__learner_token = learner_token
