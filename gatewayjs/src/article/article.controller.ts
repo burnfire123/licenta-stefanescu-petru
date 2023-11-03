@@ -2,14 +2,14 @@ import { Controller, Inject } from "@nestjs/common";
 import { Article } from "../models/Article";
 import { BaseController } from "../presentation/base/base.controller";
 import { IArticleService } from "./article.interface";
-import { ArticleService } from "./article.service";
+import { EventEmittingArticleService } from "./article.service";
 
 @Controller("article")
 export class ArticleController
   extends BaseController<Article>
   implements IArticleService
 {
-  constructor(@Inject(ArticleService) service: IArticleService) {
+  constructor(@Inject(EventEmittingArticleService) service: IArticleService) {
     super(service);
   }
 }

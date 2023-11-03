@@ -4,10 +4,10 @@ import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
-import { ArticleService } from "../article/article.service";
 import { Article } from "../models/Article";
 import { commonModuleImports } from "../models/constants";
 import { ContentFilterRule, RejectedContent } from "../models/ContentFilter";
+import { learnerEventEmitterProvider } from "../providers/learner-event-emitter/learner-event-emitter";
 import {
   cleanCollections,
   expectControllerToNotFindAnyElements,
@@ -33,14 +33,7 @@ describe(RejectedContent.name, () => {
         "../../configs/test/test.env",
         databaseConfig,
       ),
-      providers: [
-        RejectedContentService,
-        ArticleService,
-        {
-          provide: "rmqConnection",
-          useValue: null,
-        },
-      ],
+      providers: [RejectedContentService, learnerEventEmitterProvider],
     }).compile();
 
     controller = module.get<RejectedContentController>(

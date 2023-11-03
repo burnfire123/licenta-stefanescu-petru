@@ -49,6 +49,7 @@ export const commonModuleImports = (
     load: [
       () => ({
         REDIS_URL: "redis://default:redis@localhost:6379/0",
+        RMQ_URL: "amqp://guest:guest@localhost:5672/",
       }),
     ],
   }),

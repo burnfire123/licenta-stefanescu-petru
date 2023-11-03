@@ -9,6 +9,8 @@ import {
 import { IncomingMessage } from "http";
 import { Socket } from "socket.io";
 import { EventEmitter } from "stream";
+import { IArticleService } from "../article/article.interface";
+import { ArticleService } from "../article/article.service";
 import { ITargetService } from "../target/target.interface";
 import { EventEmittingTargetService } from "../target/target.service";
 import { ITrainDataService } from "../train-data/train-data.interface";
@@ -28,6 +30,8 @@ export class LearnerGateway
     private targetService: ITargetService,
     @Inject(EventEmittingTrainDataService)
     private trainDataService: ITrainDataService,
+    @Inject(ArticleService)
+    private articleService: IArticleService,
     @Inject("learnerEventEmitter") learnerEventEmitter: EventEmitter,
   ) {
     learnerEventEmitter.on("create", (data) =>
@@ -73,9 +77,11 @@ export class LearnerGateway
       this.webSocketClients.add(client);
       const trainData = await this.trainDataService.getAll();
       const targets = await this.targetService.getAll();
+      const articles = await this.articleService.getAll();
       return {
         trainData,
         targets,
+        articles,
       };
     } catch (err) {
       console.error(err);

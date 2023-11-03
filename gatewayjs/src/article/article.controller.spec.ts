@@ -8,6 +8,7 @@ import { Article } from "../models/Article";
 import { commonModuleImports } from "../models/constants";
 import { ContentFilterRuleMatchAction } from "../models/ContentFilter";
 import { Publication } from "../models/Publication";
+import { learnerEventEmitterProvider } from "../providers/learner-event-emitter/learner-event-emitter";
 import {
   cleanCollections,
   expectControllerToNotFindRandomId,
@@ -20,7 +21,7 @@ import {
   mockPublication,
 } from "../utils/test/testUtils";
 import { ArticleController } from "./article.controller";
-import { ArticleService } from "./article.service";
+import { ArticleService, EventEmittingArticleService } from "./article.service";
 
 describe(ArticleController.name, () => {
   let controller: ArticleController;
@@ -36,10 +37,8 @@ describe(ArticleController.name, () => {
       ),
       providers: [
         ArticleService,
-        {
-          provide: "rmqConnection",
-          useValue: null,
-        },
+        learnerEventEmitterProvider,
+        EventEmittingArticleService,
       ],
     }).compile();
 

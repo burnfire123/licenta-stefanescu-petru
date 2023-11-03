@@ -1,9 +1,9 @@
 import { ConflictException, Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Channel } from "amqplib";
+import EventEmitter from "events";
 import { Model } from "mongoose";
 import CRUDService from "../business/crudservice/crudservice.service";
-import { IRMQService } from "../business/rmqservice/rmqservice.interface";
+import EmitEventServiceDecorator from "../business/decorators/EmitEventServiceDecorator";
 import { Article } from "../models/Article";
 import { ContentFilterRule, RejectedContent } from "../models/ContentFilter";
 import { Crawler } from "../models/Crawler";
@@ -15,31 +15,8 @@ import ArticleContentFilterActions from "./ArticleContentFilterActions";
 @Injectable()
 export class ArticleService
   extends CRUDService<Article>
-  implements IArticleService, IRMQService
+  implements IArticleService
 {
-  mapRMQMethods() {
-    this.rmqConnection.consume(
-      "articles",
-      async (msg) => {
-        const decodedMessage = JSON.parse(msg.content.toString());
-        try {
-          await this.create(decodedMessage);
-          console.log(
-            `Added article from RMQ. Additional data: ${JSON.stringify({
-              decodedMessage,
-            })}`,
-          );
-          this.rmqConnection.ack(msg);
-        } catch (err) {
-          console.error("RMQ Error:", err);
-          this.rmqConnection.reject(msg, false);
-        }
-      },
-      {
-        noAck: false,
-      },
-    );
-  }
   constructor(
     @InjectModel(Article.name) model: Model<Article>,
     @InjectModel(Publication.name) private publicationModel: Model<Publication>,
@@ -48,10 +25,8 @@ export class ArticleService
     private rejectedContentModel: Model<RejectedContent>,
     @InjectModel(ContentFilterRule.name)
     private contentFilterModel: Model<ContentFilterRule>,
-    @Inject("rmqConnection") public rmqConnection: Channel,
   ) {
     super(model);
-    this.mapRMQMethods();
   }
 
   private findPublication: FindByIdOperation<Publication> =
@@ -135,5 +110,19 @@ export class ArticleService
       });
     }
     return this.findById(article.id);
+  }
+}
+
+@Injectable()
+export class EventEmittingArticleService
+  extends EmitEventServiceDecorator<Article>
+  implements IArticleService
+{
+  service: IArticleService;
+  constructor(
+    @Inject(ArticleService) service: ArticleService,
+    @Inject("learnerEventEmitter") eventEmitter: EventEmitter,
+  ) {
+    super(service, eventEmitter, Article.name);
   }
 }

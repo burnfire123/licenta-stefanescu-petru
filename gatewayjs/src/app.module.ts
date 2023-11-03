@@ -6,7 +6,10 @@ import {
 } from "@nestjs/common";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
-import { ArticleService } from "./article/article.service";
+import {
+  ArticleService,
+  EventEmittingArticleService,
+} from "./article/article.service";
 import { ArticleController } from "./article/article.controller";
 import { rmqProvider } from "./providers/rmqprovider/rmqprovider";
 import { CrawlerService } from "./crawler/crawler.service";
@@ -18,7 +21,7 @@ import {
   LearnerService,
 } from "./learner/learner.service";
 import { LearnerController } from "./learner/learner.controller";
-import { learnerEventEmitter } from "./providers/learner-event-emitter/learner-event-emitter";
+import { learnerEventEmitterProvider } from "./providers/learner-event-emitter/learner-event-emitter";
 import { PermissionService } from "./permission/permission.service";
 import { PermissionController } from "./permission/permission.controller";
 import { PublicationService } from "./publication/publication.service";
@@ -80,7 +83,7 @@ import { RolePermissionController } from "./role-permission/role-permission.cont
     ContentFilterService,
     LearnerService,
     EventEmittingLearnerService,
-    learnerEventEmitter,
+    learnerEventEmitterProvider,
     PermissionService,
     PublicationService,
     RejectedContentService,
@@ -96,6 +99,7 @@ import { RolePermissionController } from "./role-permission/role-permission.cont
     LearnerGateway,
     DBCommand,
     RolePermissionService,
+    EventEmittingArticleService,
   ],
 })
 export class AppModule implements NestModule {
