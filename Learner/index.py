@@ -14,8 +14,9 @@ def main():
     learner_config = config_manager["learner"]
     gateway_config = config_manager["gateway"]
     repositories = {
-        "trainData": Repository(),
-        "target": Repository(),
+        "TrainData": Repository(),
+        "Target": Repository(),
+        "Article": Repository(),
     }
     gateway = GatewayService(learner_config["id"], learner_config["token"], gateway_config["host"], gateway_config["ws_port"], gateway_config["http_port"], repositories)
     handle_gateway(gateway)

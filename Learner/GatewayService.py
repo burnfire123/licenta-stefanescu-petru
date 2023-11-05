@@ -4,6 +4,7 @@ import requests
 import json
 from websockets.sync.client import connect, ClientConnection
 from timeit import default_timer as timer
+from CRUDMessagesHandler import CRUDMessagesHandler
 
 from Repository import Repository
 
@@ -18,6 +19,7 @@ class GatewayService:
 		self.__configs: list = self.__acquire_gateway_data()
 		self.__repositories: dict[str, Repository] = repositories
 		self.__messages_queue: queue.SimpleQueue = queue.SimpleQueue()
+		self.__crudMessagesHandler = CRUDMessagesHandler(self.__repositories)
 	
 	def __acquire_gateway_data(self):
 		gateway_request = requests.get(f"http://{self.__host}:{self.__http_port}/learner/{self.__learner_id}", headers={
@@ -53,14 +55,34 @@ class GatewayService:
 		}))
 		initial_data = json.loads(socket.recv())
 		for tD in initial_data["trainData"]:
-			self.__repositories["trainData"].add(tD)
+			self.__repositories["TrainData"].add(tD["_id"], tD)
 		for t in initial_data["targets"]:
-			self.__repositories["target"].add(t)
-	
+			self.__repositories["Target"].add(t["_id"], t)
+		for a in initial_data["articles"]:
+			self.__repositories["Article"].add(a["_id"], a)
+
+	def __message_handler(self, message):
+		if "eventType" not in message:
+			raise ValueError("Missing property: eventType")
+		event_type = message["eventType"]
+		handlers = {
+			"create": self.__crudMessagesHandler.create_event_handler,
+			"update": self.__crudMessagesHandler.update_event_handler,
+			"delete": self.__crudMessagesHandler.delete_event_handler
+		}
+		if event_type not in handlers:
+			raise ValueError(f"Unknown event type {event_type}")
+		handlers[event_type](message)
+		print(f"Handled {event_type} message")
+
 	def __messages_receiver(self, socket: ClientConnection):
 		while True:
 			print("Waiting for message from gateway")
-			print(socket.recv())
+			message = json.loads(socket.recv())
+			try:
+				self.__message_handler(message)
+			except Exception as ex:
+				print(ex)
 	
 	def __messages_sender(self, socket: ClientConnection):
 		while True:
