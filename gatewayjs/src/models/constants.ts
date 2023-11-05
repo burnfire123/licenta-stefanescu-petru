@@ -208,9 +208,6 @@ export const commonModuleImports = (
                 path: "crawler",
               },
             },
-            {
-              path: "articles",
-            },
           ]);
         });
         schema.pre("findOne", async function () {
