@@ -1,5 +1,13 @@
 import { Inject, Injectable } from "@nestjs/common";
+import { InjectConnection } from "@nestjs/mongoose";
+import { Connection } from "mongoose";
 import { Command } from "nestjs-command";
+import { ICrawlerService } from "../crawler/crawler.interface";
+import { CrawlerService } from "../crawler/crawler.service";
+import { ILearnerService } from "../learner/learner.interface";
+import { LearnerService } from "../learner/learner.service";
+import { Permission, Role } from "../models/Authorization";
+import { User } from "../models/User";
 import { IPermissionService } from "../permission/permission.interface";
 import { PermissionService } from "../permission/permission.service";
 import { IRolePermissionService } from "../role-permission/role-permission.interface";
@@ -8,6 +16,7 @@ import { IRoleService } from "../role/role.interface";
 import { RoleService } from "../role/role.service";
 import { IUserService } from "../user/user.interface";
 import { UserService } from "../user/user.service";
+import { cleanCollections } from "../utils/test/testUtils";
 
 @Injectable()
 export class DBCommand {
@@ -18,6 +27,12 @@ export class DBCommand {
     private rolePermissionService: IRolePermissionService,
     @Inject(UserService)
     private userService: IUserService,
+    @Inject(CrawlerService)
+    private crawlerService: ICrawlerService,
+    @Inject(LearnerService)
+    private learnerService: ILearnerService,
+    @InjectConnection()
+    private dbConnection: Connection,
   ) {}
   private async seedAuthorization() {
     const permissionIds = await this.seedPermissions();
@@ -26,8 +41,8 @@ export class DBCommand {
       for (const permission of permissionIds.entries()) {
         await this.rolePermissionService.create(
           Object.assign({
-            role: role[1],
-            permission: permission[1],
+            roleId: role[1].id,
+            permissionId: permission[1].id,
           }),
         );
       }
@@ -38,17 +53,17 @@ export class DBCommand {
     };
   }
   private async seedRoles() {
-    const roleIds = new Map<string, string>();
+    const createdRoles = new Map<string, Role>();
     const roles = ["normal", "admin"];
     for (const role of roles) {
-      const { id } = await this.roleService.create(
+      const result = await this.roleService.create(
         Object.assign({
           name: role,
         }),
       );
-      roleIds.set(role, id);
+      createdRoles.set(role, result);
     }
-    return roleIds;
+    return createdRoles;
   }
   private async seedPermissions() {
     const permissions = [
@@ -57,7 +72,7 @@ export class DBCommand {
       "apply.filter",
       "apply.filters",
     ];
-    const permissionIds = new Map<string, string>();
+    const permissionIds = new Map<string, Permission>();
     for (const entity of [
       "publication",
       "article",
@@ -83,36 +98,80 @@ export class DBCommand {
           active: true,
         }),
       );
-      permissionIds.set(permission, createdPermission.id);
+      permissionIds.set(permission, createdPermission);
     }
     return permissionIds;
   }
-  private async seedUser(roleIds: Map<string, string>) {
+  private async seedUser(roles: Map<string, Role>) {
     const normalUser = await this.userService.register({
       firstName: "First Name",
       lastName: "Last Name",
       username: "normaluser",
       password: "PasswordForNormal123!",
-      roleId: roleIds.get("normal"),
+      roleId: roles.get("normal").id,
     });
     const adminUser = await this.userService.register({
       firstName: "First Name",
       lastName: "Last Name Admin",
       username: "adminuser",
       password: "PasswordForAdmin123!",
-      roleId: roleIds.get("admin"),
+      roleId: roles.get("admin").id,
     });
     return {
       normalUser,
       adminUser,
     };
   }
+  private async seedCrawler(user: User) {
+    return this.crawlerService.create(
+      Object.assign({
+        type: "recursive",
+        currentUser: user,
+        configs: [
+          {
+            name: "url_blacklist",
+            value: [
+              "comentarii",
+              "comments",
+              "politica-cookie",
+              "politica-confidentialitate",
+              "termeni-conditii",
+              "#tab",
+            ],
+          },
+          {
+            name: "delay_time_ms",
+            value: 1000,
+          },
+        ],
+      }),
+    );
+  }
+  private async seedLearner(user: User) {
+    return this.learnerService.create(
+      Object.assign({
+        currentUser: user,
+        configs: [
+          {
+            name: "accepted_labels",
+            value: ["happy", "sad"],
+          },
+        ],
+      }),
+    );
+  }
+  private async clearDatabase() {
+    return cleanCollections(Object.values(this.dbConnection.models));
+  }
   @Command({
     command: "seed",
     describe: "Seeds the database",
   })
   async seed() {
+    await this.clearDatabase();
     const { roleIds } = await this.seedAuthorization();
-    await this.seedUser(roleIds);
+    const { adminUser } = await this.seedUser(roleIds);
+    await this.seedCrawler(adminUser);
+    await this.seedLearner(adminUser);
   }
 }
