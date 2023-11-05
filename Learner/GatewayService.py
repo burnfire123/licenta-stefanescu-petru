@@ -23,6 +23,8 @@ class GatewayService:
 		gateway_request = requests.get(f"http://{self.__host}:{self.__http_port}/learner/{self.__learner_id}", headers={
 			"Authorization": f"Bearer {self.__learner_token}"
 		})
+		if gateway_request.status_code == 403:
+			raise Exception("Learner is unauthorized")
 		learner_db_data = gateway_request.json()
 		configs = learner_db_data["configs"]
 		self.__validate_learner_configs(configs)
