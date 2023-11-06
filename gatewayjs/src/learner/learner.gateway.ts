@@ -22,7 +22,13 @@ import { EventEmittingLearnerService } from "./learner.service";
 export class LearnerGateway
   implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
 {
-  private webSocketClients: Set<Socket> = new Set();
+  private webSocketClients: Map<
+    string,
+    {
+      client: Socket;
+      learnerId: string;
+    }
+  > = new Map();
   constructor(
     @Inject(EventEmittingLearnerService)
     private learnerService: ILearnerService,
@@ -44,16 +50,22 @@ export class LearnerGateway
       this.broadcastEventToClients("delete", data),
     );
   }
-  handleDisconnect(client: Socket) {
-    console.log(`[WS] Client disconnected.`);
-    this.webSocketClients.delete(client);
+  async handleDisconnect(client: Socket) {
+    const { learnerId } = this.webSocketClients.get(client.id) || {};
+    console.log(
+      `[WS] Client disconnected. Learner: ${learnerId || "unknown id"}.`,
+    );
+    if (learnerId) {
+      await this.updateLearnerStatus(learnerId, "offline");
+    }
+    this.webSocketClients.delete(client.id);
   }
   private broadcastEventToClients(eventType: string, data: any) {
     const payload = {
       eventType,
       ...data,
     };
-    for (const client of this.webSocketClients.values()) {
+    for (const { client } of this.webSocketClients.values()) {
       client.send(JSON.stringify(payload));
     }
     console.log("Broadcasted event: ", payload);
@@ -69,12 +81,25 @@ export class LearnerGateway
     console.log("Initialized learner WS gateway.");
   }
 
+  async updateLearnerStatus(learnerId: string, status: "offline" | "idle") {
+    return this.learnerService.update(
+      learnerId,
+      Object.assign({
+        status,
+      }),
+    );
+  }
+
   @SubscribeMessage("learnerConnection")
   async handleLearnerConnection(client: Socket, payload: any) {
     try {
       await this.learnerService.authorizeLearner(payload);
       console.log("Authorized learner with the following payload:", payload);
-      this.webSocketClients.add(client);
+      this.webSocketClients.set(client.id, {
+        client,
+        learnerId: payload.learnerId,
+      });
+      await this.updateLearnerStatus(payload.learnerId, "idle");
       const trainData = await this.trainDataService.getAll();
       const targets = await this.targetService.getAll();
       const articles = await this.articleService.getAll();

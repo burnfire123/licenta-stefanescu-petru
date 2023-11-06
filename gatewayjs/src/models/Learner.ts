@@ -25,6 +25,18 @@ export class Learner extends Document {
   userId: string;
   @Prop({
     required: true,
+    default: "offline",
+    enum: [
+      "offline",
+      "idle",
+      "waiting_train_data",
+      "training",
+      "finding_targets",
+    ],
+  })
+  status: string;
+  @Prop({
+    required: true,
     default: [],
     type: [
       {

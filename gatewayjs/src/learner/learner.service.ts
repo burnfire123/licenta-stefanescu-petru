@@ -60,17 +60,19 @@ export class LearnerService
   }
 
   async update(id: string, data: WithCurrentUser<Learner>): Promise<Learner> {
-    if (!data.currentUser) {
+    const currentLearner = await this.findById(id);
+    const currentUser = data?.currentUser || currentLearner.user;
+    if (!currentUser) {
       throw new ConflictException({
         error: "User not provided",
       });
     }
-    if (data.currentUser.status === UserStatus.disabled) {
+    if (currentUser.status === UserStatus.disabled) {
       throw new ConflictException({
         error: "User is disabled",
       });
     }
-    const user = await this.findUserByIdOperation.execute(data.currentUser.id);
+    const user = await this.findUserByIdOperation.execute(currentUser.id);
     delete data.currentUser;
     return super.update(
       id,

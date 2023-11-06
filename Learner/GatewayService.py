@@ -30,7 +30,8 @@ class GatewayService:
 		learner_db_data = gateway_request.json()
 		configs = learner_db_data["configs"]
 		self.__validate_learner_configs(configs)
-		return configs
+		result = { c["name"]: c["value"] for c in configs }
+		return result
 	
 	def __validate_learner_configs(self, configs):
 		config_names = set()
@@ -45,7 +46,7 @@ class GatewayService:
 		return connect(f"ws://{self.__host}:{self.__ws_port}/")
 	
 	def __authenticate_websocket(self, socket: ClientConnection):
-		socket.recv()
+		socket.recv() # ignore welcome message
 		socket.send(json.dumps({
 			"event": "learnerConnection",
 			"data": {
@@ -53,6 +54,7 @@ class GatewayService:
 				"learnerId": self.__learner_id
 			}
 		}))
+		socket.recv() # ignore update learner status
 		initial_data = json.loads(socket.recv())
 		for tD in initial_data["trainData"]:
 			self.__repositories["TrainData"].add(tD["_id"], tD)

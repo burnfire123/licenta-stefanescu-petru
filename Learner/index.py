@@ -2,9 +2,6 @@ from ConfigManager import ConfigManager
 from GatewayService import GatewayService
 from Repository import Repository
 
-def run():
-    ...
-
 def handle_gateway(gateway: GatewayService):
     gateway.start()
 
