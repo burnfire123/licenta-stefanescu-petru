@@ -1,4 +1,4 @@
-import { Inject } from "@nestjs/common";
+import { Inject, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
 import {
   OnGatewayConnection,
   OnGatewayDisconnect,
@@ -6,7 +6,6 @@ import {
   SubscribeMessage,
   WebSocketGateway,
 } from "@nestjs/websockets";
-import { IncomingMessage } from "http";
 import { Socket } from "socket.io";
 import { EventEmitter } from "stream";
 import { IArticleService } from "../article/article.interface";
@@ -20,7 +19,12 @@ import { EventEmittingLearnerService } from "./learner.service";
 
 @WebSocketGateway(8888)
 export class LearnerGateway
-  implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
+  implements
+    OnGatewayInit,
+    OnGatewayConnection,
+    OnGatewayDisconnect,
+    OnModuleDestroy,
+    OnModuleInit
 {
   private webSocketClients: Map<
     string,
@@ -41,37 +45,61 @@ export class LearnerGateway
     @Inject("learnerEventEmitter") learnerEventEmitter: EventEmitter,
   ) {
     learnerEventEmitter.on("create", (data) =>
-      this.broadcastEventToClients("create", data),
+      this.broadcastEventToClients("entityCreated", data),
     );
     learnerEventEmitter.on("update", (data) =>
-      this.broadcastEventToClients("update", data),
+      this.broadcastEventToClients("entityUpdated", data),
     );
     learnerEventEmitter.on("delete", (data) =>
-      this.broadcastEventToClients("delete", data),
+      this.broadcastEventToClients("entityDeleted", data),
     );
+  }
+  async onModuleInit() {
+    const learners = await this.learnerService.getAll();
+    await Promise.all(
+      learners.map((l) =>
+        this.learnerService.update(
+          l.id,
+          Object.assign({
+            status: "offline",
+          }),
+        ),
+      ),
+    );
+  }
+  async onModuleDestroy() {
+    for (const { client } of this.webSocketClients.values()) {
+      client.disconnect();
+    }
   }
   async handleDisconnect(client: Socket) {
     const { learnerId } = this.webSocketClients.get(client.id) || {};
     console.log(
-      `[WS] Client disconnected. Learner: ${learnerId || "unknown id"}.`,
+      `[WS] Client disconnected. Learner: ${learnerId || "unknown id"}. IP: ${
+        client.handshake.address
+      }`,
     );
     if (learnerId) {
-      await this.updateLearnerStatus(learnerId, "offline");
+      try {
+        await this.updateLearnerStatus(learnerId, "offline");
+      } catch {
+        // We ignore errors here, since learnerId must exist by this point
+        // Also, if server shuts down, Mongo connection shuts down before we have the chance to update learner's status
+        // So, we leave it like this, and make the learners offline on startup
+      }
     }
     this.webSocketClients.delete(client.id);
   }
   private broadcastEventToClients(eventType: string, data: any) {
-    const payload = {
-      eventType,
-      ...data,
-    };
     for (const { client } of this.webSocketClients.values()) {
-      client.send(JSON.stringify(payload));
+      if (!client.disconnected) {
+        client.emit(eventType, data);
+      }
     }
-    console.log("Broadcasted event: ", payload);
+    console.log(`Broadcasted ${eventType} event: ${JSON.stringify(data)}`);
   }
-  handleConnection(client: Socket, req: IncomingMessage) {
-    const ip = req.socket.remoteAddress;
+  handleConnection(client: Socket) {
+    const ip = client.handshake.address;
     console.log(`[WS] New connection. IP: ${ip}`);
     client.send(
       `Hello! Please provide your token to continue. Example message: {"event": "learnerConnection", "data": {"token": "your_token", "learnerId": "id"}}`,
@@ -91,15 +119,16 @@ export class LearnerGateway
   }
 
   @SubscribeMessage("learnerConnection")
-  async handleLearnerConnection(client: Socket, payload: any) {
+  async handleLearnerConnection(client: Socket, payload: string) {
     try {
-      await this.learnerService.authorizeLearner(payload);
-      console.log("Authorized learner with the following payload:", payload);
+      const data = JSON.parse(payload);
+      await this.learnerService.authorizeLearner(data);
+      console.log("Authorized learner with the following payload:", data);
       this.webSocketClients.set(client.id, {
         client,
-        learnerId: payload.learnerId,
+        learnerId: data.learnerId,
       });
-      await this.updateLearnerStatus(payload.learnerId, "idle");
+      await this.updateLearnerStatus(data.learnerId, "idle");
       const trainData = await this.trainDataService.getAll();
       const targets = await this.targetService.getAll();
       const articles = await this.articleService.getAll();
