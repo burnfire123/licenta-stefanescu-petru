@@ -1,27 +1,25 @@
 import queue
-import threading
 import requests
 import json
-from websockets.sync.client import connect, ClientConnection
-from timeit import default_timer as timer
 from CRUDMessagesHandler import CRUDMessagesHandler
+import socketio
 
 from Repository import Repository
 
 
 class GatewayService:
-	def __init__(self, learner_id, learner_token, host, ws_port, http_port, repositories) -> None:
+	def __init__(self, learner_id, learner_token, host, ws_port, http_port, repositories, configs: dict) -> None:
 		self.__learner_id = learner_id
 		self.__learner_token = learner_token
 		self.__host = host
 		self.__ws_port = ws_port
 		self.__http_port = http_port
-		self.__configs: list = self.__acquire_gateway_data()
+		configs.update(self.__acquire_learner_configs_from_gateway())
 		self.__repositories: dict[str, Repository] = repositories
-		self.__messages_queue: queue.SimpleQueue = queue.SimpleQueue()
 		self.__crudMessagesHandler = CRUDMessagesHandler(self.__repositories)
+		self.__ws_client = socketio.AsyncClient(reconnection=False)
 	
-	def __acquire_gateway_data(self):
+	def __acquire_learner_configs_from_gateway(self):
 		gateway_request = requests.get(f"http://{self.__host}:{self.__http_port}/learner/{self.__learner_id}", headers={
 			"Authorization": f"Bearer {self.__learner_token}"
 		})
@@ -42,70 +40,41 @@ class GatewayService:
 			if rc not in config_names:
 				raise Exception(f"Missing required config: {rc}")
 	
-	def __get_websocket_connection(self) -> ClientConnection:
-		return connect(f"ws://{self.__host}:{self.__ws_port}/")
+	async def __get_websocket_connection(self) -> socketio.AsyncClient:
+		await self.__ws_client.connect(f"ws://{self.__host}:{self.__ws_port}/")
+		self.__ws_client.on("entityCreated", self.__handle_create_entity_message)
+		self.__ws_client.on("entityUpdated", self.__handle_update_entity_message)
+		self.__ws_client.on("entityDeleted", self.__handle_delete_entity_message)
 	
-	def __authenticate_websocket(self, socket: ClientConnection):
-		socket.recv() # ignore welcome message
-		socket.send(json.dumps({
-			"event": "learnerConnection",
-			"data": {
-				"token": self.__learner_token,
-				"learnerId": self.__learner_id
-			}
-		}))
-		socket.recv() # ignore update learner status
-		initial_data = json.loads(socket.recv())
-		for tD in initial_data["trainData"]:
+	async def __authenticate_websocket(self):
+		await self.__ws_client.emit("learnerConnection", {
+			"token": self.__learner_token,
+			"learnerId": self.__learner_id
+		}, callback=self.__handle_learner_connection_ack)
+	
+	def __handle_create_entity_message(self, data):
+		self.__crudMessagesHandler.create_event_handler(data)
+	
+	def __handle_update_entity_message(self, data):
+		self.__crudMessagesHandler.update_event_handler(data)
+	
+	def __handle_delete_entity_message(self, data):
+		self.__crudMessagesHandler.delete_event_handler(data)
+	
+	def __handle_learner_connection_ack(self, data):
+		for tD in data["trainData"]:
 			self.__repositories["TrainData"].add(tD["_id"], tD)
-		for t in initial_data["targets"]:
+		for t in data["targets"]:
 			self.__repositories["Target"].add(t["_id"], t)
-		for a in initial_data["articles"]:
+		for a in data["articles"]:
 			self.__repositories["Article"].add(a["_id"], a)
-
-	def __message_handler(self, message):
-		if "eventType" not in message:
-			raise ValueError("Missing property: eventType")
-		event_type = message["eventType"]
-		handlers = {
-			"create": self.__crudMessagesHandler.create_event_handler,
-			"update": self.__crudMessagesHandler.update_event_handler,
-			"delete": self.__crudMessagesHandler.delete_event_handler
-		}
-		if event_type not in handlers:
-			raise ValueError(f"Unknown event type {event_type}")
-		handlers[event_type](message)
-		print(f"Handled {event_type} message")
-
-	def __messages_receiver(self, socket: ClientConnection):
-		while True:
-			print("Waiting for message from gateway")
-			message = json.loads(socket.recv())
-			try:
-				self.__message_handler(message)
-			except Exception as ex:
-				print(ex)
+		counts = {key:len(self.__repositories[key].getall()) for key in self.__repositories}
+		print(f"Authenticated client successfully. Counts: {counts}")
 	
-	def __messages_sender(self, socket: ClientConnection):
-		while True:
-			message_to_send = self.__messages_queue.get()
-			print(f"Sending message: {message_to_send}")
-			socket.send(message_to_send)
-	
-	def send_message(self, message: str):
-		self.__messages_queue.put(message)
-	
-	def start(self):
-		with self.__get_websocket_connection() as socket:
-			first_timer = timer()
-			self.__authenticate_websocket(socket)
-			print(f"Authenticated client successfully. It took {timer()-first_timer} seconds.")
-			receiver_thread = threading.Thread(target=self.__messages_receiver, args=(socket,))
-			sender_thread = threading.Thread(target=self.__messages_sender, args=(socket,))
-			receiver_thread.start()
-			sender_thread.start()
-			receiver_thread.join()
-			sender_thread.join()
+	async def start(self):
+		await self.__get_websocket_connection()
+		await self.__authenticate_websocket()
+		await self.__ws_client.wait()
 	
 
 

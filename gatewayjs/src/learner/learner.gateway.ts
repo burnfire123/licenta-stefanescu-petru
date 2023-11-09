@@ -119,9 +119,9 @@ export class LearnerGateway
   }
 
   @SubscribeMessage("learnerConnection")
-  async handleLearnerConnection(client: Socket, payload: string) {
+  async handleLearnerConnection(client: Socket, payload: any) {
     try {
-      const data = JSON.parse(payload);
+      const data = payload;
       await this.learnerService.authorizeLearner(data);
       console.log("Authorized learner with the following payload:", data);
       this.webSocketClients.set(client.id, {
