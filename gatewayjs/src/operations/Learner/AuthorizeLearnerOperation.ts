@@ -46,6 +46,12 @@ export default class AuthorizeLearnerOperation extends Operation<
         id: data.learnerId,
       });
     }
+    if (learner.status !== "offline") {
+      throw new UnauthorizedException({
+        error: "Learner is already online",
+        id: data.learnerId,
+      });
+    }
     let user: User;
     try {
       user = await this.findUserByTokenOperation.execute(data.token);

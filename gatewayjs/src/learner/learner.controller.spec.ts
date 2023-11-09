@@ -299,6 +299,41 @@ describe(Learner.name, () => {
         }),
       ).rejects.toThrow(UnauthorizedException);
     });
+    it("Should throw an error if learner isn't offline", async () => {
+      const passwordUtils = new PasswordUtils();
+      const token = passwordUtils.generateToken();
+      const permission = await mockPermission(connection, {
+        name: "learner.*",
+      });
+      const role = await mockRole(connection);
+      await mockRolePermission(connection, {
+        role,
+        permission,
+      });
+      const user = await mockUser(connection, {
+        passwords: [
+          {
+            active: true,
+            value: passwordUtils.generatePasswordHash("password"),
+            token,
+          },
+        ],
+      });
+      await mockUserRole(connection, {
+        user,
+        role,
+      });
+      const learner = await mockLearner(connection, {
+        user,
+        status: "idle",
+      });
+      await expect(
+        controller.authorizeLearner({
+          learnerId: learner.id,
+          token,
+        }),
+      ).rejects.toThrow(UnauthorizedException);
+    });
     it("Should return nothing otherwise", async () => {
       const passwordUtils = new PasswordUtils();
       const token = passwordUtils.generateToken();
