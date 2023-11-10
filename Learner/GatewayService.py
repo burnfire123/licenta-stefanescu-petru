@@ -30,6 +30,15 @@ class GatewayService:
 		self.__validate_learner_configs(configs)
 		result = { c["name"]: c["value"] for c in configs }
 		return result
+
+	async def __send_message(self, *, type: str="message", message: dict):
+		await self.__ws_client.emit(type, message)
+	
+	async def send_update_learner_message(self, status: str):
+		await self.__send_message(type="updateLearnerStatus", message={
+			"learnerId": self.__learner_id,
+			"status": status,
+		})
 	
 	def __validate_learner_configs(self, configs):
 		config_names = set()

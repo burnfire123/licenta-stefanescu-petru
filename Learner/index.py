@@ -20,10 +20,10 @@ async def main():
         "Target": Repository(),
         "Article": Repository(),
     }
-    gateway = GatewayService(learner_config["id"], learner_config["token"], gateway_config["host"], gateway_config["ws_port"], gateway_config["http_port"], repositories, learner_config)
-    learner = Learner(repositories, learner_config)
+    gateway_service = GatewayService(learner_config["id"], learner_config["token"], gateway_config["host"], gateway_config["ws_port"], gateway_config["http_port"], repositories, learner_config)
+    learner = Learner(repositories, learner_config, gateway_service)
     try:
-        await asyncio.gather(handle_gateway(gateway), handle_learner(learner))
+        await asyncio.gather(handle_gateway(gateway_service), handle_learner(learner))
     except asyncio.exceptions.CancelledError:
         print("\nGoodbye!")
 
