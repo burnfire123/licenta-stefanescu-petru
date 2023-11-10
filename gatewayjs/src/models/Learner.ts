@@ -7,6 +7,13 @@ export interface LearnerConfig {
   value: string;
 }
 
+export type LearnerStatus =
+  | "offline"
+  | "idle"
+  | "waiting_train_data"
+  | "training"
+  | "finding_targets";
+
 @Schema({
   timestamps: true,
 })
@@ -34,7 +41,7 @@ export class Learner extends Document {
       "finding_targets",
     ],
   })
-  status: string;
+  status: LearnerStatus;
   @Prop({
     required: true,
     default: [],

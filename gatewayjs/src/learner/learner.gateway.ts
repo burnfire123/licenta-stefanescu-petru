@@ -1,4 +1,9 @@
-import { Inject, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import {
+  ConflictException,
+  Inject,
+  OnModuleDestroy,
+  OnModuleInit,
+} from "@nestjs/common";
 import {
   OnGatewayConnection,
   OnGatewayDisconnect,
@@ -10,6 +15,7 @@ import { Socket } from "socket.io";
 import { EventEmitter } from "stream";
 import { IArticleService } from "../article/article.interface";
 import { ArticleService } from "../article/article.service";
+import { LearnerStatus } from "../models/Learner";
 import { ITargetService } from "../target/target.interface";
 import { EventEmittingTargetService } from "../target/target.service";
 import { ITrainDataService } from "../train-data/train-data.interface";
@@ -109,13 +115,38 @@ export class LearnerGateway
     console.log("Initialized learner WS gateway.");
   }
 
-  async updateLearnerStatus(learnerId: string, status: "offline" | "idle") {
+  async updateLearnerStatus(learnerId: string, status: LearnerStatus) {
     return this.learnerService.update(
       learnerId,
       Object.assign({
         status,
       }),
     );
+  }
+
+  @SubscribeMessage("updateLearnerStatus")
+  async handleLearnerUpdateStatus(
+    client: Socket,
+    payload: {
+      learnerId: string;
+      status: LearnerStatus;
+    },
+  ) {
+    try {
+      const { learnerId, status } = payload;
+      if (!this.webSocketClients.has(client.id)) {
+        throw new ConflictException("Learner is not authenticated!");
+      }
+      if (status === "offline") {
+        throw new ConflictException(
+          "Can't set a learner's status to offline, it is set only when it closes",
+        );
+      }
+      await this.updateLearnerStatus(learnerId, status);
+    } catch (err) {
+      console.error(err);
+      client.send(JSON.stringify(err));
+    }
   }
 
   @SubscribeMessage("learnerConnection")
