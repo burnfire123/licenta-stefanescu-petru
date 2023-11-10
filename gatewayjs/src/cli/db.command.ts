@@ -156,6 +156,10 @@ export class DBCommand {
             name: "accepted_labels",
             value: ["happy", "sad"],
           },
+          {
+            name: "min_train_data_amount",
+            value: 1,
+          },
         ],
       }),
     );

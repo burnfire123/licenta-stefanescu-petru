@@ -35,7 +35,7 @@ class GatewayService:
 		config_names = set()
 		for config in configs:
 			config_names.add(config["name"])
-		required_configs = ["accepted_labels"]
+		required_configs = ["accepted_labels", "min_train_data_amount"]
 		for rc in required_configs:
 			if rc not in config_names:
 				raise Exception(f"Missing required config: {rc}")

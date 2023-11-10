@@ -1,10 +1,14 @@
 from ConfigManager import ConfigManager
 from GatewayService import GatewayService
+from Learner import Learner
 from Repository import Repository
 import asyncio
 
 async def handle_gateway(gateway: GatewayService):
     await gateway.start()
+
+async def handle_learner(learner: Learner):
+    await learner.start()
 
 
 async def main():
@@ -17,7 +21,11 @@ async def main():
         "Article": Repository(),
     }
     gateway = GatewayService(learner_config["id"], learner_config["token"], gateway_config["host"], gateway_config["ws_port"], gateway_config["http_port"], repositories, learner_config)
-    await handle_gateway(gateway)
+    learner = Learner(repositories, learner_config)
+    try:
+        await asyncio.gather(handle_gateway(gateway), handle_learner(learner))
+    except asyncio.exceptions.CancelledError:
+        print("\nGoodbye!")
 
 
 if __name__ == "__main__":
