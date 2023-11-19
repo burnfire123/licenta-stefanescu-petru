@@ -4,7 +4,7 @@ import json
 from CRUDMessagesHandler import CRUDMessagesHandler
 import socketio
 
-from Repository import Repository
+from repository.Repository import Repository
 
 
 class GatewayService:
@@ -61,8 +61,8 @@ class GatewayService:
 			"learnerId": self.__learner_id
 		}, callback=self.__handle_learner_connection_ack)
 	
-	def __handle_create_entity_message(self, data):
-		self.__crudMessagesHandler.create_event_handler(data)
+	async def __handle_create_entity_message(self, data):
+		await self.__crudMessagesHandler.create_event_handler(data)
 	
 	def __handle_update_entity_message(self, data):
 		self.__crudMessagesHandler.update_event_handler(data)
@@ -70,13 +70,13 @@ class GatewayService:
 	def __handle_delete_entity_message(self, data):
 		self.__crudMessagesHandler.delete_event_handler(data)
 	
-	def __handle_learner_connection_ack(self, data):
+	async def __handle_learner_connection_ack(self, data):
 		for tD in data["trainData"]:
-			self.__repositories["TrainData"].add(tD["_id"], tD)
+			await self.__repositories["TrainData"].add(tD["_id"], tD)
 		for t in data["targets"]:
-			self.__repositories["Target"].add(t["_id"], t)
+			await self.__repositories["Target"].add(t["_id"], t)
 		for a in data["articles"]:
-			self.__repositories["Article"].add(a["_id"], a)
+			await self.__repositories["Article"].add(a["_id"], a)
 		counts = {key:len(self.__repositories[key].getall()) for key in self.__repositories}
 		print(f"Authenticated client successfully. Counts: {counts}")
 	

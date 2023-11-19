@@ -1,4 +1,4 @@
-from Repository import Repository
+from repository.Repository import Repository
 
 
 class CRUDMessagesHandler:
@@ -15,12 +15,12 @@ class CRUDMessagesHandler:
 	def __acquire_message_data(self, message):
 		return message["entityName"], message["payload"]
 	
-	def create_event_handler(self, message):
+	async def create_event_handler(self, message):
 		self.__check_message(message)
 		entity_name, payload = self.__acquire_message_data(message)
 		if entity_name in self.__excepted_entities:
 			return
-		self.__repositories[entity_name].add(payload["id"], payload["data"])
+		await self.__repositories[entity_name].add(payload["id"], payload["data"])
 		print(f"Created {entity_name}. New count: {len(self.__repositories[entity_name].getall())}")
 	
 	def delete_event_handler(self, message):
