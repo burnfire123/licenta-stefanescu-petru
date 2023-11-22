@@ -2,6 +2,9 @@ import asyncio
 from typing import Any, Type
 from GatewayService import GatewayService
 from repository.Repository import Repository
+from keras.preprocessing.text import Tokenizer
+from keras.preprocessing.sequence import pad_sequences
+
 
 
 class Learner:
@@ -9,10 +12,28 @@ class Learner:
         self.__repositories = repositories
         self.__configs = configs
         self.__gateway_service = gateway_service
-    
+        self.__tokenizer = Tokenizer()
+
+    def __acquire_data(self):
+        accepted_labels = set(self.__configs["accepted_labels"])
+        filter_by_label_stage = filter(lambda c: set(c["labels"]).intersection(accepted_labels) == accepted_labels, self.__repositories["TrainData"].getall().values())
+        map_content_stage = map(lambda c: {
+            "paragraph": c["paragraph"],
+            "labels": { label_key: c["labels"][label_key] for label_key in c["labels"] if label_key in accepted_labels}
+        }, filter_by_label_stage)
+        last_stage = map_content_stage
+        return accepted_labels, last_stage
+
+    async def __train(self):
+        accepted_labels, train_data = self.__acquire_data()
+        content_generator = (content["paragraph"] for content in train_data)
+        self.__tokenizer.fit_on_texts(content_generator)
+        print(self.__tokenizer.word_index)
+
     async def __run(self):
         print("Training")
         await self.__update_status("training")
+        await self.__train()
         await asyncio.sleep(5)
         print("Training done")
 
