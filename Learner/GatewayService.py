@@ -1,6 +1,4 @@
-import queue
 import requests
-import json
 from CRUDMessagesHandler import CRUDMessagesHandler
 import socketio
 

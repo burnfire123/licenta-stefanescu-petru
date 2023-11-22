@@ -19,9 +19,12 @@ class Learner:
     async def __update_status(self, status):
         await self.__gateway_service.send_update_learner_message(status)
     
+    def __training_wait_condition(self) -> bool:
+        return not self.__repositories["TrainData"].condition_predicate
+    
     async def __before_training(self):
         await asyncio.sleep(1)
-        if not self.__repositories["TrainData"].condition_predicate:
+        if self.__training_wait_condition():
             required = self.__repositories["TrainData"].threshold
             current = self.__repositories["TrainData"].count
             print(f"Waiting for enough training data. {required=}, {current=}")
