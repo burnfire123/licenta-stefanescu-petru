@@ -2,11 +2,6 @@ import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose, { Document } from "mongoose";
 import { Article } from "./Article";
 
-export interface TrainDataLabel {
-  name: string;
-  value: number;
-}
-
 @Schema({
   timestamps: true,
 })
@@ -24,9 +19,10 @@ export class TrainData extends Document {
   paragraph: string;
   @Prop({
     required: true,
-    default: [],
+    default: {},
+    type: mongoose.Schema.Types.Mixed,
   })
-  labels: TrainDataLabel[];
+  labels: { [key: string]: number };
 }
 
 export const TrainDataSchema = SchemaFactory.createForClass(TrainData);

@@ -227,20 +227,11 @@ export async function mockTrainData(
   return insertData<TrainData>(connection.models[TrainData.name], {
     paragraph,
     sourceArticle,
-    labels: [
-      {
-        name: "Happy",
-        value: 1,
-      },
-      {
-        name: "Angry",
-        value: -1,
-      },
-      {
-        name: "Confused",
-        value: 1,
-      },
-    ],
+    labels: {
+      happy: 1,
+      angry: -1,
+      confused: 1,
+    },
     ...data,
   });
 }
