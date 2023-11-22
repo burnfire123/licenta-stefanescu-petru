@@ -4,6 +4,7 @@ import { Article } from "./Article";
 
 @Schema({
   timestamps: true,
+  minimize: false,
 })
 export class TrainData extends Document {
   @Prop({
