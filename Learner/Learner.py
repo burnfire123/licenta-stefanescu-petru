@@ -1,9 +1,12 @@
 import asyncio
+import itertools
 from typing import Any, Type
 from GatewayService import GatewayService
 from repository.Repository import Repository
 from keras.preprocessing.text import Tokenizer
 from keras.preprocessing.sequence import pad_sequences
+import numpy as np
+import tensorflow as tf
 
 
 
@@ -13,6 +16,7 @@ class Learner:
         self.__configs = configs
         self.__gateway_service = gateway_service
         self.__tokenizer = Tokenizer()
+        self.__model = None
 
     def __acquire_data(self):
         accepted_labels = set(self.__configs["accepted_labels"])
@@ -24,11 +28,18 @@ class Learner:
         last_stage = map_content_stage
         return accepted_labels, last_stage
 
+    def __prepare_model(self, train_data_generator):
+        train_data_generators = itertools.tee(train_data_generator)
+        paragraphs = [content["paragraph"] for content in train_data_generators[0]]
+        self.__tokenizer.fit_on_texts(paragraphs)
+        sequences = self.__tokenizer.texts_to_sequences(paragraphs)
+        X = pad_sequences(sequences)
+        Y = np.array(list(map(lambda x: list(x["labels"].values()), train_data_generators[1])))
+        return X, Y
+
     async def __train(self):
-        accepted_labels, train_data = self.__acquire_data()
-        content_generator = (content["paragraph"] for content in train_data)
-        self.__tokenizer.fit_on_texts(content_generator)
-        print(self.__tokenizer.word_index)
+        _, train_data_generator = self.__acquire_data()
+        X, Y = self.__prepare_model(train_data_generator)
 
     async def __run(self):
         print("Training")
