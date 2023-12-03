@@ -1,0 +1,24 @@
+import { Body, Controller, Inject, Post } from "@nestjs/common";
+import { ContentFilterRule } from "../models/ContentFilter";
+import { BaseController } from "../presentation/base/base.controller";
+import { IContentFilterService } from "./content-filter.interface";
+import { ContentFilterService } from "./content-filter.service";
+
+@Controller("contentFilterRule")
+export class ContentFilterController
+  extends BaseController<ContentFilterRule>
+  implements IContentFilterService
+{
+  service: IContentFilterService;
+  @Post("/apply.filter")
+  applyFilter(@Body() { ruleId }: { ruleId: string }): Promise<any> {
+    return this.service.applyFilter({ ruleId });
+  }
+  @Post("/apply.filters")
+  applyFilters(): Promise<any> {
+    return this.service.applyFilters();
+  }
+  constructor(@Inject(ContentFilterService) service: IContentFilterService) {
+    super(service);
+  }
+}

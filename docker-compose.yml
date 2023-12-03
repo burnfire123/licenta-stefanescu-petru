@@ -1,7 +1,7 @@
 version: '3.9'
 
 volumes:
-  postgres-data:
+  mongo-data:
   rmq-data:
   redis-data:
 
@@ -36,23 +36,15 @@ services:
     ports:
       - ${REDIS_PORT}:${REDIS_PORT}
 
-  postgres:
-    image: 'postgres:latest'
-    container_name: 'postgres'
-    healthcheck:
-      test: "pg_isready -U '${DB_USER}'"
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    environment:
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-    hostname: postgres
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    hostname: mongodb
+    command: --logpath /dev/null
     ports:
-      - ${POSTGRES_PORT}:${POSTGRES_PORT}
-    env_file:
-     - .env
+      - '27017:27017'
     volumes:
-      - "postgres-data:/var/lib/postgresql/data:rw"
+      - mongo-data:/data/db
   
   gateway:
     image: 'node:20-alpine'
@@ -60,10 +52,9 @@ services:
     build: ./GatewayJS
     ports:
       - "${GATEWAY_PORT}:8080"
+      - "8888:8888"
       - "54995:54995"
     depends_on:
-      postgres:
-        condition: service_healthy
       rmq:
         condition: service_healthy
       redis:

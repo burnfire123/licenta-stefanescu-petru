@@ -1,24 +1,20 @@
-import { IService, EntityName, Service } from "./Service";
-import IValidatorConstraints from "../models/IValidatorConstraints";
-import { Permission } from "@prisma/client";
-import { Express } from "express";
+import { Db } from "mongodb";
+import { Permission } from "../models/Authorization";
+import { CRUDService, ICRUDService } from "./CRUDService";
+import { Injectable } from "@nestjs/common";
 
-export interface IPermissionService extends IService<Permission> {
+export interface IPermissionService extends ICRUDService<Permission> {
 }
 
-
-export class PermissionService extends Service<Permission> implements IPermissionService {
-    entityName: EntityName = "permission";
-    constraints: IValidatorConstraints = {
-        name: {
-            presence: true,
-            type: "string"
-        }
-    };
-    includedChildren: { [key: string]: boolean; } = {
-        roles: true
-    };
-    mapHTTPRoutes(app: Express): void {
-        super.mapHTTPRoutes(app);
-    }
+@Injectable()
+export class PermissionService extends CRUDService<Permission>
+	implements IPermissionService {
+	constructor(dbConnection: Db) {
+		super(dbConnection, "permission", {
+			name: {
+				presence: true,
+				type: "string",
+			},
+		}, { roles: true });
+	}
 }

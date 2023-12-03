@@ -12,11 +12,10 @@ const BlacklistedError = new URLValidatorError("Link contains blacklisted words"
 const AlreadyVisitedError = new URLValidatorError("Link is already visited");
 
 export class URLValidator {
-  constructor(visitedSet, url, configs) {
+  constructor(visitedSet, url, urlBlacklist) {
     this._url = url;
     this._visitedSet = visitedSet;
-    const urlBlacklistConfig = JSON.parse(configs.find(config => config.name === "url_blacklist")?.value.replace(/'/g, "\"") || []);
-    this._urlBlacklist = urlBlacklistConfig;
+    this._urlBlacklist = urlBlacklist;
   }
 
   _isURLOnSameDomain(url) {

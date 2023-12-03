@@ -1,57 +1,49 @@
-import { IService, EntityName, Service } from "./Service";
-import IValidatorConstraints from "../models/IValidatorConstraints";
-import { Publication } from "@prisma/client";
-import NotFoundError from "../models/errors/NotFoundError";
-import ConflictError from "../models/errors/ConflictError";
+import { CRUDService, ICRUDService } from "./CRUDService";
+import { Db, ObjectId, WithId } from "mongodb";
+import { Publication } from "../models/Publication";
+import CreateOperation from "./operations/CreateOperation";
+import CreatePublicationOperation from "./operations/Publication/CreateOperation";
+import UpdateOperation from "./operations/UpdateOperation";
+import UpdatePublicationOperation from "./operations/Publication/UpdateOperation";
+import { Injectable } from "@nestjs/common";
 
-export interface IPublicationService extends IService<Publication> {
+export interface IPublicationService extends ICRUDService<Publication> {
 }
 
+@Injectable()
+export class PublicationService extends CRUDService<Publication>
+	implements IPublicationService {
+	constructor(dbConnection: Db) {
+		super(dbConnection, "publication", {
+			name: {
+				presence: true,
+				length: {
+					minimum: 6,
+				},
+				type: "string",
+			},
+			url: {
+				presence: true,
+				length: {
+					minimum: 6,
+				},
+				type: "string",
+				url: true,
+			},
+			crawlerId: {
+				presence: true,
+			},
+		});
+	}
 
-export class PublicationService extends Service<Publication> implements IPublicationService {
-    entityName: EntityName = "publication";
-    constraints: IValidatorConstraints = {
-        name: {
-            presence: true,
-            length: {
-                minimum: 6
-            },
-            type: "string"
-        },
-        url: {
-            presence: true,
-            length: {
-                minimum: 6
-            },
-            type: "string",
-            url: true
-        },
-        crawlerId: {
-            presence: true,
-            type: "string"
-        }
-    };
-    includedChildren: { [key: string]: any } = {
-        crawler: {
-            include: {
-                configs: true
-            }
-        },
-        articles: true,
-    };
+	protected createOperation: CreateOperation<Publication> = new CreatePublicationOperation(this.dbConnection);
+	protected updateOperation: UpdateOperation<Publication> = new UpdatePublicationOperation(this.dbConnection);
 
-    async create(data: Publication): Promise<Publication> {
-        const crawler = await this.dbConnection.crawler.findUnique({
-            where: {
-                id: data?.crawlerId
-            }
-        });
-        if (!crawler) {
-            throw new NotFoundError("crawler", { id: data?.crawlerId });
-        }
-        if (!crawler.active) {
-            throw new ConflictError("Crawler is disabled.", { id: crawler.id, lastUpdated: crawler.updatedAt });
-        }
-        return super.create(data);
-    }
+	async create(data: Publication): Promise<WithId<Publication>> {
+		return this.createOperation.execute(data);
+	}
+
+	async update(id: ObjectId, data: Publication): Promise<WithId<Publication>> {
+		return this.updateOperation.execute({ _id: id, ...data });
+	}
 }

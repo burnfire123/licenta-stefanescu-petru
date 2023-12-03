@@ -1,24 +1,21 @@
-import { IService, EntityName, Service } from "./Service";
-import IValidatorConstraints from "../models/IValidatorConstraints";
-import { Role } from "@prisma/client";
-import { Express } from "express";
+import { Db } from "mongodb";
+import { Role } from "../models/Authorization";
+import { CRUDService, ICRUDService } from "./CRUDService";
+import { Injectable } from "@nestjs/common";
 
-export interface IRoleService extends IService<Role> {
+export interface IRoleService extends ICRUDService<Role> {
 }
 
-
-export class RoleService extends Service<Role> implements IRoleService {
-    entityName: EntityName = "role";
-    constraints: IValidatorConstraints = {
-        name: {
-            presence: true,
-            type: "string"
-        }
-    };
-    includedChildren: { [key: string]: boolean; } = {
-        permissions: true
-    };
-    mapHTTPRoutes(app: Express): void {
-        super.mapHTTPRoutes(app);
-    }
+@Injectable()
+export class RoleService extends CRUDService<Role> implements IRoleService {
+	constructor(dbConnection: Db) {
+		super(dbConnection, "role", {
+			name: {
+				presence: true,
+				type: "string",
+			},
+		}, {
+			permissions: true,
+		});
+	}
 }
