@@ -19,3 +19,4 @@ GatewayJS/**/*.js
 *.config.*
 *.pyc
 *.yaml
+Learner/tensorflow_example.py
