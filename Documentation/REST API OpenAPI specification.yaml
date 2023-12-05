@@ -3,7 +3,6 @@ info:
     version: "1.0.0"
     title: "Licenta REST"
     description: Admin resources for my bachelor thesis
-    summary: This API allows authorized users to administrate the platform
 servers:
     - url: http://localhost:8080
       description: Local server
@@ -24,7 +23,7 @@ paths:
                                 items:
                                     $ref: "#/components/schemas/Article"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
         post:
             description: "Creates an article"
             security:
@@ -39,9 +38,9 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/Article"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
                 "409":
-                    $ref: "#components/responses/conflict"
+                    $ref: "#/components/responses/conflict"
     /article/{id}:
         description: Calls that interact with one article
         parameters:
@@ -56,9 +55,9 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/Article"
                 "404":
-                    $ref: "#components/responses/notfound"
+                    $ref: "#/components/responses/notfound"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
         delete:
             description: "Deletes one article"
             responses:
@@ -69,9 +68,9 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/Article"
                 "404":
-                    $ref: "#components/responses/notfound"
+                    $ref: "#/components/responses/notfound"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
         put:
             description: "Updates one article"
             requestBody:
@@ -84,11 +83,11 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/Article"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
                 "404":
-                    $ref: "#components/responses/notfound"
+                    $ref: "#/components/responses/notfound"
                 "409":
-                    $ref: "#components/responses/conflict"
+                    $ref: "#/components/responses/conflict"
     /contentFilterRule/apply.filters:
         post:
             description: Applies all content filter rules to all articles
@@ -114,12 +113,14 @@ paths:
                                 - ruleId
                             properties:
                                 ruleId:
-                                    type: string
+                                    $ref: "#/components/schemas/Id"
             responses:
                 "200":
                     description: "Provided content filter rule has been applied"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
     /contentFilterRule:
         description: Calls that interact with all content filter rules
         get:
@@ -136,7 +137,7 @@ paths:
                                 items:
                                     $ref: "#/components/schemas/ContentFilter"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
         post:
             description: "Creates a content filter rule"
             security:
@@ -151,9 +152,9 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/ContentFilter"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
                 "409":
-                    $ref: "#components/responses/conflict"
+                    $ref: "#/components/responses/conflict"
     /contentFilterRule/{id}:
         description: Calls that interact with one content filter rule
         parameters:
@@ -168,9 +169,9 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/ContentFilter"
                 "404":
-                    $ref: "#components/responses/notfound"
+                    $ref: "#/components/responses/notfound"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
         delete:
             description: "Deletes one content filter rule"
             responses:
@@ -181,9 +182,9 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/ContentFilter"
                 "404":
-                    $ref: "#components/responses/notfound"
+                    $ref: "#/components/responses/notfound"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
         put:
             description: "Updates one content filter rule without applying it to the articles"
             requestBody:
@@ -196,12 +197,120 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/ContentFilter"
                 "403":
-                    $ref: "#components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
                 "404":
-                    $ref: "#components/responses/notfound"
+                    $ref: "#/components/responses/notfound"
                 "409":
-                    $ref: "#components/responses/conflict"
-
+                    $ref: "#/components/responses/conflict"
+    /crawler:
+        description: Calls that interact with all crawlers
+        get:
+            description: "Gets all crawlers"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all crawlers"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Crawler"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        post:
+            description: "Creates a crawler"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/CrawlerBody"
+            responses:
+                "200":
+                    description: "Contains the created crawler"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+    /crawler/{id}:
+        description: Calls that interact with one crawler
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one crawler"
+            responses:
+                "200":
+                    description: "Contains crawler with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        delete:
+            description: "Deletes one crawler"
+            responses:
+                "200":
+                    description: "Contains deleted crawler having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        put:
+            description: "Updates one crawler"
+            requestBody:
+                $ref: "#/components/requestBodies/CrawlerBody"
+            responses:
+                "200":
+                    description: "Contains updated crawler with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+    /crawler/{id}/activate:
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        patch:
+            description: Activates the crawler having this id
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Provided crawler has been activated"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+    /crawler/{id}/deactivate:
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        patch:
+            description: Deactivates the crawler having this id
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Provided crawler has been deactivated"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
 
 components:
     requestBodies:
@@ -253,6 +362,34 @@ components:
                                 enum:
                                     - delete
                                     - reject
+        CrawlerBody:
+            description: "Crawler request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - type
+                            - active
+                            - user
+                        properties:
+                            type:
+                                type: string
+                            active:
+                                type: boolean
+                            configs:
+                                type: array
+                                items:
+                                      type: object
+                                      properties:
+                                          name:
+                                              type: string
+                                          value:
+                                              description: Config's value
+                            user:
+                                type: string
+    
     parameters:
         pathId:
             name: "id"
@@ -267,7 +404,8 @@ components:
             content:
                 application/json:
                     schema:
-                        error:
+                      properties:
+                          error:
                             type: string
                     example:
                         error: "Provided token is invalid!"
@@ -279,6 +417,7 @@ components:
                         entity: "Entity name"
                         id: "Provided id"
                     schema:
+                      properties:
                         entity:
                             type: string
                         id:
@@ -288,44 +427,49 @@ components:
             content:
                 application/json:
                     schema:
-                        error: string
+                      properties:
+                        error:
+                          type: string
     schemas:
         Id:
             description: MongoDB id
             type: string
-            required: false
+            required:
+              - id
         Article:
             type: object
             required:
                 - name
-                - type
+                - content
             properties:
                 id:
                     $ref: "#/components/schemas/Id"
                 name:
                     type: string
-                    required: true
                 description:
                     type: string
                 content:
                     type: array
-                    required: true
                     items:
                         type: string
                 publication:
-                    $ref: "#/components/schemas/Publication"
+                    # $ref: "#/components/schemas/Publication"
+                    description: Article's publication
                 occurences:
                     type: array
                     items:
-                        $ref: "#/components/schemas/TargetOccurence"
+                        # $ref: "#/components/schemas/TargetOccurence"
+                        description: Article's target occurences
                 rejectedContent:
                     type: array
                     items:
-                        $ref: "#/components/schemas/RejectedContent"
+                        # $ref: "#/components/schemas/RejectedContent"
+                        description: Article's rejected contents
                 trainingData:
                     type: array
                     items:
-                        $ref: "#/components/schemas/TrainData"
+                        # $ref: "#/components/schemas/TrainData"
+                        description: Article's training data
         ContentFilter:
             type: object
             required:
@@ -342,20 +486,48 @@ components:
                     enum:
                         - exact
                         - regex
-                    required: true
                 value:
                     type: string
-                    required: true
                 matchAction:
                     type: string
-                    required: true
                     enum:
                         - delete
                         - reject
                 rejectedContent:
                     type: array
                     items:
-                        $ref: "#/components/schemas/RejectedContent"
+                        # $ref: "#/components/schemas/RejectedContent"
+                        description: Content filter rule's rejected contents
+        Crawler:
+            type: object
+            required:
+                - type
+                - active
+                - user
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                type:
+                    type: string
+                active:
+                    type: boolean
+                publicationCrawlers:
+                    type: array
+                    items:
+                        # $ref: "#/components/schemas/PublicationCrawler"
+                        description: Publication's crawlers
+                configs:
+                    type: array
+                    items:
+                          type: object
+                          properties:
+                              name:
+                                  type: string
+                              value:
+                                  description: Config's value
+                user:
+                    # $ref: "#/components/schemas/User"
+                    description: Crawler's user
         Error:
             type: object
             required:
@@ -371,4 +543,3 @@ components:
             bearerFormat: "bearer"
 security:
     - ApiKey: []
-

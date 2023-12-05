@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "2b3d8b45-7171-478f-9024-547e53e6e647",
+		"_postman_id": "032ad6ae-5a2b-4ecc-9c7c-d6bef0d2eb62",
 		"name": "Documentation",
 		"description": "Admin resources for my bachelor thesis",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
@@ -86,10 +86,10 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"cupidatat fugiat in in\",\n  \"id\": \"fugiat sunt sit nostrud\",\n  \"description\": \"dolore pariatur id in\",\n  \"content\": [\n    \"ipsum proident sunt\",\n    \"ad nostrud esse\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}"
+									"body": "{\n  \"name\": \"in labore est consectetur dolore\",\n  \"content\": [\n    \"ullamco proident nulla minim dolor\",\n    \"voluptate sint nulla mollit\"\n  ],\n  \"id\": \"deserunt reprehenderit\",\n  \"description\": \"consectetur sed\",\n  \"publication\": {}\n}"
 								},
 								{
-									"name": "response",
+									"name": "User doesn't have access to this request",
 									"originalRequest": {
 										"method": "GET",
 										"header": [
@@ -97,6 +97,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -119,18 +123,18 @@
 									},
 									"status": "Forbidden",
 									"code": 403,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "Requested resource doesn't exist",
 									"originalRequest": {
 										"method": "GET",
 										"header": [
@@ -138,6 +142,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -160,15 +168,15 @@
 									},
 									"status": "Not Found",
 									"code": 404,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
 								}
 							]
 						},
@@ -245,10 +253,10 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"cupidatat fugiat in in\",\n  \"id\": \"fugiat sunt sit nostrud\",\n  \"description\": \"dolore pariatur id in\",\n  \"content\": [\n    \"ipsum proident sunt\",\n    \"ad nostrud esse\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}"
+									"body": "{\n  \"name\": \"in labore est consectetur dolore\",\n  \"content\": [\n    \"ullamco proident nulla minim dolor\",\n    \"voluptate sint nulla mollit\"\n  ],\n  \"id\": \"deserunt reprehenderit\",\n  \"description\": \"consectetur sed\",\n  \"publication\": {}\n}"
 								},
 								{
-									"name": "response",
+									"name": "User doesn't have access to this request",
 									"originalRequest": {
 										"method": "DELETE",
 										"header": [
@@ -256,6 +264,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -278,18 +290,18 @@
 									},
 									"status": "Forbidden",
 									"code": 403,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "Requested resource doesn't exist",
 									"originalRequest": {
 										"method": "DELETE",
 										"header": [
@@ -297,6 +309,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -319,15 +335,15 @@
 									},
 									"status": "Not Found",
 									"code": 404,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
 								}
 							]
 						},
@@ -417,10 +433,10 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"cupidatat fugiat in in\",\n  \"id\": \"fugiat sunt sit nostrud\",\n  \"description\": \"dolore pariatur id in\",\n  \"content\": [\n    \"ipsum proident sunt\",\n    \"ad nostrud esse\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}"
+									"body": "{\n  \"name\": \"in labore est consectetur dolore\",\n  \"content\": [\n    \"ullamco proident nulla minim dolor\",\n    \"voluptate sint nulla mollit\"\n  ],\n  \"id\": \"deserunt reprehenderit\",\n  \"description\": \"consectetur sed\",\n  \"publication\": {}\n}"
 								},
 								{
-									"name": "response",
+									"name": "User doesn't have access to this request",
 									"originalRequest": {
 										"method": "PUT",
 										"header": [
@@ -428,6 +444,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -450,18 +470,18 @@
 									},
 									"status": "Forbidden",
 									"code": 403,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "Requested resource doesn't exist",
 									"originalRequest": {
 										"method": "PUT",
 										"header": [
@@ -469,6 +489,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -491,18 +515,18 @@
 									},
 									"status": "Not Found",
 									"code": 404,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "Provided data isn't valid",
 									"originalRequest": {
 										"method": "PUT",
 										"header": [
@@ -510,6 +534,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -532,15 +560,15 @@
 									},
 									"status": "Conflict",
 									"code": 409,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"error\": \"commodo o\"\n}"
 								}
 							]
 						}
@@ -613,10 +641,10 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"name\": \"aute adipisicing\",\n    \"id\": \"do Excepteur aliqua minim\",\n    \"description\": \"Excepteur\",\n    \"content\": [\n      \"velit est ipsum\",\n      \"pariatur exercitation Ut proident\"\n    ],\n    \"publication\": {\n      \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n    },\n    \"occurences\": [\n      {\n        \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n      }\n    ],\n    \"rejectedContent\": [\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      }\n    ],\n    \"trainingData\": [\n      {\n        \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n      }\n    ]\n  },\n  {\n    \"name\": \"Excepteur ullamco\",\n    \"id\": \"labore cupidatat\",\n    \"description\": \"Ut adipisicing velit sed\",\n    \"content\": [\n      \"dolor\",\n      \"adipisicing veniam\"\n    ],\n    \"publication\": {\n      \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n    },\n    \"occurences\": [\n      {\n        \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n      }\n    ],\n    \"rejectedContent\": [\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      }\n    ],\n    \"trainingData\": [\n      {\n        \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n      }\n    ]\n  }\n]"
+							"body": "[\n  {\n    \"name\": \"sed cupidatat cillum consequat\",\n    \"content\": [\n      \"eiusmod fugiat\",\n      \"Lorem cupidatat\"\n    ],\n    \"id\": \"nulla occaecat fugiat adipisicing nisi\",\n    \"description\": \"aute ad in\",\n    \"publication\": {}\n  },\n  {\n    \"name\": \"Lorem dolor Excepteur\",\n    \"content\": [\n      \"non dolore laborum\",\n      \"consequat amet labore mollit dolor\"\n    ],\n    \"id\": \"conseq\",\n    \"description\": \"elit exer\",\n    \"publication\": {}\n  }\n]"
 						},
 						{
-							"name": "response",
+							"name": "User doesn't have access to this request",
 							"originalRequest": {
 								"method": "GET",
 								"header": [
@@ -624,6 +652,10 @@
 										"description": "Added as a part of security scheme: bearer",
 										"key": "Authorization",
 										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
 									}
 								],
 								"url": {
@@ -638,15 +670,15 @@
 							},
 							"status": "Forbidden",
 							"code": 403,
-							"_postman_previewlanguage": "text",
+							"_postman_previewlanguage": "json",
 							"header": [
 								{
 									"key": "Content-Type",
-									"value": "text/plain"
+									"value": "application/json"
 								}
 							],
 							"cookie": [],
-							"body": ""
+							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 						}
 					]
 				},
@@ -730,10 +762,10 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"name\": \"cupidatat fugiat in in\",\n  \"id\": \"fugiat sunt sit nostrud\",\n  \"description\": \"dolore pariatur id in\",\n  \"content\": [\n    \"ipsum proident sunt\",\n    \"ad nostrud esse\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}"
+							"body": "{\n  \"name\": \"in labore est consectetur dolore\",\n  \"content\": [\n    \"ullamco proident nulla minim dolor\",\n    \"voluptate sint nulla mollit\"\n  ],\n  \"id\": \"deserunt reprehenderit\",\n  \"description\": \"consectetur sed\",\n  \"publication\": {}\n}"
 						},
 						{
-							"name": "response",
+							"name": "User doesn't have access to this request",
 							"originalRequest": {
 								"method": "POST",
 								"header": [
@@ -741,6 +773,10 @@
 										"description": "Added as a part of security scheme: bearer",
 										"key": "Authorization",
 										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
 									}
 								],
 								"url": {
@@ -755,18 +791,18 @@
 							},
 							"status": "Forbidden",
 							"code": 403,
-							"_postman_previewlanguage": "text",
+							"_postman_previewlanguage": "json",
 							"header": [
 								{
 									"key": "Content-Type",
-									"value": "text/plain"
+									"value": "application/json"
 								}
 							],
 							"cookie": [],
-							"body": ""
+							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 						},
 						{
-							"name": "response",
+							"name": "Provided data isn't valid",
 							"originalRequest": {
 								"method": "POST",
 								"header": [
@@ -774,6 +810,10 @@
 										"description": "Added as a part of security scheme: bearer",
 										"key": "Authorization",
 										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
 									}
 								],
 								"url": {
@@ -788,15 +828,15 @@
 							},
 							"status": "Conflict",
 							"code": 409,
-							"_postman_previewlanguage": "text",
+							"_postman_previewlanguage": "json",
 							"header": [
 								{
 									"key": "Content-Type",
-									"value": "text/plain"
+									"value": "application/json"
 								}
 							],
 							"cookie": [],
-							"body": ""
+							"body": "{\n  \"error\": \"commodo o\"\n}"
 						}
 					]
 				}
@@ -854,12 +894,10 @@
 											}
 										],
 										"url": {
-											"raw": "http://localhost:8080/contentFilterRule/:id",
-											"protocol": "http",
+											"raw": "{{baseUrl}}/contentFilterRule/:id",
 											"host": [
-												"localhost"
+												"{{baseUrl}}"
 											],
-											"port": "8080",
 											"path": [
 												"contentFilterRule",
 												":id"
@@ -883,10 +921,10 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"consectetur proident aute mollit\",\n  \"matchAction\": \"delete\",\n  \"id\": \"deserunt minim Ut cupi\",\n  \"name\": \"ea sit dolore commodo ipsum\",\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"elit non nulla minim\",\n  \"matchAction\": \"reject\",\n  \"id\": \"non consectetur laborum labore\",\n  \"name\": \"d\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "User doesn't have access to this request",
 									"originalRequest": {
 										"method": "GET",
 										"header": [
@@ -894,6 +932,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -916,18 +958,18 @@
 									},
 									"status": "Forbidden",
 									"code": 403,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "Requested resource doesn't exist",
 									"originalRequest": {
 										"method": "GET",
 										"header": [
@@ -935,6 +977,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -957,15 +1003,15 @@
 									},
 									"status": "Not Found",
 									"code": 404,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
 								}
 							]
 						},
@@ -1015,12 +1061,10 @@
 											}
 										],
 										"url": {
-											"raw": "http://localhost:8080/contentFilterRule/:id",
-											"protocol": "http",
+											"raw": "{{baseUrl}}/contentFilterRule/:id",
 											"host": [
-												"localhost"
+												"{{baseUrl}}"
 											],
-											"port": "8080",
 											"path": [
 												"contentFilterRule",
 												":id"
@@ -1044,10 +1088,10 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"consectetur proident aute mollit\",\n  \"matchAction\": \"delete\",\n  \"id\": \"deserunt minim Ut cupi\",\n  \"name\": \"ea sit dolore commodo ipsum\",\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"elit non nulla minim\",\n  \"matchAction\": \"reject\",\n  \"id\": \"non consectetur laborum labore\",\n  \"name\": \"d\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "User doesn't have access to this request",
 									"originalRequest": {
 										"method": "DELETE",
 										"header": [
@@ -1055,6 +1099,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -1077,18 +1125,18 @@
 									},
 									"status": "Forbidden",
 									"code": 403,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "Requested resource doesn't exist",
 									"originalRequest": {
 										"method": "DELETE",
 										"header": [
@@ -1096,6 +1144,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -1118,15 +1170,15 @@
 									},
 									"status": "Not Found",
 									"code": 404,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
 								}
 							]
 						},
@@ -1189,12 +1241,10 @@
 											}
 										],
 										"url": {
-											"raw": "http://localhost:8080/contentFilterRule/:id",
-											"protocol": "http",
+											"raw": "{{baseUrl}}/contentFilterRule/:id",
 											"host": [
-												"localhost"
+												"{{baseUrl}}"
 											],
-											"port": "8080",
 											"path": [
 												"contentFilterRule",
 												":id"
@@ -1218,10 +1268,10 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"consectetur proident aute mollit\",\n  \"matchAction\": \"delete\",\n  \"id\": \"deserunt minim Ut cupi\",\n  \"name\": \"ea sit dolore commodo ipsum\",\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"elit non nulla minim\",\n  \"matchAction\": \"reject\",\n  \"id\": \"non consectetur laborum labore\",\n  \"name\": \"d\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "User doesn't have access to this request",
 									"originalRequest": {
 										"method": "PUT",
 										"header": [
@@ -1229,6 +1279,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -1251,18 +1305,18 @@
 									},
 									"status": "Forbidden",
 									"code": 403,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "Requested resource doesn't exist",
 									"originalRequest": {
 										"method": "PUT",
 										"header": [
@@ -1270,6 +1324,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -1292,18 +1350,18 @@
 									},
 									"status": "Not Found",
 									"code": 404,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
 								},
 								{
-									"name": "response",
+									"name": "Provided data isn't valid",
 									"originalRequest": {
 										"method": "PUT",
 										"header": [
@@ -1311,6 +1369,10 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
@@ -1333,15 +1395,15 @@
 									},
 									"status": "Conflict",
 									"code": 409,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"error\": \"commodo o\"\n}"
 								}
 							]
 						}
@@ -1395,12 +1457,10 @@
 									}
 								],
 								"url": {
-									"raw": "http://localhost:8080/contentFilterRule",
-									"protocol": "http",
+									"raw": "{{baseUrl}}/contentFilterRule",
 									"host": [
-										"localhost"
+										"{{baseUrl}}"
 									],
-									"port": "8080",
 									"path": [
 										"contentFilterRule"
 									]
@@ -1416,10 +1476,10 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"type\": \"exact\",\n    \"value\": \"adipisicing nulla et\",\n    \"matchAction\": \"reject\",\n    \"id\": \"eu\",\n    \"name\": \"in Excepteur ullamco\",\n    \"rejectedContent\": [\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      }\n    ]\n  },\n  {\n    \"type\": \"exact\",\n    \"value\": \"ullamco\",\n    \"matchAction\": \"delete\",\n    \"id\": \"dolor laborum ea in\",\n    \"name\": \"in aliquip sit est\",\n    \"rejectedContent\": [\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      }\n    ]\n  }\n]"
+							"body": "[\n  {\n    \"type\": \"exact\",\n    \"value\": \"cupidatat velit a\",\n    \"matchAction\": \"delete\",\n    \"id\": \"in mollit ad\",\n    \"name\": \"tempor incididunt Duis est\"\n  },\n  {\n    \"type\": \"exact\",\n    \"value\": \"est magna irure\",\n    \"matchAction\": \"delete\",\n    \"id\": \"tempor consectetur\",\n    \"name\": \"aute incididunt sunt\"\n  }\n]"
 						},
 						{
-							"name": "response",
+							"name": "User doesn't have access to this request",
 							"originalRequest": {
 								"method": "GET",
 								"header": [
@@ -1427,6 +1487,10 @@
 										"description": "Added as a part of security scheme: bearer",
 										"key": "Authorization",
 										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
 									}
 								],
 								"url": {
@@ -1441,15 +1505,15 @@
 							},
 							"status": "Forbidden",
 							"code": 403,
-							"_postman_previewlanguage": "text",
+							"_postman_previewlanguage": "json",
 							"header": [
 								{
 									"key": "Content-Type",
-									"value": "text/plain"
+									"value": "application/json"
 								}
 							],
 							"cookie": [],
-							"body": ""
+							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 						}
 					]
 				},
@@ -1514,12 +1578,10 @@
 									}
 								],
 								"url": {
-									"raw": "http://localhost:8080/contentFilterRule",
-									"protocol": "http",
+									"raw": "{{baseUrl}}/contentFilterRule",
 									"host": [
-										"localhost"
+										"{{baseUrl}}"
 									],
-									"port": "8080",
 									"path": [
 										"contentFilterRule"
 									]
@@ -1535,10 +1597,10 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"type\": \"exact\",\n  \"value\": \"consectetur proident aute mollit\",\n  \"matchAction\": \"delete\",\n  \"id\": \"deserunt minim Ut cupi\",\n  \"name\": \"ea sit dolore commodo ipsum\",\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ]\n}"
+							"body": "{\n  \"type\": \"exact\",\n  \"value\": \"elit non nulla minim\",\n  \"matchAction\": \"reject\",\n  \"id\": \"non consectetur laborum labore\",\n  \"name\": \"d\"\n}"
 						},
 						{
-							"name": "response",
+							"name": "User doesn't have access to this request",
 							"originalRequest": {
 								"method": "POST",
 								"header": [
@@ -1546,15 +1608,17 @@
 										"description": "Added as a part of security scheme: bearer",
 										"key": "Authorization",
 										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
 									}
 								],
 								"url": {
-									"raw": "http://localhost:8080/contentFilterRule",
-									"protocol": "http",
+									"raw": "{{baseUrl}}/contentFilterRule",
 									"host": [
-										"localhost"
+										"{{baseUrl}}"
 									],
-									"port": "8080",
 									"path": [
 										"contentFilterRule"
 									]
@@ -1562,18 +1626,18 @@
 							},
 							"status": "Forbidden",
 							"code": 403,
-							"_postman_previewlanguage": "text",
+							"_postman_previewlanguage": "json",
 							"header": [
 								{
 									"key": "Content-Type",
-									"value": "text/plain"
+									"value": "application/json"
 								}
 							],
 							"cookie": [],
-							"body": ""
+							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
 						},
 						{
-							"name": "response",
+							"name": "Provided data isn't valid",
 							"originalRequest": {
 								"method": "POST",
 								"header": [
@@ -1581,6 +1645,10 @@
 										"description": "Added as a part of security scheme: bearer",
 										"key": "Authorization",
 										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
 									}
 								],
 								"url": {
@@ -1595,15 +1663,15 @@
 							},
 							"status": "Conflict",
 							"code": 409,
-							"_postman_previewlanguage": "text",
+							"_postman_previewlanguage": "json",
 							"header": [
 								{
 									"key": "Content-Type",
-									"value": "text/plain"
+									"value": "application/json"
 								}
 							],
 							"cookie": [],
-							"body": ""
+							"body": "{\n  \"error\": \"commodo o\"\n}"
 						}
 					]
 				},
@@ -1652,12 +1720,10 @@
 									}
 								],
 								"url": {
-									"raw": "http://localhost:8080/contentFilterRule/apply.filters",
-									"protocol": "http",
+									"raw": "{{baseUrl}}/contentFilterRule/apply.filters",
 									"host": [
-										"localhost"
+										"{{baseUrl}}"
 									],
-									"port": "8080",
 									"path": [
 										"contentFilterRule",
 										"apply.filters"
@@ -1775,7 +1841,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"<string>\"\n}",
+									"raw": "{\n  \"ruleId\": \"irure et ex officia\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1783,12 +1849,10 @@
 									}
 								},
 								"url": {
-									"raw": "http://localhost:8080/contentFilterRule/apply.filter",
-									"protocol": "http",
+									"raw": "{{baseUrl}}/contentFilterRule/apply.filter",
 									"host": [
-										"localhost"
+										"{{baseUrl}}"
 									],
-									"port": "8080",
 									"path": [
 										"contentFilterRule",
 										"apply.filter"
@@ -1824,7 +1888,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"<string>\"\n}",
+									"raw": "{\n  \"ruleId\": \"irure et ex officia\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1832,12 +1896,10 @@
 									}
 								},
 								"url": {
-									"raw": "http://localhost:8080/contentFilterRule/apply.filter",
-									"protocol": "http",
+									"raw": "{{baseUrl}}/contentFilterRule/apply.filter",
 									"host": [
-										"localhost"
+										"{{baseUrl}}"
 									],
-									"port": "8080",
 									"path": [
 										"contentFilterRule",
 										"apply.filter"
@@ -1855,6 +1917,1242 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "Requested resource doesn't exist",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"ruleId\": \"irure et ex officia\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/contentFilterRule/apply.filter",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"contentFilterRule",
+										"apply.filter"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "crawler",
+			"item": [
+				{
+					"name": "{id}",
+					"item": [
+						{
+							"name": "Gets one crawler",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Gets one crawler"
+							},
+							"response": [
+								{
+									"name": "Contains crawler with this id",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"type\": \"deserunt consectetur\",\n  \"active\": false,\n  \"user\": {},\n  \"id\": \"irure aliquip\",\n  \"configs\": [\n    {\n      \"name\": \"deserunt Excepteur Ut incididunt\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"est\",\n      \"value\": {}\n    }\n  ]\n}"
+								},
+								{
+									"name": "User doesn't have access to this request",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+								},
+								{
+									"name": "Requested resource doesn't exist",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Deletes one crawler",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Deletes one crawler"
+							},
+							"response": [
+								{
+									"name": "Contains deleted crawler having this id",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"type\": \"deserunt consectetur\",\n  \"active\": false,\n  \"user\": {},\n  \"id\": \"irure aliquip\",\n  \"configs\": [\n    {\n      \"name\": \"deserunt Excepteur Ut incididunt\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"est\",\n      \"value\": {}\n    }\n  ]\n}"
+								},
+								{
+									"name": "User doesn't have access to this request",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+								},
+								{
+									"name": "Requested resource doesn't exist",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Updates one crawler",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"type\": \"<string>\",\n  \"active\": \"<boolean>\",\n  \"user\": \"<string>\",\n  \"configs\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": {}\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/crawler/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Updates one crawler"
+							},
+							"response": [
+								{
+									"name": "Contains updated crawler with this id",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"type\": \"deserunt consectetur\",\n  \"active\": false,\n  \"user\": {},\n  \"id\": \"irure aliquip\",\n  \"configs\": [\n    {\n      \"name\": \"deserunt Excepteur Ut incididunt\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"est\",\n      \"value\": {}\n    }\n  ]\n}"
+								},
+								{
+									"name": "User doesn't have access to this request",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+								},
+								{
+									"name": "Requested resource doesn't exist",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "Provided data isn't valid",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Conflict",
+									"code": 409,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"commodo o\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Activates the crawler having this id",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{bearerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler/:id/activate",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler",
+										":id",
+										"activate"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Activates the crawler having this id"
+							},
+							"response": [
+								{
+									"name": "Provided crawler has been activated",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id/activate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id",
+												"activate"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "User doesn't have access to this request",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id/activate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id",
+												"activate"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+								},
+								{
+									"name": "Requested resource doesn't exist",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id/activate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id",
+												"activate"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Deactivates the crawler having this id",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{bearerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler/:id/deactivate",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler",
+										":id",
+										"deactivate"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Deactivates the crawler having this id"
+							},
+							"response": [
+								{
+									"name": "Provided crawler has been deactivated",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id/deactivate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id",
+												"deactivate"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "User doesn't have access to this request",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id/deactivate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id",
+												"deactivate"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+								},
+								{
+									"name": "Requested resource doesn't exist",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id/deactivate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id",
+												"deactivate"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Gets all crawlers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/crawler",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"crawler"
+							]
+						},
+						"description": "Gets all crawlers"
+					},
+					"response": [
+						{
+							"name": "Contains all crawlers",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"type\": \"Ut enim et culpa\",\n    \"active\": true,\n    \"user\": {},\n    \"id\": \"minim occaecat\",\n    \"configs\": [\n      {\n        \"name\": \"cillum amet nulla\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"sint sit\",\n        \"value\": {}\n      }\n    ]\n  },\n  {\n    \"type\": \"Lorem consequat\",\n    \"active\": true,\n    \"user\": {},\n    \"id\": \"velit minim ex\",\n    \"configs\": [\n      {\n        \"name\": \"irure ea Ut\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"ea consectetur irure cupidatat veniam\",\n        \"value\": {}\n      }\n    ]\n  }\n]"
+						},
+						{
+							"name": "User doesn't have access to this request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Creates a crawler",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"<string>\",\n  \"active\": \"<boolean>\",\n  \"user\": \"<string>\",\n  \"configs\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": {}\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/crawler",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"crawler"
+							]
+						},
+						"description": "Creates a crawler"
+					},
+					"response": [
+						{
+							"name": "Contains the created crawler",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"type\": \"deserunt consectetur\",\n  \"active\": false,\n  \"user\": {},\n  \"id\": \"irure aliquip\",\n  \"configs\": [\n    {\n      \"name\": \"deserunt Excepteur Ut incididunt\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"est\",\n      \"value\": {}\n    }\n  ]\n}"
+						},
+						{
+							"name": "User doesn't have access to this request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "Provided data isn't valid",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"commodo o\"\n}"
 						}
 					]
 				}
