@@ -1,0 +1,831 @@
+{
+	"info": {
+		"_postman_id": "06de1f3e-3e74-4610-bc37-b94d921ba0bb",
+		"name": "Documentation",
+		"description": "Admin resources for my bachelor thesis",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24642175"
+	},
+	"item": [
+		{
+			"name": "article",
+			"item": [
+				{
+					"name": "{id}",
+					"item": [
+						{
+							"name": "Gets one article",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/article/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Gets one article"
+							},
+							"response": [
+								{
+									"name": "Contains article with this id",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "http://localhost:8080/article/:id",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"culpa\",\n  \"name\": \"ex Duis tempor laborum\",\n  \"description\": \"tempor Lorem\",\n  \"content\": [\n    \"ve\",\n    \"Ut enim fugiat quis\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}"
+								},
+								{
+									"name": "Untitled Example",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "Untitled Example",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								}
+							]
+						},
+						{
+							"name": "Deletes one article",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/article/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Deletes one article"
+							},
+							"response": [
+								{
+									"name": "Contains deleted article having this id",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "http://localhost:8080/article/:id",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"culpa\",\n  \"name\": \"ex Duis tempor laborum\",\n  \"description\": \"tempor Lorem\",\n  \"content\": [\n    \"ve\",\n    \"Ut enim fugiat quis\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}"
+								},
+								{
+									"name": "Untitled Example",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "Untitled Example",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								}
+							]
+						},
+						{
+							"name": "Updates one article",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": \"<string>\",\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"content\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/article/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Updates one article"
+							},
+							"response": [
+								{
+									"name": "Contains updated article with this id",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "http://localhost:8080/article/:id",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"culpa\",\n  \"name\": \"ex Duis tempor laborum\",\n  \"description\": \"tempor Lorem\",\n  \"content\": [\n    \"ve\",\n    \"Ut enim fugiat quis\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}"
+								},
+								{
+									"name": "Untitled Example",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "Untitled Example",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "Untitled Example",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Conflict",
+									"code": 409,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Gets all articles",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/article",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"article"
+							]
+						},
+						"description": "Gets all articles"
+					},
+					"response": [
+						{
+							"name": "Contains all articles",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8080/article",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"article"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"id\": \"culpa veniam mollit commodo\",\n    \"name\": \"laborum officia\",\n    \"description\": \"in exercitation irure eu do\",\n    \"content\": [\n      \"aliquip ut pariatur sed\",\n      \"in adipisicing consectetur culpa sed\"\n    ],\n    \"publication\": {\n      \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n    },\n    \"occurences\": [\n      {\n        \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n      }\n    ],\n    \"rejectedContent\": [\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      }\n    ],\n    \"trainingData\": [\n      {\n        \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n      }\n    ]\n  },\n  {\n    \"id\": \"in in\",\n    \"name\": \"in non aliqua\",\n    \"description\": \"d\",\n    \"content\": [\n      \"quis sunt commodo et\",\n      \"sint cillum dolor pariatur\"\n    ],\n    \"publication\": {\n      \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n    },\n    \"occurences\": [\n      {\n        \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n      }\n    ],\n    \"rejectedContent\": [\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n      }\n    ],\n    \"trainingData\": [\n      {\n        \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n      },\n      {\n        \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n      }\n    ]\n  }\n]"
+						},
+						{
+							"name": "Untitled Example",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/article",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
+						}
+					]
+				},
+				{
+					"name": "Creates an article",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"<string>\",\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"content\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/article",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"article"
+							]
+						},
+						"description": "Creates an article"
+					},
+					"response": [
+						{
+							"name": "Contains the created article",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/article",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"culpa\",\n  \"name\": \"ex Duis tempor laborum\",\n  \"description\": \"tempor Lorem\",\n  \"content\": [\n    \"ve\",\n    \"Ut enim fugiat quis\"\n  ],\n  \"publication\": {\n    \"value\": \"reference #/components/schemas/Publication not found in the OpenAPI spec\"\n  },\n  \"occurences\": [\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TargetOccurence not found in the OpenAPI spec\"\n    }\n  ],\n  \"rejectedContent\": [\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/RejectedContent not found in the OpenAPI spec\"\n    }\n  ],\n  \"trainingData\": [\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    },\n    {\n      \"value\": \"reference #/components/schemas/TrainData not found in the OpenAPI spec\"\n    }\n  ]\n}"
+						},
+						{
+							"name": "Untitled Example",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/article",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Untitled Example",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/article",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{bearerToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
