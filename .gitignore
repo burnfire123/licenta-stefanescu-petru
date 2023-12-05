@@ -19,4 +19,5 @@ GatewayJS/**/*.js
 *.config.*
 *.pyc
 *.yaml
+!Documentation/REST API OpenAPI specification.yaml
 Learner/tensorflow_example.py
