@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "032ad6ae-5a2b-4ecc-9c7c-d6bef0d2eb62",
+		"_postman_id": "61937bd3-e859-4837-be93-bffc89cd4f2e",
 		"name": "Documentation",
 		"description": "Admin resources for my bachelor thesis",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
@@ -86,7 +86,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"in labore est consectetur dolore\",\n  \"content\": [\n    \"ullamco proident nulla minim dolor\",\n    \"voluptate sint nulla mollit\"\n  ],\n  \"id\": \"deserunt reprehenderit\",\n  \"description\": \"consectetur sed\",\n  \"publication\": {}\n}"
+									"body": "{\n  \"name\": \"nisi d\",\n  \"content\": [],\n  \"id\": \"proide\",\n  \"description\": \"pariatur Excepteur Ut n\",\n  \"publication\": {\n    \"name\": \"in labore quis\",\n    \"url\": \"et\",\n    \"articles\": [],\n    \"id\": \"irure\",\n    \"description\": \"incididunt eiusmod id\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"fugiat dolor\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"reprehenderit mollit esse\",\n          \"lastName\": \"proident ut\",\n          \"username\": \"laboris esse commodo eu labore\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"irure\",\n        \"configs\": [\n          {\n            \"name\": \"fugiat dolor\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in Duis\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"aute anim reprehenderit dolor in\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -253,7 +253,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"in labore est consectetur dolore\",\n  \"content\": [\n    \"ullamco proident nulla minim dolor\",\n    \"voluptate sint nulla mollit\"\n  ],\n  \"id\": \"deserunt reprehenderit\",\n  \"description\": \"consectetur sed\",\n  \"publication\": {}\n}"
+									"body": "{\n  \"name\": \"nisi d\",\n  \"content\": [],\n  \"id\": \"proide\",\n  \"description\": \"pariatur Excepteur Ut n\",\n  \"publication\": {\n    \"name\": \"in labore quis\",\n    \"url\": \"et\",\n    \"articles\": [],\n    \"id\": \"irure\",\n    \"description\": \"incididunt eiusmod id\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"fugiat dolor\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"reprehenderit mollit esse\",\n          \"lastName\": \"proident ut\",\n          \"username\": \"laboris esse commodo eu labore\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"irure\",\n        \"configs\": [\n          {\n            \"name\": \"fugiat dolor\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in Duis\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"aute anim reprehenderit dolor in\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -433,7 +433,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"in labore est consectetur dolore\",\n  \"content\": [\n    \"ullamco proident nulla minim dolor\",\n    \"voluptate sint nulla mollit\"\n  ],\n  \"id\": \"deserunt reprehenderit\",\n  \"description\": \"consectetur sed\",\n  \"publication\": {}\n}"
+									"body": "{\n  \"name\": \"nisi d\",\n  \"content\": [],\n  \"id\": \"proide\",\n  \"description\": \"pariatur Excepteur Ut n\",\n  \"publication\": {\n    \"name\": \"in labore quis\",\n    \"url\": \"et\",\n    \"articles\": [],\n    \"id\": \"irure\",\n    \"description\": \"incididunt eiusmod id\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"fugiat dolor\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"reprehenderit mollit esse\",\n          \"lastName\": \"proident ut\",\n          \"username\": \"laboris esse commodo eu labore\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"irure\",\n        \"configs\": [\n          {\n            \"name\": \"fugiat dolor\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in Duis\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"aute anim reprehenderit dolor in\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -568,7 +568,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"commodo o\"\n}"
+									"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
 								}
 							]
 						}
@@ -641,7 +641,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"name\": \"sed cupidatat cillum consequat\",\n    \"content\": [\n      \"eiusmod fugiat\",\n      \"Lorem cupidatat\"\n    ],\n    \"id\": \"nulla occaecat fugiat adipisicing nisi\",\n    \"description\": \"aute ad in\",\n    \"publication\": {}\n  },\n  {\n    \"name\": \"Lorem dolor Excepteur\",\n    \"content\": [\n      \"non dolore laborum\",\n      \"consequat amet labore mollit dolor\"\n    ],\n    \"id\": \"conseq\",\n    \"description\": \"elit exer\",\n    \"publication\": {}\n  }\n]"
+							"body": "[\n  {\n    \"name\": \"Duis sint dolore\",\n    \"content\": [],\n    \"id\": \"ex proident magna nos\",\n    \"description\": \"est irure voluptate ea\",\n    \"publication\": {\n      \"name\": \"dolore\",\n      \"url\": \"sunt\",\n      \"articles\": [],\n      \"id\": \"voluptate quis ea reprehend\",\n      \"description\": \"dolore irure anim\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"incididunt mollit irure tempor\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"culpa velit adipisicing pariatur Lorem\"\n      }\n    }\n  },\n  {\n    \"name\": \"et incididunt Lorem fugiat ad\",\n    \"content\": [],\n    \"id\": \"adipisicing et\",\n    \"description\": \"esse deserun\",\n    \"publication\": {\n      \"name\": \"laboris dolor id est tempor\",\n      \"url\": \"id in\",\n      \"articles\": [],\n      \"id\": \"voluptate cupidatat mollit adipisicing\",\n      \"description\": \"do Ut sit qui veniam\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"esse qui incididunt\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"dolore cupidatat\"\n      }\n    }\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -762,7 +762,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"name\": \"in labore est consectetur dolore\",\n  \"content\": [\n    \"ullamco proident nulla minim dolor\",\n    \"voluptate sint nulla mollit\"\n  ],\n  \"id\": \"deserunt reprehenderit\",\n  \"description\": \"consectetur sed\",\n  \"publication\": {}\n}"
+							"body": "{\n  \"name\": \"nisi d\",\n  \"content\": [],\n  \"id\": \"proide\",\n  \"description\": \"pariatur Excepteur Ut n\",\n  \"publication\": {\n    \"name\": \"in labore quis\",\n    \"url\": \"et\",\n    \"articles\": [],\n    \"id\": \"irure\",\n    \"description\": \"incididunt eiusmod id\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"fugiat dolor\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"reprehenderit mollit esse\",\n          \"lastName\": \"proident ut\",\n          \"username\": \"laboris esse commodo eu labore\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"irure\",\n        \"configs\": [\n          {\n            \"name\": \"fugiat dolor\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in Duis\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"aute anim reprehenderit dolor in\"\n    }\n  }\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -836,7 +836,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"commodo o\"\n}"
+							"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
 						}
 					]
 				}
@@ -921,7 +921,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"elit non nulla minim\",\n  \"matchAction\": \"reject\",\n  \"id\": \"non consectetur laborum labore\",\n  \"name\": \"d\"\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"proident eiusmod\",\n  \"matchAction\": \"delete\",\n  \"id\": \"aliquip\",\n  \"name\": \"ex aliqua aliquip\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1088,7 +1088,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"elit non nulla minim\",\n  \"matchAction\": \"reject\",\n  \"id\": \"non consectetur laborum labore\",\n  \"name\": \"d\"\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"proident eiusmod\",\n  \"matchAction\": \"delete\",\n  \"id\": \"aliquip\",\n  \"name\": \"ex aliqua aliquip\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1268,7 +1268,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"elit non nulla minim\",\n  \"matchAction\": \"reject\",\n  \"id\": \"non consectetur laborum labore\",\n  \"name\": \"d\"\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"proident eiusmod\",\n  \"matchAction\": \"delete\",\n  \"id\": \"aliquip\",\n  \"name\": \"ex aliqua aliquip\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1403,7 +1403,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"commodo o\"\n}"
+									"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
 								}
 							]
 						}
@@ -1476,7 +1476,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"type\": \"exact\",\n    \"value\": \"cupidatat velit a\",\n    \"matchAction\": \"delete\",\n    \"id\": \"in mollit ad\",\n    \"name\": \"tempor incididunt Duis est\"\n  },\n  {\n    \"type\": \"exact\",\n    \"value\": \"est magna irure\",\n    \"matchAction\": \"delete\",\n    \"id\": \"tempor consectetur\",\n    \"name\": \"aute incididunt sunt\"\n  }\n]"
+							"body": "[\n  {\n    \"type\": \"regex\",\n    \"value\": \"Lorem sed in\",\n    \"matchAction\": \"delete\",\n    \"id\": \"laborum dolor\",\n    \"name\": \"nostrud Excepteur labore laboris\"\n  },\n  {\n    \"type\": \"regex\",\n    \"value\": \"ipsum lab\",\n    \"matchAction\": \"delete\",\n    \"id\": \"nisi ut\",\n    \"name\": \"in magna exercitation minim\"\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -1597,7 +1597,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"type\": \"exact\",\n  \"value\": \"elit non nulla minim\",\n  \"matchAction\": \"reject\",\n  \"id\": \"non consectetur laborum labore\",\n  \"name\": \"d\"\n}"
+							"body": "{\n  \"type\": \"exact\",\n  \"value\": \"proident eiusmod\",\n  \"matchAction\": \"delete\",\n  \"id\": \"aliquip\",\n  \"name\": \"ex aliqua aliquip\"\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -1671,7 +1671,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"commodo o\"\n}"
+							"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
 						}
 					]
 				},
@@ -1841,7 +1841,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"irure et ex officia\"\n}",
+									"raw": "{\n  \"ruleId\": \"Lorem dolor\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1888,7 +1888,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"irure et ex officia\"\n}",
+									"raw": "{\n  \"ruleId\": \"Lorem dolor\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1935,7 +1935,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"irure et ex officia\"\n}",
+									"raw": "{\n  \"ruleId\": \"Lorem dolor\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2048,7 +2048,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"deserunt consectetur\",\n  \"active\": false,\n  \"user\": {},\n  \"id\": \"irure aliquip\",\n  \"configs\": [\n    {\n      \"name\": \"deserunt Excepteur Ut incididunt\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"est\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"sit et\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"\",\n    \"lastName\": \"pariatur anim in dolore est\",\n    \"username\": \"magna aute fugiat in elit\",\n    \"status\": \"active\",\n    \"id\": \"veniam laborum laboris pariatur proident\"\n  },\n  \"id\": \"in nostrud\",\n  \"configs\": [\n    {\n      \"name\": \"sed reprehenderit\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"cillum eu ullamco\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2215,7 +2215,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"deserunt consectetur\",\n  \"active\": false,\n  \"user\": {},\n  \"id\": \"irure aliquip\",\n  \"configs\": [\n    {\n      \"name\": \"deserunt Excepteur Ut incididunt\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"est\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"sit et\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"\",\n    \"lastName\": \"pariatur anim in dolore est\",\n    \"username\": \"magna aute fugiat in elit\",\n    \"status\": \"active\",\n    \"id\": \"veniam laborum laboris pariatur proident\"\n  },\n  \"id\": \"in nostrud\",\n  \"configs\": [\n    {\n      \"name\": \"sed reprehenderit\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"cillum eu ullamco\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2395,7 +2395,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"deserunt consectetur\",\n  \"active\": false,\n  \"user\": {},\n  \"id\": \"irure aliquip\",\n  \"configs\": [\n    {\n      \"name\": \"deserunt Excepteur Ut incididunt\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"est\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"sit et\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"\",\n    \"lastName\": \"pariatur anim in dolore est\",\n    \"username\": \"magna aute fugiat in elit\",\n    \"status\": \"active\",\n    \"id\": \"veniam laborum laboris pariatur proident\"\n  },\n  \"id\": \"in nostrud\",\n  \"configs\": [\n    {\n      \"name\": \"sed reprehenderit\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"cillum eu ullamco\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2530,7 +2530,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"commodo o\"\n}"
+									"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
 								}
 							]
 						},
@@ -2957,7 +2957,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"type\": \"Ut enim et culpa\",\n    \"active\": true,\n    \"user\": {},\n    \"id\": \"minim occaecat\",\n    \"configs\": [\n      {\n        \"name\": \"cillum amet nulla\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"sint sit\",\n        \"value\": {}\n      }\n    ]\n  },\n  {\n    \"type\": \"Lorem consequat\",\n    \"active\": true,\n    \"user\": {},\n    \"id\": \"velit minim ex\",\n    \"configs\": [\n      {\n        \"name\": \"irure ea Ut\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"ea consectetur irure cupidatat veniam\",\n        \"value\": {}\n      }\n    ]\n  }\n]"
+							"body": "[\n  {\n    \"type\": \"enim labore voluptate\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"est laboris id officia\",\n      \"lastName\": \"dolor\",\n      \"username\": \"in laboris Ut aliquip laborum\",\n      \"status\": \"active\",\n      \"id\": \"dolore tempor nostrud\"\n    },\n    \"id\": \"magna velit Lorem\",\n    \"configs\": [\n      {\n        \"name\": \"non quis\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"velit officia id veniam\",\n        \"value\": {}\n      }\n    ]\n  },\n  {\n    \"type\": \"id Excepteur laborum ullamco\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"sunt qui in dolor\",\n      \"lastName\": \"amet sunt in\",\n      \"username\": \"qui in Ut eiusmod exercitation\",\n      \"status\": \"active\",\n      \"id\": \"ut pariatur Excepteur\"\n    },\n    \"id\": \"proident sed anim sint\",\n    \"configs\": [\n      {\n        \"name\": \"tempor amet nostrud\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"mollit sit ad laboris dolor\",\n        \"value\": {}\n      }\n    ]\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -3078,7 +3078,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"type\": \"deserunt consectetur\",\n  \"active\": false,\n  \"user\": {},\n  \"id\": \"irure aliquip\",\n  \"configs\": [\n    {\n      \"name\": \"deserunt Excepteur Ut incididunt\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"est\",\n      \"value\": {}\n    }\n  ]\n}"
+							"body": "{\n  \"type\": \"sit et\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"\",\n    \"lastName\": \"pariatur anim in dolore est\",\n    \"username\": \"magna aute fugiat in elit\",\n    \"status\": \"active\",\n    \"id\": \"veniam laborum laboris pariatur proident\"\n  },\n  \"id\": \"in nostrud\",\n  \"configs\": [\n    {\n      \"name\": \"sed reprehenderit\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"cillum eu ullamco\",\n      \"value\": {}\n    }\n  ]\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -3152,7 +3152,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"commodo o\"\n}"
+							"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
 						}
 					]
 				}

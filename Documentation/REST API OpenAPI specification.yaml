@@ -450,26 +450,26 @@ components:
                     type: string
                 content:
                     type: array
+                    default: []
                     items:
                         type: string
                 publication:
-                    # $ref: "#/components/schemas/Publication"
-                    description: Article's publication
-                occurences:
+                    $ref: "#/components/schemas/Publication"
+                occurrences:
                     type: array
+                    default: []
                     items:
-                        # $ref: "#/components/schemas/TargetOccurence"
-                        description: Article's target occurences
+                        $ref: "#/components/schemas/TargetOccurrence"
                 rejectedContent:
                     type: array
+                    default: []
                     items:
-                        # $ref: "#/components/schemas/RejectedContent"
-                        description: Article's rejected contents
+                        $ref: "#/components/schemas/RejectedContent"
                 trainingData:
                     type: array
+                    default: []
                     items:
-                        # $ref: "#/components/schemas/TrainData"
-                        description: Article's training data
+                        $ref: "#/components/schemas/TrainData"
         ContentFilter:
             type: object
             required:
@@ -495,9 +495,9 @@ components:
                         - reject
                 rejectedContent:
                     type: array
+                    default: []
                     items:
-                        # $ref: "#/components/schemas/RejectedContent"
-                        description: Content filter rule's rejected contents
+                        $ref: "#/components/schemas/RejectedContent"
         Crawler:
             type: object
             required:
@@ -511,11 +511,12 @@ components:
                     type: string
                 active:
                     type: boolean
+                    default: true
                 publicationCrawlers:
                     type: array
+                    default: []
                     items:
-                        # $ref: "#/components/schemas/PublicationCrawler"
-                        description: Publication's crawlers
+                        $ref: "#/components/schemas/PublicationCrawler"
                 configs:
                     type: array
                     items:
@@ -526,8 +527,293 @@ components:
                               value:
                                   description: Config's value
                 user:
-                    # $ref: "#/components/schemas/User"
-                    description: Crawler's user
+                    $ref: "#/components/schemas/User"
+        RejectedContent:
+            type: object
+            required:
+                - content
+                - article
+                - rejectionRule
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                content:
+                    type: string
+                article:
+                    $ref: "#/components/schemas/Article"
+                rejectionRule:
+                    $ref: "#/components/schemas/ContentFilter"
+        Learner:
+            type: object
+            required:
+                - active
+                - user
+                - status
+                - configs
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                active:
+                    type: boolean
+                    default: true
+                user:
+                    $ref: "#/components/schemas/User"
+                status:
+                    type: string
+                    enum:
+                        - offline
+                        - idle
+                        - waiting_train_data
+                        - training
+                        - finding_targets
+                    default: offline
+                configs:
+                    type: array
+                    default: []
+                    items:
+                        type: object
+                        required:
+                            - name
+                            - value
+                        properties:
+                            name:
+                                type: string
+                            value:
+                                type: string
+        Publication:
+            type: object
+            required:
+                - name
+                - url
+                - articles
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                name:
+                    type: string
+                description:
+                    type: string
+                url:
+                    type: string
+                articles:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/Article"
+                publicationCrawler:
+                    $ref: "#/components/schemas/PublicationCrawler"
+        PublicationCrawler:
+            type: object
+            required:
+                - publication
+                - crawler
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                publication:
+                    $ref: "#/components/schemas/Publication"
+                crawler:
+                    $ref: "#/components/schemas/Crawler"
+        Target:
+            type: object
+            required:
+                - name
+                - type
+                - relations
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                name:
+                    type: string
+                type:
+                    type: string
+                data:
+                    type: object
+                aliases:
+                    type: array
+                    items:
+                        type: string
+                occurrences:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/TargetOccurrence"
+                relations:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/TargetRelation"
+        TargetOccurrence:
+            type: object
+            required:
+                - target
+                - article
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                target:
+                    $ref: "#/components/schemas/Target"
+                article:
+                    $ref: "#/components/schemas/Article"
+        TargetRelation:
+            type: object
+            required:
+                - otherId
+                - active
+                - kind
+            properties:
+                otherId:
+                    type: string
+                active:
+                    type: boolean
+                    default: true
+                kind:
+                    type: string
+                    description: This target has this relation to the other target
+                    enum:
+                        - parent
+                        - child
+                data:
+                    type: object
+        TrainData:
+            type: object
+            required:
+                - sourceArticle
+                - paragraph
+                - labels
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                sourceArticle:
+                    $ref: "#/components/schemas/Article"
+                paragraph:
+                    type: string
+                labels:
+                    type: object
+                    default: {}
+        User:
+            type: object
+            required:
+                - firstName
+                - lastName
+                - username
+                - status
+                - passwords
+                - crawlers
+                - learners
+                - roleAssignments
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                firstName:
+                    type: string
+                lastName:
+                    type: string
+                username:
+                    type: string
+                    description: User's unique username
+                status:
+                    type: string
+                    enum:
+                        - active
+                        - disabled
+                    default: active
+                passwords:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/UserPassword"
+                crawlers:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/Crawler"
+                learners:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/Learner"
+                roleAssignments:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/UserRole"
+        UserRole:
+            type: object
+            required:
+                - active
+                - role
+                - user
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                active:
+                    type: boolean
+                    default: true
+                role:
+                    $ref: "#/components/schemas/Role"
+                user:
+                    $ref: "#/components/schemas/User"
+        Role:
+            type: object
+            required:
+                - active
+                - name
+                - permissionAssignments
+                - users
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                active:
+                    type: boolean
+                    default: true
+                name:
+                    type: string
+                permissionAssignments:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/RolePermission"
+                users:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/UserRole"
+        Permission:
+            type: object
+            required:
+                - name
+                - active
+                - roleAssignments
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                name:
+                    type: string
+                active:
+                    type: boolean
+                    default: true
+                roleAssignments:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/RolePermission"
+        RolePermission:
+            type: object
+            required:
+                - active
+                - permission
+                - role
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                active:
+                    type: boolean
+                    default: true
+                permission:
+                    $ref: "#/components/schemas/Permission"
+                role:
+                    $ref: "#/components/schemas/Role"
         Error:
             type: object
             required:
