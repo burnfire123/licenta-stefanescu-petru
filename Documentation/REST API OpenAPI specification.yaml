@@ -292,7 +292,11 @@ paths:
                 - ApiKey: []
             responses:
                 "200":
-                    description: "Provided crawler has been activated"
+                    description: "Contains updated crawler with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
                 "403":
                     $ref: "#/components/responses/forbidden"
                 "404":
@@ -306,11 +310,96 @@ paths:
                 - ApiKey: []
             responses:
                 "200":
-                    description: "Provided crawler has been deactivated"
+                    description: "Contains updated crawler with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
                 "403":
                     $ref: "#/components/responses/forbidden"
                 "404":
                     $ref: "#/components/responses/notfound"
+    /learner:
+        description: Calls that interact with all learners
+        get:
+            description: "Gets all learners"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all learners"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Learner"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        post:
+            description: "Creates a learner"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/LearnerBody"
+            responses:
+                "200":
+                    description: "Contains the created learner"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Learner"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+    /learner/{id}:
+        description: Calls that interact with one learner
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one learner"
+            responses:
+                "200":
+                    description: "Contains learner with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Learner"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        delete:
+            description: "Deletes one learner"
+            responses:
+                "200":
+                    description: "Contains deleted learner having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Learner"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        put:
+            description: "Updates one learner"
+            requestBody:
+                $ref: "#/components/requestBodies/LearnerBody"
+            responses:
+                "200":
+                    description: "Contains updated learner with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Learner"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
 
 components:
     requestBodies:
@@ -381,15 +470,47 @@ components:
                             configs:
                                 type: array
                                 items:
-                                      type: object
-                                      properties:
-                                          name:
-                                              type: string
-                                          value:
-                                              description: Config's value
+                                    type: object
+                                    properties:
+                                        name:
+                                            type: string
+                                        value:
+                                            description: Config's value
                             user:
                                 type: string
-    
+        LearnerBody:
+            description: "Learner request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        properties:
+                            active:
+                                type: boolean
+                                default: true
+                            status:
+                                type: string
+                                enum:
+                                    - offline
+                                    - idle
+                                    - waiting_train_data
+                                    - training
+                                    - finding_targets
+                                default: offline
+                            configs:
+                                type: array
+                                default: []
+                                items:
+                                    type: object
+                                    required:
+                                        - name
+                                        - value
+                                    properties:
+                                        name:
+                                            type: string
+                                        value:
+                                            type: string
     parameters:
         pathId:
             name: "id"
@@ -404,9 +525,9 @@ components:
             content:
                 application/json:
                     schema:
-                      properties:
-                          error:
-                            type: string
+                        properties:
+                            error:
+                                type: string
                     example:
                         error: "Provided token is invalid!"
         notfound:
@@ -417,25 +538,25 @@ components:
                         entity: "Entity name"
                         id: "Provided id"
                     schema:
-                      properties:
-                        entity:
-                            type: string
-                        id:
-                            type: string
+                        properties:
+                            entity:
+                                type: string
+                            id:
+                                type: string
         conflict:
             description: "Provided data isn't valid"
             content:
                 application/json:
                     schema:
-                      properties:
-                        error:
-                          type: string
+                        properties:
+                            error:
+                                type: string
     schemas:
         Id:
             description: MongoDB id
             type: string
             required:
-              - id
+                - id
         Article:
             type: object
             required:
@@ -520,12 +641,12 @@ components:
                 configs:
                     type: array
                     items:
-                          type: object
-                          properties:
-                              name:
-                                  type: string
-                              value:
-                                  description: Config's value
+                        type: object
+                        properties:
+                            name:
+                                type: string
+                            value:
+                                description: Config's value
                 user:
                     $ref: "#/components/schemas/User"
         RejectedContent:
@@ -738,6 +859,20 @@ components:
                     default: []
                     items:
                         $ref: "#/components/schemas/UserRole"
+        UserPassword:
+            type: object
+            required:
+                - value
+                - active
+                - token
+            properties:
+                value:
+                    type: string
+                active:
+                    type: string
+                    default: true
+                token:
+                    type: string
         UserRole:
             type: object
             required:

@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "61937bd3-e859-4837-be93-bffc89cd4f2e",
+		"_postman_id": "61f85eed-6e8f-4689-976a-3b456ad64802",
 		"name": "Documentation",
 		"description": "Admin resources for my bachelor thesis",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
@@ -86,7 +86,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"nisi d\",\n  \"content\": [],\n  \"id\": \"proide\",\n  \"description\": \"pariatur Excepteur Ut n\",\n  \"publication\": {\n    \"name\": \"in labore quis\",\n    \"url\": \"et\",\n    \"articles\": [],\n    \"id\": \"irure\",\n    \"description\": \"incididunt eiusmod id\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"fugiat dolor\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"reprehenderit mollit esse\",\n          \"lastName\": \"proident ut\",\n          \"username\": \"laboris esse commodo eu labore\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"irure\",\n        \"configs\": [\n          {\n            \"name\": \"fugiat dolor\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in Duis\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"aute anim reprehenderit dolor in\"\n    }\n  }\n}"
+									"body": "{\n  \"name\": \"veniam\",\n  \"content\": [],\n  \"id\": \"sint consectetur\",\n  \"description\": \"et deserunt proident\",\n  \"publication\": {\n    \"name\": \"dolor in\",\n    \"url\": \"aute sunt sit ut\",\n    \"articles\": [],\n    \"id\": \"laborum ad nostr\",\n    \"description\": \"adipisicing ipsum ea veniam\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"consectetur \",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"proident\",\n          \"lastName\": \"qui\",\n          \"username\": \"fugiat aliquip dolore ut\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"dolore minim sed cillum\",\n        \"configs\": [\n          {\n            \"name\": \"amet culpa irure\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"est et fugiat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"nostrud dolor do consectetur\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -253,7 +253,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"nisi d\",\n  \"content\": [],\n  \"id\": \"proide\",\n  \"description\": \"pariatur Excepteur Ut n\",\n  \"publication\": {\n    \"name\": \"in labore quis\",\n    \"url\": \"et\",\n    \"articles\": [],\n    \"id\": \"irure\",\n    \"description\": \"incididunt eiusmod id\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"fugiat dolor\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"reprehenderit mollit esse\",\n          \"lastName\": \"proident ut\",\n          \"username\": \"laboris esse commodo eu labore\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"irure\",\n        \"configs\": [\n          {\n            \"name\": \"fugiat dolor\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in Duis\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"aute anim reprehenderit dolor in\"\n    }\n  }\n}"
+									"body": "{\n  \"name\": \"veniam\",\n  \"content\": [],\n  \"id\": \"sint consectetur\",\n  \"description\": \"et deserunt proident\",\n  \"publication\": {\n    \"name\": \"dolor in\",\n    \"url\": \"aute sunt sit ut\",\n    \"articles\": [],\n    \"id\": \"laborum ad nostr\",\n    \"description\": \"adipisicing ipsum ea veniam\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"consectetur \",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"proident\",\n          \"lastName\": \"qui\",\n          \"username\": \"fugiat aliquip dolore ut\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"dolore minim sed cillum\",\n        \"configs\": [\n          {\n            \"name\": \"amet culpa irure\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"est et fugiat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"nostrud dolor do consectetur\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -433,7 +433,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"nisi d\",\n  \"content\": [],\n  \"id\": \"proide\",\n  \"description\": \"pariatur Excepteur Ut n\",\n  \"publication\": {\n    \"name\": \"in labore quis\",\n    \"url\": \"et\",\n    \"articles\": [],\n    \"id\": \"irure\",\n    \"description\": \"incididunt eiusmod id\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"fugiat dolor\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"reprehenderit mollit esse\",\n          \"lastName\": \"proident ut\",\n          \"username\": \"laboris esse commodo eu labore\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"irure\",\n        \"configs\": [\n          {\n            \"name\": \"fugiat dolor\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in Duis\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"aute anim reprehenderit dolor in\"\n    }\n  }\n}"
+									"body": "{\n  \"name\": \"veniam\",\n  \"content\": [],\n  \"id\": \"sint consectetur\",\n  \"description\": \"et deserunt proident\",\n  \"publication\": {\n    \"name\": \"dolor in\",\n    \"url\": \"aute sunt sit ut\",\n    \"articles\": [],\n    \"id\": \"laborum ad nostr\",\n    \"description\": \"adipisicing ipsum ea veniam\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"consectetur \",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"proident\",\n          \"lastName\": \"qui\",\n          \"username\": \"fugiat aliquip dolore ut\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"dolore minim sed cillum\",\n        \"configs\": [\n          {\n            \"name\": \"amet culpa irure\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"est et fugiat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"nostrud dolor do consectetur\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -568,7 +568,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
+									"body": "{\n  \"error\": \"amet\"\n}"
 								}
 							]
 						}
@@ -641,7 +641,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"name\": \"Duis sint dolore\",\n    \"content\": [],\n    \"id\": \"ex proident magna nos\",\n    \"description\": \"est irure voluptate ea\",\n    \"publication\": {\n      \"name\": \"dolore\",\n      \"url\": \"sunt\",\n      \"articles\": [],\n      \"id\": \"voluptate quis ea reprehend\",\n      \"description\": \"dolore irure anim\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"incididunt mollit irure tempor\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"culpa velit adipisicing pariatur Lorem\"\n      }\n    }\n  },\n  {\n    \"name\": \"et incididunt Lorem fugiat ad\",\n    \"content\": [],\n    \"id\": \"adipisicing et\",\n    \"description\": \"esse deserun\",\n    \"publication\": {\n      \"name\": \"laboris dolor id est tempor\",\n      \"url\": \"id in\",\n      \"articles\": [],\n      \"id\": \"voluptate cupidatat mollit adipisicing\",\n      \"description\": \"do Ut sit qui veniam\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"esse qui incididunt\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"dolore cupidatat\"\n      }\n    }\n  }\n]"
+							"body": "[\n  {\n    \"name\": \"ipsum nisi anim\",\n    \"content\": [],\n    \"id\": \"minim mollit\",\n    \"description\": \"anim labore ea\",\n    \"publication\": {\n      \"name\": \"consequa\",\n      \"url\": \"eu elit ullamco veniam aute\",\n      \"articles\": [],\n      \"id\": \"sit est labore nostrud\",\n      \"description\": \"do nostrud\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"incididunt labore\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"esse v\"\n      }\n    }\n  },\n  {\n    \"name\": \"ullamco nostrud esse veniam\",\n    \"content\": [],\n    \"id\": \"dolore eiusmod occ\",\n    \"description\": \"sed elit Excepteur\",\n    \"publication\": {\n      \"name\": \"aute sed\",\n      \"url\": \"nisi in\",\n      \"articles\": [],\n      \"id\": \"Ut\",\n      \"description\": \"amet e\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"id nisi sunt consectetur amet\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"proident esse elit\"\n      }\n    }\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -762,7 +762,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"name\": \"nisi d\",\n  \"content\": [],\n  \"id\": \"proide\",\n  \"description\": \"pariatur Excepteur Ut n\",\n  \"publication\": {\n    \"name\": \"in labore quis\",\n    \"url\": \"et\",\n    \"articles\": [],\n    \"id\": \"irure\",\n    \"description\": \"incididunt eiusmod id\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"fugiat dolor\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"reprehenderit mollit esse\",\n          \"lastName\": \"proident ut\",\n          \"username\": \"laboris esse commodo eu labore\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"irure\",\n        \"configs\": [\n          {\n            \"name\": \"fugiat dolor\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in Duis\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"aute anim reprehenderit dolor in\"\n    }\n  }\n}"
+							"body": "{\n  \"name\": \"veniam\",\n  \"content\": [],\n  \"id\": \"sint consectetur\",\n  \"description\": \"et deserunt proident\",\n  \"publication\": {\n    \"name\": \"dolor in\",\n    \"url\": \"aute sunt sit ut\",\n    \"articles\": [],\n    \"id\": \"laborum ad nostr\",\n    \"description\": \"adipisicing ipsum ea veniam\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"consectetur \",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"proident\",\n          \"lastName\": \"qui\",\n          \"username\": \"fugiat aliquip dolore ut\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"dolore minim sed cillum\",\n        \"configs\": [\n          {\n            \"name\": \"amet culpa irure\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"est et fugiat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"nostrud dolor do consectetur\"\n    }\n  }\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -836,7 +836,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
+							"body": "{\n  \"error\": \"amet\"\n}"
 						}
 					]
 				}
@@ -921,7 +921,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"proident eiusmod\",\n  \"matchAction\": \"delete\",\n  \"id\": \"aliquip\",\n  \"name\": \"ex aliqua aliquip\"\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"ullamco\",\n  \"matchAction\": \"reject\",\n  \"id\": \"aliqua anim qui\",\n  \"name\": \"Ut\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1088,7 +1088,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"proident eiusmod\",\n  \"matchAction\": \"delete\",\n  \"id\": \"aliquip\",\n  \"name\": \"ex aliqua aliquip\"\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"ullamco\",\n  \"matchAction\": \"reject\",\n  \"id\": \"aliqua anim qui\",\n  \"name\": \"Ut\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1241,10 +1241,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/contentFilterRule/:id",
+											"raw": "http://localhost:8080/contentFilterRule/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"contentFilterRule",
 												":id"
@@ -1268,7 +1270,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"proident eiusmod\",\n  \"matchAction\": \"delete\",\n  \"id\": \"aliquip\",\n  \"name\": \"ex aliqua aliquip\"\n}"
+									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"ullamco\",\n  \"matchAction\": \"reject\",\n  \"id\": \"aliqua anim qui\",\n  \"name\": \"Ut\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1403,7 +1405,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
+									"body": "{\n  \"error\": \"amet\"\n}"
 								}
 							]
 						}
@@ -1457,10 +1459,12 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/contentFilterRule",
+									"raw": "http://localhost:8080/contentFilterRule",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"contentFilterRule"
 									]
@@ -1476,7 +1480,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"type\": \"regex\",\n    \"value\": \"Lorem sed in\",\n    \"matchAction\": \"delete\",\n    \"id\": \"laborum dolor\",\n    \"name\": \"nostrud Excepteur labore laboris\"\n  },\n  {\n    \"type\": \"regex\",\n    \"value\": \"ipsum lab\",\n    \"matchAction\": \"delete\",\n    \"id\": \"nisi ut\",\n    \"name\": \"in magna exercitation minim\"\n  }\n]"
+							"body": "[\n  {\n    \"type\": \"regex\",\n    \"value\": \"voluptate reprehend\",\n    \"matchAction\": \"reject\",\n    \"id\": \"fugiat eiusmod\",\n    \"name\": \"velit occaecat pariatur enim\"\n  },\n  {\n    \"type\": \"exact\",\n    \"value\": \"laborum\",\n    \"matchAction\": \"reject\",\n    \"id\": \"id laboris qui esse\",\n    \"name\": \"velit reprehenderit occaecat anim\"\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -1578,10 +1582,12 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/contentFilterRule",
+									"raw": "http://localhost:8080/contentFilterRule",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"contentFilterRule"
 									]
@@ -1597,7 +1603,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"type\": \"exact\",\n  \"value\": \"proident eiusmod\",\n  \"matchAction\": \"delete\",\n  \"id\": \"aliquip\",\n  \"name\": \"ex aliqua aliquip\"\n}"
+							"body": "{\n  \"type\": \"exact\",\n  \"value\": \"ullamco\",\n  \"matchAction\": \"reject\",\n  \"id\": \"aliqua anim qui\",\n  \"name\": \"Ut\"\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -1671,7 +1677,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
+							"body": "{\n  \"error\": \"amet\"\n}"
 						}
 					]
 				},
@@ -1720,10 +1726,12 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/contentFilterRule/apply.filters",
+									"raw": "http://localhost:8080/contentFilterRule/apply.filters",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"contentFilterRule",
 										"apply.filters"
@@ -1841,7 +1849,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"Lorem dolor\"\n}",
+									"raw": "{\n  \"ruleId\": \"elit dolor\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1849,10 +1857,12 @@
 									}
 								},
 								"url": {
-									"raw": "{{baseUrl}}/contentFilterRule/apply.filter",
+									"raw": "http://localhost:8080/contentFilterRule/apply.filter",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"contentFilterRule",
 										"apply.filter"
@@ -1888,7 +1898,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"Lorem dolor\"\n}",
+									"raw": "{\n  \"ruleId\": \"elit dolor\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1935,7 +1945,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"Lorem dolor\"\n}",
+									"raw": "{\n  \"ruleId\": \"elit dolor\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2021,10 +2031,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/crawler/:id",
+											"raw": "http://localhost:8080/crawler/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"crawler",
 												":id"
@@ -2048,7 +2060,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"sit et\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"\",\n    \"lastName\": \"pariatur anim in dolore est\",\n    \"username\": \"magna aute fugiat in elit\",\n    \"status\": \"active\",\n    \"id\": \"veniam laborum laboris pariatur proident\"\n  },\n  \"id\": \"in nostrud\",\n  \"configs\": [\n    {\n      \"name\": \"sed reprehenderit\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"cillum eu ullamco\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"eu\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"tempor ad\",\n    \"lastName\": \"commodo est deserunt\",\n    \"username\": \"amet do\",\n    \"status\": \"active\",\n    \"id\": \"id in culpa reprehenderit laboris\"\n  },\n  \"id\": \"velit dolor\",\n  \"configs\": [\n    {\n      \"name\": \"commodo \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"nulla quis et\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2188,10 +2200,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/crawler/:id",
+											"raw": "http://localhost:8080/crawler/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"crawler",
 												":id"
@@ -2215,7 +2229,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"sit et\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"\",\n    \"lastName\": \"pariatur anim in dolore est\",\n    \"username\": \"magna aute fugiat in elit\",\n    \"status\": \"active\",\n    \"id\": \"veniam laborum laboris pariatur proident\"\n  },\n  \"id\": \"in nostrud\",\n  \"configs\": [\n    {\n      \"name\": \"sed reprehenderit\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"cillum eu ullamco\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"eu\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"tempor ad\",\n    \"lastName\": \"commodo est deserunt\",\n    \"username\": \"amet do\",\n    \"status\": \"active\",\n    \"id\": \"id in culpa reprehenderit laboris\"\n  },\n  \"id\": \"velit dolor\",\n  \"configs\": [\n    {\n      \"name\": \"commodo \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"nulla quis et\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2368,10 +2382,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/crawler/:id",
+											"raw": "http://localhost:8080/crawler/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"crawler",
 												":id"
@@ -2395,7 +2411,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"sit et\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"\",\n    \"lastName\": \"pariatur anim in dolore est\",\n    \"username\": \"magna aute fugiat in elit\",\n    \"status\": \"active\",\n    \"id\": \"veniam laborum laboris pariatur proident\"\n  },\n  \"id\": \"in nostrud\",\n  \"configs\": [\n    {\n      \"name\": \"sed reprehenderit\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"cillum eu ullamco\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"eu\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"tempor ad\",\n    \"lastName\": \"commodo est deserunt\",\n    \"username\": \"amet do\",\n    \"status\": \"active\",\n    \"id\": \"id in culpa reprehenderit laboris\"\n  },\n  \"id\": \"velit dolor\",\n  \"configs\": [\n    {\n      \"name\": \"commodo \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"nulla quis et\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2530,7 +2546,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
+									"body": "{\n  \"error\": \"amet\"\n}"
 								}
 							]
 						},
@@ -2576,7 +2592,7 @@
 							},
 							"response": [
 								{
-									"name": "Provided crawler has been activated",
+									"name": "Contains updated crawler with this id",
 									"originalRequest": {
 										"method": "PATCH",
 										"header": [
@@ -2584,13 +2600,19 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/crawler/:id/activate",
+											"raw": "http://localhost:8080/crawler/:id/activate",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"crawler",
 												":id",
@@ -2607,15 +2629,15 @@
 									},
 									"status": "OK",
 									"code": 200,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"type\": \"eu\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"tempor ad\",\n    \"lastName\": \"commodo est deserunt\",\n    \"username\": \"amet do\",\n    \"status\": \"active\",\n    \"id\": \"id in culpa reprehenderit laboris\"\n  },\n  \"id\": \"velit dolor\",\n  \"configs\": [\n    {\n      \"name\": \"commodo \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"nulla quis et\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2753,7 +2775,7 @@
 							},
 							"response": [
 								{
-									"name": "Provided crawler has been deactivated",
+									"name": "Contains updated crawler with this id",
 									"originalRequest": {
 										"method": "PATCH",
 										"header": [
@@ -2761,13 +2783,19 @@
 												"description": "Added as a part of security scheme: bearer",
 												"key": "Authorization",
 												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/crawler/:id/deactivate",
+											"raw": "http://localhost:8080/crawler/:id/deactivate",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"crawler",
 												":id",
@@ -2784,15 +2812,15 @@
 									},
 									"status": "OK",
 									"code": 200,
-									"_postman_previewlanguage": "text",
+									"_postman_previewlanguage": "json",
 									"header": [
 										{
 											"key": "Content-Type",
-											"value": "text/plain"
+											"value": "application/json"
 										}
 									],
 									"cookie": [],
-									"body": ""
+									"body": "{\n  \"type\": \"eu\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"tempor ad\",\n    \"lastName\": \"commodo est deserunt\",\n    \"username\": \"amet do\",\n    \"status\": \"active\",\n    \"id\": \"id in culpa reprehenderit laboris\"\n  },\n  \"id\": \"velit dolor\",\n  \"configs\": [\n    {\n      \"name\": \"commodo \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"nulla quis et\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2938,10 +2966,12 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/crawler",
+									"raw": "http://localhost:8080/crawler",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"crawler"
 									]
@@ -2957,7 +2987,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"type\": \"enim labore voluptate\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"est laboris id officia\",\n      \"lastName\": \"dolor\",\n      \"username\": \"in laboris Ut aliquip laborum\",\n      \"status\": \"active\",\n      \"id\": \"dolore tempor nostrud\"\n    },\n    \"id\": \"magna velit Lorem\",\n    \"configs\": [\n      {\n        \"name\": \"non quis\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"velit officia id veniam\",\n        \"value\": {}\n      }\n    ]\n  },\n  {\n    \"type\": \"id Excepteur laborum ullamco\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"sunt qui in dolor\",\n      \"lastName\": \"amet sunt in\",\n      \"username\": \"qui in Ut eiusmod exercitation\",\n      \"status\": \"active\",\n      \"id\": \"ut pariatur Excepteur\"\n    },\n    \"id\": \"proident sed anim sint\",\n    \"configs\": [\n      {\n        \"name\": \"tempor amet nostrud\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"mollit sit ad laboris dolor\",\n        \"value\": {}\n      }\n    ]\n  }\n]"
+							"body": "[\n  {\n    \"type\": \"adipisicing\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"ea deserunt Ut\",\n      \"lastName\": \"consectetur nisi aliquip velit ea\",\n      \"username\": \"dolor nisi proident ipsum\",\n      \"status\": \"active\",\n      \"id\": \"qui in\"\n    },\n    \"id\": \"pariatur aliquip nostrud\",\n    \"configs\": [\n      {\n        \"name\": \"magna nisi\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"ex adipisicing ea fugiat\",\n        \"value\": {}\n      }\n    ]\n  },\n  {\n    \"type\": \"do incid\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"velit exercitation Excepteur\",\n      \"lastName\": \"commodo\",\n      \"username\": \"in elit magna velit\",\n      \"status\": \"active\",\n      \"id\": \"qui\"\n    },\n    \"id\": \"dolore Excepteur anim enim\",\n    \"configs\": [\n      {\n        \"name\": \"laboris cillum velit\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"dolore ut fugiat magna\",\n        \"value\": {}\n      }\n    ]\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -3078,7 +3108,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"type\": \"sit et\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"\",\n    \"lastName\": \"pariatur anim in dolore est\",\n    \"username\": \"magna aute fugiat in elit\",\n    \"status\": \"active\",\n    \"id\": \"veniam laborum laboris pariatur proident\"\n  },\n  \"id\": \"in nostrud\",\n  \"configs\": [\n    {\n      \"name\": \"sed reprehenderit\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"cillum eu ullamco\",\n      \"value\": {}\n    }\n  ]\n}"
+							"body": "{\n  \"type\": \"eu\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"tempor ad\",\n    \"lastName\": \"commodo est deserunt\",\n    \"username\": \"amet do\",\n    \"status\": \"active\",\n    \"id\": \"id in culpa reprehenderit laboris\"\n  },\n  \"id\": \"velit dolor\",\n  \"configs\": [\n    {\n      \"name\": \"commodo \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"nulla quis et\",\n      \"value\": {}\n    }\n  ]\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -3152,7 +3182,842 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"dolor dolor sunt exerci\"\n}"
+							"body": "{\n  \"error\": \"amet\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "learner",
+			"item": [
+				{
+					"name": "{id}",
+					"item": [
+						{
+							"name": "Gets one learner",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Gets one learner"
+							},
+							"response": [
+								{
+									"name": "Contains learner with this id",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"commodo officia\",\n    \"lastName\": \"nulla non\",\n    \"username\": \"Excepteur Lor\",\n    \"status\": \"active\",\n    \"id\": \"nostrud esse dolor in laboris\"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"occaecat sit aliqua\"\n}"
+								},
+								{
+									"name": "User doesn't have access to this request",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+								},
+								{
+									"name": "Requested resource doesn't exist",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Deletes one learner",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Deletes one learner"
+							},
+							"response": [
+								{
+									"name": "Contains deleted learner having this id",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"commodo officia\",\n    \"lastName\": \"nulla non\",\n    \"username\": \"Excepteur Lor\",\n    \"status\": \"active\",\n    \"id\": \"nostrud esse dolor in laboris\"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"occaecat sit aliqua\"\n}"
+								},
+								{
+									"name": "User doesn't have access to this request",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+								},
+								{
+									"name": "Requested resource doesn't exist",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Updates one learner",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"active\": true,\n  \"status\": \"offline\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/learner/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "<string>",
+											"description": "(Required) Requested resource id"
+										}
+									]
+								},
+								"description": "Updates one learner"
+							},
+							"response": [
+								{
+									"name": "Contains updated learner with this id",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"commodo officia\",\n    \"lastName\": \"nulla non\",\n    \"username\": \"Excepteur Lor\",\n    \"status\": \"active\",\n    \"id\": \"nostrud esse dolor in laboris\"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"occaecat sit aliqua\"\n}"
+								},
+								{
+									"name": "User doesn't have access to this request",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Forbidden",
+									"code": 403,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+								},
+								{
+									"name": "Requested resource doesn't exist",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "Provided data isn't valid",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Conflict",
+									"code": 409,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"error\": \"amet\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Gets all learners",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/learner",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"learner"
+							]
+						},
+						"description": "Gets all learners"
+					},
+					"response": [
+						{
+							"name": "Contains all learners",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"aliqua\",\n      \"lastName\": \"ipsum eli\",\n      \"username\": \"u\",\n      \"status\": \"active\",\n      \"id\": \"mollit amet Lorem ipsum\"\n    },\n    \"status\": \"offline\",\n    \"configs\": [],\n    \"id\": \"ea eiusmod fugiat\"\n  },\n  {\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"pariatur incididunt in\",\n      \"lastName\": \"et mollit veniam sit\",\n      \"username\": \"anim Lorem\",\n      \"status\": \"active\",\n      \"id\": \"Lorem\"\n    },\n    \"status\": \"offline\",\n    \"configs\": [],\n    \"id\": \"et anim nulla esse\"\n  }\n]"
+						},
+						{
+							"name": "User doesn't have access to this request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Creates a learner",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"active\": true,\n  \"status\": \"offline\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/learner",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"learner"
+							]
+						},
+						"description": "Creates a learner"
+					},
+					"response": [
+						{
+							"name": "Contains the created learner",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"commodo officia\",\n    \"lastName\": \"nulla non\",\n    \"username\": \"Excepteur Lor\",\n    \"status\": \"active\",\n    \"id\": \"nostrud esse dolor in laboris\"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"occaecat sit aliqua\"\n}"
+						},
+						{
+							"name": "User doesn't have access to this request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "Provided data isn't valid",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"amet\"\n}"
 						}
 					]
 				}
