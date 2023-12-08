@@ -481,6 +481,87 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "409":
                     $ref: "#/components/responses/conflict"
+    /publication:
+        description: Calls that interact with all publications
+        get:
+            description: "Gets all publications"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all publications"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Publication"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        post:
+            description: "Creates a publication"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/PublicationBody"
+            responses:
+                "200":
+                    description: "Contains the created publication"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Publication"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+    /publication/{id}:
+        description: Calls that interact with one publication
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one publication"
+            responses:
+                "200":
+                    description: "Contains publication with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Publication"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        delete:
+            description: "Deletes one publication"
+            responses:
+                "200":
+                    description: "Contains deleted publication having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Publication"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        put:
+            description: "Updates one publication"
+            requestBody:
+                $ref: "#/components/requestBodies/PublicationBody"
+            responses:
+                "200":
+                    description: "Contains updated publication with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Publication"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
 
 components:
     requestBodies:
@@ -607,6 +688,24 @@ components:
                                 type: boolean
                                 default: true
                             name:
+                                type: string
+        PublicationBody:
+            description: "Publication request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - crawlerId
+                            - name
+                            - url
+                        properties:
+                            crawlerId:
+                                $ref: "#/components/schemas/Id"
+                            name:
+                                type: string
+                            url:
                                 type: string
     parameters:
         pathId:
