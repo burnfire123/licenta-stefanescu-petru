@@ -699,6 +699,98 @@ paths:
                         $ref: "#/components/responses/forbidden"
                 "429":
                         $ref: "#/components/responses/toomanyrequests"
+    /role:
+        description: Calls that interact with all roles
+        get:
+            description: "Gets all roles"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all roles"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Role"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a role"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/RoleBody"
+            responses:
+                "200":
+                    description: "Contains the created role"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Role"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /role/{id}:
+        description: Calls that interact with one role
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one role"
+            responses:
+                "200":
+                    description: "Contains role with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Role"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one role"
+            responses:
+                "200":
+                    description: "Contains deleted role having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Role"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one publication"
+            requestBody:
+                $ref: "#/components/requestBodies/RoleBody"
+            responses:
+                "200":
+                    description: "Contains updated role with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Role"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+
 components:
     requestBodies:
         ArticleBody:
@@ -811,6 +903,22 @@ components:
                                             type: string
         PermissionBody:
             description: "Permission request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - name
+                            - active
+                        properties:
+                            active:
+                                type: boolean
+                                default: true
+                            name:
+                                type: string
+        RoleBody:
+            description: "Role request body"
             required: true
             content:
                 application/json:
