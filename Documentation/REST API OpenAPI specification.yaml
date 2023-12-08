@@ -630,7 +630,75 @@ paths:
                     $ref: "#/components/responses/conflict"
                 "429":
                     $ref: "#/components/responses/toomanyrequests"
-
+    /rejectedContent:
+        description: Calls that interact with all rejected contents
+        get:
+            description: "Gets all rejected contents"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all rejected contents"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/RejectedContent"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rejectedContent/{id}:
+        description: Calls that interact with one rejected content
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one rejected content"
+            responses:
+                "200":
+                    description: "Contains rejected content with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RejectedContent"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one rejected content"
+            responses:
+                "200":
+                    description: "Contains deleted rejected content having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RejectedContent"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rejectedContent/:id/revert:
+        post:
+            description: Reverts the rejected content to its source article
+            responses:
+                "200":
+                        description: "Contains deleted rejected content having this id"
+                        content:
+                            application/json:
+                                schema:
+                                    $ref: "#/components/schemas/RejectedContent"
+                "404":
+                        $ref: "#/components/responses/notfound"
+                "403":
+                        $ref: "#/components/responses/forbidden"
+                "429":
+                        $ref: "#/components/responses/toomanyrequests"
 components:
     requestBodies:
         ArticleBody:
