@@ -400,6 +400,87 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "409":
                     $ref: "#/components/responses/conflict"
+    /permission:
+        description: Calls that interact with all permissions
+        get:
+            description: "Gets all permissions"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all permissions"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Permission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        post:
+            description: "Creates a permission"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/PermissionBody"
+            responses:
+                "200":
+                    description: "Contains the created permission"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Permission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+    /permission/{id}:
+        description: Calls that interact with one permission
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one permission"
+            responses:
+                "200":
+                    description: "Contains permission with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Permission"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        delete:
+            description: "Deletes one permission"
+            responses:
+                "200":
+                    description: "Contains deleted permission having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Permission"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+        put:
+            description: "Updates one permission"
+            requestBody:
+                $ref: "#/components/requestBodies/PermissionBody"
+            responses:
+                "200":
+                    description: "Contains updated permission with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Permission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
 
 components:
     requestBodies:
@@ -511,6 +592,22 @@ components:
                                             type: string
                                         value:
                                             type: string
+        PermissionBody:
+            description: "Permission request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - name
+                            - active
+                        properties:
+                            active:
+                                type: boolean
+                                default: true
+                            name:
+                                type: string
     parameters:
         pathId:
             name: "id"
