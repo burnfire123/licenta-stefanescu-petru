@@ -1063,7 +1063,58 @@ paths:
                     $ref: "#/components/responses/conflict"
                 "429":
                     $ref: "#/components/responses/toomanyrequests"
-
+    /user/register:
+        post:
+            description: Registers an user
+            requestBody:
+                $ref: "#/components/requestBodies/RegisterBody"
+            responses:
+                "200":
+                    description: "Contains registered user"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/User"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /user/login:
+        post:
+            description: Logins an user
+            requestBody:
+                $ref: "#/components/requestBodies/LoginBody"
+            responses:
+                "200":
+                    description: "Contains user's bearer token"
+                    content:
+                        application/json:
+                            schema:
+                                type: string
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /user/changePassword:
+        post:
+            description: Changes an user's password
+            requestBody:
+                $ref: "#/components/requestBodies/ChangePasswordBody"
+            responses:
+                "200":
+                    description: "Contains user's bearer token"
+                    content:
+                        application/json:
+                            schema:
+                                type: string
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
 components:
     requestBodies:
         ArticleBody:
@@ -1287,7 +1338,63 @@ components:
                                 type: string
                             labels:
                                 type: object
-                            
+        RegisterBody:
+            description: User registration request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - firstName
+                            - lastName
+                            - username
+                            - password
+                            - roleId
+                        properties:
+                            firstName:
+                                type: string
+                            lastName:
+                                type: string
+                            username:
+                                $ref: "#/components/schemas/Username"
+                            password:
+                                type: string
+                            roleId:
+                                $ref: "#/components/schemas/Id"
+        LoginBody:
+            description: Login request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - username
+                            - password
+                        properties:
+                            username:
+                                $ref: "#/components/schemas/Username"
+                            password:
+                                type: string
+        ChangePasswordBody:
+            description: Change password request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - username
+                            - oldPassword
+                            - newPassword
+                        properties:
+                            username:
+                                $ref: "#/components/schemas/Username"
+                            oldPassword:
+                                type: string
+                            newPassword:
+                                type: string
     parameters:
         pathId:
             name: "id"
@@ -1342,6 +1449,11 @@ components:
             type: string
             required:
                 - id
+        Username:
+            description: User's unique username
+            type: string
+            required:
+                - username
         Article:
             type: object
             required:
@@ -1616,8 +1728,7 @@ components:
                 lastName:
                     type: string
                 username:
-                    type: string
-                    description: User's unique username
+                    $ref: "#/components/schemas/Username"
                 status:
                     type: string
                     enum:
@@ -1747,5 +1858,6 @@ components:
             type: http
             scheme: bearer
             bearerFormat: "bearer"
+            description: Bearer token used to authenticate the user who makes the request. If token is valid, app will inject a "currentUser" field containing data about bearer token's owner. If you provide a currentUser, app will override it.
 security:
     - ApiKey: []
