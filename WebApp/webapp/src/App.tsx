@@ -1,16 +1,23 @@
 import './App.css'
-import { BrowserRouter, Switch, Route, Link } from "react-router-dom";
+import { BrowserRouter, Switch, Route, Link, Redirect } from "react-router-dom";
+import { LoginPage } from './pages/Login/LoginPage';
+import { HomePage } from './pages/Home/HomePage';
 
 function App() {
-
+  const isUserAuthenticated = function () {
+    return localStorage.getItem("token");
+  }
   return <BrowserRouter>
     <div>
       <Switch>
-        <Route path="/a">
-          <h1>a</h1>
+        <Route path="/login">
+          <LoginPage/>
+        </Route>
+        <Route path="/home">
+          <HomePage/>
         </Route>
         <Route path="/">
-          <h1>default</h1>
+          {isUserAuthenticated() ? <Redirect to="/home"/> : <Redirect to="/login"/>}
         </Route>
       </Switch>
     </div>
