@@ -772,7 +772,7 @@ paths:
                 "429":
                     $ref: "#/components/responses/toomanyrequests"
         put:
-            description: "Updates one publication"
+            description: "Updates one role"
             requestBody:
                 $ref: "#/components/requestBodies/RoleBody"
             responses:
@@ -782,6 +782,97 @@ paths:
                         application/json:
                             schema:
                                 $ref: "#/components/schemas/Role"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rolePermission:
+        description: Calls that interact with all role permission assignments
+        get:
+            description: "Gets all role permission assignments"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all role permission assignments"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/RolePermission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a role permission assignment"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/RolePermissionBody"
+            responses:
+                "200":
+                    description: "Contains the created role permission assignment"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RolePermission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rolePermission/{id}:
+        description: Calls that interact with one role permission assignment
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one role permission assignment"
+            responses:
+                "200":
+                    description: "Contains role permission assignment with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RolePermission"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one role permission assignment"
+            responses:
+                "200":
+                    description: "Contains deleted role permission assignment having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RolePermission"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one publication"
+            requestBody:
+                $ref: "#/components/requestBodies/RolePermissionBody"
+            responses:
+                "200":
+                    description: "Contains updated role permission assignment with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RolePermission"
                 "403":
                     $ref: "#/components/responses/forbidden"
                 "404":
@@ -951,6 +1042,25 @@ components:
                                 type: string
                             url:
                                 type: string
+        RolePermissionBody:
+            description: "Role permission assignment body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - roleId
+                            - permissionId
+                            - active
+                        properties:
+                            roleId:
+                                type: string
+                            permissionId:
+                                type: string
+                            active:
+                                type: boolean
+                                default: true
     parameters:
         pathId:
             name: "id"
