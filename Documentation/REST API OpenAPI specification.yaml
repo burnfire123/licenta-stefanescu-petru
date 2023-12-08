@@ -972,6 +972,97 @@ paths:
                     $ref: "#/components/responses/conflict"
                 "429":
                     $ref: "#/components/responses/toomanyrequests"
+    /trainData:
+        description: Calls that interact with all training data
+        get:
+            description: "Gets all training data"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all training data"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/TrainData"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a training data"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/TrainDataBody"
+            responses:
+                "200":
+                    description: "Contains the created training data"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/TrainData"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /trainData/{id}:
+        description: Calls that interact with one training data
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one training data"
+            responses:
+                "200":
+                    description: "Contains training data with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/TrainData"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one training data"
+            responses:
+                "200":
+                    description: "Contains deleted training data having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/TrainData"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one training data"
+            requestBody:
+                $ref: "#/components/requestBodies/TrainDataBody"
+            responses:
+                "200":
+                    description: "Contains updated training data with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/TrainData"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
 
 components:
     requestBodies:
@@ -1146,9 +1237,9 @@ components:
                             - active
                         properties:
                             roleId:
-                                type: string
+                                $ref: "#/components/schemas/Id"
                             permissionId:
-                                type: string
+                                $ref: "#/components/schemas/Id"
                             active:
                                 type: boolean
                                 default: true
@@ -1178,6 +1269,25 @@ components:
                                 type: array
                                 items:
                                     $ref: "#/components/schemas/TargetRelation"
+        TrainDataBody:
+            description: Training data request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - articleId
+                            - paragraph
+                            - labels
+                        properties:
+                            articleId:
+                                $ref: "#/components/schemas/Id"
+                            paragraph:
+                                type: string
+                            labels:
+                                type: object
+                            
     parameters:
         pathId:
             name: "id"
