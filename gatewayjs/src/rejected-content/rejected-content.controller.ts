@@ -12,12 +12,6 @@ export class RejectedContentController implements IRejectedContentService {
   constructor(
     @Inject(RejectedContentService) private service: IRejectedContentService,
   ) {}
-  create(): Promise<RejectedContent> {
-    throw new Error("Method not implemented.");
-  }
-  update(): Promise<RejectedContent> {
-    throw new Error("Method not implemented.");
-  }
   @Get()
   getAll(): Promise<RejectedContent[]> {
     return this.service.getAll();
