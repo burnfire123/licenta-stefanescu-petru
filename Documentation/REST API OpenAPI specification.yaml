@@ -688,17 +688,17 @@ paths:
             description: Reverts the rejected content to its source article
             responses:
                 "200":
-                        description: "Contains deleted rejected content having this id"
-                        content:
-                            application/json:
-                                schema:
-                                    $ref: "#/components/schemas/RejectedContent"
+                    description: "Contains deleted rejected content having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RejectedContent"
                 "404":
-                        $ref: "#/components/responses/notfound"
+                    $ref: "#/components/responses/notfound"
                 "403":
-                        $ref: "#/components/responses/forbidden"
+                    $ref: "#/components/responses/forbidden"
                 "429":
-                        $ref: "#/components/responses/toomanyrequests"
+                    $ref: "#/components/responses/toomanyrequests"
     /role:
         description: Calls that interact with all roles
         get:
@@ -873,6 +873,97 @@ paths:
                         application/json:
                             schema:
                                 $ref: "#/components/schemas/RolePermission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /target:
+        description: Calls that interact with all targets
+        get:
+            description: "Gets all targets"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all targets"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Target"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a target"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/TargetBody"
+            responses:
+                "200":
+                    description: "Contains the created target"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Target"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /target/{id}:
+        description: Calls that interact with one target
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one target"
+            responses:
+                "200":
+                    description: "Contains target with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Target"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one target"
+            responses:
+                "200":
+                    description: "Contains deleted target having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Target"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one target"
+            requestBody:
+                $ref: "#/components/requestBodies/TargetBody"
+            responses:
+                "200":
+                    description: "Contains updated target with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Target"
                 "403":
                     $ref: "#/components/responses/forbidden"
                 "404":
@@ -1061,6 +1152,32 @@ components:
                             active:
                                 type: boolean
                                 default: true
+        TargetBody:
+            description: Target request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - name
+                            - type
+                            - relations
+                        properties:
+                            name:
+                                type: string
+                            type:
+                                type: string
+                            data:
+                                type: object
+                            aliases:
+                                type: array
+                                items:
+                                    type: string
+                            relations:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/TargetRelation"
     parameters:
         pathId:
             name: "id"
