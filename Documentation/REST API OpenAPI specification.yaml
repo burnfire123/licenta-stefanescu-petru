@@ -24,6 +24,8 @@ paths:
                                     $ref: "#/components/schemas/Article"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         post:
             description: "Creates an article"
             security:
@@ -41,6 +43,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /article/{id}:
         description: Calls that interact with one article
         parameters:
@@ -58,6 +62,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         delete:
             description: "Deletes one article"
             responses:
@@ -71,6 +77,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         put:
             description: "Updates one article"
             requestBody:
@@ -88,6 +96,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /contentFilterRule/apply.filters:
         post:
             description: Applies all content filter rules to all articles
@@ -98,6 +108,8 @@ paths:
                     description: "All available content filter rules were applied"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /contentFilterRule/apply.filter:
         post:
             description: Applies a content filter rule to all articles
@@ -121,6 +133,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "404":
                     $ref: "#/components/responses/notfound"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /contentFilterRule:
         description: Calls that interact with all content filter rules
         get:
@@ -138,6 +152,8 @@ paths:
                                     $ref: "#/components/schemas/ContentFilter"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         post:
             description: "Creates a content filter rule"
             security:
@@ -155,6 +171,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /contentFilterRule/{id}:
         description: Calls that interact with one content filter rule
         parameters:
@@ -172,6 +190,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         delete:
             description: "Deletes one content filter rule"
             responses:
@@ -185,6 +205,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         put:
             description: "Updates one content filter rule without applying it to the articles"
             requestBody:
@@ -202,6 +224,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /crawler:
         description: Calls that interact with all crawlers
         get:
@@ -219,6 +243,8 @@ paths:
                                     $ref: "#/components/schemas/Crawler"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         post:
             description: "Creates a crawler"
             security:
@@ -236,6 +262,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /crawler/{id}:
         description: Calls that interact with one crawler
         parameters:
@@ -253,6 +281,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         delete:
             description: "Deletes one crawler"
             responses:
@@ -266,6 +296,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         put:
             description: "Updates one crawler"
             requestBody:
@@ -283,6 +315,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /crawler/{id}/activate:
         parameters:
             - $ref: "#/components/parameters/pathId"
@@ -301,6 +335,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "404":
                     $ref: "#/components/responses/notfound"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /crawler/{id}/deactivate:
         parameters:
             - $ref: "#/components/parameters/pathId"
@@ -319,6 +355,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "404":
                     $ref: "#/components/responses/notfound"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /learner:
         description: Calls that interact with all learners
         get:
@@ -336,6 +374,8 @@ paths:
                                     $ref: "#/components/schemas/Learner"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         post:
             description: "Creates a learner"
             security:
@@ -353,6 +393,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /learner/{id}:
         description: Calls that interact with one learner
         parameters:
@@ -370,6 +412,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         delete:
             description: "Deletes one learner"
             responses:
@@ -383,6 +427,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         put:
             description: "Updates one learner"
             requestBody:
@@ -400,6 +446,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /permission:
         description: Calls that interact with all permissions
         get:
@@ -417,6 +465,8 @@ paths:
                                     $ref: "#/components/schemas/Permission"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         post:
             description: "Creates a permission"
             security:
@@ -434,6 +484,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /permission/{id}:
         description: Calls that interact with one permission
         parameters:
@@ -451,6 +503,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         delete:
             description: "Deletes one permission"
             responses:
@@ -464,6 +518,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         put:
             description: "Updates one permission"
             requestBody:
@@ -481,6 +537,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /publication:
         description: Calls that interact with all publications
         get:
@@ -498,6 +556,8 @@ paths:
                                     $ref: "#/components/schemas/Publication"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         post:
             description: "Creates a publication"
             security:
@@ -515,6 +575,8 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
     /publication/{id}:
         description: Calls that interact with one publication
         parameters:
@@ -532,6 +594,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         delete:
             description: "Deletes one publication"
             responses:
@@ -545,6 +609,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "403":
                     $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
         put:
             description: "Updates one publication"
             requestBody:
@@ -562,6 +628,8 @@ paths:
                     $ref: "#/components/responses/notfound"
                 "409":
                     $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
 
 components:
     requestBodies:
@@ -747,6 +815,14 @@ components:
                         properties:
                             error:
                                 type: string
+        toomanyrequests:
+            description: "You made too many requests. Please try again later"
+            headers:
+                retry-after:
+                    description: Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval
+                    schema:
+                        type: integer
+
     schemas:
         Id:
             description: MongoDB id

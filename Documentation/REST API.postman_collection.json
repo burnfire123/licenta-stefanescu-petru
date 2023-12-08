@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "9618a1f3-819a-4c53-8a42-773e3d0dc69c",
+		"_postman_id": "241d145e-be10-43e5-8955-50fc97a719c2",
 		"name": "Documentation",
 		"description": "Admin resources for my bachelor thesis",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
@@ -59,10 +59,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/article/:id",
+											"raw": "http://localhost:8080/article/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"article",
 												":id"
@@ -86,7 +88,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"dolore Excepteur\",\n  \"content\": [],\n  \"id\": \"ut cupidatat elit aliqua\",\n  \"description\": \"ex elit ipsum\",\n  \"publication\": {\n    \"name\": \"d\",\n    \"url\": \"laboris qui\",\n    \"articles\": [],\n    \"id\": \"magna est elit quis\",\n    \"description\": \"ea consequat cillum\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"laboris ex cillum\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"dolore adipisicing consectetur aliqua\",\n          \"lastName\": \"fugiat\",\n          \"username\": \"Duis cillum\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"incididunt dolore esse reprehenderit\",\n        \"configs\": [\n          {\n            \"name\": \"magna Lorem cupidatat nostrud\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"ex consequat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"sint exercitation reprehenderit cillum\"\n    }\n  }\n}"
+									"body": "{\n  \"name\": \"voluptate et adipisicing aliquip\",\n  \"content\": [],\n  \"id\": \"eu eiusmod Excepteur\",\n  \"description\": \"in minim\",\n  \"publication\": {\n    \"name\": \"pariatur mollit ullamco ad in\",\n    \"url\": \"\",\n    \"articles\": [],\n    \"id\": \"ipsum pariatur sit\",\n    \"description\": \"in ad eiusmod dolore\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"nisi\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"est adipisicing\",\n          \"lastName\": \"veniam enim eu ut qui\",\n          \"username\": \"culpa tempor proident dolore sit\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"mollit laboris\",\n        \"configs\": [\n          {\n            \"name\": \"labore eu\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"reprehenderit consectetur sed\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"dolor ullamco laboris\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -177,6 +179,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -226,10 +274,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/article/:id",
+											"raw": "http://localhost:8080/article/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"article",
 												":id"
@@ -253,7 +303,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"dolore Excepteur\",\n  \"content\": [],\n  \"id\": \"ut cupidatat elit aliqua\",\n  \"description\": \"ex elit ipsum\",\n  \"publication\": {\n    \"name\": \"d\",\n    \"url\": \"laboris qui\",\n    \"articles\": [],\n    \"id\": \"magna est elit quis\",\n    \"description\": \"ea consequat cillum\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"laboris ex cillum\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"dolore adipisicing consectetur aliqua\",\n          \"lastName\": \"fugiat\",\n          \"username\": \"Duis cillum\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"incididunt dolore esse reprehenderit\",\n        \"configs\": [\n          {\n            \"name\": \"magna Lorem cupidatat nostrud\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"ex consequat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"sint exercitation reprehenderit cillum\"\n    }\n  }\n}"
+									"body": "{\n  \"name\": \"voluptate et adipisicing aliquip\",\n  \"content\": [],\n  \"id\": \"eu eiusmod Excepteur\",\n  \"description\": \"in minim\",\n  \"publication\": {\n    \"name\": \"pariatur mollit ullamco ad in\",\n    \"url\": \"\",\n    \"articles\": [],\n    \"id\": \"ipsum pariatur sit\",\n    \"description\": \"in ad eiusmod dolore\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"nisi\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"est adipisicing\",\n          \"lastName\": \"veniam enim eu ut qui\",\n          \"username\": \"culpa tempor proident dolore sit\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"mollit laboris\",\n        \"configs\": [\n          {\n            \"name\": \"labore eu\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"reprehenderit consectetur sed\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"dolor ullamco laboris\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -344,6 +394,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -406,10 +502,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/article/:id",
+											"raw": "http://localhost:8080/article/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"article",
 												":id"
@@ -433,7 +531,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"dolore Excepteur\",\n  \"content\": [],\n  \"id\": \"ut cupidatat elit aliqua\",\n  \"description\": \"ex elit ipsum\",\n  \"publication\": {\n    \"name\": \"d\",\n    \"url\": \"laboris qui\",\n    \"articles\": [],\n    \"id\": \"magna est elit quis\",\n    \"description\": \"ea consequat cillum\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"laboris ex cillum\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"dolore adipisicing consectetur aliqua\",\n          \"lastName\": \"fugiat\",\n          \"username\": \"Duis cillum\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"incididunt dolore esse reprehenderit\",\n        \"configs\": [\n          {\n            \"name\": \"magna Lorem cupidatat nostrud\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"ex consequat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"sint exercitation reprehenderit cillum\"\n    }\n  }\n}"
+									"body": "{\n  \"name\": \"voluptate et adipisicing aliquip\",\n  \"content\": [],\n  \"id\": \"eu eiusmod Excepteur\",\n  \"description\": \"in minim\",\n  \"publication\": {\n    \"name\": \"pariatur mollit ullamco ad in\",\n    \"url\": \"\",\n    \"articles\": [],\n    \"id\": \"ipsum pariatur sit\",\n    \"description\": \"in ad eiusmod dolore\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"nisi\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"est adipisicing\",\n          \"lastName\": \"veniam enim eu ut qui\",\n          \"username\": \"culpa tempor proident dolore sit\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"mollit laboris\",\n        \"configs\": [\n          {\n            \"name\": \"labore eu\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"reprehenderit consectetur sed\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"dolor ullamco laboris\"\n    }\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -568,7 +666,53 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+									"body": "{\n  \"error\": \"deserunt velit\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/article/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"article",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						}
@@ -622,10 +766,12 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/article",
+									"raw": "http://localhost:8080/article",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"article"
 									]
@@ -641,7 +787,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"name\": \"est aute in consectetur enim\",\n    \"content\": [],\n    \"id\": \"minim anim labore irure\",\n    \"description\": \"nulla\",\n    \"publication\": {\n      \"name\": \"tem\",\n      \"url\": \"esse cupidatat exercitation ea\",\n      \"articles\": [],\n      \"id\": \"sint Lorem nulla irure ipsum\",\n      \"description\": \"aliquip in nulla\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"voluptate fugiat nostrud\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"id\"\n      }\n    }\n  },\n  {\n    \"name\": \"aute enim exercitation\",\n    \"content\": [],\n    \"id\": \"cupidatat ad in minim\",\n    \"description\": \"qui in voluptate elit eiusmod\",\n    \"publication\": {\n      \"name\": \"adipisicing mollit minim\",\n      \"url\": \"proident occaecat\",\n      \"articles\": [],\n      \"id\": \"deserunt nulla cupidatat Duis\",\n      \"description\": \"veniam amet incididunt\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"voluptate\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"enim\"\n      }\n    }\n  }\n]"
+							"body": "[\n  {\n    \"name\": \"fugiat minim\",\n    \"content\": [],\n    \"id\": \"consectetur\",\n    \"description\": \"veniam\",\n    \"publication\": {\n      \"name\": \"labore et Excepteur\",\n      \"url\": \"aliqua commod\",\n      \"articles\": [],\n      \"id\": \"nostrud id incididunt\",\n      \"description\": \"ea laboris Lorem deserunt\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"deserunt commodo ea dolore\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"amet magna incididunt nisi\"\n      }\n    }\n  },\n  {\n    \"name\": \"commodo consequat\",\n    \"content\": [],\n    \"id\": \"nostrud\",\n    \"description\": \"pariatur\",\n    \"publication\": {\n      \"name\": \"proident ut amet Ut\",\n      \"url\": \"ut consectetur\",\n      \"articles\": [],\n      \"id\": \"magna amet et\",\n      \"description\": \"irure dolore\",\n      \"publicationCrawler\": {\n        \"publication\": {\n          \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n        },\n        \"crawler\": {\n          \"type\": \"in non qui\",\n          \"active\": true,\n          \"user\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          },\n          \"configs\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ]\n        },\n        \"id\": \"reprehenderit consequat sit nulla\"\n      }\n    }\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -679,6 +825,44 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/article",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				},
@@ -743,10 +927,12 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/article",
+									"raw": "http://localhost:8080/article",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"article"
 									]
@@ -762,7 +948,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"name\": \"dolore Excepteur\",\n  \"content\": [],\n  \"id\": \"ut cupidatat elit aliqua\",\n  \"description\": \"ex elit ipsum\",\n  \"publication\": {\n    \"name\": \"d\",\n    \"url\": \"laboris qui\",\n    \"articles\": [],\n    \"id\": \"magna est elit quis\",\n    \"description\": \"ea consequat cillum\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"laboris ex cillum\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"dolore adipisicing consectetur aliqua\",\n          \"lastName\": \"fugiat\",\n          \"username\": \"Duis cillum\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"incididunt dolore esse reprehenderit\",\n        \"configs\": [\n          {\n            \"name\": \"magna Lorem cupidatat nostrud\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"ex consequat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"sint exercitation reprehenderit cillum\"\n    }\n  }\n}"
+							"body": "{\n  \"name\": \"voluptate et adipisicing aliquip\",\n  \"content\": [],\n  \"id\": \"eu eiusmod Excepteur\",\n  \"description\": \"in minim\",\n  \"publication\": {\n    \"name\": \"pariatur mollit ullamco ad in\",\n    \"url\": \"\",\n    \"articles\": [],\n    \"id\": \"ipsum pariatur sit\",\n    \"description\": \"in ad eiusmod dolore\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"nisi\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"est adipisicing\",\n          \"lastName\": \"veniam enim eu ut qui\",\n          \"username\": \"culpa tempor proident dolore sit\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"mollit laboris\",\n        \"configs\": [\n          {\n            \"name\": \"labore eu\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"reprehenderit consectetur sed\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"dolor ullamco laboris\"\n    }\n  }\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -836,7 +1022,45 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+							"body": "{\n  \"error\": \"deserunt velit\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/article",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"article"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				}
@@ -921,7 +1145,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"cupidatat\",\n  \"matchAction\": \"delete\",\n  \"id\": \"qui velit reprehenderit commodo irure\",\n  \"name\": \"mollit\"\n}"
+									"body": "{\n  \"type\": \"regex\",\n  \"value\": \"Duis incididunt quis\",\n  \"matchAction\": \"reject\",\n  \"id\": \"aliquip non mollit eiusmod\",\n  \"name\": \"nisi ul\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1012,6 +1236,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/contentFilterRule/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"contentFilterRule",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -1088,7 +1358,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"cupidatat\",\n  \"matchAction\": \"delete\",\n  \"id\": \"qui velit reprehenderit commodo irure\",\n  \"name\": \"mollit\"\n}"
+									"body": "{\n  \"type\": \"regex\",\n  \"value\": \"Duis incididunt quis\",\n  \"matchAction\": \"reject\",\n  \"id\": \"aliquip non mollit eiusmod\",\n  \"name\": \"nisi ul\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1179,6 +1449,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/contentFilterRule/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"contentFilterRule",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -1268,7 +1584,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"exact\",\n  \"value\": \"cupidatat\",\n  \"matchAction\": \"delete\",\n  \"id\": \"qui velit reprehenderit commodo irure\",\n  \"name\": \"mollit\"\n}"
+									"body": "{\n  \"type\": \"regex\",\n  \"value\": \"Duis incididunt quis\",\n  \"matchAction\": \"reject\",\n  \"id\": \"aliquip non mollit eiusmod\",\n  \"name\": \"nisi ul\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -1403,7 +1719,53 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+									"body": "{\n  \"error\": \"deserunt velit\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/contentFilterRule/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"contentFilterRule",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						}
@@ -1476,7 +1838,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"type\": \"regex\",\n    \"value\": \"dolor re\",\n    \"matchAction\": \"delete\",\n    \"id\": \"voluptate adipisicing et\",\n    \"name\": \"esse consectetur\"\n  },\n  {\n    \"type\": \"exact\",\n    \"value\": \"qui Duis incididunt ipsum\",\n    \"matchAction\": \"delete\",\n    \"id\": \"cillum do\",\n    \"name\": \"officia v\"\n  }\n]"
+							"body": "[\n  {\n    \"type\": \"regex\",\n    \"value\": \"do aute velit fu\",\n    \"matchAction\": \"reject\",\n    \"id\": \"ullamco nulla esse\",\n    \"name\": \"ex ipsum an\"\n  },\n  {\n    \"type\": \"exact\",\n    \"value\": \"cillum in\",\n    \"matchAction\": \"reject\",\n    \"id\": \"incididunt ut consequat ut sed\",\n    \"name\": \"ipsum occaecat\"\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -1514,6 +1876,44 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/contentFilterRule",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"contentFilterRule"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				},
@@ -1597,7 +1997,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"type\": \"exact\",\n  \"value\": \"cupidatat\",\n  \"matchAction\": \"delete\",\n  \"id\": \"qui velit reprehenderit commodo irure\",\n  \"name\": \"mollit\"\n}"
+							"body": "{\n  \"type\": \"regex\",\n  \"value\": \"Duis incididunt quis\",\n  \"matchAction\": \"reject\",\n  \"id\": \"aliquip non mollit eiusmod\",\n  \"name\": \"nisi ul\"\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -1671,7 +2071,45 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+							"body": "{\n  \"error\": \"deserunt velit\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/contentFilterRule",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"contentFilterRule"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				},
@@ -1779,6 +2217,45 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/contentFilterRule/apply.filters",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"contentFilterRule",
+										"apply.filters"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				},
@@ -1841,7 +2318,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"incididunt id\"\n}",
+									"raw": "{\n  \"ruleId\": \"culpa reprehenderit eiusmod aliquip do\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1888,7 +2365,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"incididunt id\"\n}",
+									"raw": "{\n  \"ruleId\": \"culpa reprehenderit eiusmod aliquip do\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1935,7 +2412,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"ruleId\": \"incididunt id\"\n}",
+									"raw": "{\n  \"ruleId\": \"culpa reprehenderit eiusmod aliquip do\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1964,6 +2441,54 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"ruleId\": \"culpa reprehenderit eiusmod aliquip do\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/contentFilterRule/apply.filter",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"contentFilterRule",
+										"apply.filter"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				}
@@ -2048,7 +2573,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"deserunt qui\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"ad incididunt sit in culpa\",\n    \"lastName\": \"sit laborum Ut reprehenderit\",\n    \"username\": \"elit sunt\",\n    \"status\": \"active\",\n    \"id\": \"magna nisi ullamco\"\n  },\n  \"id\": \"minim nostrud deserunt anim\",\n  \"configs\": [\n    {\n      \"name\": \"aliquip amet \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sunt cupidatat ullamco elit\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"irure\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"irure\",\n    \"lastName\": \"Duis\",\n    \"username\": \"pariatur commodo magna non\",\n    \"status\": \"active\",\n    \"id\": \"aliqua eu\"\n  },\n  \"id\": \"cillum dolor in magna voluptate\",\n  \"configs\": [\n    {\n      \"name\": \"est tempor\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sed esse aliqua velit\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2139,6 +2664,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -2215,7 +2786,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"deserunt qui\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"ad incididunt sit in culpa\",\n    \"lastName\": \"sit laborum Ut reprehenderit\",\n    \"username\": \"elit sunt\",\n    \"status\": \"active\",\n    \"id\": \"magna nisi ullamco\"\n  },\n  \"id\": \"minim nostrud deserunt anim\",\n  \"configs\": [\n    {\n      \"name\": \"aliquip amet \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sunt cupidatat ullamco elit\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"irure\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"irure\",\n    \"lastName\": \"Duis\",\n    \"username\": \"pariatur commodo magna non\",\n    \"status\": \"active\",\n    \"id\": \"aliqua eu\"\n  },\n  \"id\": \"cillum dolor in magna voluptate\",\n  \"configs\": [\n    {\n      \"name\": \"est tempor\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sed esse aliqua velit\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2306,6 +2877,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -2395,7 +3012,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"deserunt qui\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"ad incididunt sit in culpa\",\n    \"lastName\": \"sit laborum Ut reprehenderit\",\n    \"username\": \"elit sunt\",\n    \"status\": \"active\",\n    \"id\": \"magna nisi ullamco\"\n  },\n  \"id\": \"minim nostrud deserunt anim\",\n  \"configs\": [\n    {\n      \"name\": \"aliquip amet \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sunt cupidatat ullamco elit\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"irure\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"irure\",\n    \"lastName\": \"Duis\",\n    \"username\": \"pariatur commodo magna non\",\n    \"status\": \"active\",\n    \"id\": \"aliqua eu\"\n  },\n  \"id\": \"cillum dolor in magna voluptate\",\n  \"configs\": [\n    {\n      \"name\": \"est tempor\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sed esse aliqua velit\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2530,7 +3147,53 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+									"body": "{\n  \"error\": \"deserunt velit\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -2619,7 +3282,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"deserunt qui\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"ad incididunt sit in culpa\",\n    \"lastName\": \"sit laborum Ut reprehenderit\",\n    \"username\": \"elit sunt\",\n    \"status\": \"active\",\n    \"id\": \"magna nisi ullamco\"\n  },\n  \"id\": \"minim nostrud deserunt anim\",\n  \"configs\": [\n    {\n      \"name\": \"aliquip amet \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sunt cupidatat ullamco elit\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"irure\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"irure\",\n    \"lastName\": \"Duis\",\n    \"username\": \"pariatur commodo magna non\",\n    \"status\": \"active\",\n    \"id\": \"aliqua eu\"\n  },\n  \"id\": \"cillum dolor in magna voluptate\",\n  \"configs\": [\n    {\n      \"name\": \"est tempor\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sed esse aliqua velit\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2712,6 +3375,53 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id/activate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id",
+												"activate"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -2800,7 +3510,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"type\": \"deserunt qui\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"ad incididunt sit in culpa\",\n    \"lastName\": \"sit laborum Ut reprehenderit\",\n    \"username\": \"elit sunt\",\n    \"status\": \"active\",\n    \"id\": \"magna nisi ullamco\"\n  },\n  \"id\": \"minim nostrud deserunt anim\",\n  \"configs\": [\n    {\n      \"name\": \"aliquip amet \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sunt cupidatat ullamco elit\",\n      \"value\": {}\n    }\n  ]\n}"
+									"body": "{\n  \"type\": \"irure\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"irure\",\n    \"lastName\": \"Duis\",\n    \"username\": \"pariatur commodo magna non\",\n    \"status\": \"active\",\n    \"id\": \"aliqua eu\"\n  },\n  \"id\": \"cillum dolor in magna voluptate\",\n  \"configs\": [\n    {\n      \"name\": \"est tempor\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sed esse aliqua velit\",\n      \"value\": {}\n    }\n  ]\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -2893,6 +3603,53 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/crawler/:id/deactivate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"crawler",
+												":id",
+												"deactivate"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						}
@@ -2965,7 +3722,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"type\": \"incididunt culpa reprehenderit ullamco ut\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"occaecat in\",\n      \"lastName\": \"adipisicing labore\",\n      \"username\": \"fugiat in Excepteur\",\n      \"status\": \"active\",\n      \"id\": \"ea exercitation\"\n    },\n    \"id\": \"ea\",\n    \"configs\": [\n      {\n        \"name\": \"laborum in aute amet\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"dolor aute et officia\",\n        \"value\": {}\n      }\n    ]\n  },\n  {\n    \"type\": \"cupidatat dolor\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"et qui officia\",\n      \"lastName\": \"exercitation eu\",\n      \"username\": \"\",\n      \"status\": \"active\",\n      \"id\": \"est et\"\n    },\n    \"id\": \"nostrud labore dolore ut reprehenderit\",\n    \"configs\": [\n      {\n        \"name\": \"enim\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"laboris tempor consequat\",\n        \"value\": {}\n      }\n    ]\n  }\n]"
+							"body": "[\n  {\n    \"type\": \"do nostrud ea\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"dolore quis\",\n      \"lastName\": \"sint Duis anim esse mollit\",\n      \"username\": \"ea labore mollit ullamco pariatur\",\n      \"status\": \"active\",\n      \"id\": \"ut quis mollit laborum\"\n    },\n    \"id\": \"Excepteur qui\",\n    \"configs\": [\n      {\n        \"name\": \"cillum elit dolore aute\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"esse dolore\",\n        \"value\": {}\n      }\n    ]\n  },\n  {\n    \"type\": \"sit ea\",\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"cupidatat irure pariatur nulla mollit\",\n      \"lastName\": \"dolore esse in elit\",\n      \"username\": \"ut incididunt\",\n      \"status\": \"active\",\n      \"id\": \"velit veniam\"\n    },\n    \"id\": \"labore ullamco cillum deserunt proident\",\n    \"configs\": [\n      {\n        \"name\": \"adipisicing aliqua commodo enim elit\",\n        \"value\": {}\n      },\n      {\n        \"name\": \"ad minim veniam consequat nisi\",\n        \"value\": {}\n      }\n    ]\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -3003,6 +3760,44 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				},
@@ -3086,7 +3881,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"type\": \"deserunt qui\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"ad incididunt sit in culpa\",\n    \"lastName\": \"sit laborum Ut reprehenderit\",\n    \"username\": \"elit sunt\",\n    \"status\": \"active\",\n    \"id\": \"magna nisi ullamco\"\n  },\n  \"id\": \"minim nostrud deserunt anim\",\n  \"configs\": [\n    {\n      \"name\": \"aliquip amet \",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sunt cupidatat ullamco elit\",\n      \"value\": {}\n    }\n  ]\n}"
+							"body": "{\n  \"type\": \"irure\",\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"irure\",\n    \"lastName\": \"Duis\",\n    \"username\": \"pariatur commodo magna non\",\n    \"status\": \"active\",\n    \"id\": \"aliqua eu\"\n  },\n  \"id\": \"cillum dolor in magna voluptate\",\n  \"configs\": [\n    {\n      \"name\": \"est tempor\",\n      \"value\": {}\n    },\n    {\n      \"name\": \"sed esse aliqua velit\",\n      \"value\": {}\n    }\n  ]\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -3160,7 +3955,45 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+							"body": "{\n  \"error\": \"deserunt velit\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/crawler",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"crawler"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				}
@@ -3245,7 +4078,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"Excepteur\",\n    \"lastName\": \"venia\",\n    \"username\": \"dolore eu sint officia ut\",\n    \"status\": \"active\",\n    \"id\": \"ipsum dolor occaecat\"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"in id\"\n}"
+									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"amet officia et\",\n    \"lastName\": \"amet\",\n    \"username\": \"eu\",\n    \"status\": \"active\",\n    \"id\": \"nisi \"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"incididunt culpa dolore minim\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -3336,6 +4169,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -3412,7 +4291,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"Excepteur\",\n    \"lastName\": \"venia\",\n    \"username\": \"dolore eu sint officia ut\",\n    \"status\": \"active\",\n    \"id\": \"ipsum dolor occaecat\"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"in id\"\n}"
+									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"amet officia et\",\n    \"lastName\": \"amet\",\n    \"username\": \"eu\",\n    \"status\": \"active\",\n    \"id\": \"nisi \"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"incididunt culpa dolore minim\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -3503,6 +4382,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -3592,7 +4517,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"Excepteur\",\n    \"lastName\": \"venia\",\n    \"username\": \"dolore eu sint officia ut\",\n    \"status\": \"active\",\n    \"id\": \"ipsum dolor occaecat\"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"in id\"\n}"
+									"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"amet officia et\",\n    \"lastName\": \"amet\",\n    \"username\": \"eu\",\n    \"status\": \"active\",\n    \"id\": \"nisi \"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"incididunt culpa dolore minim\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -3727,7 +4652,53 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+									"body": "{\n  \"error\": \"deserunt velit\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/learner/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"learner",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						}
@@ -3800,7 +4771,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"ullamco adipisicing consectetur tempor qu\",\n      \"lastName\": \"cillum Duis\",\n      \"username\": \"L\",\n      \"status\": \"active\",\n      \"id\": \"labore nisi in aliquip\"\n    },\n    \"status\": \"offline\",\n    \"configs\": [],\n    \"id\": \"sed officia adipisicing\"\n  },\n  {\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"ea ipsum\",\n      \"lastName\": \"dolore sit\",\n      \"username\": \"proident enim nulla laborum\",\n      \"status\": \"active\",\n      \"id\": \"minim et magna\"\n    },\n    \"status\": \"offline\",\n    \"configs\": [],\n    \"id\": \"ipsum fugiat\"\n  }\n]"
+							"body": "[\n  {\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"esse laboris veniam\",\n      \"lastName\": \"esse anim reprehenderit in\",\n      \"username\": \"est ut exercitation labore\",\n      \"status\": \"active\",\n      \"id\": \"sunt in in\"\n    },\n    \"status\": \"offline\",\n    \"configs\": [],\n    \"id\": \"labore sunt consectetur amet\"\n  },\n  {\n    \"active\": true,\n    \"user\": {\n      \"firstName\": \"in irure sit ad\",\n      \"lastName\": \"do voluptate ad amet\",\n      \"username\": \"dolore\",\n      \"status\": \"active\",\n      \"id\": \"ullamco quis\"\n    },\n    \"status\": \"offline\",\n    \"configs\": [],\n    \"id\": \"aliquip cillum\"\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -3838,6 +4809,44 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				},
@@ -3921,7 +4930,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"Excepteur\",\n    \"lastName\": \"venia\",\n    \"username\": \"dolore eu sint officia ut\",\n    \"status\": \"active\",\n    \"id\": \"ipsum dolor occaecat\"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"in id\"\n}"
+							"body": "{\n  \"active\": true,\n  \"user\": {\n    \"firstName\": \"amet officia et\",\n    \"lastName\": \"amet\",\n    \"username\": \"eu\",\n    \"status\": \"active\",\n    \"id\": \"nisi \"\n  },\n  \"status\": \"offline\",\n  \"configs\": [],\n  \"id\": \"incididunt culpa dolore minim\"\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -3995,7 +5004,45 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+							"body": "{\n  \"error\": \"deserunt velit\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/learner",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"learner"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				}
@@ -4053,10 +5100,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/permission/:id",
+											"raw": "http://localhost:8080/permission/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"permission",
 												":id"
@@ -4080,7 +5129,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"dolor labore aute Duis\",\n  \"active\": true,\n  \"roleAssignments\": [],\n  \"id\": \"adi\"\n}"
+									"body": "{\n  \"name\": \"do ex ut aliqua voluptate\",\n  \"active\": true,\n  \"roleAssignments\": [],\n  \"id\": \"aliqua Ut magna commodo sint\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -4171,6 +5220,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/permission/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"permission",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -4220,10 +5315,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/permission/:id",
+											"raw": "http://localhost:8080/permission/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"permission",
 												":id"
@@ -4247,7 +5344,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"dolor labore aute Duis\",\n  \"active\": true,\n  \"roleAssignments\": [],\n  \"id\": \"adi\"\n}"
+									"body": "{\n  \"name\": \"do ex ut aliqua voluptate\",\n  \"active\": true,\n  \"roleAssignments\": [],\n  \"id\": \"aliqua Ut magna commodo sint\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -4338,6 +5435,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/permission/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"permission",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -4400,10 +5543,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/permission/:id",
+											"raw": "http://localhost:8080/permission/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"permission",
 												":id"
@@ -4427,7 +5572,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"dolor labore aute Duis\",\n  \"active\": true,\n  \"roleAssignments\": [],\n  \"id\": \"adi\"\n}"
+									"body": "{\n  \"name\": \"do ex ut aliqua voluptate\",\n  \"active\": true,\n  \"roleAssignments\": [],\n  \"id\": \"aliqua Ut magna commodo sint\"\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -4562,7 +5707,53 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+									"body": "{\n  \"error\": \"deserunt velit\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/permission/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"permission",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						}
@@ -4616,10 +5807,12 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/permission",
+									"raw": "http://localhost:8080/permission",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"permission"
 									]
@@ -4635,7 +5828,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"name\": \"do\",\n    \"active\": true,\n    \"roleAssignments\": [],\n    \"id\": \"commodo\"\n  },\n  {\n    \"name\": \"nisi d\",\n    \"active\": true,\n    \"roleAssignments\": [],\n    \"id\": \"magna irure\"\n  }\n]"
+							"body": "[\n  {\n    \"name\": \"cillum Duis\",\n    \"active\": true,\n    \"roleAssignments\": [],\n    \"id\": \"velit consequat in commodo\"\n  },\n  {\n    \"name\": \"proident tempor\",\n    \"active\": true,\n    \"roleAssignments\": [],\n    \"id\": \"id aliquip quis\"\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -4673,6 +5866,44 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/permission",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"permission"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				},
@@ -4737,10 +5968,12 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/permission",
+									"raw": "http://localhost:8080/permission",
+									"protocol": "http",
 									"host": [
-										"{{baseUrl}}"
+										"localhost"
 									],
+									"port": "8080",
 									"path": [
 										"permission"
 									]
@@ -4756,7 +5989,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"name\": \"dolor labore aute Duis\",\n  \"active\": true,\n  \"roleAssignments\": [],\n  \"id\": \"adi\"\n}"
+							"body": "{\n  \"name\": \"do ex ut aliqua voluptate\",\n  \"active\": true,\n  \"roleAssignments\": [],\n  \"id\": \"aliqua Ut magna commodo sint\"\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -4830,7 +6063,45 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+							"body": "{\n  \"error\": \"deserunt velit\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/permission",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"permission"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				}
@@ -4888,10 +6159,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/publication/:id",
+											"raw": "http://localhost:8080/publication/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"publication",
 												":id"
@@ -4915,7 +6188,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"labore\",\n  \"url\": \"Excepteur\",\n  \"articles\": [],\n  \"id\": \"sit ullamco anim\",\n  \"description\": \"Lorem ea dolore\",\n  \"publicationCrawler\": {\n    \"publication\": {\n      \"name\": \"ipsum non anim aute\",\n      \"url\": \"incididunt consectetur Excepteur\",\n      \"id\": \"nostrud sunt\",\n      \"description\": \"ut pariatur\",\n      \"publicationCrawler\": {\n        \"value\": \"<Circular reference to #/components/schemas/PublicationCrawler detected>\"\n      }\n    },\n    \"crawler\": {\n      \"type\": \"consequat nisi commodo ut\",\n      \"active\": true,\n      \"user\": {\n        \"firstName\": \"pariatur dolore\",\n        \"lastName\": \"et nisi cupidatat\",\n        \"username\": \"velit iru\",\n        \"status\": \"active\",\n        \"id\": \"do sit adipisicing\"\n      },\n      \"id\": \"elit minim mollit reprehenderit ullamco\",\n      \"configs\": [\n        {\n          \"name\": \"magna aliquip Excepteur elit\",\n          \"value\": {}\n        },\n        {\n          \"name\": \"eu\",\n          \"value\": {}\n        }\n      ]\n    },\n    \"id\": \"dolor\"\n  }\n}"
+									"body": "{\n  \"name\": \"ipsum esse aliquip quis sunt\",\n  \"url\": \"nulla eu Dui\",\n  \"articles\": [],\n  \"id\": \"minim in esse\",\n  \"description\": \"laboris esse Duis\",\n  \"publicationCrawler\": {\n    \"publication\": {\n      \"name\": \"culpa consequat et incididunt\",\n      \"url\": \"quis velit\",\n      \"id\": \"consequat commodo non consectetur\",\n      \"description\": \"sunt Lorem\",\n      \"publicationCrawler\": {\n        \"value\": \"<Circular reference to #/components/schemas/PublicationCrawler detected>\"\n      }\n    },\n    \"crawler\": {\n      \"type\": \"s\",\n      \"active\": true,\n      \"user\": {\n        \"firstName\": \"aute et consequat aliquip nulla\",\n        \"lastName\": \"reprehenderit sunt do dolore Duis\",\n        \"username\": \"minim id in labore\",\n        \"status\": \"active\",\n        \"id\": \"amet do in enim veniam\"\n      },\n      \"id\": \"consequat cillum irure\",\n      \"configs\": [\n        {\n          \"name\": \"velit officia quis cillum\",\n          \"value\": {}\n        },\n        {\n          \"name\": \"sit magna laborum in\",\n          \"value\": {}\n        }\n      ]\n    },\n    \"id\": \"tempor consectetur culpa\"\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -5006,6 +6279,54 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "http://localhost:8080/publication/:id",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8080",
+											"path": [
+												"publication",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -5055,10 +6376,12 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/publication/:id",
+											"raw": "http://localhost:8080/publication/:id",
+											"protocol": "http",
 											"host": [
-												"{{baseUrl}}"
+												"localhost"
 											],
+											"port": "8080",
 											"path": [
 												"publication",
 												":id"
@@ -5082,7 +6405,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"labore\",\n  \"url\": \"Excepteur\",\n  \"articles\": [],\n  \"id\": \"sit ullamco anim\",\n  \"description\": \"Lorem ea dolore\",\n  \"publicationCrawler\": {\n    \"publication\": {\n      \"name\": \"ipsum non anim aute\",\n      \"url\": \"incididunt consectetur Excepteur\",\n      \"id\": \"nostrud sunt\",\n      \"description\": \"ut pariatur\",\n      \"publicationCrawler\": {\n        \"value\": \"<Circular reference to #/components/schemas/PublicationCrawler detected>\"\n      }\n    },\n    \"crawler\": {\n      \"type\": \"consequat nisi commodo ut\",\n      \"active\": true,\n      \"user\": {\n        \"firstName\": \"pariatur dolore\",\n        \"lastName\": \"et nisi cupidatat\",\n        \"username\": \"velit iru\",\n        \"status\": \"active\",\n        \"id\": \"do sit adipisicing\"\n      },\n      \"id\": \"elit minim mollit reprehenderit ullamco\",\n      \"configs\": [\n        {\n          \"name\": \"magna aliquip Excepteur elit\",\n          \"value\": {}\n        },\n        {\n          \"name\": \"eu\",\n          \"value\": {}\n        }\n      ]\n    },\n    \"id\": \"dolor\"\n  }\n}"
+									"body": "{\n  \"name\": \"ipsum esse aliquip quis sunt\",\n  \"url\": \"nulla eu Dui\",\n  \"articles\": [],\n  \"id\": \"minim in esse\",\n  \"description\": \"laboris esse Duis\",\n  \"publicationCrawler\": {\n    \"publication\": {\n      \"name\": \"culpa consequat et incididunt\",\n      \"url\": \"quis velit\",\n      \"id\": \"consequat commodo non consectetur\",\n      \"description\": \"sunt Lorem\",\n      \"publicationCrawler\": {\n        \"value\": \"<Circular reference to #/components/schemas/PublicationCrawler detected>\"\n      }\n    },\n    \"crawler\": {\n      \"type\": \"s\",\n      \"active\": true,\n      \"user\": {\n        \"firstName\": \"aute et consequat aliquip nulla\",\n        \"lastName\": \"reprehenderit sunt do dolore Duis\",\n        \"username\": \"minim id in labore\",\n        \"status\": \"active\",\n        \"id\": \"amet do in enim veniam\"\n      },\n      \"id\": \"consequat cillum irure\",\n      \"configs\": [\n        {\n          \"name\": \"velit officia quis cillum\",\n          \"value\": {}\n        },\n        {\n          \"name\": \"sit magna laborum in\",\n          \"value\": {}\n        }\n      ]\n    },\n    \"id\": \"tempor consectetur culpa\"\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -5173,6 +6496,52 @@
 									],
 									"cookie": [],
 									"body": "{\n  \"entity\": \"Entity name\",\n  \"id\": \"Provided id\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/publication/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"publication",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						},
@@ -5262,7 +6631,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"name\": \"labore\",\n  \"url\": \"Excepteur\",\n  \"articles\": [],\n  \"id\": \"sit ullamco anim\",\n  \"description\": \"Lorem ea dolore\",\n  \"publicationCrawler\": {\n    \"publication\": {\n      \"name\": \"ipsum non anim aute\",\n      \"url\": \"incididunt consectetur Excepteur\",\n      \"id\": \"nostrud sunt\",\n      \"description\": \"ut pariatur\",\n      \"publicationCrawler\": {\n        \"value\": \"<Circular reference to #/components/schemas/PublicationCrawler detected>\"\n      }\n    },\n    \"crawler\": {\n      \"type\": \"consequat nisi commodo ut\",\n      \"active\": true,\n      \"user\": {\n        \"firstName\": \"pariatur dolore\",\n        \"lastName\": \"et nisi cupidatat\",\n        \"username\": \"velit iru\",\n        \"status\": \"active\",\n        \"id\": \"do sit adipisicing\"\n      },\n      \"id\": \"elit minim mollit reprehenderit ullamco\",\n      \"configs\": [\n        {\n          \"name\": \"magna aliquip Excepteur elit\",\n          \"value\": {}\n        },\n        {\n          \"name\": \"eu\",\n          \"value\": {}\n        }\n      ]\n    },\n    \"id\": \"dolor\"\n  }\n}"
+									"body": "{\n  \"name\": \"ipsum esse aliquip quis sunt\",\n  \"url\": \"nulla eu Dui\",\n  \"articles\": [],\n  \"id\": \"minim in esse\",\n  \"description\": \"laboris esse Duis\",\n  \"publicationCrawler\": {\n    \"publication\": {\n      \"name\": \"culpa consequat et incididunt\",\n      \"url\": \"quis velit\",\n      \"id\": \"consequat commodo non consectetur\",\n      \"description\": \"sunt Lorem\",\n      \"publicationCrawler\": {\n        \"value\": \"<Circular reference to #/components/schemas/PublicationCrawler detected>\"\n      }\n    },\n    \"crawler\": {\n      \"type\": \"s\",\n      \"active\": true,\n      \"user\": {\n        \"firstName\": \"aute et consequat aliquip nulla\",\n        \"lastName\": \"reprehenderit sunt do dolore Duis\",\n        \"username\": \"minim id in labore\",\n        \"status\": \"active\",\n        \"id\": \"amet do in enim veniam\"\n      },\n      \"id\": \"consequat cillum irure\",\n      \"configs\": [\n        {\n          \"name\": \"velit officia quis cillum\",\n          \"value\": {}\n        },\n        {\n          \"name\": \"sit magna laborum in\",\n          \"value\": {}\n        }\n      ]\n    },\n    \"id\": \"tempor consectetur culpa\"\n  }\n}"
 								},
 								{
 									"name": "User doesn't have access to this request",
@@ -5397,7 +6766,53 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+									"body": "{\n  \"error\": \"deserunt velit\"\n}"
+								},
+								{
+									"name": "You made too many requests. Please try again later",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"description": "Added as a part of security scheme: bearer",
+												"key": "Authorization",
+												"value": "Bearer <token>"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/publication/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"publication",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "<string>",
+													"description": "(Required) Requested resource id"
+												}
+											]
+										}
+									},
+									"status": "Too Many Requests",
+									"code": 429,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "retry-after",
+											"value": "44662376",
+											"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/plain"
+										}
+									],
+									"cookie": [],
+									"body": ""
 								}
 							]
 						}
@@ -5470,7 +6885,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "[\n  {\n    \"name\": \"in sint\",\n    \"url\": \"ex do est Lorem\",\n    \"articles\": [],\n    \"id\": \"aliqua sunt quis\",\n    \"description\": \"in consectetur\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"elit\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"officia commodo Duis do Lorem\",\n          \"lastName\": \"Excepteur oc\",\n          \"username\": \"Lorem veniam\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"non nisi voluptate proident\",\n        \"configs\": [\n          {\n            \"name\": \"enim ex\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"sint occaecat\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"esse exercitation\"\n    }\n  },\n  {\n    \"name\": \"ut id\",\n    \"url\": \"anim dolor\",\n    \"articles\": [],\n    \"id\": \"esse lab\",\n    \"description\": \"eiusmod dolor exercitation in\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"ad laborum ut cillum\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"enim deserunt sint\",\n          \"lastName\": \"minim dolor anim\",\n          \"username\": \"aliqua veniam eiusmod\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"dolor amet\",\n        \"configs\": [\n          {\n            \"name\": \"eiusmod esse adipisicing\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"qui officia consectetur\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"ex magna\"\n    }\n  }\n]"
+							"body": "[\n  {\n    \"name\": \"est\",\n    \"url\": \"consequat aliquip sunt magna dolore\",\n    \"articles\": [],\n    \"id\": \"deserunt ex\",\n    \"description\": \"laborum voluptate aliquip\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"aliquip sint culpa\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"eiusmod aliqua do magna Ut\",\n          \"lastName\": \"in laboris\",\n          \"username\": \"consequat occaecat eu\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"dolore esse est sed\",\n        \"configs\": [\n          {\n            \"name\": \"velit ipsum\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"in\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"id magna ex la\"\n    }\n  },\n  {\n    \"name\": \"ea consectetur dolor consequat\",\n    \"url\": \"qui Lorem eiusmod eu esse\",\n    \"articles\": [],\n    \"id\": \"Excepteur minim irure\",\n    \"description\": \"in ad cillum\",\n    \"publicationCrawler\": {\n      \"publication\": {\n        \"value\": \"<Circular reference to #/components/schemas/Publication detected>\"\n      },\n      \"crawler\": {\n        \"type\": \"eu dolore deserun\",\n        \"active\": true,\n        \"user\": {\n          \"firstName\": \"culpa ut\",\n          \"lastName\": \"nulla non\",\n          \"username\": \"ipsum occaecat laborum ullamco\",\n          \"status\": \"active\",\n          \"id\": {\n            \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n          }\n        },\n        \"id\": \"anim ex ea consequat nisi\",\n        \"configs\": [\n          {\n            \"name\": \"dolore minim nisi enim\",\n            \"value\": {}\n          },\n          {\n            \"name\": \"do\",\n            \"value\": {}\n          }\n        ]\n      },\n      \"id\": \"nostrud dolore exercitation\"\n    }\n  }\n]"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -5508,6 +6923,44 @@
 							],
 							"cookie": [],
 							"body": "{\n  \"error\": \"Provided token is invalid!\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/publication",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"publication"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				},
@@ -5591,7 +7044,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"name\": \"labore\",\n  \"url\": \"Excepteur\",\n  \"articles\": [],\n  \"id\": \"sit ullamco anim\",\n  \"description\": \"Lorem ea dolore\",\n  \"publicationCrawler\": {\n    \"publication\": {\n      \"name\": \"ipsum non anim aute\",\n      \"url\": \"incididunt consectetur Excepteur\",\n      \"id\": \"nostrud sunt\",\n      \"description\": \"ut pariatur\",\n      \"publicationCrawler\": {\n        \"value\": \"<Circular reference to #/components/schemas/PublicationCrawler detected>\"\n      }\n    },\n    \"crawler\": {\n      \"type\": \"consequat nisi commodo ut\",\n      \"active\": true,\n      \"user\": {\n        \"firstName\": \"pariatur dolore\",\n        \"lastName\": \"et nisi cupidatat\",\n        \"username\": \"velit iru\",\n        \"status\": \"active\",\n        \"id\": \"do sit adipisicing\"\n      },\n      \"id\": \"elit minim mollit reprehenderit ullamco\",\n      \"configs\": [\n        {\n          \"name\": \"magna aliquip Excepteur elit\",\n          \"value\": {}\n        },\n        {\n          \"name\": \"eu\",\n          \"value\": {}\n        }\n      ]\n    },\n    \"id\": \"dolor\"\n  }\n}"
+							"body": "{\n  \"name\": \"ipsum esse aliquip quis sunt\",\n  \"url\": \"nulla eu Dui\",\n  \"articles\": [],\n  \"id\": \"minim in esse\",\n  \"description\": \"laboris esse Duis\",\n  \"publicationCrawler\": {\n    \"publication\": {\n      \"name\": \"culpa consequat et incididunt\",\n      \"url\": \"quis velit\",\n      \"id\": \"consequat commodo non consectetur\",\n      \"description\": \"sunt Lorem\",\n      \"publicationCrawler\": {\n        \"value\": \"<Circular reference to #/components/schemas/PublicationCrawler detected>\"\n      }\n    },\n    \"crawler\": {\n      \"type\": \"s\",\n      \"active\": true,\n      \"user\": {\n        \"firstName\": \"aute et consequat aliquip nulla\",\n        \"lastName\": \"reprehenderit sunt do dolore Duis\",\n        \"username\": \"minim id in labore\",\n        \"status\": \"active\",\n        \"id\": \"amet do in enim veniam\"\n      },\n      \"id\": \"consequat cillum irure\",\n      \"configs\": [\n        {\n          \"name\": \"velit officia quis cillum\",\n          \"value\": {}\n        },\n        {\n          \"name\": \"sit magna laborum in\",\n          \"value\": {}\n        }\n      ]\n    },\n    \"id\": \"tempor consectetur culpa\"\n  }\n}"
 						},
 						{
 							"name": "User doesn't have access to this request",
@@ -5665,7 +7118,45 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"error\": \"aliquip culpa sit dolore proident\"\n}"
+							"body": "{\n  \"error\": \"deserunt velit\"\n}"
+						},
+						{
+							"name": "You made too many requests. Please try again later",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"description": "Added as a part of security scheme: bearer",
+										"key": "Authorization",
+										"value": "Bearer <token>"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/publication",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"publication"
+									]
+								}
+							},
+							"status": "Too Many Requests",
+							"code": 429,
+							"_postman_previewlanguage": "text",
+							"header": [
+								{
+									"key": "retry-after",
+									"value": "44662376",
+									"description": "Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain"
+								}
+							],
+							"cookie": [],
+							"body": ""
 						}
 					]
 				}
