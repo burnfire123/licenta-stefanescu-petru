@@ -1,15 +1,15 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 function createDisplaySnackbarActionBySeverity(severity) {
-	return (state, action) => {
+	return (state, action: PayloadAction<string>) => {
 		const { payload } = action;
 		state.open = true;
-		state.message = payload.message;
+		state.message = payload;
 		state.severity = severity;
 	};
 }
 
-const notificationReducer = createSlice({
+const notificationSlice = createSlice({
 	name: "notification",
 	initialState: {
 		message: "",
@@ -26,4 +26,4 @@ const notificationReducer = createSlice({
 	}
 });
 
-export default notificationReducer.reducer;
+export default notificationSlice;
