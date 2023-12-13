@@ -2,12 +2,16 @@ import { TextField, Typography, Paper, Box, Grid, Button } from "@mui/material"
 import { useHistory } from "react-router-dom"
 import { useState } from "react"
 import _ from "lodash";
+import { useDispatch } from "react-redux";
+import notificationSlice from "../../store/notification.slice";
+import { AppDispatch } from "../../store";
 export function LoginPage() {
 	const [username, setUsername] = useState<string>();
 	const [usernameError, setUsernameError] = useState<string>();
 	const [password, setPassword] = useState<string>();
 	const [passwordError, setPasswordError] = useState<string>();
 	const history = useHistory();
+	const dispatch = useDispatch<AppDispatch>();
 	function validateUsername() {
 		return !_.isEmpty(username);
 	}
@@ -20,12 +24,13 @@ export function LoginPage() {
 	function handleError() {
 		setUsernameError(!validateUsername() ? "Username is required" : "");
 		setPasswordError(!validatePassword() ? "Password is required": "");
-		alert("Login error!");
+		dispatch(notificationSlice.actions.displayError("Login error!"));
 	}
 	function handleLogin() {
 		if (!validate()) {
 			handleError();
 		} else {
+			dispatch(notificationSlice.actions.displaySuccess("Welcome!"))
 			history.push("/home");
 		}
 	}
