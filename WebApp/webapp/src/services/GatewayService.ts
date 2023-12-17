@@ -3,4 +3,7 @@ export class GatewayService {
 	protected get baseUrl(): string {
 		return `${import.meta.env.VITE_GATEWAY_URL}/${this.endpointName}`;
 	}
+	protected getEndpointUrl(path?: string) {
+		return `${this.baseUrl}/${path ?? ""}`;
+	}
 }
