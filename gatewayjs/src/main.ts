@@ -6,6 +6,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useWebSocketAdapter(new IoAdapter(app));
   app.enableShutdownHooks();
+  app.enableCors();
   await app.listen(8080);
 }
 bootstrap();
