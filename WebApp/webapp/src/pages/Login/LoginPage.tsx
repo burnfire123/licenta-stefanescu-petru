@@ -5,6 +5,8 @@ import _ from "lodash";
 import { useDispatch } from "react-redux";
 import notificationSlice from "../../store/notification.slice";
 import { AppDispatch } from "../../store";
+import { loginUserThunk } from "../../store/user.slice";
+
 export function LoginPage() {
 	const [username, setUsername] = useState<string>();
 	const [usernameError, setUsernameError] = useState<string>();
@@ -26,12 +28,17 @@ export function LoginPage() {
 		setPasswordError(!validatePassword() ? "Password is required": "");
 		dispatch(notificationSlice.actions.displayError("Login error!"));
 	}
-	function handleLogin() {
+	async function handleLogin() {
 		if (!validate()) {
 			handleError();
 		} else {
-			dispatch(notificationSlice.actions.displaySuccess("Welcome!"))
-			history.push("/home");
+			const { payload } = await dispatch(loginUserThunk({
+				username: username!,
+				password: password!
+			}));
+			if (payload) {
+				history.push("/home");
+			}
 		}
 	}
 	return <Box>
