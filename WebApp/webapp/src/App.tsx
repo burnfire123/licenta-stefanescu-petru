@@ -2,6 +2,8 @@ import './App.css'
 import { BrowserRouter, Switch, Route, Redirect } from "react-router-dom";
 import { LoginPage } from './pages/Login/LoginPage';
 import { HomePage } from './pages/Home/HomePage';
+import { LayoutComponent } from './components/LayoutComponent';
+import { NotFoundPage } from './pages/NotFound/NotFoundPage';
 
 function App() {
   const isUserAuthenticated = function () {
@@ -13,11 +15,22 @@ function App() {
         <Route path="/login">
           <LoginPage/>
         </Route>
-        <Route path="/home">
-          <HomePage/>
-        </Route>
-        <Route path="/">
-          {isUserAuthenticated() ? <Redirect to="/home"/> : <Redirect to="/login"/>}
+        <Route path="/" render={() => {
+          if (isUserAuthenticated()) {
+            return <LayoutComponent>
+                    <Switch>
+                      <Route path="/home">
+                        <HomePage/>
+                      </Route>
+                      <Route>
+                        <NotFoundPage/>
+                      </Route>
+                    </Switch>
+                  </LayoutComponent>
+          } else {
+            return <Redirect to="/login" />;
+          }
+        }}>
         </Route>
       </Switch>
     </div>
