@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import { getAllPublicationsThunk } from "../../store/publication.slice";
+import { findPublicationByIdThunk, getAllPublicationsThunk } from "../../store/publication.slice";
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useEffect } from "react";
 import { useHistory } from "react-router-dom";
@@ -36,7 +36,8 @@ export function PublicationsPage() {
 		...elem,
 		id: elem._id
 	}));
-	function handleRowClick(params: { id: unknown }) {
+	function handleRowClick(params: { id: any }) {
+		dispatch(findPublicationByIdThunk(params.id));
 		history.push(`/publications/${params.id}`);
 	}
 	useEffect(() => {

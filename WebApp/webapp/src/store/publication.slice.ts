@@ -13,15 +13,29 @@ export const getAllPublicationsThunk = createAsyncThunk("publication/getAll", as
 	}
 });
 
+export const findPublicationByIdThunk = createAsyncThunk("publication/findById", async (id: string, thunkAPI) => {
+	try {
+		const { userToken } = (thunkAPI.getState() as RootState).user;
+		const all = await PublicationService.findById(userToken!, id);
+		return all;
+	} catch (err) {
+		thunkAPI.rejectWithValue(err);
+	}
+});
+
 const publicationSlice = createSlice({
 	name: "publication",
 	initialState: {
-		all: <Publication[]>[]
+		all: <Publication[]>[],
+		current: {}
 	},
 	reducers: {},
 	extraReducers(builder) {
 		builder.addCase(getAllPublicationsThunk.fulfilled, (state, action) => {
 			state.all = action.payload!;
+		});
+		builder.addCase(findPublicationByIdThunk.fulfilled, (state, action) => {
+			state.current = action.payload!;
 		});
 	},
 });
