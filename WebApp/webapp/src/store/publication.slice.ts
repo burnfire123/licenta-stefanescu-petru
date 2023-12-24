@@ -23,13 +23,22 @@ export const findPublicationByIdThunk = createAsyncThunk("publication/findById",
 	}
 });
 
+const initialState: {
+	all: Array<Publication>,
+	current?: Publication
+} = {
+	all: [],
+	current: undefined
+};
+
 const publicationSlice = createSlice({
 	name: "publication",
-	initialState: {
-		all: <Publication[]>[],
-		current: {}
+	initialState,
+	reducers: {
+		closeModal: state => {
+			state.current = undefined;
+		}
 	},
-	reducers: {},
 	extraReducers(builder) {
 		builder.addCase(getAllPublicationsThunk.fulfilled, (state, action) => {
 			state.all = action.payload!;
