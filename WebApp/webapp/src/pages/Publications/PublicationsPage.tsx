@@ -1,9 +1,10 @@
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import { findPublicationByIdThunk, getAllPublicationsThunk } from "../../store/publication.slice";
+import publicationSlice, { findPublicationByIdThunk, getAllPublicationsThunk } from "../../store/publication.slice";
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useEffect } from "react";
 import { useHistory } from "react-router-dom";
+import { Dialog, DialogContent, DialogTitle, Link, List, ListItem, ListItemIcon, ListItemText } from "@mui/material";
 
 const columns: GridColDef[] = [
 	{
@@ -30,7 +31,7 @@ const columns: GridColDef[] = [
 
 export function PublicationsPage() {
 	const dispatch = useDispatch<AppDispatch>();
-	const { all } = useSelector((state: RootState) => state.publication);
+	const { all, current } = useSelector((state: RootState) => state.publication);
 	const history = useHistory();
 	const publications = all.map(elem => ({
 		...elem,
@@ -45,5 +46,35 @@ export function PublicationsPage() {
 	}, [dispatch]);
 	return <>
 		<DataGrid columns={columns} rows={publications} onCellClick={handleRowClick}></DataGrid>
+		<Dialog open={!!current} onClose={() => dispatch(publicationSlice.actions.closeModal())}>
+			<DialogTitle>{current?.name}</DialogTitle>
+			<DialogContent>
+				<List>
+					<ListItem sx={{ listStyleType: "disc" }}>
+						<ListItemText sx={{ display: "list-item" }}>
+							ID: { current?._id }
+						</ListItemText>
+					</ListItem>
+					<ListItem sx={{ listStyleType: "disc" }}>
+						<ListItemText sx={{ display: "list-item" }}>
+							Website:
+							<Link paddingLeft="6px">
+								{ current?.url }
+							</Link>
+						</ListItemText>
+					</ListItem>
+					{current?.description && <ListItem sx={{ listStyleType: "disc" }}>
+						<ListItemText sx={{ display: "list-item" }}>
+							Description: {current?.description}
+						</ListItemText>
+					</ListItem> }
+					<ListItem sx={{ listStyleType: "disc" }}>
+						<ListItemText sx={{ display: "list-item" }}>
+							Articles count: { current?.articles.length }
+						</ListItemText>
+					</ListItem>
+				</List>
+			</DialogContent>
+		</Dialog>
 	</>;
 }
