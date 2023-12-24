@@ -4,6 +4,7 @@ import { LoginPage } from './pages/Login/LoginPage';
 import { HomePage } from './pages/Home/HomePage';
 import { LayoutComponent } from './components/LayoutComponent';
 import { NotFoundPage } from './pages/NotFound/NotFoundPage';
+import { PublicationsPage } from './pages/Publications/PublicationsPage';
 
 function App() {
   const isUserAuthenticated = function () {
@@ -19,9 +20,12 @@ function App() {
           if (isUserAuthenticated()) {
             return <LayoutComponent>
                     <Switch>
-                      <Route path="/home">
+                      <Route exact path="/">
                         <HomePage/>
-                      </Route>
+                </Route>
+                <Route path="/publications">
+                  <PublicationsPage/>
+                </Route>
                       <Route>
                         <NotFoundPage/>
                       </Route>

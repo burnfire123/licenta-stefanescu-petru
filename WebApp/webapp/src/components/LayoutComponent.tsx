@@ -29,7 +29,7 @@ function DrawerList() {
 		{
 			name: "Home",
 			icon: HomeIcon,
-			pageUrl: "/home"
+			pageUrl: "/"
 		},
 		{
 			name: "Users",

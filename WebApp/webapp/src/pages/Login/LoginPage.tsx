@@ -38,7 +38,7 @@ export function LoginPage() {
 			}));
 			if (payload) {
 				localStorage.setItem("token", JSON.stringify(payload));
-				history.push("/home");
+				history.push("/");
 			}
 		}
 	}
