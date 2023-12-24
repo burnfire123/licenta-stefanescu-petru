@@ -3,6 +3,7 @@ import { BrowserRouter, Switch, Route, Redirect } from "react-router-dom";
 import { LoginPage } from './pages/Login/LoginPage';
 import { HomePage } from './pages/Home/HomePage';
 import { LayoutComponent } from './components/LayoutComponent';
+import { NotFoundPage } from './pages/NotFound/NotFoundPage';
 
 function App() {
   const isUserAuthenticated = function () {
@@ -20,6 +21,9 @@ function App() {
                     <Switch>
                       <Route path="/home">
                         <HomePage/>
+                      </Route>
+                      <Route>
+                        <NotFoundPage/>
                       </Route>
                     </Switch>
                   </LayoutComponent>
