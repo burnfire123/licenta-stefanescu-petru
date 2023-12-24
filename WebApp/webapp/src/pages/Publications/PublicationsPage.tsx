@@ -3,6 +3,7 @@ import { AppDispatch, RootState } from "../../store";
 import { getAllPublicationsThunk } from "../../store/publication.slice";
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useEffect } from "react";
+import { useHistory } from "react-router-dom";
 
 const columns: GridColDef[] = [
 	{
@@ -30,14 +31,18 @@ const columns: GridColDef[] = [
 export function PublicationsPage() {
 	const dispatch = useDispatch<AppDispatch>();
 	const { all } = useSelector((state: RootState) => state.publication);
+	const history = useHistory();
 	const publications = all.map(elem => ({
 		...elem,
 		id: elem._id
 	}));
+	function handleRowClick(params: { id: unknown }) {
+		history.push(`/publications/${params.id}`);
+	}
 	useEffect(() => {
 		dispatch(getAllPublicationsThunk(null));
 	}, [dispatch]);
 	return <>
-		<DataGrid columns={columns} rows={publications}></DataGrid>
+		<DataGrid columns={columns} rows={publications} onCellClick={handleRowClick}></DataGrid>
 	</>;
 }
