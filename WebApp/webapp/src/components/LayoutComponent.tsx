@@ -11,6 +11,7 @@ import NewspaperIcon from '@mui/icons-material/Newspaper';
 import ArticleIcon from '@mui/icons-material/Article';
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import { OverridableComponent } from "@mui/types";
+import { useHistory } from "react-router-dom";
 
 export interface IProps {
 	children: any;
@@ -18,43 +19,52 @@ export interface IProps {
 
 interface DrawerListItem {
 	name: string,
-	icon: OverridableComponent<SvgIconTypeMap<unknown, "svg">>
+	icon: OverridableComponent<SvgIconTypeMap<unknown, "svg">>,
+	pageUrl: string
 }
 
 function DrawerList() {
+	const history = useHistory();
 	const items: DrawerListItem[] = [
 		{
 			name: "Home",
-			icon: HomeIcon
+			icon: HomeIcon,
+			pageUrl: "/home"
 		},
 		{
 			name: "Users",
-			icon: GroupIcon
+			icon: GroupIcon,
+			pageUrl: "/users"
 		},
 		{
 			name: "Crawlers",
-			icon: VisibilityIcon
+			icon: VisibilityIcon,
+			pageUrl: "/crawlers"
 		},
 		{
 			name: "Learners",
-			icon: PsychologyIcon
+			icon: PsychologyIcon,
+			pageUrl: "/learners"
 		},
 		{
 			name: "Publications",
-			icon: NewspaperIcon
+			icon: NewspaperIcon,
+			pageUrl: "/publications"
 		},
 		{
 			name: "Articles",
-			icon: ArticleIcon
+			icon: ArticleIcon,
+			pageUrl: "/articles"
 		},
 		{
 			name: "Content filters",
-			icon: FilterAltIcon
+			icon: FilterAltIcon,
+			pageUrl: "/contentFilters"
 		}
 	];
 	return <List>
 		{items.map(item => (<ListItem key={item.name}>
-			<ListItemButton>
+			<ListItemButton onClick={() => history.push(item.pageUrl)}>
 				{<item.icon />}
 				<ListItemText sx={{ paddingLeft: "10px" }} primary={item.name}/>
 			</ListItemButton>
