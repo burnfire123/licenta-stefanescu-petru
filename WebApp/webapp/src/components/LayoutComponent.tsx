@@ -79,6 +79,8 @@ export function LayoutComponent(props: IProps) {
 		<SwipeableDrawer anchor="left" open={open} onOpen={openMenuFn} onClose={closeMenuFn}>
 			<DrawerList/>
 		</SwipeableDrawer>
-		{children}
+		<main style={{ marginTop: "5vh"}}>
+			{children}
+		</main>
 	</Box>;
 }
