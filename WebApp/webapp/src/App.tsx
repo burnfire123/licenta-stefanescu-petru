@@ -15,7 +15,6 @@ function App() {
           <LoginPage/>
         </Route>
         <Route path="/" render={() => {
-          console.log(isUserAuthenticated());
           if (isUserAuthenticated()) {
             return <LayoutComponent>
                     <Switch>
