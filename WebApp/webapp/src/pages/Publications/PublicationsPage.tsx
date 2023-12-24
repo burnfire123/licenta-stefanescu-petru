@@ -8,6 +8,7 @@ const columns: GridColDef[] = [
 	{
 		field: "name",
 		headerName: "Name",
+		minWidth: 250
 	},
 	{
 		field: "url",
@@ -17,10 +18,12 @@ const columns: GridColDef[] = [
 				{params.value}
 			</a>
 		},
+		minWidth: 250
 	},
 	{
 		field: "description",
 		headerName: "Description",
+		minWidth: 300
 	}
 ];
 
