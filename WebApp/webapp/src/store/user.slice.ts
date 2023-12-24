@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import UserService from "../services/user/UserService";
 import notificationSlice from "./notification.slice";
 
-export const loginUserThunk = createAsyncThunk("user/login", async (data: { username: string, password: string }, thunkAPI) => {
+export const loginUserThunk = createAsyncThunk < string | undefined, { username: string, password: string }, { rejectValue: string }>("user/login", async (data: { username: string, password: string }, thunkAPI) => {
 	const { username, password } = data;
 	try {
 		const token = await UserService.login(username, password);
@@ -10,14 +10,13 @@ export const loginUserThunk = createAsyncThunk("user/login", async (data: { user
 		return token;
 	} catch (ex) {
 		thunkAPI.dispatch(notificationSlice.actions.displayError("Login error!"));
-		thunkAPI.rejectWithValue(ex);
 	}
 });
 
 const userSlice = createSlice({
 	name: "user",
 	initialState: {
-		userToken: "",
+		userToken: localStorage.getItem("token"),
 	},
 	reducers: {},
 	extraReducers: builder => {
