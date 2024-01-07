@@ -3,7 +3,7 @@ import { AppDispatch, RootState } from "../../store";
 import publicationSlice, { findPublicationByIdThunk, getAllPublicationsThunk } from "../../store/publication.slice";
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useEffect } from "react";
-import { useHistory } from "react-router-dom";
+import { useHistory, useParams } from "react-router-dom";
 import { Dialog, DialogContent, DialogTitle, Link, List, ListItem, ListItemIcon, ListItemText } from "@mui/material";
 
 const columns: GridColDef[] = [
@@ -33,6 +33,7 @@ export function PublicationsPage() {
 	const dispatch = useDispatch<AppDispatch>();
 	const { all, current } = useSelector((state: RootState) => state.publication);
 	const history = useHistory();
+	const { id: idFromRoute } = useParams < { id: string } >();
 	const publications = all.map(elem => ({
 		...elem,
 		id: elem._id
@@ -43,7 +44,10 @@ export function PublicationsPage() {
 	}
 	useEffect(() => {
 		dispatch(getAllPublicationsThunk(null));
-	}, [dispatch]);
+		if (idFromRoute) {
+			dispatch(findPublicationByIdThunk(idFromRoute));
+		}
+	}, [dispatch, idFromRoute]);
 	return <>
 		<DataGrid columns={columns} rows={publications} onCellClick={handleRowClick}></DataGrid>
 		<Dialog open={!!current} onClose={() => dispatch(publicationSlice.actions.closeModal())}>

@@ -23,7 +23,11 @@ function App() {
                       <Route exact path="/">
                         <HomePage/>
                 </Route>
-                <Route path="/publications">
+                {/* First route has param so it doesn't fall to route without id first */}
+                <Route path="/publications/:id">
+                  <PublicationsPage/>
+                </Route>
+                <Route path="/publications/">
                   <PublicationsPage/>
                 </Route>
                       <Route>
