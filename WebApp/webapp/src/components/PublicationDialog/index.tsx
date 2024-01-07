@@ -8,7 +8,7 @@ export interface IProps {
 
 export function PublicationDialog(props: IProps) {
 	const { current, onCloseAction } = props;
-	return <Dialog open={!!current} onClose={onCloseAction} transitionDuration={500}>
+	return current && <Dialog open={!!current} onClose={onCloseAction} transitionDuration={500}>
 			<DialogTitle>{current?.name}</DialogTitle>
 			<DialogContent>
 				<List>
