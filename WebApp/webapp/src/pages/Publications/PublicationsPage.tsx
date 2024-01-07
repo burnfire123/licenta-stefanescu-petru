@@ -4,7 +4,7 @@ import publicationSlice, { findPublicationByIdThunk, getAllPublicationsThunk } f
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useEffect } from "react";
 import { useHistory, useParams } from "react-router-dom";
-import { Dialog, DialogContent, DialogTitle, Link, List, ListItem, ListItemIcon, ListItemText } from "@mui/material";
+import { PublicationDialog } from "../../components/PublicationDialog";
 
 const columns: GridColDef[] = [
 	{
@@ -50,35 +50,6 @@ export function PublicationsPage() {
 	}, [dispatch, idFromRoute]);
 	return <>
 		<DataGrid columns={columns} rows={publications} onCellClick={handleRowClick}></DataGrid>
-		<Dialog open={!!current} onClose={() => dispatch(publicationSlice.actions.closeModal())}>
-			<DialogTitle>{current?.name}</DialogTitle>
-			<DialogContent>
-				<List>
-					<ListItem sx={{ listStyleType: "disc" }}>
-						<ListItemText sx={{ display: "list-item" }}>
-							ID: { current?._id }
-						</ListItemText>
-					</ListItem>
-					<ListItem sx={{ listStyleType: "disc" }}>
-						<ListItemText sx={{ display: "list-item" }}>
-							Website:
-							<Link paddingLeft="6px">
-								{ current?.url }
-							</Link>
-						</ListItemText>
-					</ListItem>
-					{current?.description && <ListItem sx={{ listStyleType: "disc" }}>
-						<ListItemText sx={{ display: "list-item" }}>
-							Description: {current?.description}
-						</ListItemText>
-					</ListItem> }
-					<ListItem sx={{ listStyleType: "disc" }}>
-						<ListItemText sx={{ display: "list-item" }}>
-							Articles count: { current?.articles.length }
-						</ListItemText>
-					</ListItem>
-				</List>
-			</DialogContent>
-		</Dialog>
+		<PublicationDialog current={current} onCloseAction={() => dispatch(publicationSlice.actions.closeModal())} />
 	</>;
 }
