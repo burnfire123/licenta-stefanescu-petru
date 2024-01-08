@@ -23,6 +23,16 @@ export const findPublicationByIdThunk = createAsyncThunk("publication/findById",
 	}
 });
 
+export const deletePublicationThunk = createAsyncThunk("publication/delete", async (id: string, thunkAPI) => {
+	try {
+		const { userToken } = (thunkAPI.getState() as RootState).user;
+		const deleted = await PublicationService.delete(userToken!, id);
+		return deleted;
+	} catch (err) {
+		thunkAPI.rejectWithValue(err);
+	}
+});
+
 const initialState: {
 	all: Array<Publication>,
 	current?: Publication
@@ -40,12 +50,16 @@ const publicationSlice = createSlice({
 		}
 	},
 	extraReducers(builder) {
-		builder.addCase(getAllPublicationsThunk.fulfilled, (state, action) => {
-			state.all = action.payload!;
-		});
-		builder.addCase(findPublicationByIdThunk.fulfilled, (state, action) => {
-			state.current = action.payload!;
-		});
+		builder
+			.addCase(getAllPublicationsThunk.fulfilled, (state, action) => {
+				state.all = action.payload!;
+			})
+			.addCase(findPublicationByIdThunk.fulfilled, (state, action) => {
+				state.current = action.payload!;
+			}).addCase(deletePublicationThunk.fulfilled, (state, action) => {
+				state.current = undefined;
+				state.all = state.all.filter(publication => publication._id	!== action.payload._id)
+			});
 	},
 });
 
