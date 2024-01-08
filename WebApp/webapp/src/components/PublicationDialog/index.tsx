@@ -2,6 +2,9 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, 
 import { Publication } from "../../models/Publication";
 import CloseIcon from '@mui/icons-material/Close';
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "../../store";
+import { deletePublicationThunk } from "../../store/publication.slice";
 
 export interface IProps {
 	current?: Publication;
@@ -10,9 +13,11 @@ export interface IProps {
 
 function ConfirmDeletePublicationDialog(props: {
 	open: boolean,
-	setOpen(value: boolean): void
+	setOpen(value: boolean): void,
+	current?: Publication,
+	handleDelete(id: string): void,
 }) {
-	const { open, setOpen } = props;
+	const { open, setOpen, handleDelete, current } = props;
 	function handleClose() {
 		setOpen(false);
 	}
@@ -21,7 +26,7 @@ function ConfirmDeletePublicationDialog(props: {
 		<DialogContent>Are you sure that you want to delete this publication?</DialogContent>
 		<DialogActions>
 			<Button onClick={handleClose}>Cancel</Button>
-			<Button variant="contained" color="error">Yes</Button>
+			<Button variant="contained" color="error" onClick={()=>handleDelete(current!._id)}>Yes</Button>
 		</DialogActions>
 	</Dialog>
 }
@@ -29,10 +34,13 @@ function ConfirmDeletePublicationDialog(props: {
 export function PublicationDialog(props: IProps) {
 	const { current, onCloseAction } = props;
 	const [isDeleteConfirmationOpen, setDeleteConfirmationOpen] = useState<boolean>(false);
+	const dispatch = useDispatch<AppDispatch>();
+
 	function handleDeleteButtonClick() {
 		setDeleteConfirmationOpen(true);
 	}
-	return current && <Dialog open={!!current} onClose={onCloseAction} transitionDuration={500}>
+
+	return current ? <Dialog open={!!current} onClose={onCloseAction} transitionDuration={500}>
 		<DialogTitle>
 			{current?.name}
 		</DialogTitle>
@@ -74,6 +82,10 @@ export function PublicationDialog(props: IProps) {
 			<Button>Edit</Button>
 			<Button variant="contained" color="error" onClick={handleDeleteButtonClick}>Delete</Button>
 		</DialogActions>
-		<ConfirmDeletePublicationDialog open={isDeleteConfirmationOpen} setOpen={setDeleteConfirmationOpen}/>
-	</Dialog>
+		<ConfirmDeletePublicationDialog
+			open={isDeleteConfirmationOpen}
+			setOpen={setDeleteConfirmationOpen}
+			current={current}
+			handleDelete={id => dispatch(deletePublicationThunk(id))}/>
+	</Dialog> : <></>
 }
