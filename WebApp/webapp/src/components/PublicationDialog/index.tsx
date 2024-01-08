@@ -18,15 +18,21 @@ function ConfirmDeletePublicationDialog(props: {
 	handleDelete(id: string): void,
 }) {
 	const { open, setOpen, handleDelete, current } = props;
+	
 	function handleClose() {
 		setOpen(false);
 	}
+	function handleConfirmButtonClick() {
+		handleDelete(current!._id);
+		setOpen(false);
+	}
+
 	return <Dialog open={open} onClose={handleClose}>
 		<DialogTitle>Delete publication</DialogTitle>
 		<DialogContent>Are you sure that you want to delete this publication?</DialogContent>
 		<DialogActions>
 			<Button onClick={handleClose}>Cancel</Button>
-			<Button variant="contained" color="error" onClick={()=>handleDelete(current!._id)}>Yes</Button>
+			<Button variant="contained" color="error" onClick={handleConfirmButtonClick}>Yes</Button>
 		</DialogActions>
 	</Dialog>
 }
