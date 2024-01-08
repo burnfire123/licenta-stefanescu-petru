@@ -5,15 +5,16 @@ import { GatewayService } from "../GatewayService";
 export interface IPublicationService {
 	getAll(token: string): Promise<Publication[]>
 	findById(token: string, id: string): Promise<Publication>
-	delete(token: string, id: string): Promise<void>
+	delete(token: string, id: string): Promise<Publication>
 }
 
 export class PublicationService extends GatewayService implements IPublicationService {
 	constructor() {
 		super("publication");
 	}
-	delete(token: string, id: string): Promise<void> {
-		return axios.delete(this.getEndpointUrl(id), this.getDefaultRequestOptions(token));
+	async delete(token: string, id: string): Promise<Publication> {
+		const { data } = await axios.delete(this.getEndpointUrl(id), this.getDefaultRequestOptions(token));
+		return data;
 	}
 	async findById(token: string, id: string): Promise<Publication> {
 		const { data } = await axios.get(this.getEndpointUrl(id), this.getDefaultRequestOptions(token));
