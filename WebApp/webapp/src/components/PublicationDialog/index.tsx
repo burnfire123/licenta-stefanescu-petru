@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogTitle, IconButton, Link, List, ListItem, ListItemText } from "@mui/material";
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Link, List, ListItem, ListItemText } from "@mui/material";
 import { Publication } from "../../models/Publication";
 import CloseIcon from '@mui/icons-material/Close';
 
@@ -47,5 +47,9 @@ export function PublicationDialog(props: IProps) {
 				</ListItem>
 			</List>
 		</DialogContent>
+		<DialogActions>
+			<Button>Edit</Button>
+			<Button variant="contained" color="error">Delete</Button>
+		</DialogActions>
 	</Dialog>
 }
