@@ -6,4 +6,11 @@ export class GatewayService {
 	protected getEndpointUrl(path?: string) {
 		return `${this.baseUrl}/${path ?? ""}`;
 	}
+	protected getDefaultRequestOptions(token: string) {
+		return {
+			headers: {
+				Authorization: `Bearer ${token}`
+			}
+		};
+	}
 }
