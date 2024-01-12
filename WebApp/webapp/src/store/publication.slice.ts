@@ -35,10 +35,12 @@ export const deletePublicationThunk = createAsyncThunk("publication/delete", asy
 
 const initialState: {
 	all: Array<Publication>,
-	current?: Publication
+	current?: Publication,
+	shownModal: "info" | "add" | "edit"
 } = {
 	all: [],
-	current: undefined
+	current: undefined,
+	shownModal: "info"
 };
 
 const publicationSlice = createSlice({
@@ -58,7 +60,7 @@ const publicationSlice = createSlice({
 				state.current = action.payload!;
 			}).addCase(deletePublicationThunk.fulfilled, (state, action) => {
 				state.current = undefined;
-				state.all = state.all.filter(publication => publication._id	!== action.payload._id)
+				state.all = state.all.filter(publication => publication._id	!== action.payload!._id)
 			});
 	},
 });
