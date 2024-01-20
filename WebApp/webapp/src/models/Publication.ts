@@ -1,5 +1,6 @@
 import { Article } from "./Article";
 import { Crawler } from "./Crawler";
+import { PublicationCrawler } from "./PublicationCrawler";
 
 export interface Publication {
 	_id: string;
@@ -8,7 +9,7 @@ export interface Publication {
 	description?: string;
 	url: string;
 	articles: Article[];
-	// publicationCrawler: PublicationCrawler;
+	publicationCrawler: PublicationCrawler;
 	crawler: Crawler;
 	// crawlerId?: string;
 }
