@@ -34,6 +34,17 @@ export const deletePublicationThunk = createAsyncThunk("publication/delete", asy
 	}
 });
 
+export const updatePublicationThunk = createAsyncThunk("publication/update", async (data: Publication, thunkAPI) => {
+	try {
+		const { userToken } = (thunkAPI.getState() as RootState).user;
+		const { _id } = (thunkAPI.getState() as RootState).publication.current!;
+		const updated = await PublicationService.update(userToken!, _id, data);
+		return updated;
+	} catch (err) {
+		thunkAPI.rejectWithValue(err);
+	}
+});
+
 const initialState: {
 	all: Array<Publication>,
 	current?: Publication,
@@ -66,7 +77,17 @@ const publicationSlice = createSlice({
 				state.shownModal = "info";
 			}).addCase(deletePublicationThunk.fulfilled, (state, action) => {
 				state.current = undefined;
-				state.all = state.all.filter(publication => publication._id	!== action.payload!._id)
+				state.all = state.all.filter(publication => publication._id !== action.payload!._id);
+				state.shownModal = undefined;
+			}).addCase(updatePublicationThunk.fulfilled, (state, action) => {
+				state.current = undefined;
+				state.all = state.all.map(publication => {
+					if (publication._id !== action.payload!._id) {
+						return publication;
+					}
+					return action.payload!;
+				});
+				state.shownModal = undefined;
 			});
 	},
 });

@@ -8,17 +8,26 @@ import { useState } from "react";
 export function PublicationFormDialog(props: IDialogProps & {
 	goBackFn(): void;
 }) {
-	const { current, mode, onCloseAction, goBackFn } = props;
+	const { current, mode, onCloseAction, goBackFn, action } = props;
 
-	const action = _.upperFirst(mode);
+	const actionName = _.upperFirst(mode);
 	
 	const [name, setName] = useState(current?.name ?? "");
 	const [description, setDescription] = useState(current?.description ?? "");
 	const [url, setUrl] = useState(current?.url ?? "");
 	const [crawler, setCrawler] = useState(current?.publicationCrawler?.crawler?._id);
 
+	function handleAction() {
+		action?.({
+			name,
+			description,
+			url,
+			crawlerId: crawler!
+		});
+	}
+
 	return mode ? <Dialog open={!!mode}>
-		<DialogTitle>{action} publication</DialogTitle>
+		<DialogTitle>{actionName} publication</DialogTitle>
 		<IconButton sx={{
 			position: "absolute",
 			right: 8,
@@ -36,7 +45,7 @@ export function PublicationFormDialog(props: IDialogProps & {
 		</DialogContent>
 		<DialogActions>
 			<Button onClick={goBackFn}>Back</Button>
-			<Button variant="contained">{action}</Button>
+			<Button variant="contained" onClick={handleAction}>{actionName}</Button>
 		</DialogActions>
 	</Dialog> : <></>
 }

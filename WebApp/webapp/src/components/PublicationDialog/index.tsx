@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
+import { Publication } from "../../models/Publication";
 import { AppDispatch, RootState } from "../../store";
-import publicationSlice, { deletePublicationThunk } from "../../store/publication.slice";
+import publicationSlice, { deletePublicationThunk, updatePublicationThunk } from "../../store/publication.slice";
 import { PublicationFormDialog } from "./PublicationFormDialog";
 import { PublicationInfoDialog } from "./PublicationInfoDialog";
 
@@ -12,7 +13,9 @@ export function PublicationDialog() {
 	// TODO: While add and edit use the same base component, separate them into two components to pass different things such as Redux
 	const dispatch = useDispatch<AppDispatch>();
 	const { shownModal, current } = useSelector((state: RootState) => state.publication);
+
 	const deletePublicationFn = id => dispatch(deletePublicationThunk(id));
+	const updatePublicationFn = (data: Publication) => dispatch(updatePublicationThunk(data));
 
 	const openEditDialogFn = () => dispatch(publicationSlice.actions.setMode("edit"));
 	const openInfoDialogFn = () => dispatch(publicationSlice.actions.setMode("info"));
@@ -20,7 +23,7 @@ export function PublicationDialog() {
 
 	const shownModalDict = {
 		"info": <PublicationInfoDialog current={current} onCloseAction={closeDialogFn} deletePublicationFn={deletePublicationFn} mode={"info"} openEditDialog={openEditDialogFn} />,
-		"edit": <PublicationFormDialog current={current} onCloseAction={closeDialogFn} mode={"edit"} goBackFn={openInfoDialogFn} />,
+		"edit": <PublicationFormDialog current={current} onCloseAction={closeDialogFn} mode={"edit"} goBackFn={openInfoDialogFn} action={updatePublicationFn} />,
 		"add": <></>,
 	};
 	return shownModal ? shownModalDict[shownModal] : <></>;

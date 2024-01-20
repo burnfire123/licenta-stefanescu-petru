@@ -4,7 +4,6 @@ import { PublicationCrawler } from "./PublicationCrawler";
 
 export interface Publication {
 	_id: string;
-	id: string;
 	name: string;
 	description?: string;
 	url: string;
@@ -12,4 +11,11 @@ export interface Publication {
 	publicationCrawler: PublicationCrawler;
 	crawler: Crawler;
 	// crawlerId?: string;
+}
+
+export interface PublicationDTO {
+	name: string;
+	description?: string;
+	url: string;
+	crawlerId: string;
 }
