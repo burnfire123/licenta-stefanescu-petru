@@ -1,4 +1,4 @@
-import { Box, Dialog, DialogContent, DialogTitle, IconButton, TextField } from "@mui/material";
+import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField } from "@mui/material";
 import _ from "lodash";
 import { IDialogProps } from "./IDialogProps";
 import CloseIcon from '@mui/icons-material/Close';
@@ -7,6 +7,8 @@ import { useState } from "react";
 
 export function PublicationFormDialog(props: IDialogProps) {
 	const { current, mode, onCloseAction } = props;
+
+	const action = _.upperFirst(mode);
 	
 	const [name, setName] = useState(current?.name ?? "");
 	const [description, setDescription] = useState(current?.description ?? "");
@@ -14,7 +16,7 @@ export function PublicationFormDialog(props: IDialogProps) {
 	const [crawler, setCrawler] = useState(current?.publicationCrawler?.crawler?._id);
 
 	return mode ? <Dialog open={!!mode}>
-		<DialogTitle>{_.upperFirst(mode)} publication</DialogTitle>
+		<DialogTitle>{action} publication</DialogTitle>
 		<IconButton sx={{
 			position: "absolute",
 			right: 8,
@@ -30,5 +32,9 @@ export function PublicationFormDialog(props: IDialogProps) {
 				<TextField label="Crawler" value={crawler ?? ""} onChange={e => setCrawler(e.target.value)}></TextField>
 			</Box>
 		</DialogContent>
+		<DialogActions>
+			<Button>Back</Button>
+			<Button variant="contained">{action}</Button>
+		</DialogActions>
 	</Dialog> : <></>
 }
