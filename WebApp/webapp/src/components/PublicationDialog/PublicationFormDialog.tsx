@@ -5,8 +5,10 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useState } from "react";
 
 
-export function PublicationFormDialog(props: IDialogProps) {
-	const { current, mode, onCloseAction } = props;
+export function PublicationFormDialog(props: IDialogProps & {
+	goBackFn(): void;
+}) {
+	const { current, mode, onCloseAction, goBackFn } = props;
 
 	const action = _.upperFirst(mode);
 	
@@ -33,7 +35,7 @@ export function PublicationFormDialog(props: IDialogProps) {
 			</Box>
 		</DialogContent>
 		<DialogActions>
-			<Button>Back</Button>
+			<Button onClick={goBackFn}>Back</Button>
 			<Button variant="contained">{action}</Button>
 		</DialogActions>
 	</Dialog> : <></>

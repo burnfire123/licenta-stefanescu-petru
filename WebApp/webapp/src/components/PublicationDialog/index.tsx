@@ -15,10 +15,12 @@ export function PublicationDialog() {
 	const deletePublicationFn = id => dispatch(deletePublicationThunk(id));
 
 	const openEditDialogFn = () => dispatch(publicationSlice.actions.setMode("edit"));
+	const openInfoDialogFn = () => dispatch(publicationSlice.actions.setMode("info"));
 	const closeDialogFn = () => dispatch(publicationSlice.actions.closeModal());
+
 	const shownModalDict = {
 		"info": <PublicationInfoDialog current={current} onCloseAction={closeDialogFn} deletePublicationFn={deletePublicationFn} mode={"info"} openEditDialog={openEditDialogFn} />,
-		"edit": <PublicationFormDialog current={current} onCloseAction={closeDialogFn} mode={"edit"} />,
+		"edit": <PublicationFormDialog current={current} onCloseAction={closeDialogFn} mode={"edit"} goBackFn={openInfoDialogFn} />,
 		"add": <></>,
 	};
 	return shownModal ? shownModalDict[shownModal] : <></>;
