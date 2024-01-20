@@ -6,14 +6,15 @@ import { useState } from "react";
 
 
 export function PublicationInfoDialog(props: IDialogProps & { 
-	deletePublicationFn(id: any): void
+	deletePublicationFn(id: any): void,
+	openEditDialog(): void;
 }) {
-	const { current, onCloseAction, deletePublicationFn } = props;
+	const { current, onCloseAction, deletePublicationFn, openEditDialog, mode } = props;
 	const [isDeleteConfirmationOpen, setDeleteConfirmationOpen] = useState<boolean>(false);
 	function handleDeleteButtonClick() {
 		setDeleteConfirmationOpen(true);
 	}
-	return current ? <Dialog open={!!current} onClose={onCloseAction} transitionDuration={500}>
+	return mode ? <Dialog open={mode==="info"} onClose={onCloseAction} transitionDuration={500}>
 		<DialogTitle>
 			{current?.name}
 		</DialogTitle>
@@ -52,7 +53,7 @@ export function PublicationInfoDialog(props: IDialogProps & {
 			</List>
 		</DialogContent>
 		<DialogActions>
-			<Button>Edit</Button>
+			<Button onClick={openEditDialog}>Edit</Button>
 			<Button variant="contained" color="error" onClick={handleDeleteButtonClick}>Delete</Button>
 		</DialogActions>
 		<ConfirmDeletePublicationDialog

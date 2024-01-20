@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import publicationSlice, { findPublicationByIdThunk, getAllPublicationsThunk } from "../../store/publication.slice";
+import { findPublicationByIdAndOpenInfoModalThunk, getAllPublicationsThunk } from "../../store/publication.slice";
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useEffect } from "react";
 import { useHistory, useParams } from "react-router-dom";
@@ -31,7 +31,7 @@ const columns: GridColDef[] = [
 
 export function PublicationsPage() {
 	const dispatch = useDispatch<AppDispatch>();
-	const { all, current } = useSelector((state: RootState) => state.publication);
+	const { all } = useSelector((state: RootState) => state.publication);
 	const history = useHistory();
 	const { id: idFromRoute } = useParams < { id: string } >();
 	const publications = all.map(elem => ({
@@ -39,17 +39,17 @@ export function PublicationsPage() {
 		id: elem._id
 	}));
 	function handleRowClick(params: { id: any }) {
-		dispatch(findPublicationByIdThunk(params.id));
+		dispatch(findPublicationByIdAndOpenInfoModalThunk(params.id));
 		history.push(`/publications/${params.id}`);
 	}
 	useEffect(() => {
 		dispatch(getAllPublicationsThunk(null));
 		if (idFromRoute) {
-			dispatch(findPublicationByIdThunk(idFromRoute));
+			dispatch(findPublicationByIdAndOpenInfoModalThunk(idFromRoute));
 		}
 	}, [dispatch, idFromRoute]);
 	return <>
 		<DataGrid columns={columns} rows={publications} onCellClick={handleRowClick}></DataGrid>
-		<PublicationDialog current={current} onCloseAction={() => dispatch(publicationSlice.actions.closeModal())} />
+		<PublicationDialog />
 	</>;
 }
