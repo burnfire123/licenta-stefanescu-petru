@@ -10,9 +10,9 @@ export function PublicationInfoDialog(props: IDialogProps & {
 	openEditDialog(): void;
 }) {
 	const { current, onCloseAction, deletePublicationFn, openEditDialog, mode } = props;
-	const [isDeleteConfirmationOpen, setDeleteConfirmationOpen] = useState<boolean>(false);
+	const [isConfirmationOpen, setConfirmationOpen] = useState<boolean>(false);
 	function handleDeleteButtonClick() {
-		setDeleteConfirmationOpen(true);
+		setConfirmationOpen(true);
 	}
 	return mode ? <Dialog open={mode==="info"} onClose={onCloseAction} transitionDuration={500}>
 		<DialogTitle>
@@ -57,10 +57,10 @@ export function PublicationInfoDialog(props: IDialogProps & {
 			<Button variant="contained" color="error" onClick={handleDeleteButtonClick}>Delete</Button>
 		</DialogActions>
 		<ConfirmActionDialog
-			open={isDeleteConfirmationOpen}
+			open={isConfirmationOpen}
 			prompt="Are you sure you want to delete this publication?"
-			setOpen={setDeleteConfirmationOpen}
-			current={current}
-			handleDelete={deletePublicationFn} />
+			setOpen={setConfirmationOpen}
+			current={current?._id}
+			handleAction={deletePublicationFn} />
 	</Dialog> : <></>
 }

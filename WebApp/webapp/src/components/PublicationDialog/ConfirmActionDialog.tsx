@@ -1,22 +1,22 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
-import { Publication } from "../../models/Publication";
+import { PublicationDTO } from "../../models/Publication";
 
 interface IProps {
 	open: boolean,
 	setOpen(value: boolean): void,
-	current?: Publication,
-	handleDelete(id: string): void,
+	current?: string | PublicationDTO,
+	handleAction(data: string | PublicationDTO): void,
 	prompt: string,
 }
 
 export function ConfirmActionDialog(props: IProps) {
-	const { open, setOpen, handleDelete, current, prompt } = props;
+	const { open, setOpen, handleAction, prompt, current } = props;
 	
 	function handleClose() {
 		setOpen(false);
 	}
 	function handleConfirmButtonClick() {
-		handleDelete(current!._id);
+		handleAction(current!);
 		setOpen(false);
 	}
 

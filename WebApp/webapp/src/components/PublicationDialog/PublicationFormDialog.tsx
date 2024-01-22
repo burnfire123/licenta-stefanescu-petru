@@ -3,27 +3,27 @@ import _ from "lodash";
 import { IDialogProps } from "./IDialogProps";
 import CloseIcon from '@mui/icons-material/Close';
 import { useState } from "react";
+import { ConfirmActionDialog } from "./ConfirmActionDialog";
+import { PublicationDTO } from "../../models/Publication";
 
 
 export function PublicationFormDialog(props: IDialogProps & {
 	goBackFn(): void;
+	action(data: PublicationDTO): void;
 }) {
 	const { current, mode, onCloseAction, goBackFn, action } = props;
 
 	const actionName = _.upperFirst(mode);
+
+	const [isConfirmationOpen, setConfirmationOpen] = useState(false);
 	
 	const [name, setName] = useState(current?.name ?? "");
 	const [description, setDescription] = useState(current?.description ?? "");
 	const [url, setUrl] = useState(current?.url ?? "");
 	const [crawler, setCrawler] = useState(current?.publicationCrawler?.crawler?._id);
 
-	function handleAction() {
-		action?.({
-			name,
-			description,
-			url,
-			crawlerId: crawler!
-		});
+	function handleConfirmButtonClick() {
+		setConfirmationOpen(true);
 	}
 
 	return mode ? <Dialog open={!!mode}>
@@ -45,7 +45,18 @@ export function PublicationFormDialog(props: IDialogProps & {
 		</DialogContent>
 		<DialogActions>
 			<Button onClick={goBackFn}>Back</Button>
-			<Button variant="contained" onClick={handleAction}>{actionName}</Button>
+			<Button variant="contained" onClick={handleConfirmButtonClick}>{actionName}</Button>
 		</DialogActions>
+		<ConfirmActionDialog
+			open={isConfirmationOpen}
+			prompt={`Are you sure you want to ${mode} this publication?`}
+			setOpen={setConfirmationOpen}
+			current={{
+				crawlerId: crawler!,
+				name,
+				url,
+				description
+			}}
+			handleAction={action} />
 	</Dialog> : <></>
 }
