@@ -45,6 +45,16 @@ export const updatePublicationThunk = createAsyncThunk("publication/update", asy
 	}
 });
 
+export const createPublicationThunk = createAsyncThunk("publication/create", async (data: PublicationDTO, thunkAPI) => {
+	try {
+		const { userToken } = (thunkAPI.getState() as RootState).user;
+		const created = await PublicationService.create(userToken!, data);
+		return created;
+	} catch (err) {
+		thunkAPI.rejectWithValue(err);
+	}
+});
+
 const initialState: {
 	all: Array<Publication>,
 	current?: Publication,
@@ -87,6 +97,10 @@ const publicationSlice = createSlice({
 					}
 					return action.payload!;
 				});
+				state.shownModal = undefined;
+			}).addCase(createPublicationThunk.fulfilled, (state, action) => {
+				state.current = undefined;
+				state.all = [...state.all, action.payload!];
 				state.shownModal = undefined;
 			});
 	},

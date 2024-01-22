@@ -6,12 +6,17 @@ export interface IPublicationService {
 	getAll(token: string): Promise<Publication[]>
 	findById(token: string, id: string): Promise<Publication>
 	delete(token: string, id: string): Promise<Publication>
-	update(token: string, id: string, data: Publication): Promise<Publication>
+	update(token: string, id: string, updateData: PublicationDTO): Promise<Publication>
+	create(token: string, createData: PublicationDTO): Promise<Publication>
 }
 
 export class PublicationService extends GatewayService implements IPublicationService {
 	constructor() {
 		super("publication");
+	}
+	async create(token: string, createData: PublicationDTO): Promise<Publication> {
+		const { data } = await axios.post(this.getEndpointUrl(), createData, this.getDefaultRequestOptions(token));
+		return data;
 	}
 	async update(token: string, id: string, updateData: PublicationDTO): Promise<Publication> {
 		const { data } = await axios.put(this.getEndpointUrl(id), updateData, this.getDefaultRequestOptions(token));
