@@ -1,6 +1,6 @@
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField } from "@mui/material";
 import _ from "lodash";
-import { IDialogProps } from "./IDialogProps";
+import { DialogMode, IDialogProps } from "./IDialogProps";
 import CloseIcon from '@mui/icons-material/Close';
 import { useState } from "react";
 import { ConfirmActionDialog } from "./ConfirmActionDialog";
@@ -10,6 +10,7 @@ import { PublicationDTO } from "../../models/Publication";
 export function PublicationFormDialog(props: IDialogProps & {
 	goBackFn(): void;
 	action(data: PublicationDTO): void;
+	mode: DialogMode;
 }) {
 	const { current, mode, onCloseAction, goBackFn, action } = props;
 

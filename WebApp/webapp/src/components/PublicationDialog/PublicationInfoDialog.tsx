@@ -9,12 +9,12 @@ export function PublicationInfoDialog(props: IDialogProps & {
 	deletePublicationFn(id: any): void,
 	openEditDialog(): void;
 }) {
-	const { current, onCloseAction, deletePublicationFn, openEditDialog, mode } = props;
+	const { current, onCloseAction, deletePublicationFn, openEditDialog } = props;
 	const [isConfirmationOpen, setConfirmationOpen] = useState<boolean>(false);
 	function handleDeleteButtonClick() {
 		setConfirmationOpen(true);
 	}
-	return mode ? <Dialog open={mode==="info"} onClose={onCloseAction} transitionDuration={500}>
+	return current ? <Dialog open={!!current} onClose={onCloseAction} transitionDuration={500}>
 		<DialogTitle>
 			{current?.name}
 		</DialogTitle>

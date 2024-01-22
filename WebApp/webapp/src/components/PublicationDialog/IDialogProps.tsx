@@ -5,5 +5,4 @@ export type DialogMode = "info" | "add" | "edit";
 export interface IDialogProps {
 	current?: Publication;
 	onCloseAction(): void;
-	mode: DialogMode;
 }
