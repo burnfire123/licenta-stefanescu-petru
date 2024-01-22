@@ -8,7 +8,7 @@ export function NotFoundPage() {
 	const history = useHistory();
 	const dispatch = useDispatch<AppDispatch>();
 	useEffect(function () {
-		dispatch(menuSlice.actions.setPageName("Not found"));
+		dispatch(menuSlice.actions.setPageName("notfound"));
 	}, [dispatch]);
 	return <>
 		<h1>Not found!</h1>

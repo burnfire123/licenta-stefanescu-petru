@@ -44,7 +44,7 @@ export function PublicationsPage() {
 		history.push(`/publications/${params.id}`);
 	}
 	useEffect(() => {
-		dispatch(menuSlice.actions.setPageName("Publications"));
+		dispatch(menuSlice.actions.setPageName("publications"));
 		dispatch(getAllPublicationsThunk(null));
 		if (idFromRoute) {
 			dispatch(findPublicationByIdAndOpenInfoModalThunk(idFromRoute));
