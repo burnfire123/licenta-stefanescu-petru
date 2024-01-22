@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { RootState } from ".";
 import { DialogMode } from "../components/PublicationDialog/IDialogProps";
-import { Publication } from "../models/Publication";
+import { Publication, PublicationDTO } from "../models/Publication";
 import PublicationService from "../services/publication/PublicationService";
 
 export const getAllPublicationsThunk = createAsyncThunk("publication/getAll", async (_data: unknown, thunkAPI) => {
@@ -34,7 +34,7 @@ export const deletePublicationThunk = createAsyncThunk("publication/delete", asy
 	}
 });
 
-export const updatePublicationThunk = createAsyncThunk("publication/update", async (data: Publication, thunkAPI) => {
+export const updatePublicationThunk = createAsyncThunk("publication/update", async (data: PublicationDTO, thunkAPI) => {
 	try {
 		const { userToken } = (thunkAPI.getState() as RootState).user;
 		const { _id } = (thunkAPI.getState() as RootState).publication.current!;

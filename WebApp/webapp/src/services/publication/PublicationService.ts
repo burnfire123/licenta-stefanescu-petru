@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Publication } from "../../models/Publication";
+import { Publication, PublicationDTO } from "../../models/Publication";
 import { GatewayService } from "../GatewayService";
 
 export interface IPublicationService {
@@ -13,7 +13,7 @@ export class PublicationService extends GatewayService implements IPublicationSe
 	constructor() {
 		super("publication");
 	}
-	async update(token: string, id: string, updateData: Publication): Promise<Publication> {
+	async update(token: string, id: string, updateData: PublicationDTO): Promise<Publication> {
 		const { data } = await axios.put(this.getEndpointUrl(id), updateData, this.getDefaultRequestOptions(token));
 		return data;
 	}

@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { Publication } from "../../models/Publication";
+import { PublicationDTO } from "../../models/Publication";
 import { AppDispatch, RootState } from "../../store";
 import publicationSlice, { deletePublicationThunk, updatePublicationThunk } from "../../store/publication.slice";
 import { PublicationFormDialog } from "./PublicationFormDialog";
@@ -15,7 +15,7 @@ export function PublicationDialog() {
 	const { shownModal, current } = useSelector((state: RootState) => state.publication);
 
 	const deletePublicationFn = id => dispatch(deletePublicationThunk(id));
-	const updatePublicationFn = (data: Publication) => dispatch(updatePublicationThunk(data));
+	const updatePublicationFn = (data: PublicationDTO) => dispatch(updatePublicationThunk(data));
 
 	const openEditDialogFn = () => dispatch(publicationSlice.actions.setMode("edit"));
 	const openInfoDialogFn = () => dispatch(publicationSlice.actions.setMode("info"));

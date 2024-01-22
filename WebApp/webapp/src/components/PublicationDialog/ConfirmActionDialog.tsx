@@ -6,10 +6,11 @@ interface IProps {
 	setOpen(value: boolean): void,
 	current?: Publication,
 	handleDelete(id: string): void,
+	prompt: string,
 }
 
-export function ConfirmDeletePublicationDialog(props: IProps) {
-	const { open, setOpen, handleDelete, current } = props;
+export function ConfirmActionDialog(props: IProps) {
+	const { open, setOpen, handleDelete, current, prompt } = props;
 	
 	function handleClose() {
 		setOpen(false);
@@ -20,10 +21,10 @@ export function ConfirmDeletePublicationDialog(props: IProps) {
 	}
 
 	return <Dialog open={open} onClose={handleClose}>
-		<DialogTitle>Delete publication</DialogTitle>
-		<DialogContent>Are you sure that you want to delete this publication?</DialogContent>
+		<DialogTitle>Confirm action</DialogTitle>
+		<DialogContent>{prompt}</DialogContent>
 		<DialogActions>
-			<Button onClick={handleClose}>Cancel</Button>
+			<Button onClick={handleClose}>No</Button>
 			<Button variant="contained" color="error" onClick={handleConfirmButtonClick}>Yes</Button>
 		</DialogActions>
 	</Dialog>

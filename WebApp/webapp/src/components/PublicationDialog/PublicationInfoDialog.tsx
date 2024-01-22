@@ -1,7 +1,7 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Link, List, ListItem, ListItemText } from "@mui/material";
 import { IDialogProps } from "./IDialogProps";
 import CloseIcon from '@mui/icons-material/Close';
-import { ConfirmDeletePublicationDialog } from "./ConfirmDeletePublicatonDialog";
+import { ConfirmActionDialog } from "./ConfirmActionDialog";
 import { useState } from "react";
 
 
@@ -56,8 +56,9 @@ export function PublicationInfoDialog(props: IDialogProps & {
 			<Button onClick={openEditDialog}>Edit</Button>
 			<Button variant="contained" color="error" onClick={handleDeleteButtonClick}>Delete</Button>
 		</DialogActions>
-		<ConfirmDeletePublicationDialog
+		<ConfirmActionDialog
 			open={isDeleteConfirmationOpen}
+			prompt="Are you sure you want to delete this publication?"
 			setOpen={setDeleteConfirmationOpen}
 			current={current}
 			handleDelete={deletePublicationFn} />
