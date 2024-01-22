@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { PublicationDTO } from "../../models/Publication";
 import { AppDispatch, RootState } from "../../store";
 import publicationSlice, { deletePublicationThunk, updatePublicationThunk } from "../../store/publication.slice";
+import { PublicationAddDialog } from "./PublicationAddDialog";
 import { PublicationEditDialog } from "./PublicationEditDialog";
 import { PublicationInfoDialog } from "./PublicationInfoDialog";
 
@@ -24,7 +25,9 @@ export function PublicationDialog() {
 	const shownModalDict = {
 		"info": <PublicationInfoDialog current={current} onCloseAction={closeDialogFn} deletePublicationFn={deletePublicationFn} openEditDialog={openEditDialogFn}/>,
 		"edit": <PublicationEditDialog current={current} onCloseAction={closeDialogFn} goBackFn={openInfoDialogFn} updateFn={updatePublicationFn} />,
-		"add": <></>,
+		"add": <PublicationAddDialog onCloseAction={closeDialogFn} createFn={function (data: PublicationDTO): void {
+			throw new Error("Function not implemented.");
+		} } />,
 	};
 	return shownModal ? shownModalDict[shownModal] : <></>;
 }

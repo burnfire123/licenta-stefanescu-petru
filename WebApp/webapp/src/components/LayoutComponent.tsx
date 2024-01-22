@@ -1,6 +1,6 @@
 import { AppBar, Box, Button, IconButton, List, ListItem, ListItemButton, ListItemText, SvgIconTypeMap, SwipeableDrawer, Toolbar, Typography } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../store";
+import { AppDispatch, RootState, store } from "../store";
 import menuSlice from "../store/menu.slice";
 import MenuIcon from '@mui/icons-material/Menu';
 import HomeIcon from '@mui/icons-material/Home';
@@ -14,6 +14,7 @@ import { OverridableComponent } from "@mui/types";
 import { useHistory } from "react-router-dom";
 import AddIcon from '@mui/icons-material/Add';
 import { ReactElement } from "react";
+import publicationSlice from "../store/publication.slice";
 
 export interface IProps {
 	children: any;
@@ -66,7 +67,9 @@ const menus: Map<string, DrawerListItem> = new Map([
 			icon: NewspaperIcon,
 			pageUrl: "/publications",
 			actionButtons: [
-				<Button color="inherit" startIcon={<AddIcon/>}>
+				<Button key={"publicationAdd"} color="inherit" startIcon={<AddIcon />} onClick={() => {
+					store.dispatch(publicationSlice.actions.setMode("add"));
+				}}>
 					Add
 				</Button>
 			]

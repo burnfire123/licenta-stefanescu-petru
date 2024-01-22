@@ -8,9 +8,9 @@ import { PublicationDTO } from "../../models/Publication";
 
 
 export function PublicationFormDialog(props: IDialogProps & {
-	goBackFn(): void;
 	action(data: PublicationDTO): void;
 	mode: DialogMode;
+	goBackFn?(): void;
 }) {
 	const { current, mode, onCloseAction, goBackFn, action } = props;
 
@@ -41,11 +41,11 @@ export function PublicationFormDialog(props: IDialogProps & {
 				<TextField required label="Name" value={name ?? ""} onChange={e => setName(e.target.value)} />
 				<TextField label="Description" value={description ?? ""} onChange={e => setDescription(e.target.value)}></TextField>
 				<TextField required label="URL" value={url ?? ""} onChange={e => setUrl(e.target.value)}></TextField>
-				<TextField label="Crawler" value={crawler ?? ""} onChange={e => setCrawler(e.target.value)}></TextField>
+				<TextField required label="Crawler" value={crawler ?? ""} onChange={e => setCrawler(e.target.value)}></TextField>
 			</Box>
 		</DialogContent>
 		<DialogActions>
-			<Button onClick={goBackFn}>Back</Button>
+			{goBackFn && <Button onClick={goBackFn}>Back</Button>}
 			<Button variant="contained" onClick={handleConfirmButtonClick}>{actionName}</Button>
 		</DialogActions>
 		<ConfirmActionDialog
