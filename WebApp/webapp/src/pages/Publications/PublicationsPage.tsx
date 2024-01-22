@@ -5,6 +5,7 @@ import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useEffect } from "react";
 import { useHistory, useParams } from "react-router-dom";
 import { PublicationDialog } from "../../components/PublicationDialog";
+import menuSlice from "../../store/menu.slice";
 
 const columns: GridColDef[] = [
 	{
@@ -43,6 +44,7 @@ export function PublicationsPage() {
 		history.push(`/publications/${params.id}`);
 	}
 	useEffect(() => {
+		dispatch(menuSlice.actions.setPageName("Publications"));
 		dispatch(getAllPublicationsThunk(null));
 		if (idFromRoute) {
 			dispatch(findPublicationByIdAndOpenInfoModalThunk(idFromRoute));

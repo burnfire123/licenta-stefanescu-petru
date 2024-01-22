@@ -1,6 +1,6 @@
-import { AppBar, Box, IconButton, List, ListItem, ListItemButton, ListItemText, SvgIconTypeMap, SwipeableDrawer, Toolbar } from "@mui/material";
+import { AppBar, Box, IconButton, List, ListItem, ListItemButton, ListItemText, SvgIconTypeMap, SwipeableDrawer, Toolbar, Typography } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch } from "../store";
+import { AppDispatch, RootState } from "../store";
 import menuSlice from "../store/menu.slice";
 import MenuIcon from '@mui/icons-material/Menu';
 import HomeIcon from '@mui/icons-material/Home';
@@ -75,7 +75,7 @@ function DrawerList() {
 export function LayoutComponent(props: IProps) {
 	const { children } = props;
 	const dispatch = useDispatch<AppDispatch>();
-	const { open } = useSelector((state: any) => state.menu);
+	const { open, pageName } = useSelector((state: RootState) => state.menu);
 	const openMenuFn = () => dispatch(menuSlice.actions.openMenu());
 	const closeMenuFn = () => dispatch(menuSlice.actions.closeMenu());
 	return <Box>
@@ -84,6 +84,9 @@ export function LayoutComponent(props: IProps) {
 				<IconButton onClick={ openMenuFn } color="inherit">
 					<MenuIcon/>
 				</IconButton>
+				<Typography>
+					{pageName}
+				</Typography>
 			</Toolbar>
 		</AppBar>
 		<SwipeableDrawer anchor="left" open={open} onOpen={openMenuFn} onClose={closeMenuFn}>
