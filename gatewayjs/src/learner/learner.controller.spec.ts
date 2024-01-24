@@ -27,6 +27,7 @@ import {
   mockRolePermission,
   mockUser,
   mockUserRole,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { LearnerController } from "./learner.controller";
 import { EventEmittingLearnerService, LearnerService } from "./learner.service";
@@ -128,6 +129,9 @@ describe(Learner.name, () => {
     });
   });
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if learner is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

@@ -17,6 +17,7 @@ import {
   getAll,
   mockCrawler,
   mockPublication,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { PublicationController } from "./publication.controller";
 import { PublicationService } from "./publication.service";
@@ -126,6 +127,9 @@ describe(Publication.name, () => {
   });
 
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if publication is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

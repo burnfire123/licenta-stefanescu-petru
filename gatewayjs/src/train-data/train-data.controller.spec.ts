@@ -18,6 +18,7 @@ import {
   getAll,
   mockArticle,
   mockTrainData,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { TrainDataController } from "./train-data.controller";
 import {
@@ -131,6 +132,9 @@ describe(TrainData.name, () => {
     });
   });
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if train data is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

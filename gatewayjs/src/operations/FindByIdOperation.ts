@@ -9,6 +9,12 @@ export default class FindByIdOperation<
     super();
   }
   async execute(data: string): Promise<Entity> {
+    if (!data) {
+      throw new NotFoundException({
+        entity: this.model.collection.name,
+        id: data,
+      });
+    }
     const result = await this.model.findById(data);
     if (!result) {
       throw new NotFoundException({

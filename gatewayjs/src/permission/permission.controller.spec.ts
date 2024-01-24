@@ -15,6 +15,7 @@ import {
   getAll,
   mockPermission,
   mockRolePermission,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { PermissionController } from "./permission.controller";
 import { PermissionService } from "./permission.service";
@@ -74,6 +75,9 @@ describe(Permission.name, () => {
     });
   });
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if permission is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });
