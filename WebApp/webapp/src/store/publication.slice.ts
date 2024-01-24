@@ -62,7 +62,7 @@ const initialState: {
 } = {
 	all: [],
 	current: undefined,
-	shownModal: "add"
+	shownModal: undefined
 };
 
 const publicationSlice = createSlice({
