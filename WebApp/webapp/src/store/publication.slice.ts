@@ -20,6 +20,11 @@ function errorHandler(err: Error, thunkAPI: GetThunkAPI<AsyncThunkConfig>) {
 	throw err;
 }
 
+function succesHandler<T>(data: T, thunkAPI: GetThunkAPI<AsyncThunkConfig>) {
+	thunkAPI.dispatch(notificationSlice.actions.displaySuccess("Action has been done successfully!"));
+	return data;
+}
+
 export const getAllPublicationsThunk = createAsyncThunk("publication/getAll", async (_data: unknown, thunkAPI) => {
 	const { userToken } = (thunkAPI.getState() as RootState).user;
 	const all = await PublicationService.getAll(userToken!).catch(err => errorHandler(err, thunkAPI));
@@ -34,20 +39,29 @@ export const findPublicationByIdAndOpenInfoModalThunk = createAsyncThunk("public
 
 export const deletePublicationThunk = createAsyncThunk("publication/delete", async (id: string, thunkAPI) => {
 	const { userToken } = (thunkAPI.getState() as RootState).user;
-	const deleted = await PublicationService.delete(userToken!, id).catch(err => errorHandler(err, thunkAPI));
+	const deleted = await PublicationService
+		.delete(userToken!, id)
+		.then(result => succesHandler(result, thunkAPI))
+		.catch(err => errorHandler(err, thunkAPI));
 	return deleted;
 });
 
 export const updatePublicationThunk = createAsyncThunk("publication/update", async (data: PublicationDTO, thunkAPI) => {
 	const { userToken } = (thunkAPI.getState() as RootState).user;
 	const { _id } = (thunkAPI.getState() as RootState).publication.current!;
-	const updated = await PublicationService.update(userToken!, _id, data).catch(err => errorHandler(err, thunkAPI));
+	const updated = await PublicationService
+		.update(userToken!, _id, data)
+		.then(result => succesHandler(result, thunkAPI))
+		.catch(err => errorHandler(err, thunkAPI));
 	return updated;
 });
 
 export const createPublicationThunk = createAsyncThunk("publication/create", async (data: PublicationDTO, thunkAPI) => {
 	const { userToken } = (thunkAPI.getState() as RootState).user;
-	const created = await PublicationService.create(userToken!, data).catch(err => errorHandler(err, thunkAPI));
+	const created = await PublicationService
+		.create(userToken!, data)
+		.then(result => succesHandler(result, thunkAPI))
+		.catch(err => errorHandler(err, thunkAPI));
 	return created;
 });
 
