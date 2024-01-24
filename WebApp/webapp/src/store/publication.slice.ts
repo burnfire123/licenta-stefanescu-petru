@@ -1,48 +1,39 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { AxiosError } from "axios";
 import { RootState } from ".";
 import { DialogMode } from "../components/PublicationDialog/IDialogProps";
 import { Publication, PublicationDTO } from "../models/Publication";
 import PublicationService from "../services/publication/PublicationService";
+import notificationSlice from "./notification.slice";
+
+const statusCodeToMessage = new Map([
+	[404, "Not found!"],
+	[409, "The provided data isn't valid!"],
+]);
 
 export const getAllPublicationsThunk = createAsyncThunk("publication/getAll", async (_data: unknown, thunkAPI) => {
-	try {
-		const { userToken } = (thunkAPI.getState() as RootState).user;
-		const all = await PublicationService.getAll(userToken!);
-		return all;
-	} catch (err) {
-		thunkAPI.rejectWithValue(err);
-	}
+	const { userToken } = (thunkAPI.getState() as RootState).user;
+	const all = await PublicationService.getAll(userToken!);
+	return all;
 });
 
 export const findPublicationByIdAndOpenInfoModalThunk = createAsyncThunk("publication/findById", async (id: string, thunkAPI) => {
-	try {
-		const { userToken } = (thunkAPI.getState() as RootState).user;
-		const result = await PublicationService.findById(userToken!, id); 
-		return result;
-	} catch (err) {
-		thunkAPI.rejectWithValue(err);
-	}
+	const { userToken } = (thunkAPI.getState() as RootState).user;
+	const result = await PublicationService.findById(userToken!, id); 
+	return result;
 });
 
 export const deletePublicationThunk = createAsyncThunk("publication/delete", async (id: string, thunkAPI) => {
-	try {
-		const { userToken } = (thunkAPI.getState() as RootState).user;
-		const deleted = await PublicationService.delete(userToken!, id);
-		return deleted;
-	} catch (err) {
-		thunkAPI.rejectWithValue(err);
-	}
+	const { userToken } = (thunkAPI.getState() as RootState).user;
+	const deleted = await PublicationService.delete(userToken!, id);
+	return deleted;
 });
 
 export const updatePublicationThunk = createAsyncThunk("publication/update", async (data: PublicationDTO, thunkAPI) => {
-	try {
-		const { userToken } = (thunkAPI.getState() as RootState).user;
-		const { _id } = (thunkAPI.getState() as RootState).publication.current!;
-		const updated = await PublicationService.update(userToken!, _id, data);
-		return updated;
-	} catch (err) {
-		thunkAPI.rejectWithValue(err);
-	}
+	const { userToken } = (thunkAPI.getState() as RootState).user;
+	const { _id } = (thunkAPI.getState() as RootState).publication.current!;
+	const updated = await PublicationService.update(userToken!, _id, data);
+	return updated;
 });
 
 export const createPublicationThunk = createAsyncThunk("publication/create", async (data: PublicationDTO, thunkAPI) => {
@@ -51,7 +42,10 @@ export const createPublicationThunk = createAsyncThunk("publication/create", asy
 		const created = await PublicationService.create(userToken!, data);
 		return created;
 	} catch (err) {
-		thunkAPI.rejectWithValue(err);
+		const { response: { status } } = err as AxiosError;
+		const message = statusCodeToMessage.get(status) || "An unknown error has happened!";
+		thunkAPI.dispatch(notificationSlice.actions.displayError(message));
+		throw err;
 	}
 });
 
