@@ -17,6 +17,7 @@ import {
   findOneById,
   getAll,
   mockRejectedContent,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { RejectedContentController } from "./rejected-content.controller";
 import { RejectedContentService } from "./rejected-content.service";
@@ -55,6 +56,9 @@ describe(RejectedContent.name, () => {
   });
 
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if rejected content is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

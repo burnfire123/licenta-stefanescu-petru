@@ -4,6 +4,7 @@ import { LoginPage } from './pages/Login/LoginPage';
 import { HomePage } from './pages/Home/HomePage';
 import { LayoutComponent } from './components/LayoutComponent';
 import { NotFoundPage } from './pages/NotFound/NotFoundPage';
+import { PublicationsPage } from './pages/Publications/PublicationsPage';
 
 function App() {
   const isUserAuthenticated = function () {
@@ -19,9 +20,16 @@ function App() {
           if (isUserAuthenticated()) {
             return <LayoutComponent>
                     <Switch>
-                      <Route path="/home">
+                      <Route exact path="/">
                         <HomePage/>
-                      </Route>
+                </Route>
+                {/* First route has param so it doesn't fall to route without id first */}
+                <Route path="/publications/:id">
+                  <PublicationsPage/>
+                </Route>
+                <Route path="/publications/">
+                  <PublicationsPage/>
+                </Route>
                       <Route>
                         <NotFoundPage/>
                       </Route>

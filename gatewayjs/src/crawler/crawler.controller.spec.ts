@@ -18,6 +18,7 @@ import {
   mockCrawler,
   mockPublication,
   mockUser,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { CrawlerController } from "./crawler.controller";
 import { CrawlerService } from "./crawler.service";
@@ -98,6 +99,9 @@ describe(Crawler.name, () => {
     });
   });
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if crawler is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

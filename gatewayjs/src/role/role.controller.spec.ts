@@ -17,6 +17,7 @@ import {
   mockRole,
   mockRolePermission,
   mockUserRole,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { RoleController } from "./role.controller";
 import { RoleService } from "./role.service";
@@ -76,6 +77,9 @@ describe(Role.name, () => {
     });
   });
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if role is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

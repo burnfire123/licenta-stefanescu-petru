@@ -19,6 +19,7 @@ import {
   mockArticle,
   mockContentFilter,
   mockPublication,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { ArticleController } from "./article.controller";
 import { ArticleService, EventEmittingArticleService } from "./article.service";
@@ -175,6 +176,9 @@ describe(ArticleController.name, () => {
     });
   });
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if article is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

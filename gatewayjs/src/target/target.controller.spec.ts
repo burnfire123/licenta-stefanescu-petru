@@ -16,6 +16,7 @@ import {
   findOneById,
   getAll,
   mockTarget,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { TargetController } from "./target.controller";
 import { EventEmittingTargetService, TargetService } from "./target.service";
@@ -178,6 +179,9 @@ describe(Target.name, () => {
     });
   });
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if target is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

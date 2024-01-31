@@ -22,6 +22,7 @@ import {
   getAll,
   mockArticle,
   mockContentFilter,
+  expectControllerToNotFindById,
 } from "../utils/test/testUtils";
 import { ContentFilterController } from "./content-filter.controller";
 import { ContentFilterService } from "./content-filter.service";
@@ -180,6 +181,9 @@ describe(ContentFilterController.name, () => {
     });
   });
   describe("Find one", () => {
+    it("Should throw an error if no id is provided", async () => {
+      await expectControllerToNotFindById(controller, "");
+    });
     it("Should throw an error if content filter is not found", async () => {
       await expectControllerToNotFindRandomId(controller);
     });

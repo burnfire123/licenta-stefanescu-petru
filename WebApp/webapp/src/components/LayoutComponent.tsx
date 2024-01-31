@@ -1,6 +1,6 @@
-import { AppBar, Box, IconButton, List, ListItem, ListItemButton, ListItemText, SvgIconTypeMap, SwipeableDrawer, Toolbar } from "@mui/material";
+import { AppBar, Box, Button, IconButton, List, ListItem, ListItemButton, ListItemText, SvgIconTypeMap, SwipeableDrawer, Toolbar, Typography } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch } from "../store";
+import { AppDispatch, RootState, store } from "../store";
 import menuSlice from "../store/menu.slice";
 import MenuIcon from '@mui/icons-material/Menu';
 import HomeIcon from '@mui/icons-material/Home';
@@ -12,61 +12,94 @@ import ArticleIcon from '@mui/icons-material/Article';
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import { OverridableComponent } from "@mui/types";
 import { useHistory } from "react-router-dom";
+import AddIcon from '@mui/icons-material/Add';
+import { ReactElement } from "react";
+import publicationSlice from "../store/publication.slice";
 
 export interface IProps {
 	children: any;
 }
 
 interface DrawerListItem {
-	name: string,
+	title: string,
 	icon: OverridableComponent<SvgIconTypeMap<unknown, "svg">>,
-	pageUrl: string
+	pageUrl: string,
+	actionButtons?: Array<ReactElement>
 }
 
-function DrawerList() {
-	const history = useHistory();
-	const items: DrawerListItem[] = [
+const menus: Map<string, DrawerListItem> = new Map([
+	[
+		"home",
 		{
-			name: "Home",
+			title: "Home",
 			icon: HomeIcon,
-			pageUrl: "/home"
+			pageUrl: "/"
 		},
+	],
+	[
+		"users",
 		{
-			name: "Users",
+			title: "Users",
 			icon: GroupIcon,
 			pageUrl: "/users"
 		},
+	],
+	[
+		"crawlers",
 		{
-			name: "Crawlers",
+			title: "Crawlers",
 			icon: VisibilityIcon,
 			pageUrl: "/crawlers"
 		},
+	],
+	[
+		"learners",
 		{
-			name: "Learners",
+			title: "Learners",
 			icon: PsychologyIcon,
 			pageUrl: "/learners"
 		},
+	],
+	[
+		"publications",
 		{
-			name: "Publications",
+			title: "Publications",
 			icon: NewspaperIcon,
-			pageUrl: "/publications"
+			pageUrl: "/publications",
+			actionButtons: [
+				<Button key={"publicationAdd"} color="inherit" startIcon={<AddIcon />} onClick={() => {
+					store.dispatch(publicationSlice.actions.setMode("add"));
+				}}>
+					Add
+				</Button>
+			]
 		},
+	],
+	[
+		"articles",
 		{
-			name: "Articles",
+			title: "Articles",
 			icon: ArticleIcon,
 			pageUrl: "/articles"
 		},
+	],
+	[
+		"contentFilters",
 		{
-			name: "Content filters",
+			title: "Content filters",
 			icon: FilterAltIcon,
 			pageUrl: "/contentFilters"
 		}
-	];
+	],
+]);
+
+function DrawerList() {
+	const history = useHistory();
 	return <List>
-		{items.map(item => (<ListItem key={item.name}>
+		{Array.from(menus.values()).map(item => (<ListItem key={item.title}>
 			<ListItemButton onClick={() => history.push(item.pageUrl)}>
 				{<item.icon />}
-				<ListItemText sx={{ paddingLeft: "10px" }} primary={item.name}/>
+				<ListItemText sx={{ paddingLeft: "10px" }} primary={item.title}/>
 			</ListItemButton>
 		</ListItem>)) }
 	</List>;
@@ -75,15 +108,21 @@ function DrawerList() {
 export function LayoutComponent(props: IProps) {
 	const { children } = props;
 	const dispatch = useDispatch<AppDispatch>();
-	const { open } = useSelector((state: any) => state.menu);
+	const { open, pageName } = useSelector((state: RootState) => state.menu);
 	const openMenuFn = () => dispatch(menuSlice.actions.openMenu());
 	const closeMenuFn = () => dispatch(menuSlice.actions.closeMenu());
 	return <Box>
 		<AppBar position="fixed">
 			<Toolbar>
-				<IconButton onClick={ openMenuFn } color="inherit">
-					<MenuIcon/>
-				</IconButton>
+				<Box sx={{display: "flex", alignItems: "center", gap: "10px"}}>
+					<IconButton onClick={ openMenuFn } color="inherit">
+						<MenuIcon/>
+					</IconButton>
+					<Typography>
+						{menus.get(pageName)?.title}
+					</Typography>
+					{menus.get(pageName)?.actionButtons}
+				</Box>
 			</Toolbar>
 		</AppBar>
 		<SwipeableDrawer anchor="left" open={open} onOpen={openMenuFn} onClose={closeMenuFn}>
