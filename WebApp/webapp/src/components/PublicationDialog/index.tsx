@@ -22,7 +22,7 @@ export function PublicationDialog() {
 	const closeDialogFn = () => dispatch(publicationSlice.actions.closeModal({}));
 
 	const shownModalDict = {
-		"info": <PublicationInfoDialog current={current} onCloseAction={closeDialogFn} deletePublicationFn={deletePublicationFn} openEditDialog={openEditDialogFn}/>,
+		"info": <PublicationInfoDialog current={current} onCloseAction={closeDialogFn} deleteFn={deletePublicationFn} openEditDialog={openEditDialogFn}/>,
 		"edit": <PublicationEditDialog current={current} onCloseAction={closeDialogFn} goBackFn={openInfoDialogFn} updateFn={updatePublicationFn} />,
 		"add": <PublicationAddDialog onCloseAction={closeDialogFn} createFn={createPublicationFn} />,
 	};
