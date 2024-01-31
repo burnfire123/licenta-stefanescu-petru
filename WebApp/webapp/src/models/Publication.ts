@@ -4,6 +4,7 @@ import { PublicationCrawler } from "./PublicationCrawler";
 
 export interface Publication {
 	_id: string;
+	id: string;
 	name: string;
 	description?: string;
 	url: string;
