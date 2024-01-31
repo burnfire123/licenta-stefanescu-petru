@@ -1,11 +1,12 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 import { PublicationDTO } from "../../models/Publication";
+import { WithId } from "../../models/WithId";
 
 interface IProps {
 	open: boolean,
 	setOpen(value: boolean): void,
 	current?: string | PublicationDTO,
-	handleAction(data: string | PublicationDTO): void,
+	handleAction(data: string | PublicationDTO | WithId<PublicationDTO>): void,
 	prompt: string,
 }
 

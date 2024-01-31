@@ -53,6 +53,7 @@ export function PublicationFormDialog(props: IDialogProps & {
 			prompt={`Are you sure you want to ${mode} this publication?`}
 			setOpen={setConfirmationOpen}
 			current={{
+				id: current?._id,
 				crawlerId: crawler!,
 				name,
 				url,

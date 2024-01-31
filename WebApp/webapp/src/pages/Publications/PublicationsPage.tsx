@@ -1,11 +1,13 @@
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store";
-import { findPublicationByIdAndOpenInfoModalThunk, getAllPublicationsThunk } from "../../store/publication.slice";
+import { thunks } from "../../store/publication.slice";
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useEffect } from "react";
 import { useHistory, useParams } from "react-router-dom";
 import { PublicationDialog } from "../../components/PublicationDialog";
 import menuSlice from "../../store/menu.slice";
+
+const { findById: findByIdThunk, getAll: getAllThunk } = thunks;
 
 const columns: GridColDef[] = [
 	{
@@ -40,14 +42,14 @@ export function PublicationsPage() {
 		id: elem._id
 	}));
 	function handleRowClick(params: { id: any }) {
-		dispatch(findPublicationByIdAndOpenInfoModalThunk(params.id));
+		dispatch(findByIdThunk!(params.id));
 		history.push(`/publications/${params.id}`);
 	}
 	useEffect(() => {
 		dispatch(menuSlice.actions.setPageName("publications"));
-		dispatch(getAllPublicationsThunk(null));
+		dispatch(getAllThunk!());
 		if (idFromRoute) {
-			dispatch(findPublicationByIdAndOpenInfoModalThunk(idFromRoute));
+			dispatch(findByIdThunk!(idFromRoute));
 		}
 	}, [dispatch, idFromRoute]);
 	return <>
