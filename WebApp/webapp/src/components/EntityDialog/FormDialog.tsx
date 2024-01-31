@@ -32,7 +32,7 @@ export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialo
 
 	const [isConfirmationOpen, setConfirmationOpen] = useState(false);
 	const [inputState, setInputState] = useState<TEntityDTO>(Object.fromEntries(Object.entries(fields).map(([name, field]) => {
-		return [name, current?.[name] ?? field.initialValue];
+		return [name, current?.[name] ?? field.initialValue ?? ""];
 	})) as TEntityDTO);
 
 	function handleConfirmButtonClick() {

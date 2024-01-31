@@ -32,7 +32,7 @@ export function PublicationFormDialog(props: IFormDialogProps<Publication, Publi
 				return first._id === second._id;
 			},
 			labelFactory: function (option) {
-				return `[${option.active ? "ACTIVE" : "DISABLED"}] ${option._id}`;
+				return `[${option.active ? "ACTIVE" : "DISABLED"}] ${option?._id}`;
 			},
 			transformOption(option) {
 				return option?._id;
