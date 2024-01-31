@@ -1,4 +1,4 @@
-import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField } from "@mui/material";
+import { Autocomplete, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField } from "@mui/material";
 import _ from "lodash";
 import { DialogMode } from "./IDialogProps";
 import CloseIcon from '@mui/icons-material/Close';
@@ -7,16 +7,22 @@ import { ConfirmActionDialog } from "./ConfirmActionDialog";
 import { IFormDialogProps } from "./IFormDialogProps";
 import { WithId } from "../../models/WithId";
 
-type Field = {
-	type: "plain",
+type Field<TValue = string> = {
+	required?: boolean,
 	label: string,
-	initialValue?: string,
-	required?: boolean
-}
+	initialValue?: TValue,
+} & ({
+	type: "plain",
+} | {
+	type: "select",
+	optionsComparator(first: TValue, second: TValue): boolean;
+	labelFactory(option: TValue): string;
+	options: TValue[];
+});
 
 export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialogProps<WithId<TEntity>, WithId<TEntityDTO>> & {
 	mode: DialogMode;
-	fields: { [fieldName: string]: Field },
+	fields: { [fieldName: string]: Field<any> },
 	entityName: string,
 }) {
 	const { current, mode, onCloseAction, goBackFn, action, entityName, fields, title } = props;
@@ -61,9 +67,13 @@ export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialo
 		<DialogContent>
 			<Box sx={{ padding: "15px", flexDirection: "column", display: "flex", gap: "10px" }}>
 				{
-					Object.entries(fields).map(([name, { label, type, required }]) => {
+					Object.entries(fields).map(([name, field]) => {
+						const { label, type, required, initialValue } = field;
 						if (type === "plain") {
 							return <TextField key={name} required={required} label={label} value={getState(name)} onChange={e => updateState(name, e.target.value)} />
+						} else if (type === "select") {
+							const { optionsComparator, options, labelFactory } = field;
+							return <Autocomplete key={name} getOptionLabel={labelFactory} isOptionEqualToValue={optionsComparator} renderInput={params => <TextField {...params} required={required} label={label} />} options={options} defaultValue={initialValue} />
 						}
 						return <>Unknown field type</>;
 					})
