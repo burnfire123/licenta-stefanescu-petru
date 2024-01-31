@@ -1,15 +1,14 @@
 import _ from "lodash";
 import { Publication, PublicationDTO } from "../../models/Publication";
 import { FormDialog } from "../EntityDialog/FormDialog";
-import { DialogMode, IDialogProps } from "../EntityDialog/IDialogProps";
+import { DialogMode } from "../EntityDialog/IDialogProps";
+import { IFormDialogProps } from "../EntityDialog/IFormDialogProps";
 
 
-export function PublicationFormDialog(props: IDialogProps<Publication> & {
-	action(data: PublicationDTO): void;
+export function PublicationFormDialog(props: IFormDialogProps<Publication, PublicationDTO> & {
 	mode: DialogMode;
-	goBackFn?(): void;
 }) {
-	const { current, mode, onCloseAction, goBackFn, action } = props;
+	const { current, mode, onCloseAction, goBackFn, action, relatedEntities } = props;
 	return <FormDialog current={current} onCloseAction={onCloseAction} goBackFn={goBackFn} action={action} entityName={"publication"} mode={mode} fields={{
 		name: {
 			label: "Name",
@@ -27,8 +26,18 @@ export function PublicationFormDialog(props: IDialogProps<Publication> & {
 		},
 		crawlerId: {
 			label: "Crawler",
-			type: "plain",
-			initialValue: current?.publicationCrawler?.crawler?._id,
+			type: "select",
+			initialValue: current?.publicationCrawler?.crawler,
+			optionsComparator: function (first, second) {
+				return first._id === second._id;
+			},
+			labelFactory: function (option) {
+				return `[${option.active ? "ACTIVE" : "DISABLED"}] ${option?._id}`;
+			},
+			transformOption(option) {
+				return option?._id;
+			},
+			options: relatedEntities?.crawler || [],
 			required: true
 		}
 	}} />

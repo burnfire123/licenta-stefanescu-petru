@@ -7,11 +7,12 @@ export function PublicationInfoDialog(props: IDialogProps<Publication> & {
 	deleteFn(id: any): void,
 	openEditDialog(): void;
 }) {
-	const { deleteFn, openEditDialog, current } = props;
+	const { deleteFn, openEditDialog, current, onCloseAction } = props;
 	return <InfoDialog<Publication>
 		current={current}
 		deleteFn={deleteFn}
 		openEditDialog={openEditDialog}
+		onCloseAction={onCloseAction}
 		title={current?.name}
 		fields={[
 			{

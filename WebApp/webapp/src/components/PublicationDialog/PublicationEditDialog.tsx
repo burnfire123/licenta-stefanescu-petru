@@ -1,14 +1,11 @@
 import { Publication, PublicationDTO } from "../../models/Publication";
 import { PublicationFormDialog } from "./PublicationFormDialog";
 import { WithId } from "../../models/WithId";
-import { IDialogProps } from "../EntityDialog/IDialogProps";
+import { IFormDialogProps } from "../EntityDialog/IFormDialogProps";
 
 
-export function PublicationEditDialog(props: IDialogProps<Publication> & {
-	goBackFn(): void;
-	updateFn(data: WithId<PublicationDTO>): void;
-}) {
-	const { onCloseAction, goBackFn, updateFn, current } = props;
+export function PublicationEditDialog(props: IFormDialogProps<Publication, WithId<PublicationDTO>>) {
+	const { onCloseAction, goBackFn, action, current, relatedEntities } = props;
 
-	return <PublicationFormDialog current={current} onCloseAction={onCloseAction} mode={"edit"} goBackFn={goBackFn} action={updateFn}/>
+	return <PublicationFormDialog current={current} onCloseAction={onCloseAction} mode={"edit"} goBackFn={goBackFn} action={action} relatedEntities={relatedEntities} />
 }

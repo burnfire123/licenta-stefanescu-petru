@@ -1,4 +1,4 @@
-import PublicationService from "../services/publication/PublicationService";
+import PublicationService from "../services/publication";
 import { sliceFactory } from "./slicefactory";
 
 const { slice, thunks } = sliceFactory({

@@ -1,12 +1,10 @@
 import { Publication, PublicationDTO } from "../../models/Publication";
-import { IDialogProps } from "../EntityDialog/IDialogProps";
+import { IFormDialogProps } from "../EntityDialog/IFormDialogProps";
 import { PublicationFormDialog } from "./PublicationFormDialog";
 
 
-export function PublicationAddDialog(props: IDialogProps<Publication> & {
-	createFn(data: PublicationDTO): void;
-}) {
-	const { onCloseAction, createFn } = props;
+export function PublicationAddDialog(props: IFormDialogProps<Publication, PublicationDTO>) {
+	const { onCloseAction, action, relatedEntities } = props;
 
-	return <PublicationFormDialog onCloseAction={onCloseAction} mode={"add"} action={createFn}/>
+	return <PublicationFormDialog onCloseAction={onCloseAction} mode={"add"} action={action} relatedEntities={relatedEntities} />
 }
