@@ -1,10 +1,10 @@
 import _ from "lodash";
-import { DialogMode, IDialogProps } from "./IDialogProps";
-import { PublicationDTO } from "../../models/Publication";
+import { Publication, PublicationDTO } from "../../models/Publication";
 import { FormDialog } from "../EntityDialog/FormDialog";
+import { DialogMode, IDialogProps } from "../EntityDialog/IDialogProps";
 
 
-export function PublicationFormDialog(props: IDialogProps & {
+export function PublicationFormDialog(props: IDialogProps<Publication> & {
 	action(data: PublicationDTO): void;
 	mode: DialogMode;
 	goBackFn?(): void;

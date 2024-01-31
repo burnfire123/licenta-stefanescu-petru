@@ -1,9 +1,9 @@
-import { IDialogProps } from "./IDialogProps";
 import { InfoDialog } from "../EntityDialog/InfoDialog";
 import { Publication } from "../../models/Publication";
+import { IDialogProps } from "../EntityDialog/IDialogProps";
 
 
-export function PublicationInfoDialog(props: IDialogProps & { 
+export function PublicationInfoDialog(props: IDialogProps<Publication> & { 
 	deleteFn(id: any): void,
 	openEditDialog(): void;
 }) {

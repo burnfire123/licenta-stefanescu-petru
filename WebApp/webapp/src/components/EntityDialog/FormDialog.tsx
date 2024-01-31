@@ -16,7 +16,8 @@ type Field = {
 
 export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialogProps<WithId<TEntity>, WithId<TEntityDTO>> & {
 	mode: DialogMode;
-	fields: { [fieldName: string]: Field }
+	fields: { [fieldName: string]: Field },
+	entityName: string,
 }) {
 	const { current, mode, onCloseAction, goBackFn, action, entityName, fields, title } = props;
 

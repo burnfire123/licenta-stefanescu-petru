@@ -1,10 +1,10 @@
-import { IDialogProps } from "./IDialogProps";
-import { PublicationDTO } from "../../models/Publication";
+import { Publication, PublicationDTO } from "../../models/Publication";
 import { PublicationFormDialog } from "./PublicationFormDialog";
 import { WithId } from "../../models/WithId";
+import { IDialogProps } from "../EntityDialog/IDialogProps";
 
 
-export function PublicationEditDialog(props: IDialogProps & {
+export function PublicationEditDialog(props: IDialogProps<Publication> & {
 	goBackFn(): void;
 	updateFn(data: WithId<PublicationDTO>): void;
 }) {

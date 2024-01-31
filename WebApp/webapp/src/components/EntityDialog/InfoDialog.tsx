@@ -20,6 +20,7 @@ export function InfoDialog<TEntity>(props: IDialogProps<WithId<TEntity>> & {
 	deleteFn(id: any): void,
 	openEditDialog(): void;
 	fields: Array<Field>;
+	entityName: string;
 }) {
 	const { current, onCloseAction, deleteFn, openEditDialog, title, fields, entityName } = props;
 	const [isConfirmationOpen, setConfirmationOpen] = useState<boolean>(false);

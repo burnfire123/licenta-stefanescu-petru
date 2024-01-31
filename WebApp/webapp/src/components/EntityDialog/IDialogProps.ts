@@ -4,5 +4,4 @@ export interface IDialogProps<TEntity> {
 	current?: TEntity;
 	onCloseAction?(): void;
 	title?: string;
-	entityName: string;
 }

@@ -1,9 +1,9 @@
-import { IDialogProps } from "./IDialogProps";
-import { PublicationDTO } from "../../models/Publication";
+import { Publication, PublicationDTO } from "../../models/Publication";
+import { IDialogProps } from "../EntityDialog/IDialogProps";
 import { PublicationFormDialog } from "./PublicationFormDialog";
 
 
-export function PublicationAddDialog(props: IDialogProps & {
+export function PublicationAddDialog(props: IDialogProps<Publication> & {
 	createFn(data: PublicationDTO): void;
 }) {
 	const { onCloseAction, createFn } = props;
