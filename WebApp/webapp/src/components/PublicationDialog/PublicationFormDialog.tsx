@@ -34,6 +34,9 @@ export function PublicationFormDialog(props: IFormDialogProps<Publication, Publi
 			labelFactory: function (option) {
 				return `[${option.active ? "ACTIVE" : "DISABLED"}] ${option._id}`;
 			},
+			transformOption(option) {
+				return option?._id;
+			},
 			options: relatedEntities?.crawler || [],
 			required: true
 		}

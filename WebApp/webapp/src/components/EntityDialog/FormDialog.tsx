@@ -18,6 +18,7 @@ type Field<TValue = string> = {
 	optionsComparator(first: TValue, second: TValue): boolean;
 	labelFactory(option: TValue): string;
 	options: TValue[];
+	transformOption?<ReturnType>(option: TValue): ReturnType;
 });
 
 export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialogProps<WithId<TEntity>, WithId<TEntityDTO>> & {
@@ -70,10 +71,24 @@ export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialo
 					Object.entries(fields).map(([name, field]) => {
 						const { label, type, required, initialValue } = field;
 						if (type === "plain") {
-							return <TextField key={name} required={required} label={label} value={getState(name)} onChange={e => updateState(name, e.target.value)} />
+							return <TextField
+								key={name}
+								required={required}
+								label={label}
+								value={getState(name)}
+								onChange={e => updateState(name, e.target.value)}
+							/>
 						} else if (type === "select") {
-							const { optionsComparator, options, labelFactory } = field;
-							return <Autocomplete key={name} getOptionLabel={labelFactory} isOptionEqualToValue={optionsComparator} renderInput={params => <TextField {...params} required={required} label={label} />} options={options} defaultValue={initialValue} />
+							const { optionsComparator, options, labelFactory, transformOption } = field;
+							return <Autocomplete
+								key={name}
+								getOptionLabel={labelFactory}
+								isOptionEqualToValue={optionsComparator}
+								renderInput={params => <TextField {...params} required={required} label={label} />}
+								options={options}
+								defaultValue={initialValue}
+								onChange={(event, value) => updateState(name, transformOption ? transformOption(value) : value)}
+							/>
 						}
 						return <>Unknown field type</>;
 					})
