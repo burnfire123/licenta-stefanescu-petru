@@ -23,6 +23,14 @@ export type TBaseReducers<TState> = {
 	setMode(state: TState, action: PayloadAction<DialogMode>): void
 };
 
+export type ThunksObject = {
+	create?: AsyncThunk<void | TEntity, TEntityDTO, AsyncThunkConfig>,
+	update?: AsyncThunk<void | TEntity, WithId<TEntityDTO>, AsyncThunkConfig>,
+	delete?: AsyncThunk<void | TEntity, string, AsyncThunkConfig>,
+	findById?: AsyncThunk<void | TEntity, string, AsyncThunkConfig>,
+	getAll?: AsyncThunk<TEntity[], void, AsyncThunkConfig>
+};
+
 type Action<TState, TArg> = {
 	actionFunction(userToken: string, data: TArg): Promise<unknown>,
 	showSuccess: boolean,
@@ -98,13 +106,7 @@ export function sliceFactory<
 	reducers?: TReducers
 }): {
 		slice: Slice<TState>,
-		thunks: {
-			create?: AsyncThunk<void | TEntity, TEntityDTO, AsyncThunkConfig>,
-			update?: AsyncThunk<void | TEntity, WithId<TEntityDTO>, AsyncThunkConfig>,
-			delete?: AsyncThunk<void | TEntity, string, AsyncThunkConfig>,
-			findById?: AsyncThunk<void | TEntity, string, AsyncThunkConfig>,
-			getAll?: AsyncThunk<TEntity[], void, AsyncThunkConfig>
-		}
+		thunks: ThunksObject
 } {
 	const { entityName, defaultActions = {}, otherActions, initialState = {
 		all: <TEntity>[], // List of entities is empty
