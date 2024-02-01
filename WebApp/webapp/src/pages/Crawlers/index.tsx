@@ -1,7 +1,7 @@
 import { thunks } from "../../store/crawler.slice";
 import { GridColDef } from '@mui/x-data-grid';
-import { PublicationDialog } from "../../components/PublicationDialog";
 import { createEntityPage } from "../EntityPage";
+import { CrawlerDialog } from "../../components/CrawlerDialog";
 
 const { findById: findByIdThunk, getAll: getAllThunk } = thunks;
 
@@ -45,8 +45,7 @@ const columns: GridColDef[] = [
 export const CrawlersPage = createEntityPage({
 	columns,
 	pageName: "crawlers",
-	// TODO: add crawler dialog here
-	EntityDialog: PublicationDialog,
+	EntityDialog: CrawlerDialog,
 	sliceName: "crawler",
 	thunks: {
 		findById: findByIdThunk,
