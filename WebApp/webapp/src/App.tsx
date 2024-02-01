@@ -4,7 +4,8 @@ import { LoginPage } from './pages/Login/LoginPage';
 import { HomePage } from './pages/Home/HomePage';
 import { LayoutComponent } from './components/LayoutComponent';
 import { NotFoundPage } from './pages/NotFound/NotFoundPage';
-import { PublicationsPage } from './pages/Publications/PublicationsPage';
+import { PublicationsPage } from './pages/Publications';
+import { CrawlersPage } from './pages/Crawlers';
 
 function App() {
   const isUserAuthenticated = function () {
@@ -29,6 +30,12 @@ function App() {
                 </Route>
                 <Route path="/publications/">
                   <PublicationsPage/>
+                </Route>
+                <Route path="/crawlers/:id">
+                  <CrawlersPage/>
+                </Route>
+                <Route path="/crawlers/">
+                  <CrawlersPage/>
                 </Route>
                       <Route>
                         <NotFoundPage/>
