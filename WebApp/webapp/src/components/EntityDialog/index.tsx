@@ -1,4 +1,5 @@
 import { Slice } from "@reduxjs/toolkit";
+import _ from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 import { Id, WithId } from "../../models/WithId";
 import { AppDispatch, RootState } from "../../store";
@@ -56,7 +57,7 @@ export function createEntityDialogs<TEntity extends Id<string>, TEntityDTO exten
 			) => <EntityFormDialog {...props} mode={"add"} />;
 
 		const shownModalDict = {
-			"info": <InfoDialog<TEntity> title={title?.info} current={current} onCloseAction={closeDialogFn} deleteFn={actionFunctions.delete} openEditDialog={openEditDialogFn} fields={infoDialogFields(current)} entityName={entityName} />,
+			"info": <InfoDialog<TEntity> title={title?.info ?? `${_.upperFirst(entityName)} info`} current={current} onCloseAction={closeDialogFn} deleteFn={actionFunctions.delete} openEditDialog={openEditDialogFn} fields={infoDialogFields(current)} entityName={entityName} />,
 			"edit": actionFunctions.update && <EntityEditDialog title={title?.edit ?? `Edit ${entityName}`} action={actionFunctions.update} current={current} goBackFn={openInfoDialogFn}/>,
 			"add": actionFunctions.create && <EntityAddDialog title={ title?.add ?? `Add ${entityName}` } action={actionFunctions.create} current={current} />,
 		};
