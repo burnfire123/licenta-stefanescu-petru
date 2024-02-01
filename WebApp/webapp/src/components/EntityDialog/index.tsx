@@ -13,11 +13,16 @@ export function createEntityDialogs<TEntity extends Id<string>, TEntityDTO exten
 	thunks: TThunks,
 	slice: Slice<TBaseState<TEntity>>,
 	entityName: string,
+	title?: Partial<{
+		info: string,
+		edit: string,
+		add: string
+	}>,
 	relatedEntities: { [entityName: string]: Array<unknown> }
 	infoDialogFields: (current?: TEntity) => InfoDialogField[],
 	formDialogFields: (current?: TEntity) => { [fieldName: string]: FormDialogField }
 }): any {
-	const { sliceName, slice, entityName, relatedEntities, infoDialogFields, formDialogFields, thunks: {
+	const { sliceName, slice, title, entityName, relatedEntities, infoDialogFields, formDialogFields, thunks: {
 		delete: deleteThunk, update: updateThunk, create: createThunk
 	}
 	} = args;
@@ -51,9 +56,9 @@ export function createEntityDialogs<TEntity extends Id<string>, TEntityDTO exten
 			) => <EntityFormDialog {...props} mode={"add"} />;
 
 		const shownModalDict = {
-			"info": <InfoDialog<TEntity> current={current} onCloseAction={closeDialogFn} deleteFn={actionFunctions.delete} openEditDialog={openEditDialogFn} fields={infoDialogFields(current)} entityName={entityName} />,
-			"edit": actionFunctions.update && <EntityEditDialog action={actionFunctions.update} current={current} goBackFn={openInfoDialogFn}/>,
-			"add": actionFunctions.create && <EntityAddDialog action={actionFunctions.create} current={current} />,
+			"info": <InfoDialog<TEntity> title={title?.info} current={current} onCloseAction={closeDialogFn} deleteFn={actionFunctions.delete} openEditDialog={openEditDialogFn} fields={infoDialogFields(current)} entityName={entityName} />,
+			"edit": actionFunctions.update && <EntityEditDialog title={title?.edit ?? `Edit ${entityName}`} action={actionFunctions.update} current={current} goBackFn={openInfoDialogFn}/>,
+			"add": actionFunctions.create && <EntityAddDialog title={ title?.add ?? `Add ${entityName}` } action={actionFunctions.create} current={current} />,
 		};
 
 		return shownModal ? shownModalDict[shownModal] : <></>;
