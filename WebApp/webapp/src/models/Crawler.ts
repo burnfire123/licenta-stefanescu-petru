@@ -1,5 +1,6 @@
 import { Publication } from "./Publication";
 import { PublicationCrawler } from "./PublicationCrawler";
+import { User } from "./User";
 
 export interface Crawler {
 	_id: string;
@@ -9,8 +10,7 @@ export interface Crawler {
 	publicationCrawlers: PublicationCrawler[];
 	publications: Publication[];
 	// configs: CrawlerConfig[];
-	// user?: User;
-	// userId?: string;
+	user?: User;
 }
   
 export interface CrawlerDTO {

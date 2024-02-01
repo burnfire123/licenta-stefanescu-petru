@@ -6,7 +6,7 @@ import { useState } from "react";
 import { DIALOG_TRANSITION_DURATION_MS } from "../../constants";
 import { WithId } from "../../models/WithId";
 
-type Field = {
+export type Field = {
 	type: "plain",
 	name: string,
 	value?: string
@@ -17,7 +17,7 @@ type Field = {
 };
 
 export function InfoDialog<TEntity>(props: IDialogProps<WithId<TEntity>> & {
-	deleteFn(id: any): void,
+	deleteFn?(id: any): void,
 	openEditDialog(): void;
 	fields: Array<Field>;
 	entityName: string;
@@ -64,13 +64,15 @@ export function InfoDialog<TEntity>(props: IDialogProps<WithId<TEntity>> & {
 		</DialogContent>
 		<DialogActions>
 			<Button onClick={openEditDialog}>Edit</Button>
-			<Button variant="contained" color="error" onClick={handleDeleteButtonClick}>Delete</Button>
+			{deleteFn && <Button variant="contained" color="error" onClick={handleDeleteButtonClick}>Delete</Button>}
 		</DialogActions>
-		<ConfirmActionDialog
-			open={isConfirmationOpen}
-			prompt={`Are you sure you want to delete this ${entityName}?`}
-			setOpen={setConfirmationOpen}
-			current={current?._id}
-			handleAction={deleteFn} />
+		{
+			deleteFn && <ConfirmActionDialog
+				open={isConfirmationOpen}
+				prompt={`Are you sure you want to delete this ${entityName}?`}
+				setOpen={setConfirmationOpen}
+				current={current?._id}
+				handleAction={deleteFn} />
+		}
 	</Dialog> : <></>
 }
