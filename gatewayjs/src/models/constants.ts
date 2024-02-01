@@ -290,6 +290,14 @@ export const commonModuleImports = (
             },
           ]);
         });
+        schema.pre("find", async function () {
+          this.populate([
+            {
+              path: "user",
+              select: ["firstName", "lastName", "username", "_id"],
+            },
+          ]);
+        });
         schema.pre(
           "deleteOne",
           { document: true, query: false },
