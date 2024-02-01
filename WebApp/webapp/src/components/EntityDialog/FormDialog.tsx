@@ -7,7 +7,7 @@ import { ConfirmActionDialog } from "./ConfirmActionDialog";
 import { IFormDialogProps } from "./IFormDialogProps";
 import { WithId } from "../../models/WithId";
 
-type Field<TValue = string> = {
+export type Field<TValue> = {
 	required?: boolean,
 	label: string,
 	initialValue?: TValue,
