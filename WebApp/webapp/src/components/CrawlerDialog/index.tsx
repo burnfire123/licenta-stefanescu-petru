@@ -1,31 +1,36 @@
-import { useDispatch, useSelector } from "react-redux";
-import { WithId } from "../../models/WithId";
-import { AppDispatch, RootState } from "../../store";
+import { Crawler, CrawlerDTO } from "../../models/Crawler";
 import crawlerSlice, { thunks as crawlerThunks } from "../../store/crawler.slice";
-import { CrawlerAddDialog } from "./CrawlerAddDialog";
-import { CrawlerEditDialog } from "./CrawlerEditDialog";
-import { CrawlerInfoDialog } from "./CrawlerInfoDialog";
-import { CrawlerDTO } from "../../models/Crawler";
+import { ThunksObject } from "../../store/slicefactory";
+import { createEntityDialogs } from "../EntityDialog";
 
-const { create: createThunk, update: updateThunk, delete: deleteThunk } = crawlerThunks;
 
 export function CrawlerDialog() {
-	const dispatch = useDispatch<AppDispatch>();
-	const { shownModal, current } = useSelector((state: RootState) => state.crawler);
+	const Dialog = createEntityDialogs<Crawler, CrawlerDTO, ThunksObject>({
+		sliceName: "crawler",
+		thunks: crawlerThunks,
+		slice: crawlerSlice,
+		entityName: "crawler",
+		relatedEntities: {},
+		infoDialogFields: current => ([
+			{
+				type: "plain",
+				name: "ID",
+				value: current?._id
+			},
+			{
+				type: "plain",
+				name: "Type",
+				value: current?.type
+			},
+		]),
+		formDialogFields: current => ({
+			type: {
+				label: "Type",
+				type: "plain",
+				required: true
+			},
+		})
+	});
 
-	const deleteCrawlerFn = (id: string) => dispatch(deleteThunk!(id));
-	const updateCrawlerFn = (data: WithId<CrawlerDTO>) => dispatch(updateThunk!(data));
-	const createCrawlerFn = (data: CrawlerDTO) => dispatch(createThunk!(data));
-
-	const openEditDialogFn = () => dispatch(crawlerSlice.actions.setMode("edit"));
-	const openInfoDialogFn = () => dispatch(crawlerSlice.actions.setMode("info"));
-	const closeDialogFn = () => dispatch(crawlerSlice.actions.closeModal({}));
-
-	const shownModalDict = {
-		"info": <CrawlerInfoDialog current={current} onCloseAction={closeDialogFn} deleteFn={deleteCrawlerFn} openEditDialog={openEditDialogFn}/>,
-		"edit": <CrawlerEditDialog current={current} onCloseAction={closeDialogFn} goBackFn={openInfoDialogFn} action={updateCrawlerFn} />,
-		"add": <CrawlerAddDialog onCloseAction={closeDialogFn} action={createCrawlerFn} />,
-	};
-
-	return shownModal ? shownModalDict[shownModal] : <></>;
+	return <Dialog />
 }
