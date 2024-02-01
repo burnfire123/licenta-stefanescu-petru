@@ -2,6 +2,7 @@ import { thunks } from "../../store/crawler.slice";
 import { GridColDef } from '@mui/x-data-grid';
 import { createEntityPage } from "../EntityPage";
 import { CrawlerDialog } from "../../components/CrawlerDialog";
+import { getUserFullname } from "../../models/User";
 
 const { findById: findByIdThunk, getAll: getAllThunk } = thunks;
 
@@ -36,7 +37,7 @@ const columns: GridColDef[] = [
 		field: "user",
 		headerName: "Created by",
 		valueGetter({ value }) {
-			return `${value.firstName} ${value.lastName} (${value.username})`
+			return getUserFullname(value)
 		},
 		minWidth: 150
 	}
