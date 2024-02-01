@@ -1,4 +1,4 @@
-import { Autocomplete, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField } from "@mui/material";
+import { Autocomplete, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, IconButton, Switch, TextField } from "@mui/material";
 import _ from "lodash";
 import { DialogMode } from "./IDialogProps";
 import CloseIcon from '@mui/icons-material/Close';
@@ -19,6 +19,8 @@ export type Field<TValue> = {
 	labelFactory(option: TValue): string;
 	options: TValue[];
 	transformOption?<ReturnType>(option: TValue): ReturnType;
+} | {
+	type: "toggle",
 });
 
 export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialogProps<WithId<TEntity>, WithId<TEntityDTO>> & {
@@ -39,7 +41,7 @@ export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialo
 		setConfirmationOpen(true);
 	}
 
-	function updateState(key: string, value: string) {
+	function updateState<TValue>(key: string, value: TValue) {
 		if (!(key in inputState)) {
 			throw new Error("Key not found!");
 		}
@@ -87,7 +89,16 @@ export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialo
 								renderInput={params => <TextField {...params} required={required} label={label} />}
 								options={options}
 								defaultValue={initialValue}
-								onChange={(event, value) => updateState(name, transformOption ? transformOption(value) : value)}
+								onChange={(_event, value) => updateState(name, transformOption ? transformOption(value) : value)}
+							/>
+						} else if (type === "toggle") {
+							return <FormControlLabel
+								key={name}
+								onChange={(_event, checked) => updateState(name, checked)}
+								required={required}
+								labelPlacement="start"
+								label={label}
+								control={<Switch checked={getState(name) ?? initialValue} />}
 							/>
 						}
 						return <>Unknown field type</>;
