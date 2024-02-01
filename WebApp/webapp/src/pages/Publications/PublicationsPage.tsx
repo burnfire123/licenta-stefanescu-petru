@@ -1,11 +1,7 @@
-import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../../store";
 import { thunks } from "../../store/publication.slice";
-import { DataGrid, GridColDef } from '@mui/x-data-grid';
-import { useEffect } from "react";
-import { useHistory, useParams } from "react-router-dom";
+import { GridColDef } from '@mui/x-data-grid';
 import { PublicationDialog } from "../../components/PublicationDialog";
-import menuSlice from "../../store/menu.slice";
+import { createEntityPage } from "../EntityPage";
 
 const { findById: findByIdThunk, getAll: getAllThunk } = thunks;
 
@@ -32,28 +28,13 @@ const columns: GridColDef[] = [
 	}
 ];
 
-export function PublicationsPage() {
-	const dispatch = useDispatch<AppDispatch>();
-	const { all } = useSelector((state: RootState) => state.publication);
-	const history = useHistory();
-	const { id: idFromRoute } = useParams < { id: string } >();
-	const publications = all.map(elem => ({
-		...elem,
-		id: elem._id
-	}));
-	function handleRowClick(params: { id: any }) {
-		dispatch(findByIdThunk!(params.id));
-		history.push(`/publications/${params.id}`);
+export const PublicationsPage = createEntityPage({
+	columns,
+	pageName: "publications",
+	EntityDialog: PublicationDialog,
+	sliceName: "publication",
+	thunks: {
+		findById: findByIdThunk,
+		getAll: getAllThunk
 	}
-	useEffect(() => {
-		dispatch(menuSlice.actions.setPageName("publications"));
-		dispatch(getAllThunk!());
-		if (idFromRoute) {
-			dispatch(findByIdThunk!(idFromRoute));
-		}
-	}, [dispatch, idFromRoute]);
-	return <>
-		<DataGrid columns={columns} rows={publications} onCellClick={handleRowClick}></DataGrid>
-		<PublicationDialog />
-	</>;
-}
+});
