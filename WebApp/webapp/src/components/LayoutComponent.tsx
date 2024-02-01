@@ -15,6 +15,7 @@ import { useHistory } from "react-router-dom";
 import AddIcon from '@mui/icons-material/Add';
 import { ReactElement } from "react";
 import publicationSlice from "../store/publication.slice";
+import crawlerSlice from "../store/crawler.slice";
 
 export interface IProps {
 	children: any;
@@ -49,7 +50,14 @@ const menus: Map<string, DrawerListItem> = new Map([
 		{
 			title: "Crawlers",
 			icon: VisibilityIcon,
-			pageUrl: "/crawlers"
+			pageUrl: "/crawlers",
+			actionButtons: [
+				<Button key={"crawlerAdd"} color="inherit" startIcon={<AddIcon />} onClick={() => {
+					store.dispatch(crawlerSlice.actions.setMode("add"));
+				}}>
+					Add
+				</Button>
+			]
 		},
 	],
 	[
