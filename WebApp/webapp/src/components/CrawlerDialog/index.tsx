@@ -45,6 +45,12 @@ export function CrawlerDialog() {
 				type: "plain",
 				required: true
 			},
+			active: {
+				label: "Active",
+				type: "toggle",
+				required: true,
+				initialValue: true
+			}
 		})
 	});
 
