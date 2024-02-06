@@ -5,5 +5,7 @@ export const ROUTE_NAMES = {
 	crawlers: "/crawlers",
 	crawler: "/crawlers/:id",
 	users: "/users",
-	user: "/users/:id"
+	user: "/users/:id",
+	learners: "/learners",
+	learner: "/learners/:id"
 }

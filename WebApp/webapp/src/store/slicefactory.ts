@@ -109,7 +109,7 @@ export function sliceFactory<
 		thunks: ThunksObject<TEntity, TEntityDTO>
 } {
 	const { entityName, defaultActions = {}, otherActions, initialState = {
-		all: Array<TEntity>, // List of entities is empty
+		all: [], // List of entities is empty
 		current: undefined, // No entity selected
 		shownModal: undefined // No dialog shown
 	} as unknown as TState, reducers = {} } = args;
