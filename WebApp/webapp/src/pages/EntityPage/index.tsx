@@ -6,12 +6,12 @@ import { AppDispatch, RootState } from '../../store';
 import menuSlice from '../../store/menu.slice';
 import { TBaseState, ThunksObject } from '../../store/slicefactory';
 
-export function createEntityPage<TEntity>(args: {
+export function createEntityPage<TEntity, TEntityDTO>(args: {
 	columns: GridColDef[];
 	pageName: string;
 	EntityDialog: any;
 	sliceName: keyof RootState,
-	thunks: Pick<ThunksObject, "getAll" | "findById">
+	thunks: Pick<ThunksObject<TEntity, TEntityDTO>, "getAll" | "findById">
 }) {
 	const { pageName, thunks: { findById: findByIdThunk, getAll: getAllThunk }, columns, sliceName, EntityDialog } = args;
 	return function () {	

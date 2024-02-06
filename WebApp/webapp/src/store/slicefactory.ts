@@ -2,8 +2,8 @@ import { createSlice, Draft, PayloadAction, Slice,AsyncThunk, createAsyncThunk }
 import { AsyncThunkConfig, GetThunkAPI } from "@reduxjs/toolkit/dist/createAsyncThunk";
 import { AxiosError } from "axios";
 import { RootState } from ".";
-import { DialogMode } from "../components/PublicationDialog/IDialogProps";
-import { WithId } from "../models/WithId";
+import { DialogMode } from "../components/EntityDialog/IDialogProps";
+import { Id, WithId } from "../models/WithId";
 import notificationSlice from "./notification.slice";
 
 const statusCodeToMessage = new Map([
@@ -23,11 +23,11 @@ export type TBaseReducers<TState> = {
 	setMode(state: TState, action: PayloadAction<DialogMode>): void
 };
 
-export type ThunksObject = {
-	create?: AsyncThunk<void | TEntity, TEntityDTO, AsyncThunkConfig>,
-	update?: AsyncThunk<void | TEntity, WithId<TEntityDTO>, AsyncThunkConfig>,
-	delete?: AsyncThunk<void | TEntity, string, AsyncThunkConfig>,
-	findById?: AsyncThunk<void | TEntity, string, AsyncThunkConfig>,
+export type ThunksObject<TEntity, TEntityDTO> = {
+	create?: AsyncThunk<TEntity, TEntityDTO, AsyncThunkConfig>,
+	update?: AsyncThunk<TEntity, WithId<TEntityDTO>, AsyncThunkConfig>,
+	delete?: AsyncThunk<TEntity, string, AsyncThunkConfig>,
+	findById?: AsyncThunk<TEntity, string, AsyncThunkConfig>,
 	getAll?: AsyncThunk<TEntity[], void, AsyncThunkConfig>
 };
 
@@ -88,7 +88,7 @@ function createCustomThunk<TArg, ReturnType>(prefix: string, action: (userToken:
  * @returns 
  */
 export function sliceFactory<
-	TEntity,
+	TEntity extends Id,
 	TEntityDTO,
 	TState extends TBaseState<TEntity>,
 	TReducers extends TBaseReducers<TState>
@@ -106,17 +106,17 @@ export function sliceFactory<
 	reducers?: TReducers
 }): {
 		slice: Slice<TState>,
-		thunks: ThunksObject
+		thunks: ThunksObject<TEntity, TEntityDTO>
 } {
 	const { entityName, defaultActions = {}, otherActions, initialState = {
-		all: <TEntity>[], // List of entities is empty
+		all: Array<TEntity>, // List of entities is empty
 		current: undefined, // No entity selected
 		shownModal: undefined // No dialog shown
 	} as unknown as TState, reducers = {} } = args;
 	const { create: createFn, update: updateFn, delete: deleteFn, findById: findByIdFn, getAll: getAllFn } = defaultActions;
 	// Thunks for default actions
 
-	const thunks: any = {
+	const thunks: ThunksObject<TEntity, TEntityDTO> = {
 		create: createFn && createCustomThunk(`${entityName}/create`, createFn, { showSuccess: true, showError: true }),
 		update: updateFn && createCustomThunk(`${entityName}/update`, updateFn, { showSuccess: true, showError: true }),
 		delete: deleteFn && createCustomThunk(`${entityName}/delete`, deleteFn, { showSuccess: true, showError: true }),
