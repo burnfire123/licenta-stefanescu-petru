@@ -4,13 +4,15 @@ import notificationSlice from "./notification.slice";
 import publicationSlice from "./publication.slice";
 import userSlice from "./user.slice";
 import crawlerSlice from "./crawler.slice"
+import learnerSlice from "./learner.slice"
 
 const rootReducer = combineReducers({
 	notification: notificationSlice.reducer,
 	user: userSlice.reducer,
 	menu: menuSlice.reducer,
 	publication: publicationSlice.reducer,
-	crawler: crawlerSlice.reducer
+	crawler: crawlerSlice.reducer,
+	learner: learnerSlice.reducer
 });
 
 export const store = configureStore({

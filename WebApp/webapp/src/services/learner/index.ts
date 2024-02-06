@@ -11,3 +11,5 @@ export class LearnerService extends CRUDService<Learner, LearnerDTO> implements 
 		super("learner");
 	}
 }
+
+export default new LearnerService();
