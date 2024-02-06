@@ -6,3 +6,8 @@ export interface Learner extends Id {
 	user: User,
 	status: string,
 }
+
+export interface LearnerDTO {
+	active: boolean,
+	status: string,
+}
