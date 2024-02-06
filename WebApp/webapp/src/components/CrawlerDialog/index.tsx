@@ -7,7 +7,7 @@ import { createEntityDialogs } from "../EntityDialog";
 
 
 export function CrawlerDialog() {
-	const Dialog = createEntityDialogs<Crawler, CrawlerDTO, ThunksObject>({
+	const Dialog = createEntityDialogs<Crawler, CrawlerDTO, ThunksObject<Crawler, CrawlerDTO>>({
 		sliceName: "crawler",
 		thunks: crawlerThunks,
 		slice: crawlerSlice,

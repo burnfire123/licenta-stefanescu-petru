@@ -1,8 +1,8 @@
 import { createEntityPage } from "../EntityPage";
 import { GridColDef } from '@mui/x-data-grid';
 import { thunks } from "../../store/learner.slice";
-import { CrawlerDialog } from "../../components/CrawlerDialog";
 import { getUserFullname } from "../../models/User";
+import { LearnerDialog } from "../../components/LearnerDialog";
 
 const { findById: findByIdThunk, getAll: getAllThunk } = thunks;
 
@@ -38,7 +38,7 @@ const columns: GridColDef[] = [
 export const LearnersPage = createEntityPage({
 	columns,
 	pageName: "learners",
-	EntityDialog: CrawlerDialog,
+	EntityDialog: LearnerDialog,
 	sliceName: "learner",
 	thunks: {
 		findById: findByIdThunk!,
