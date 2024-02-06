@@ -25,7 +25,7 @@ export type Field<TValue> = {
 
 export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialogProps<WithId<TEntity>, WithId<TEntityDTO>> & {
 	mode: DialogMode;
-	fields: { [fieldName: string]: Field<any> },
+	fields: { [fieldName: string]: Field<unknown> },
 	entityName: string,
 }) {
 	const { current, mode, onCloseAction, goBackFn, action, entityName, fields, title } = props;
@@ -34,7 +34,7 @@ export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialo
 
 	const [isConfirmationOpen, setConfirmationOpen] = useState(false);
 	const [inputState, setInputState] = useState<TEntityDTO>(Object.fromEntries(Object.entries(fields).map(([name, field]) => {
-		return [name, current?.[name] ?? field.initialValue ?? ""];
+		return [name, current?.[name as keyof TEntity] ?? field.initialValue ?? ""];
 	})) as TEntityDTO);
 
 	function handleConfirmButtonClick() {
@@ -55,7 +55,7 @@ export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialo
 		if (!(key in inputState)) {
 			throw new Error("Key not found!");
 		}
-		return inputState[key];
+		return inputState[key as keyof TEntityDTO];
 	}
 
 	return mode ? <Dialog open={!!mode}>
@@ -98,7 +98,7 @@ export function FormDialog<TEntity, TEntityDTO extends object>(props: IFormDialo
 								required={required}
 								labelPlacement="start"
 								label={label}
-								control={<Switch checked={getState(name) ?? initialValue} />}
+								control={<Switch checked={(getState(name) ?? initialValue) as boolean} />}
 							/>
 						}
 						return <>Unknown field type</>;
