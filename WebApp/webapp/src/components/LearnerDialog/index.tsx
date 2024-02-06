@@ -1,7 +1,7 @@
 import { Learner, LearnerDTO } from "../../models/Learner";
 import { ThunksObject } from "../../store/slicefactory";
 import { createEntityDialogs } from "../EntityDialog"
-import learnerSlice, { thunks as learnerThunks} from "../../store/learner.slice"
+import learnerSlice, { thunks as learnerThunks } from "../../store/learner.slice"
 import { getUserFullname } from "../../models/User";
 import { ROUTE_NAMES } from "../../constants";
 
@@ -36,7 +36,12 @@ export function LearnerDialog() {
 			}
 		],
 		formDialogFields: current => ({
-
+			active: {
+				label: "Active",
+				type: "toggle",
+				required: true,
+				initialValue: current?.active
+			},
 		})
 	});
 	return <Dialog />
