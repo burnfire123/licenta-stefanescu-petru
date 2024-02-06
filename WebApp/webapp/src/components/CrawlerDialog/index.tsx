@@ -38,7 +38,7 @@ export function CrawlerDialog() {
 				type: "link",
 				name: "Created by",
 				value: current?.user && getUserFullname(current.user),
-				url: `${ROUTE_NAMES.users}/${current?.user?._id}`
+				url: `${ROUTE_NAMES.users}/${current?.user._id}`
 			}
 		]),
 		formDialogFields: current => ({
