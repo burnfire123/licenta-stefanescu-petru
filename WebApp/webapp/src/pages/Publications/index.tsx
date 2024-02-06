@@ -34,7 +34,7 @@ export const PublicationsPage = createEntityPage({
 	EntityDialog: PublicationDialog,
 	sliceName: "publication",
 	thunks: {
-		findById: findByIdThunk,
-		getAll: getAllThunk
+		findById: findByIdThunk!,
+		getAll: getAllThunk!
 	}
 });

@@ -15,7 +15,7 @@ export const LearnersPage = createEntityPage({
 	EntityDialog: CrawlerDialog,
 	sliceName: "learner",
 	thunks: {
-		findById: findByIdThunk,
-		getAll: getAllThunk
+		findById: findByIdThunk!,
+		getAll: getAllThunk!
 	}
 });

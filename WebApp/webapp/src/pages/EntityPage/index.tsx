@@ -11,7 +11,7 @@ export function createEntityPage<TEntity, TEntityDTO>(args: {
 	pageName: string;
 	EntityDialog: any;
 	sliceName: keyof RootState,
-	thunks: Pick<ThunksObject<TEntity, TEntityDTO>, "getAll" | "findById">
+	thunks: Required<Pick<ThunksObject<TEntity, TEntityDTO>, "getAll" | "findById">>
 }) {
 	const { pageName, thunks: { findById: findByIdThunk, getAll: getAllThunk }, columns, sliceName, EntityDialog } = args;
 	return function () {	
@@ -24,14 +24,14 @@ export function createEntityPage<TEntity, TEntityDTO>(args: {
 			id: elem._id
 		}));
 		function handleRowClick(params: { id: any }) {
-			dispatch(findByIdThunk!(params.id));
+			dispatch(findByIdThunk(params.id));
 			history.push(`/${pageName}/${params.id}`);
 		}
 		useEffect(() => {
 			dispatch(menuSlice.actions.setPageName(pageName));
-			dispatch(getAllThunk!());
+			dispatch(getAllThunk());
 			if (idFromRoute) {
-				dispatch(findByIdThunk!(idFromRoute));
+				dispatch(findByIdThunk(idFromRoute));
 			}
 		}, [dispatch, idFromRoute]);
 		return <>
