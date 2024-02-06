@@ -3,5 +3,7 @@ export const ROUTE_NAMES = {
 	publications: "/publications",
 	publication: "/publications/:id",
 	crawlers: "/crawlers",
-	crawler: "/crawlers/:id"
+	crawler: "/crawlers/:id",
+	users: "/users",
+	user: "/users/:id"
 }
