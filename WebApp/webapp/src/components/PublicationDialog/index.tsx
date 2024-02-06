@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { ROUTE_NAMES } from "../../constants";
 import { Crawler } from "../../models/Crawler";
 import { Publication, PublicationDTO } from "../../models/Publication";
 import { AppDispatch, RootState } from "../../store";
@@ -36,7 +37,7 @@ export function PublicationDialog() {
 			{
 				type: "link",
 				name: "Website",
-				value: current?.url
+				url: current?.url
 			},
 			{
 				type: "plain",
@@ -47,6 +48,12 @@ export function PublicationDialog() {
 				type: "plain",
 				name: "Articles count",
 				value: current?.articles.length.toString()
+			},
+			{
+				type: "link",
+				name: "Found by",
+				url: `${ROUTE_NAMES.crawlers}/${current?.publicationCrawler.crawler._id}`,
+				value: current?.publicationCrawler.crawler._id
 			}
 		],
 		formDialogFields: current => ({

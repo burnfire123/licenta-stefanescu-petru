@@ -6,15 +6,12 @@ import { useState } from "react";
 import { DIALOG_TRANSITION_DURATION_MS } from "../../constants";
 import { WithId } from "../../models/WithId";
 
-export type Field = {
+export type Field = { name: string, value?: string } & ({
 	type: "plain",
-	name: string,
-	value?: string
 } | {
 	type: "link",
-	name: string,
-	value?: string
-};
+	url?: string
+});
 
 export function InfoDialog<TEntity>(props: IDialogProps<WithId<TEntity>> & {
 	deleteFn?(id: any): void,
@@ -49,11 +46,12 @@ export function InfoDialog<TEntity>(props: IDialogProps<WithId<TEntity>> & {
 							</ListItemText>
 						</ListItem>
 					} else if (type === "link") {
+						const { url } = field;
 						return <ListItem key={name} sx={{ listStyleType: "disc" }}>
 							<ListItemText sx={{ display: "list-item" }}>
 								{name}:
-								<Link paddingLeft="6px">
-									{value}
+								<Link href={url} paddingLeft="6px">
+									{value ?? url}
 								</Link>
 							</ListItemText>
 						</ListItem>
