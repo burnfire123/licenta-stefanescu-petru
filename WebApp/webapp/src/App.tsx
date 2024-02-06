@@ -6,6 +6,7 @@ import { LayoutComponent } from './components/LayoutComponent';
 import { NotFoundPage } from './pages/NotFound/NotFoundPage';
 import { PublicationsPage } from './pages/Publications';
 import { CrawlersPage } from './pages/Crawlers';
+import { ROUTE_NAMES } from './constants';
 
 function App() {
   const isUserAuthenticated = function () {
@@ -25,16 +26,16 @@ function App() {
                         <HomePage/>
                 </Route>
                 {/* First route has param so it doesn't fall to route without id first */}
-                <Route path="/publications/:id">
+                <Route path={ROUTE_NAMES.publication}>
                   <PublicationsPage/>
                 </Route>
-                <Route path="/publications/">
+                <Route path={ROUTE_NAMES.publications}>
                   <PublicationsPage/>
                 </Route>
-                <Route path="/crawlers/:id">
+                <Route path={ROUTE_NAMES.crawler}>
                   <CrawlersPage/>
                 </Route>
-                <Route path="/crawlers/">
+                <Route path={ROUTE_NAMES.crawlers}>
                   <CrawlersPage/>
                 </Route>
                       <Route>

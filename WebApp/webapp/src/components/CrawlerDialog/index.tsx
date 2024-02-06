@@ -1,3 +1,4 @@
+import { ROUTE_NAMES } from "../../constants";
 import { Crawler, CrawlerDTO } from "../../models/Crawler";
 import { getUserFullname } from "../../models/User";
 import crawlerSlice, { thunks as crawlerThunks } from "../../store/crawler.slice";
@@ -34,9 +35,10 @@ export function CrawlerDialog() {
 				value: current?.publicationCrawlers?.length.toString()
 			},
 			{
-				type: "plain",
+				type: "link",
 				name: "Created by",
-				value: current?.user && getUserFullname(current.user)
+				value: current?.user && getUserFullname(current.user),
+				url: `${ROUTE_NAMES.users}/${current?.user?._id}`
 			}
 		]),
 		formDialogFields: current => ({
