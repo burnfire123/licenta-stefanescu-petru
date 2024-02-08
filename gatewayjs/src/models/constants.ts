@@ -344,7 +344,7 @@ export const commonModuleImports = (
                 path: "role",
               },
             ],
-          }).select("-passwords");
+          });
         });
         return schema;
       },

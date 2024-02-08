@@ -27,7 +27,11 @@ export class UserController implements IUserController {
   constructor(@Inject(UserService) private service: IUserService) {}
   @Get("currentUser")
   async getCurrentUser(@Headers("Authorization") token: string): Promise<User> {
-    return this.service.findUserByToken(token.substring("Bearer ".length));
+    const result = (
+      await this.service.findUserByToken(token.substring("Bearer ".length))
+    ).toObject();
+    delete result.passwords;
+    return result;
   }
   @Post("register")
   register(data: IRegisterData): Promise<User & { token: string }> {
