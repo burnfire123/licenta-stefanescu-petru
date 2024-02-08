@@ -1,4 +1,12 @@
-import { Body, Controller, Inject, Patch, Post } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Get,
+  Headers,
+  Inject,
+  Patch,
+  Post,
+} from "@nestjs/common";
 import { User, ILoginData } from "../models/User";
 import {
   IChangePasswordData,
@@ -7,11 +15,19 @@ import {
 } from "./user.interface";
 import { UserService } from "./user.service";
 
+export interface IUserController {
+  register(data: IRegisterData): Promise<User & { token: string }>;
+  login(data: ILoginData): Promise<{ token: string }>;
+  changePassword(data: IChangePasswordData): Promise<{ token: string }>;
+  getCurrentUser(token: string): Promise<User>;
+}
+
 @Controller("user")
-export class UserController implements IUserService {
+export class UserController implements IUserController {
   constructor(@Inject(UserService) private service: IUserService) {}
-  findUserByToken(): Promise<User> {
-    throw new Error("Method not implemented.");
+  @Get("currentUser")
+  async getCurrentUser(@Headers("Authorization") token: string): Promise<User> {
+    return this.service.findUserByToken(token.substring("Bearer ".length));
   }
   @Post("register")
   register(data: IRegisterData): Promise<User & { token: string }> {

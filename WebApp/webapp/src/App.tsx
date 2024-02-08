@@ -8,11 +8,19 @@ import { PublicationsPage } from './pages/Publications';
 import { CrawlersPage } from './pages/Crawlers';
 import { ROUTE_NAMES } from './constants';
 import { LearnersPage } from './pages/Learners';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from './store';
+import { useEffect } from 'react';
+import { getCurrentUserThunk } from './store/user.slice';
 
 function App() {
   const isUserAuthenticated = function () {
     return localStorage.getItem("token");
   }
+  const dispatch = useDispatch<AppDispatch>();
+  useEffect(() => {
+    dispatch(getCurrentUserThunk({}));
+  }, [dispatch]);
   return <BrowserRouter>
     <div>
       <Switch>

@@ -1115,6 +1115,20 @@ paths:
                     $ref: "#/components/responses/forbidden"
                 "429":
                     $ref: "#/components/responses/toomanyrequests"
+    /user/currentUser:
+        get:
+            description: Gets current user data
+            responses:
+                "200":
+                    description: "Contains user's data"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/User"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
 components:
     requestBodies:
         ArticleBody:
@@ -1861,3 +1875,4 @@ components:
             description: Bearer token used to authenticate the user who makes the request. If token is valid, app will inject a "currentUser" field containing data about bearer token's owner. If you provide a currentUser, app will override it.
 security:
     - ApiKey: []
+
