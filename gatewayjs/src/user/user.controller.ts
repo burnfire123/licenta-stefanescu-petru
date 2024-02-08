@@ -7,12 +7,15 @@ import {
 } from "./user.interface";
 import { UserService } from "./user.service";
 
+export interface IUserController {
+  register(data: IRegisterData): Promise<User & { token: string }>;
+  login(data: ILoginData): Promise<{ token: string }>;
+  changePassword(data: IChangePasswordData): Promise<{ token: string }>;
+}
+
 @Controller("user")
-export class UserController implements IUserService {
+export class UserController implements IUserController {
   constructor(@Inject(UserService) private service: IUserService) {}
-  findUserByToken(): Promise<User> {
-    throw new Error("Method not implemented.");
-  }
   @Post("register")
   register(data: IRegisterData): Promise<User & { token: string }> {
     return this.service.register(data);
