@@ -16,6 +16,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { ReactElement } from "react";
 import publicationSlice from "../store/publication.slice";
 import crawlerSlice from "../store/crawler.slice";
+import learnerSlice from "../store/learner.slice";
 
 export interface IProps {
 	children: any;
@@ -65,7 +66,14 @@ const menus: Map<string, DrawerListItem> = new Map([
 		{
 			title: "Learners",
 			icon: PsychologyIcon,
-			pageUrl: "/learners"
+			pageUrl: "/learners",
+			actionButtons: [
+				<Button key={"learnerAdd"} color="inherit" startIcon={<AddIcon />} onClick={() => {
+					store.dispatch(learnerSlice.actions.setMode("add"));
+				}}>
+					Add
+				</Button>
+			]
 		},
 	],
 	[
