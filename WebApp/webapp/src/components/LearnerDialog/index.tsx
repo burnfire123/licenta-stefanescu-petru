@@ -40,7 +40,7 @@ export function LearnerDialog() {
 				label: "Active",
 				type: "toggle",
 				required: true,
-				initialValue: current?.active
+				initialValue: current?.active ?? true
 			},
 		})
 	});
