@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { ConflictException } from "@nestjs/common";
+import { ConflictException, NotFoundException } from "@nestjs/common";
 import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
@@ -45,6 +45,19 @@ describe(User.name, () => {
   });
   it("should be defined", () => {
     expect(controller).toBeDefined();
+  });
+  describe("Current user", () => {
+    it("Should throw an error if provided token doesn't come from an user", async () => {
+      await expect(
+        controller.getCurrentUser(faker.string.alphanumeric(30)),
+      ).rejects.toThrowError(NotFoundException);
+    });
+    it("Should not show user's passwords", async () => {
+      const user = await mockUser(connection);
+      await expect(
+        controller.getCurrentUser(`Bearer ${user.passwords[0].token}`),
+      ).resolves.not.toHaveProperty("passwords");
+    });
   });
   describe("Login", () => {
     it("Should throw an error if provided username doesn't exist", async () => {
