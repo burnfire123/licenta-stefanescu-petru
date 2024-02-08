@@ -7,6 +7,7 @@ import { NotFoundPage } from './pages/NotFound/NotFoundPage';
 import { PublicationsPage } from './pages/Publications';
 import { CrawlersPage } from './pages/Crawlers';
 import { ROUTE_NAMES } from './constants';
+import { LearnersPage } from './pages/Learners';
 
 function App() {
   const isUserAuthenticated = function () {
@@ -37,6 +38,12 @@ function App() {
                 </Route>
                 <Route path={ROUTE_NAMES.crawlers}>
                   <CrawlersPage/>
+                </Route>
+                <Route path={ROUTE_NAMES.learner}>
+                  <LearnersPage/>
+                </Route>
+                <Route path={ROUTE_NAMES.learners}>
+                  <LearnersPage/>
                 </Route>
                       <Route>
                         <NotFoundPage/>

@@ -49,7 +49,7 @@ export const CrawlersPage = createEntityPage({
 	EntityDialog: CrawlerDialog,
 	sliceName: "crawler",
 	thunks: {
-		findById: findByIdThunk,
-		getAll: getAllThunk
+		findById: findByIdThunk!,
+		getAll: getAllThunk!
 	}
 });

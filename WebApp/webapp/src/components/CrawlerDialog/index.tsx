@@ -7,7 +7,7 @@ import { createEntityDialogs } from "../EntityDialog";
 
 
 export function CrawlerDialog() {
-	const Dialog = createEntityDialogs<Crawler, CrawlerDTO, ThunksObject>({
+	const Dialog = createEntityDialogs<Crawler, CrawlerDTO, ThunksObject<Crawler, CrawlerDTO>>({
 		sliceName: "crawler",
 		thunks: crawlerThunks,
 		slice: crawlerSlice,
@@ -38,7 +38,7 @@ export function CrawlerDialog() {
 				type: "link",
 				name: "Created by",
 				value: current?.user && getUserFullname(current.user),
-				url: `${ROUTE_NAMES.users}/${current?.user?._id}`
+				url: `${ROUTE_NAMES.users}/${current?.user._id}`
 			}
 		]),
 		formDialogFields: current => ({
