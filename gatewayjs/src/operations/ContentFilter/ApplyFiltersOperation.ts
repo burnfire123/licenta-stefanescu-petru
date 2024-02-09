@@ -1,8 +1,9 @@
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
+import { Article } from "src/src/models/article";
+import { ContentFilterRule } from "src/src/models/contentfilter";
+import { RejectedContent } from "src/src/models/rejectedcontent";
 import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
-import { Article } from "../../models/Article";
-import { ContentFilterRule, RejectedContent } from "../../models/ContentFilter";
 import FindByIdOperation from "../FindByIdOperation";
 import GetAllOperation from "../GetAllOperation";
 import { Operation } from "../Operation";
