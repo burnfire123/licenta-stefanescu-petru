@@ -8,8 +8,16 @@ import { Learner } from "../../models/learner";
 import { User, UserDocument } from "../../models/user";
 import { UserRole } from "../../models/userrole";
 import { UserStatus } from "src/src/models/user/UserStatus";
+import { IsMongoId, IsNotEmpty, IsString } from "class-validator";
 
-export type IAuthorizeLearnerInput = { learnerId: string; token: string };
+export class IAuthorizeLearnerInput {
+  @IsString()
+  @IsMongoId()
+  learnerId: string;
+  @IsString()
+  @IsNotEmpty()
+  token: string
+};
 export type IAuthorizeLearnerOutput = void;
 
 export default class AuthorizeLearnerOperation extends Operation<
