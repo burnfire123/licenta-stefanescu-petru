@@ -1,14 +1,13 @@
 import { Operation } from "./Operation";
 import { Document, Model } from "mongoose";
 import { NotFoundException } from "@nestjs/common";
+import * as mongoose from "mongoose";
 
-export default class FindByIdOperation<
-  TEntity extends Document,
-> extends Operation<string, TEntity> {
+export default class FindByIdOperation<TEntity> extends Operation<string, mongoose.HydratedDocument<TEntity>> {
   constructor(private readonly model: Model<TEntity>) {
     super();
   }
-  async execute(data: string): Promise<TEntity> {
+  async execute(data: string): Promise<mongoose.HydratedDocument<TEntity>> {
     if (!data) {
       throw new NotFoundException({
         entity: this.model.collection.name,
