@@ -4,15 +4,15 @@ import FindByIdOperation from "../../operations/FindByIdOperation";
 import GetAllOperation from "../../operations/GetAllOperation";
 import { ICRUDService } from "./crudservice.interface";
 
-export default abstract class CRUDService<T extends Document>
-  implements ICRUDService<T>
+export default abstract class CRUDService<TEntity extends Document, TEntityDTO>
+  implements ICRUDService<TEntity, TEntityDTO>
 {
-  private getAllOperation: GetAllOperation<T> = new GetAllOperation(this.model);
-  private findByIdOperation: FindByIdOperation<T> = new FindByIdOperation(
+  private getAllOperation: GetAllOperation<TEntity> = new GetAllOperation(this.model);
+  private findByIdOperation: FindByIdOperation<TEntity> = new FindByIdOperation(
     this.model,
   );
-  constructor(protected readonly model: Model<T>) {}
-  private async validationErrorWrapper(fn: () => Promise<any>): Promise<T> {
+  constructor(protected readonly model: Model<TEntity>) {}
+  private async validationErrorWrapper(fn: () => Promise<any>): Promise<TEntity> {
     try {
       const result = await fn();
       return result;
@@ -26,13 +26,13 @@ export default abstract class CRUDService<T extends Document>
       throw err;
     }
   }
-  async create(data: T): Promise<T> {
+  async create(data: TEntityDTO): Promise<TEntity> {
     const result = await this.validationErrorWrapper(() =>
       this.model.create(data),
     );
     return this.findById(result.id);
   }
-  async update(id: string, data: T): Promise<T> {
+  async update(id: string, data: TEntityDTO): Promise<TEntity> {
     const result = await this.findById(id);
     await this.validationErrorWrapper(() =>
       result.updateOne(
@@ -46,13 +46,13 @@ export default abstract class CRUDService<T extends Document>
     );
     return this.findById(id);
   }
-  getAll(): Promise<T[]> {
+  getAll(): Promise<TEntity[]> {
     return this.getAllOperation.execute();
   }
-  async findById(id: string): Promise<T> {
+  async findById(id: string): Promise<TEntity> {
     return this.findByIdOperation.execute(id);
   }
-  async delete(id: string): Promise<T> {
+  async delete(id: string): Promise<TEntity> {
     const result = await this.findById(id);
     await result.deleteOne();
     return result;
