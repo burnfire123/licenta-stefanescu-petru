@@ -26,5 +26,5 @@ export class TrainData {
 	labels: { [key: string]: number };
 }
 
-export const TrainDataDocument = mongoose.HydratedDocument<TrainData>;
+export type TrainDataDocument = mongoose.HydratedDocument<TrainData>;
 export const TrainDataSchema = SchemaFactory.createForClass(TrainData);

@@ -1,5 +1,9 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose, { HydratedDocument } from "mongoose";
+import { Publication } from "../publication";
+import { RejectedContent } from "../rejectedcontent";
+import { TargetOccurrence } from "../target/targetoccurrence";
+import { TrainData } from "../traindata";
 
 @Schema({
   timestamps: true,

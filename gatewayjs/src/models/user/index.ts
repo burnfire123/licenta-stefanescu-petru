@@ -4,6 +4,7 @@ import { UserStatus } from "./UserStatus";
 import * as mongoose from "mongoose";
 import { Crawler } from "../crawler";
 import { Learner } from "../learner";
+import { UserRole } from "../userrole";
 
 @Schema({
 	timestamps: true,

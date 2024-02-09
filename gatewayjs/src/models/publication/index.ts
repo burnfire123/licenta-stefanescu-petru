@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import * as mongoose from "mongoose";
 import { Article } from "../article";
 import { Crawler } from "../crawler";
+import { PublicationCrawler } from "../publicationcrawler";
 
 @Schema({
 	timestamps: true,

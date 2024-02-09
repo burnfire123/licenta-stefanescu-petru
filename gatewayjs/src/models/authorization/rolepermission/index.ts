@@ -6,7 +6,7 @@ import { Role } from "../role";
 @Schema({
 	timestamps: true,
 })
-export class RolePermission extends Document {
+export class RolePermission {
 	@Prop({
 		required: true,
 		default: true,

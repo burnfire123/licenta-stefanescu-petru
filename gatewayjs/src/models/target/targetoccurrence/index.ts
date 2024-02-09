@@ -6,7 +6,7 @@ import { Article } from "../../article";
 @Schema({
 	timestamps: true,
 })
-export class TargetOccurrence extends Document {
+export class TargetOccurrence {
 	@Prop({
 		type: mongoose.Schema.Types.ObjectId,
 		required: true,

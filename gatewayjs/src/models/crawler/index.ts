@@ -1,5 +1,8 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import * as mongoose from "mongoose";
+import { Publication } from "../publication";
+import { PublicationCrawler } from "../publicationcrawler";
+import { User } from "../user";
 
 export interface CrawlerConfig {
 	name: string;
