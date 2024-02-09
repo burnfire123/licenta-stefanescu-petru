@@ -1,11 +1,11 @@
 import { ConflictException, NotFoundException } from "@nestjs/common";
 import { Model } from "mongoose";
-import { User } from "../../models/User";
+import { User, UserDocument } from "src/src/models/user";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
 
 type IInput = string;
-type IOutput = User;
+type IOutput = UserDocument;
 
 export default class FindUserByTokenOperation extends Operation<
   IInput,
@@ -16,14 +16,14 @@ export default class FindUserByTokenOperation extends Operation<
   constructor(private userModel: Model<User>) {
     super();
   }
-  async execute(data: string): Promise<User> {
+  async execute(data: string): Promise<IOutput> {
     if (!data) {
       throw new ConflictException({
         entity: "user",
         error: "No token provided",
       });
     }
-    const results = await this.userModel.findOne<User>({
+    const results = await this.userModel.findOne<UserDocument>({
       passwords: {
         $elemMatch: {
           active: true,
