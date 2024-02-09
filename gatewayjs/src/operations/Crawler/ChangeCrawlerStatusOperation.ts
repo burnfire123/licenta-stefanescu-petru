@@ -1,15 +1,19 @@
+import { IsBoolean, IsMongoId, IsString } from "class-validator";
 import { ObjectId } from "mongodb";
 import { Model } from "mongoose";
-import { Crawler } from "../../models/Crawler";
+import { Crawler, CrawlerDocument } from "src/src/models/crawler";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";
 
-interface IInput {
+class IInput {
+  @IsString()
+  @IsMongoId()
   id: string;
+  @IsBoolean()
   status: boolean;
 }
 
-type IOutput = Crawler;
+type IOutput = CrawlerDocument;
 
 export default class ChangeCrawlerStatusOperation extends Operation<
   IInput,
@@ -21,7 +25,7 @@ export default class ChangeCrawlerStatusOperation extends Operation<
   constructor(private crawlerModel: Model<Crawler>) {
     super();
   }
-  async execute(data: IInput): Promise<Crawler> {
+  async execute(data: IInput): Promise<IOutput> {
     const { id, status } = data;
     const foundCrawler = await this.findByIdOperation.execute(id);
     foundCrawler.active = status;
