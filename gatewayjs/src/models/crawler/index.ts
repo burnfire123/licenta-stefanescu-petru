@@ -1,11 +1,16 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IsNotEmpty, IsString } from "class-validator";
 import * as mongoose from "mongoose";
 import { Publication } from "../publication";
 import { PublicationCrawler } from "../publicationcrawler";
 import { User } from "../user";
 
-export interface CrawlerConfig {
+export class CrawlerConfig {
+	@IsString()
+	@IsNotEmpty()
 	name: string;
+	@IsString()
+	@IsNotEmpty()
 	value: string;
 }
 
