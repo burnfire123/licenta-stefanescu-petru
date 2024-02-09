@@ -1,5 +1,5 @@
 import { Type } from "class-transformer";
-import { IsArray, IsNotEmpty, IsOptional, IsString, MinLength } from "class-validator";
+import { IsArray, IsMongoId, IsNotEmpty, IsOptional, IsString, MinLength } from "class-validator";
 
 export class ArticleDTO {
 	@IsString()
@@ -17,5 +17,6 @@ export class ArticleDTO {
 
 	@IsString()
 	@IsNotEmpty()
+	@IsMongoId()
 	publicationId: string;
 }
