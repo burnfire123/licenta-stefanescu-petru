@@ -1,5 +1,5 @@
 import { Type } from "class-transformer";
-import { IsArray, IsMongoId, IsNotEmpty, IsOptional, IsString, MinLength } from "class-validator";
+import { ArrayMinSize, IsArray, IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 export class ArticleDTO {
 	@IsString()
@@ -11,7 +11,7 @@ export class ArticleDTO {
 	description?: string;
 
 	@IsArray()
-	@MinLength(1)
+	@ArrayMinSize(1)
 	@Type(() => String)
 	content: string[];
 
