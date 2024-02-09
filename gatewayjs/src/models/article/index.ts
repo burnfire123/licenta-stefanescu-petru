@@ -1,14 +1,10 @@
-import { Publication } from "./Publication";
-import { TargetOccurrence } from "./Target";
-import { RejectedContent } from "./ContentFilter";
-import { TrainData } from "./TrainData";
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import mongoose, { Document } from "mongoose";
+import mongoose, { HydratedDocument } from "mongoose";
 
 @Schema({
   timestamps: true,
 })
-export class Article extends Document {
+export class Article {
   @Prop({
     required: true,
   })
@@ -56,4 +52,5 @@ export class Article extends Document {
   trainingData?: TrainData[];
 }
 
+export type ArticleDocument = HydratedDocument<Article>;
 export const ArticleSchema = SchemaFactory.createForClass(Article);
