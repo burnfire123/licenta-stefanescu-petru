@@ -1,9 +1,14 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IsNotEmpty, IsString } from "class-validator";
 import * as mongoose from "mongoose";
 import { User } from "../user";
 
-export interface LearnerConfig {
+export class LearnerConfig {
+	@IsString()
+	@IsNotEmpty()
 	name: string;
+	@IsString()
+	@IsNotEmpty()
 	value: string;
 }
 
