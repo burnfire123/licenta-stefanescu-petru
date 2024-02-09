@@ -1,6 +1,6 @@
 import { Model } from "mongoose";
-import { Article } from "../../models/Article";
-import { RejectedContent } from "../../models/ContentFilter";
+import { Article } from "src/src/models/article";
+import { RejectedContent } from "src/src/models/rejectedcontent";
 import DeleteOperation from "../DeleteOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import { Operation } from "../Operation";

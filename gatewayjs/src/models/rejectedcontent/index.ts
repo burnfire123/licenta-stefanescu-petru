@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import * as mongoose from "mongoose";
-import { Article } from "../article";
+import { ArticleDocument } from "../article";
 import { ContentFilterRuleDocument } from "../contentfilter";
 
 @Schema({
@@ -16,7 +16,7 @@ export class RejectedContent {
 		type: mongoose.Schema.Types.ObjectId,
 		ref: "Article",
 	})
-	article: Article;
+	article: ArticleDocument;
 	@Prop({
 		required: true,
 		type: mongoose.Schema.Types.ObjectId,
