@@ -2,16 +2,16 @@ import { Model, Document } from "mongoose";
 import FindByIdOperation from "./FindByIdOperation";
 import { Operation } from "./Operation";
 
-export default class DeleteOperation<Entity extends Document> extends Operation<
+export default class DeleteOperation<TEntity extends Document> extends Operation<
   string,
-  Entity
+  TEntity
 > {
-  protected findByIdOperation: FindByIdOperation<Entity> =
-    new FindByIdOperation<Entity>(this.model);
-  constructor(private model: Model<Entity>) {
+  protected findByIdOperation: FindByIdOperation<TEntity> =
+    new FindByIdOperation<TEntity>(this.model);
+  constructor(private model: Model<TEntity>) {
     super();
   }
-  async execute(data: string): Promise<Entity> {
+  async execute(data: string): Promise<TEntity> {
     const results = await this.findByIdOperation.execute(data);
     return results.deleteOne();
   }

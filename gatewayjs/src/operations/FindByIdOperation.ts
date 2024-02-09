@@ -3,12 +3,12 @@ import { Document, Model } from "mongoose";
 import { NotFoundException } from "@nestjs/common";
 
 export default class FindByIdOperation<
-  Entity extends Document,
-> extends Operation<string, Entity> {
-  constructor(private readonly model: Model<Entity>) {
+  TEntity extends Document,
+> extends Operation<string, TEntity> {
+  constructor(private readonly model: Model<TEntity>) {
     super();
   }
-  async execute(data: string): Promise<Entity> {
+  async execute(data: string): Promise<TEntity> {
     if (!data) {
       throw new NotFoundException({
         entity: this.model.collection.name,
