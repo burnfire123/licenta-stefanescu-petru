@@ -1,10 +1,13 @@
 import { Operation } from "../Operation";
 import bcrypt from "bcrypt";
-import { ILoginData, User, UserPassword, UserStatus } from "../../models/User";
 import { ConflictException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 import PasswordUtils from "./PasswordUtils";
+import { ILoginData } from "src/src/models/user/ILoginData";
+import { UserPassword } from "src/src/models/user/UserPassword";
+import { User } from "src/src/models/user";
+import { UserStatus } from "src/src/models/user/UserStatus";
 
 type IInput = ILoginData;
 type IOutput = UserPassword & { userId: string };

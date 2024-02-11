@@ -2,15 +2,28 @@ import { Operation } from "../Operation";
 import PasswordUtils from "./PasswordUtils";
 import FindByIdOperation from "../FindByIdOperation";
 import { ConflictException } from "@nestjs/common";
-import { Role } from "../../models/Authorization";
-import { User, UserRole, UserStatus } from "../../models/User";
 import { Model } from "mongoose";
+import { IsMongoId, IsNotEmpty, IsString, MinLength } from "class-validator";
+import { User } from "src/src/models/user";
+import { Role } from "src/src/models/authorization/role";
+import { UserRole } from "src/src/models/userrole";
+import { UserStatus } from "src/src/models/user/UserStatus";
 
-interface IInput {
+class IInput {
+  @IsString()
+  @IsNotEmpty()
   firstName: string;
+  @IsString()
+  @IsNotEmpty()
   lastName: string;
+  @IsString()
+  @MinLength(5)
   username: string;
+  @IsString()
+  @IsNotEmpty()
   password: string;
+  @IsString()
+  @IsMongoId()
   roleId: string;
 }
 
