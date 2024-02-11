@@ -1,3 +1,3 @@
-import { User } from ".";
+import { UserDocument } from ".";
 
-export type WithCurrentUser<T extends Document> = T & { currentUser: User };
+export type WithCurrentUser<T> = T & { currentUser: UserDocument };
