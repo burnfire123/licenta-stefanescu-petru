@@ -1,12 +1,13 @@
 import { Operation } from "../Operation";
 import GetAllOperation from "../GetAllOperation";
-import { Target } from "../../models/Target";
 import { FindGraphCycle } from "../../utils/graph/GraphAlgorithms";
 import Graph from "../../utils/graph/Graph";
 import { Model } from "mongoose";
 import { faker } from "@faker-js/faker";
+import { Target } from "src/src/models/target";
+import { TargetDTO } from "src/src/models/target/dto";
 
-type IInput = Pick<Target, "id" | "relations">;
+type IInput = Pick<TargetDTO, "relations"> & { id?: string };
 type IOutput = boolean;
 
 export default class FindTargetCyclicDependenciesOperation extends Operation<
