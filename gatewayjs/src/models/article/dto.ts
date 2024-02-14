@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { idJoiSchema } from "src/src/utils/validation/id.joischema";
 
 export class ArticleDTO {
 	name: string;
@@ -13,5 +14,5 @@ export const articleJoiSchema = Joi.object({
 	description: Joi.string().optional(),
 	url: Joi.string().uri().required(),
 	content: Joi.array().items(Joi.string()).min(1).required(),
-	publicationId: Joi.string().length(24).hex().required()
+	publicationId: idJoiSchema.required()
 });

@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { idJoiSchema } from "src/src/utils/validation/id.joischema";
 import { TargetRelation } from "./targetrelation";
 
 export class TargetDTO {
@@ -15,7 +16,7 @@ export const targetJoiSchema = Joi.object({
 	data: Joi.any().optional(),
 	aliases: Joi.array().items(Joi.string()).min(1).optional(),
 	relations: Joi.array().items(Joi.object({
-		otherId: Joi.string().hex().length(24).required(),
+		otherId: idJoiSchema.required(),
 		active: Joi.bool().required(),
 		kind: Joi.string().valid(["parent", "child"]).required(),
 		data: Joi.any().optional(),

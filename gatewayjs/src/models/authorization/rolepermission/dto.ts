@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { idJoiSchema } from "src/src/utils/validation/id.joischema";
 
 export class RolePermissionDTO {
 	active?: boolean=true;
@@ -7,7 +8,7 @@ export class RolePermissionDTO {
 }
 
 export const rolePermissionJoiSchema = Joi.object({
-	roleId: Joi.string().hex().length(24).required(),
-	permissionId: Joi.string().hex().length(24).required(),
+	roleId: idJoiSchema.required(),
+	permissionId: idJoiSchema.required(),
 	active: Joi.bool().optional()
 });

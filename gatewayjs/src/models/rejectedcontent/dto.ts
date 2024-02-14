@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { idJoiSchema } from "src/src/utils/validation/id.joischema";
 
 export class RejectedContentDTO {
 	content: string;
@@ -8,6 +9,6 @@ export class RejectedContentDTO {
 
 export const rejectedContentJoiSchema = Joi.object({
 	content: Joi.string().min(1).required(),
-	articleId: Joi.string().hex().length(24).required(),
-	rejectionRuleId: Joi.string().hex().length(24).required()
+	articleId: idJoiSchema.required(),
+	rejectionRuleId: idJoiSchema.required()
 });
