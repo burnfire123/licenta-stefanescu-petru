@@ -1,10 +1,11 @@
-import { IsBoolean, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import Joi from "joi";
 
 export class RoleDTO {
-	@IsBoolean()
-	@IsOptional()
 	active?: boolean;
-	@IsString()
-	@IsNotEmpty()
 	name: string;
 }
+
+export const roleJoiSchema = Joi.object({
+	name: Joi.string().required().min(1),
+	active: Joi.bool().optional()
+});

@@ -1,20 +1,16 @@
-import { IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import Joi from "joi";
 import { ContentFilterRuleMatchAction, ContentFilterRuleType } from ".";
 
 export class ContentFilterRuleDTO {
-	@IsString()
-	@IsOptional()
-	@IsNotEmpty()
 	name?: string;
-	@IsString()
-	@IsEnum(ContentFilterRuleType)
-	@IsNotEmpty()
 	type: ContentFilterRuleType;
-	@IsString()
-	@IsNotEmpty()
 	value: string;
-	@IsString()
-	@IsNotEmpty()
-	@IsEnum(ContentFilterRuleMatchAction)
 	matchAction: ContentFilterRuleMatchAction;
 }
+
+export const contentFilterRuleJoiSchema = Joi.object({
+	name: Joi.string().min(1).optional(),
+	type: Joi.string().valid(["exact", "regex"]),
+	value: Joi.string().min(1).required(),
+	matchAction: Joi.string().valid(["reject", "delete"])
+});

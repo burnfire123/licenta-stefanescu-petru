@@ -1,25 +1,23 @@
-import { Type } from "class-transformer";
-import { ArrayMinSize, IsArray, IsNotEmpty, IsObject, IsOptional, IsString } from "class-validator";
+import Joi from "joi";
 import { TargetRelation } from "./targetrelation";
 
 export class TargetDTO {
-	@IsString()
-	@IsNotEmpty()
 	name: string;
-	@IsString()
-	@IsNotEmpty()
 	type: string;
-	@IsObject()
-	@IsOptional()
 	data?: object;
-	@IsArray()
-	@IsOptional()
-	@ArrayMinSize(1)
-	@Type(()=>String)
 	aliases?: string[];
-	@IsArray()
-	@IsOptional()
-	@ArrayMinSize(1)
-	@Type(()=>TargetRelation)
 	relations?: TargetRelation[];
 }
+
+export const targetJoiSchema = Joi.object({
+	name: Joi.string().min(1).required(),
+	type: Joi.string().min(1).required(),
+	data: Joi.any().optional(),
+	aliases: Joi.array().items(Joi.string()).min(1).optional(),
+	relations: Joi.array().items(Joi.object({
+		otherId: Joi.string().hex().length(24).required(),
+		active: Joi.bool().required(),
+		kind: Joi.string().valid(["parent", "child"]).required(),
+		data: Joi.any().optional(),
+	}))
+});

@@ -1,13 +1,13 @@
-import { IsMongoId, IsNotEmpty, IsString } from "class-validator";
+import Joi from "joi";
 
 export class RejectedContentDTO {
-	@IsString()
-	@IsNotEmpty()
 	content: string;
-	@IsString()
-	@IsMongoId()
 	articleId: string;
-	@IsString()
-	@IsMongoId()
 	rejectionRuleId: string;
 }
+
+export const rejectedContentJoiSchema = Joi.object({
+	content: Joi.string().min(1).required(),
+	articleId: Joi.string().hex().length(24).required(),
+	rejectionRuleId: Joi.string().hex().length(24).required()
+});

@@ -1,15 +1,13 @@
-import { IsBoolean, IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import Joi from "joi";
 
 export class RolePermissionDTO {
-	@IsBoolean()
-	@IsOptional()
-	active?: boolean;
-	@IsString()
-	@IsNotEmpty()
-	@IsMongoId()
+	active?: boolean=true;
 	roleId: string;
-	@IsString()
-	@IsNotEmpty()
-	@IsMongoId()
 	permissionId: string;
 }
+
+export const rolePermissionJoiSchema = Joi.object({
+	roleId: Joi.string().hex().length(24).required(),
+	permissionId: Joi.string().hex().length(24).required(),
+	active: Joi.bool().optional()
+});

@@ -1,16 +1,15 @@
-import { IsMongoId, IsNotEmpty, IsOptional, IsString, IsUrl } from "class-validator";
+import Joi from "joi";
 
 export class PublicationDTO {
-	@IsString()
-	@IsNotEmpty()
 	name: string;
-	@IsString()
-	@IsOptional()
 	description?: string;
-	@IsString()
-	@IsUrl()
 	url: string;
-	@IsString()
-	@IsMongoId()
 	crawlerId: string;
 }
+
+export const publicationJoiSchema = Joi.object({
+	name: Joi.string().min(1).required(),
+	description: Joi.string().min(1).optional(),
+	url: Joi.string().uri().required(),
+	crawlerId: Joi.string().hex().length(24)
+});

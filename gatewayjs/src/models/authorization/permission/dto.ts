@@ -1,10 +1,11 @@
-import { IsBoolean, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import Joi from "joi";
 
 export class PermissionDTO {
-	@IsString()
-	@IsNotEmpty()
 	name: string;
-	@IsBoolean()
-	@IsOptional()
 	active?: boolean;
 }
+
+export const permissionJoiSchema = Joi.object({
+	name: Joi.string().min(1).required(),
+	active: Joi.bool().optional()
+});
