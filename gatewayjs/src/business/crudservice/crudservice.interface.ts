@@ -1,27 +1,27 @@
 import { Document } from "mongoose";
 
-export interface ICreateService<TEntity extends Document, TEntityDTO> {
-  create(data: TEntityDTO): Promise<TEntity>;
+export interface ICreateService<TEntityDocument extends Document, TEntityDTO> {
+  create(data: TEntityDTO): Promise<TEntityDocument>;
 }
 
-export interface IGetAllService<TEntity extends Document> {
+export interface IGetAllService<TEntity> {
   getAll(): Promise<TEntity[]>;
 }
 
-export interface IFindByIdService<TEntity extends Document> {
-  findById(id: string): Promise<TEntity>;
+export interface IFindByIdService<TEntityDocument extends Document> {
+  findById(id: string): Promise<TEntityDocument>;
 }
 
-export interface IDeleteService<TEntity extends Document> {
-  delete(id: string): Promise<TEntity>;
+export interface IDeleteService<TEntityDocument extends Document> {
+  delete(id: string): Promise<TEntityDocument>;
 }
 
-export interface IUpdateService<TEntity extends Document, TEntityDTO> {
-  update(id: string, data: TEntityDTO): Promise<TEntity>;
+export interface IUpdateService<TEntityDocument extends Document, TEntityDTO> {
+  update(id: string, data: TEntityDTO): Promise<TEntityDocument>;
 }
-export interface ICRUDService<TEntity extends Document, TEntityDTO>
-  extends ICreateService<TEntity, TEntityDTO>,
-    IUpdateService<TEntity, TEntityDTO>,
-    IGetAllService<TEntity>,
-    IFindByIdService<TEntity>,
-    IDeleteService<TEntity> {}
+export interface ICRUDService<TEntity, TEntityDocument extends Document, TEntityDTO>
+  extends ICreateService<TEntityDocument, TEntityDTO>,
+    IUpdateService<TEntityDocument, TEntityDTO>,
+    IGetAllService<TEntityDocument>,
+    IFindByIdService<TEntityDocument>,
+    IDeleteService<TEntityDocument> {}

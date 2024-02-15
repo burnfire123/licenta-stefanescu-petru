@@ -1,60 +1,67 @@
-import { ConflictException } from "@nestjs/common";
-import mongoose, { Document, Model } from "mongoose";
+import Joi from "joi";
+import { Document, Model } from "mongoose";
+import { idJoiSchema } from "../../utils/validation/id.joischema";
 import FindByIdOperation from "../../operations/FindByIdOperation";
 import GetAllOperation from "../../operations/GetAllOperation";
 import { ICRUDService } from "./crudservice.interface";
 
-export default abstract class CRUDService<TEntity extends Document, TEntityDTO>
-  implements ICRUDService<TEntity, TEntityDTO>
+export default abstract class CRUDService<TEntity, TEntityDocument extends Document, TEntityDTO extends object>
+  implements ICRUDService<TEntity, TEntityDocument, TEntityDTO>
 {
-  private getAllOperation: GetAllOperation<TEntity> = new GetAllOperation(this.model);
-  private findByIdOperation: FindByIdOperation<TEntity> = new FindByIdOperation(
+  private getAllOperation: GetAllOperation<TEntityDocument> = new GetAllOperation(this.model);
+  private findByIdOperation: FindByIdOperation<TEntityDocument> = new FindByIdOperation(
     this.model,
   );
-  constructor(protected readonly model: Model<TEntity>) {}
-  private async validationErrorWrapper(fn: () => Promise<any>): Promise<TEntity> {
-    try {
-      const result = await fn();
-      return result;
-    } catch (err) {
-      if (err instanceof mongoose.Error.ValidationError) {
-        throw new ConflictException({
-          error: err.errors,
-          entity: this.model.name,
-        });
-      }
-      throw err;
-    }
+  constructor(protected readonly model: Model<TEntityDocument>, protected readonly joiSchema: Joi.Schema) { }
+  protected async validateCreateData(data: TEntityDTO) {
+    return this.joiSchema.validateAsync(data, { abortEarly: false });
   }
-  async create(data: TEntityDTO): Promise<TEntity> {
-    const result = await this.validationErrorWrapper(() =>
-      this.model.create(data),
-    );
+  async create(data: TEntityDTO): Promise<TEntityDocument> {
+    await this.validateCreateData(data);
+    const result = await this.model.create(data);
     return this.findById(result.id);
   }
-  async update(id: string, data: TEntityDTO): Promise<TEntity> {
+  protected async validateUpdateData(id: string, data: TEntityDTO) {
+    return Promise.all([idJoiSchema.validateAsync(id), this.joiSchema.validateAsync(data, { abortEarly: false })]);
+  }
+  async update(id: string, data: TEntityDTO): Promise<TEntityDocument> {
+    await this.validateUpdateData(id, data);
     const result = await this.findById(id);
-    await this.validationErrorWrapper(() =>
-      result.updateOne(
-        {
-          $set: data,
-        },
-        {
-          runValidators: true,
-        },
-      ),
+    await result.updateOne(
+      {
+        $set: data,
+      },
+      {
+        runValidators: true,
+      },
     );
     return this.findById(id);
   }
-  getAll(): Promise<TEntity[]> {
+  async getAll(): Promise<TEntityDocument[]> {
     return this.getAllOperation.execute();
   }
-  async findById(id: string): Promise<TEntity> {
+  async findById(id: string): Promise<TEntityDocument> {
     return this.findByIdOperation.execute(id);
   }
-  async delete(id: string): Promise<TEntity> {
+  async delete(id: string): Promise<TEntityDocument> {
     const result = await this.findById(id);
     await result.deleteOne();
     return result;
+  }
+  protected async createInternal(data: TEntity): Promise<TEntityDocument> {
+    const result = await this.model.create(data);
+    return this.findById(result.id);
+  }
+  protected async updateInternal(id: string, data: TEntity): Promise<TEntityDocument> {
+    const result = await this.findById(id);
+    await result.updateOne(
+      {
+        $set: data,
+      },
+      {
+        runValidators: true,
+      },
+    );
+    return this.findById(id);
   }
 }
