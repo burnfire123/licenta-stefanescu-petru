@@ -5,31 +5,20 @@ import {
   MongooseModuleOptions,
 } from "@nestjs/mongoose";
 import { Model } from "mongoose";
-import { Article, ArticleSchema } from "./Article";
-import {
-  Permission,
-  PermissionSchema,
-  Role,
-  RoleSchema,
-  RolePermission,
-  RolePermissionSchema,
-} from "./Authorization";
-import {
-  RejectedContent,
-  RejectedContentSchema,
-  ContentFilterRule,
-  ContentFilterRuleSchema,
-} from "./ContentFilter";
-import { Crawler, CrawlerSchema } from "./Crawler";
-import { Learner, LearnerSchema } from "./Learner";
-import { Publication, PublicationSchema } from "./Publication";
-import {
-  PublicationCrawler,
-  PublicationCrawlerSchema,
-} from "./PublicationCrawler";
-import { Target, TargetSchema } from "./Target";
-import { TrainData, TrainDataSchema } from "./TrainData";
-import { User, UserSchema, UserRole, UserRoleSchema } from "./User";
+import { Article, ArticleSchema } from "./article";
+import { Permission, PermissionSchema } from "./authorization/permission";
+import { Role, RoleSchema } from "./authorization/role";
+import { RolePermission, RolePermissionSchema } from "./authorization/rolepermission";
+import { ContentFilterRule, ContentFilterRuleSchema } from "./contentfilter";
+import { Crawler, CrawlerSchema } from "./crawler";
+import { Learner, LearnerSchema } from "./learner";
+import { Publication, PublicationSchema } from "./publication";
+import { PublicationCrawler, PublicationCrawlerSchema } from "./publicationcrawler";
+import { RejectedContent, RejectedContentSchema } from "./rejectedcontent";
+import { Target, TargetSchema } from "./target";
+import { TrainData, TrainDataSchema } from "./traindata";
+import { User, UserSchema } from "./user";
+import { UserRole, UserRoleSchema } from "./userrole";
 
 export default {
   MAX_NAME_LENGTH: 50,
