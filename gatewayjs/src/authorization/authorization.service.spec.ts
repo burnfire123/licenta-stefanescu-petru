@@ -17,7 +17,7 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import PasswordUtils from "../operations/User/PasswordUtils";
-import { UserStatus } from "../models/User";
+import { UserStatus } from "../models/user/UserStatus";
 
 describe("AuthorizationService", () => {
   let service: AuthorizationService;
