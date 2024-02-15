@@ -1,3 +1,3 @@
 import { UserDocument } from ".";
 
-export type WithCurrentUser<T> = T & { currentUser: UserDocument };
+export type WithCurrentUser<T> = Omit<T, "userId"> & { currentUser: UserDocument };
