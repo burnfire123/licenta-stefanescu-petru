@@ -12,26 +12,26 @@ import { IBaseController } from "./base.controller.interface";
 import { Document } from "mongoose";
 
 @Controller()
-export abstract class BaseController<TEntity extends Document, TEntityDTO> implements IBaseController<TEntity, TEntityDTO> {
-  constructor(protected service: ICRUDService<TEntity, TEntityDTO>) {}
+export abstract class BaseController<TEntity, TEntityDocument extends Document, TEntityDTO> implements IBaseController<TEntity, TEntityDocument, TEntityDTO> {
+  constructor(protected service: ICRUDService<TEntity, TEntityDocument, TEntityDTO>) {}
   @Post()
-  create(@Body() data: TEntityDTO): Promise<TEntity> {
+  async create(@Body() data: TEntityDTO): Promise<TEntityDocument> {
     return this.service.create(data);
   }
   @Put(":id")
-  update(@Param("id") id: string, @Body() data: TEntityDTO): Promise<TEntity> {
+  async update(@Param("id") id: string, @Body() data: TEntityDTO): Promise<TEntityDocument> {
     return this.service.update(id, data);
   }
   @Get()
-  getAll(): Promise<TEntity[]> {
+  getAll(): Promise<TEntityDocument[]> {
     return this.service.getAll();
   }
   @Get(":id")
-  findById(@Param("id") id: string): Promise<TEntity> {
+  findById(@Param("id") id: string): Promise<TEntityDocument> {
     return this.service.findById(id);
   }
   @Delete(":id")
-  delete(@Param("id") id: string): Promise<TEntity> {
+  delete(@Param("id") id: string): Promise<TEntityDocument> {
     return this.service.delete(id);
   }
 }
