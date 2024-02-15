@@ -1,12 +1,8 @@
-import {
-  ContentFilterRule,
-  ContentFilterRuleMatchAction,
-  ContentFilterRuleType,
-  RejectedContent,
-} from "../models/ContentFilter";
-import { Article } from "../models/Article";
 import FindByIdOperation from "../operations/FindByIdOperation";
 import { Model } from "mongoose";
+import { Article, ArticleDocument } from "../models/article";
+import { RejectedContent } from "../models/rejectedcontent";
+import { ContentFilterRule, ContentFilterRuleDocument, ContentFilterRuleMatchAction, ContentFilterRuleType } from "../models/contentfilter";
 
 export default class ArticleContentFilterActions {
   private findArticleByIdOperation: FindByIdOperation<Article> =
@@ -20,9 +16,9 @@ export default class ArticleContentFilterActions {
     rule,
     article,
   }: {
-    rule: ContentFilterRule;
-    article: Article;
-  }): Promise<Article> {
+    rule: ContentFilterRuleDocument;
+    article: ArticleDocument;
+  }): Promise<ArticleDocument> {
     const { type: ruleType, value, matchAction } = rule;
     const newContent = [],
       rejectedContent = [];

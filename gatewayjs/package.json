@@ -75,7 +75,7 @@
   "jest": {
     "testTimeout": 100000000,
     "silent": false,
-    "verbose": true,
+    "verbose": false,
     "moduleFileExtensions": [
       "js",
       "json",

@@ -1,5 +1,5 @@
 import { ICRUDService } from "../business/crudservice/crudservice.interface";
-import { ArticleDocument } from "../models/article";
+import { Article, ArticleDocument } from "../models/article";
 import { ArticleDTO } from "../models/article/dto";
 
-export interface IArticleService extends ICRUDService<ArticleDocument, ArticleDTO> {}
+export interface IArticleService extends ICRUDService<Article, ArticleDocument, ArticleDTO> {}
