@@ -1,16 +1,18 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
-import { Role } from "../models/Authorization";
-import { User, ILoginData, UserRole } from "../models/User";
+import { Role } from "../models/authorization/role";
+import { User, UserDocument } from "../models/user";
+import { ChangeUserPasswordDTO } from "../models/user/ChangeUserPasswordDTO";
+import { LoginUserDTO } from "../models/user/LoginUserDTO";
+import { RegisterUserDTO } from "../models/user/RegisterUserDTO";
+import { UserRole } from "../models/userrole";
 import ChangeUserPasswordOperation from "../operations/User/ChangeUserPasswordOperation";
 import FindUserByTokenOperation from "../operations/User/FindUserByTokenOperation";
 import LoginUserOperation from "../operations/User/LoginUserOperation";
 import RegisterUserOperation from "../operations/User/RegisterUserOperation";
 import {
   IUserService,
-  IRegisterData,
-  IChangePasswordData,
 } from "./user.interface";
 
 @Injectable()
@@ -37,16 +39,16 @@ export class UserService implements IUserService {
       this.userModel,
     );
   }
-  findUserByToken(token: string): Promise<User> {
+  findUserByToken(token: string): Promise<UserDocument> {
     return this.findUserByTokenOperation.execute(token);
   }
-  async register(data: IRegisterData): Promise<User & { token: string }> {
+  async register(data: RegisterUserDTO): Promise<User & { token: string }> {
     return this.registerUserOperation.execute(data);
   }
-  async login(data: ILoginData): Promise<{ token: string }> {
+  async login(data: LoginUserDTO): Promise<{ token: string }> {
     return this.loginUserOperation.execute(data);
   }
-  async changePassword(data: IChangePasswordData): Promise<{ token: string }> {
+  async changePassword(data: ChangeUserPasswordDTO): Promise<{ token: string }> {
     return this.changeUserPasswordOperation.execute(data);
   }
 }

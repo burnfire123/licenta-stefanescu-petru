@@ -1,22 +1,11 @@
-import { User, ILoginData } from "../models/User";
-
-export interface IRegisterData {
-  firstName: string;
-  lastName: string;
-  username: string;
-  password: string;
-  roleId: string;
-}
-
-export interface IChangePasswordData {
-  username: string;
-  oldPassword: string;
-  newPassword: string;
-}
+import { User, UserDocument } from "../models/user";
+import { ChangeUserPasswordDTO } from "../models/user/ChangeUserPasswordDTO";
+import { LoginUserDTO } from "../models/user/LoginUserDTO";
+import { RegisterUserDTO } from "../models/user/RegisterUserDTO";
 
 export interface IUserService {
-  register(data: IRegisterData): Promise<User & { token: string }>;
-  login(data: ILoginData): Promise<{ token: string }>;
-  changePassword(data: IChangePasswordData): Promise<{ token: string }>;
-  findUserByToken(token: string): Promise<User>;
+  register(data: RegisterUserDTO): Promise<User & { token: string }>;
+  login(data: LoginUserDTO): Promise<{ token: string }>;
+  changePassword(data: ChangeUserPasswordDTO): Promise<{ token: string }>;
+  findUserByToken(token: string): Promise<UserDocument>;
 }

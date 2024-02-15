@@ -5,7 +5,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
 import { commonModuleImports } from "../models/constants";
-import { User, UserStatus } from "../models/User";
+import { User, UserDocument } from "../models/user";
+import { UserStatus } from "../models/user/UserStatus";
 import PasswordUtils from "../operations/User/PasswordUtils";
 import {
   cleanCollections,
@@ -210,13 +211,11 @@ describe(User.name, () => {
         roleId: role.id,
         username,
       });
-      expect(result.passwords).toHaveLength(1);
-      expect(result.passwords.at(0).active).toBe(true);
+      expect(result.passwords).toBeUndefined();
       expect(result.token).toBeTruthy();
-      expect(result.passwords.at(0).value).not.toEqual(password);
       expect(result.roleAssignments).toHaveLength(1);
       expect(result.roleAssignments.at(0).active).toBe(true);
-      expect(result.roleAssignments.at(0).role.id).toEqual(role.id);
+      expect(result.roleAssignments.at(0).role._id.toString()).toEqual(role.id);
     });
   });
   describe("Change password", () => {
@@ -317,7 +316,7 @@ describe(User.name, () => {
           newPassword: password,
         }),
       ).resolves.toBeTruthy();
-      const newUser = await findOneById<User>(
+      const newUser = await findOneById<UserDocument>(
         connection.models[User.name],
         user.id,
       );
