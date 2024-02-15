@@ -1,8 +1,8 @@
 import { IsMongoId, IsString } from "class-validator";
 import { Model } from "mongoose";
-import { Article } from "src/src/models/article";
-import { ContentFilterRule, ContentFilterRuleDocument } from "src/src/models/contentfilter";
-import { RejectedContent } from "src/src/models/rejectedcontent";
+import { Article } from "../../models/article";
+import { ContentFilterRule, ContentFilterRuleDocument } from "../../models/contentfilter";
+import { RejectedContent } from "../../models/rejectedcontent";
 import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
 import FindByIdOperation from "../FindByIdOperation";
 import GetAllOperation from "../GetAllOperation";

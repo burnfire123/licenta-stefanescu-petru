@@ -3,7 +3,7 @@ import FindUserPasswordOperation from "./FindUserPasswordOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import PasswordUtils from "./PasswordUtils";
 import { Model } from "mongoose";
-import { User } from "src/src/models/user";
+import { User } from "../../models/user";
 import { IsNotEmpty, IsString } from "class-validator";
 
 class IInput {

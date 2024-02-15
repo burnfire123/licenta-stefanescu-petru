@@ -3,29 +3,13 @@ import PasswordUtils from "./PasswordUtils";
 import FindByIdOperation from "../FindByIdOperation";
 import { ConflictException } from "@nestjs/common";
 import { Model } from "mongoose";
-import { IsMongoId, IsNotEmpty, IsString, MinLength } from "class-validator";
-import { User } from "src/src/models/user";
-import { Role } from "src/src/models/authorization/role";
-import { UserRole } from "src/src/models/userrole";
-import { UserStatus } from "src/src/models/user/UserStatus";
+import { User } from "../../models/user";
+import { Role } from "../../models/authorization/role";
+import { UserRole } from "../../models/userrole";
+import { UserStatus } from "../../models/user/UserStatus";
+import { RegisterUserDTO } from "../../models/user/RegisterUserDTO";
 
-class IInput {
-  @IsString()
-  @IsNotEmpty()
-  firstName: string;
-  @IsString()
-  @IsNotEmpty()
-  lastName: string;
-  @IsString()
-  @MinLength(5)
-  username: string;
-  @IsString()
-  @IsNotEmpty()
-  password: string;
-  @IsString()
-  @IsMongoId()
-  roleId: string;
-}
+type IInput = RegisterUserDTO;
 
 type IOutput = User & { token: string };
 
@@ -81,7 +65,8 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
       user: createdUserId,
       active: true,
     });
-    const dbUser = await this.findUserByIdOperation.execute(createdUserId);
-    return Object.assign(dbUser, { token });
+    const dbUser = (await this.findUserByIdOperation.execute(createdUserId)).toObject();
+    delete dbUser.passwords;
+    return { ...dbUser, token };
   }
 }

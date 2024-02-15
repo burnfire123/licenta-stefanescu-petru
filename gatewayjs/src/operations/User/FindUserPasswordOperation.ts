@@ -4,12 +4,12 @@ import { ConflictException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 import PasswordUtils from "./PasswordUtils";
-import { ILoginData } from "src/src/models/user/ILoginData";
-import { UserPassword } from "src/src/models/user/UserPassword";
-import { User } from "src/src/models/user";
-import { UserStatus } from "src/src/models/user/UserStatus";
+import { UserPassword } from "../../models/user/UserPassword";
+import { User } from "../../models/user";
+import { UserStatus } from "../../models/user/UserStatus";
+import { LoginUserDTO } from "../../models/user/LoginUserDTO";
 
-type IInput = ILoginData;
+type IInput = LoginUserDTO;
 type IOutput = UserPassword & { userId: string };
 
 export default class FindUserPasswordOperation extends Operation<

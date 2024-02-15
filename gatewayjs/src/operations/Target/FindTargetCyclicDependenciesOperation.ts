@@ -4,8 +4,8 @@ import { FindGraphCycle } from "../../utils/graph/GraphAlgorithms";
 import Graph from "../../utils/graph/Graph";
 import { Model } from "mongoose";
 import { faker } from "@faker-js/faker";
-import { Target } from "src/src/models/target";
-import { TargetDTO } from "src/src/models/target/dto";
+import { Target } from "../../models/target";
+import { TargetDTO } from "../../models/target/dto";
 
 type IInput = Pick<TargetDTO, "relations"> & { id?: string };
 type IOutput = boolean;

@@ -1,6 +1,6 @@
 import { IsNotEmpty, IsString } from "class-validator";
 import { Model } from "mongoose";
-import { User } from "src/src/models/user";
+import { User } from "../../models/user";
 import { Operation } from "../Operation";
 import FindUserPasswordOperation from "./FindUserPasswordOperation";
 

@@ -7,7 +7,7 @@ import { Model } from "mongoose";
 import { Learner } from "../../models/learner";
 import { User, UserDocument } from "../../models/user";
 import { UserRole } from "../../models/userrole";
-import { UserStatus } from "src/src/models/user/UserStatus";
+import { UserStatus } from "../../models/user/UserStatus";
 import { IsMongoId, IsNotEmpty, IsString } from "class-validator";
 
 export class IAuthorizeLearnerInput {
