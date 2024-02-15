@@ -4,23 +4,24 @@ import { Model } from "mongoose";
 import { EventEmitter } from "stream";
 import CRUDService from "../business/crudservice/crudservice.service";
 import EmitEventServiceDecorator from "../business/decorators/EmitEventServiceDecorator";
-import { Article } from "../models/Article";
-import { TrainData } from "../models/TrainData";
+import { Article } from "../models/article";
+import { TrainData, TrainDataDocument } from "../models/traindata";
+import { TrainDataDTO, trainDataJoiSchema } from "../models/traindata/dto";
 import FindByIdOperation from "../operations/FindByIdOperation";
 import { ITrainDataService } from "./train-data.interface";
 
 @Injectable()
 export class TrainDataService
-  extends CRUDService<TrainData>
+  extends CRUDService<TrainData, TrainDataDocument, TrainDataDTO>
   implements ITrainDataService
 {
   private findArticleByIdOperation: FindByIdOperation<Article> =
     new FindByIdOperation(this.articleModel);
   constructor(
-    @InjectModel(TrainData.name) trainDataModel: Model<TrainData>,
+    @InjectModel(TrainData.name) trainDataModel: Model<TrainDataDocument>,
     @InjectModel(Article.name) private readonly articleModel: Model<Article>,
   ) {
-    super(trainDataModel);
+    super(trainDataModel, trainDataJoiSchema);
   }
   private paragraphExistsInArticle(
     paragraph: string,
@@ -29,7 +30,7 @@ export class TrainDataService
     const { content } = article;
     return !!content.find((p) => p === paragraph);
   }
-  async create(data: TrainData): Promise<TrainData> {
+  async create(data: TrainDataDTO): Promise<TrainDataDocument> {
     const sourceArticle = await this.findArticleByIdOperation.execute(
       data.articleId,
     );
@@ -40,16 +41,14 @@ export class TrainDataService
         paragraph: data.paragraph,
       });
     }
-    return super.create(
-      Object.assign({
-        ...data,
-        sourceArticle,
-      }),
-    );
+    return this.createInternal({
+      ...data,
+      sourceArticle,
+    });
   }
-  async update(id: string, data: TrainData): Promise<TrainData> {
+  async update(id: string, data: TrainDataDTO): Promise<TrainDataDocument> {
     const sourceArticle = await this.findArticleByIdOperation.execute(
-      data?.articleId,
+      data.articleId,
     );
     if (!this.paragraphExistsInArticle(data.paragraph, sourceArticle)) {
       throw new ConflictException({
@@ -58,19 +57,16 @@ export class TrainDataService
         paragraph: data.paragraph,
       });
     }
-    return super.update(
-      id,
-      Object.assign({
-        ...data,
-        sourceArticle,
-      }),
-    );
+    return this.updateInternal(id, {
+      ...data,
+      sourceArticle,
+    })
   }
 }
 
 @Injectable()
 export class EventEmittingTrainDataService
-  extends EmitEventServiceDecorator<TrainData>
+  extends EmitEventServiceDecorator<TrainData, TrainDataDocument, TrainDataDTO>
   implements ITrainDataService
 {
   service: ITrainDataService;

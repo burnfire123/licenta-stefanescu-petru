@@ -5,9 +5,9 @@ import { Test, TestingModule } from "@nestjs/testing";
 import EventEmitter from "events";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
-import { Article } from "../models/Article";
+import { Article, ArticleDocument } from "../models/article";
 import { commonModuleImports } from "../models/constants";
-import { TrainData } from "../models/TrainData";
+import { TrainData } from "../models/traindata";
 import {
   cleanCollections,
   expectControllerToNotFindAnyElements,
@@ -69,20 +69,24 @@ describe(TrainData.name, () => {
       const article = await mockArticle(connection);
       await expect(
         controller.create(
-          Object.assign({
+          {
             articleId: article.id,
             paragraph: null,
-          }),
+            labels: {}
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
     it("Should not create the train data if provided article doesn't exist", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             articleId: faker.database.mongodbObjectId(),
             paragraph: faker.lorem.paragraph(),
-          }),
+            labels: {
+              happy: 1,
+            }
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -90,10 +94,11 @@ describe(TrainData.name, () => {
       const article = await mockArticle(connection);
       await expect(
         controller.create(
-          Object.assign({
+          {
             articleId: article.id,
             paragraph: faker.lorem.paragraph(),
-          }),
+            labels: {}
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
@@ -104,10 +109,11 @@ describe(TrainData.name, () => {
       });
       await expect(
         controller.create(
-          Object.assign({
+          {
             articleId: article.id,
             paragraph,
-          }),
+            labels: {}
+          },
         ),
       ).resolves.toMatchObject({
         paragraph,
@@ -119,12 +125,13 @@ describe(TrainData.name, () => {
         content: [paragraph],
       });
       await controller.create(
-        Object.assign({
+        {
           articleId: article.id,
           paragraph,
-        }),
+          labels: {}
+        },
       );
-      const newArticle = await findOneById<Article>(
+      const newArticle = await findOneById<ArticleDocument>(
         connection.models[Article.name],
         article.id,
       );
@@ -155,7 +162,6 @@ describe(TrainData.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -167,10 +173,11 @@ describe(TrainData.name, () => {
       await expect(
         controller.update(
           trainData.id,
-          Object.assign({
+          {
             paragraph: null,
             articleId: trainData.sourceArticle.id,
-          }),
+            labels: {}
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
@@ -179,10 +186,11 @@ describe(TrainData.name, () => {
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             paragraph: trainData.sourceArticle.content[0],
             articleId: trainData.sourceArticle.id,
-          }),
+            labels: {}
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -191,10 +199,11 @@ describe(TrainData.name, () => {
       await expect(
         controller.update(
           trainData.id,
-          Object.assign({
+          {
             articleId: faker.database.mongodbObjectId(),
             paragraph: faker.lorem.paragraph(),
-          }),
+            labels: {}
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -204,10 +213,11 @@ describe(TrainData.name, () => {
       await expect(
         controller.update(
           trainData.id,
-          Object.assign({
+          {
             articleId: article.id,
             paragraph: faker.lorem.paragraph(),
-          }),
+            labels: {}
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
@@ -215,11 +225,11 @@ describe(TrainData.name, () => {
       const trainData = await mockEntity(connection);
       const result = await controller.update(
         trainData.id,
-        Object.assign({
+        {
           ...trainData,
           articleId: trainData.sourceArticle.id,
           paragraph: trainData.sourceArticle.content[0],
-        }),
+        },
       );
       expect(typeof result.id).toBe("string");
     });
@@ -243,7 +253,7 @@ describe(TrainData.name, () => {
     it("Should find the train data if provided id is correct, delete it, and delete reference from article", async () => {
       const trainData = await mockTrainData(connection);
       await expect(controller.delete(trainData.id)).resolves.toBeTruthy();
-      const newArticle = await findOneById<Article>(
+      const newArticle = await findOneById<ArticleDocument>(
         connection.models[Article.name],
         trainData.sourceArticle.id,
       );
