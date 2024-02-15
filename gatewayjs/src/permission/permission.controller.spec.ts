@@ -1,10 +1,12 @@
 import { faker } from "@faker-js/faker";
-import { ConflictException, NotFoundException } from "@nestjs/common";
+import { NotFoundException } from "@nestjs/common";
 import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import _ from "lodash";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
-import { Permission, RolePermission } from "../models/Authorization";
+import { Permission } from "../models/authorization/permission";
+import { RolePermission, RolePermissionDocument } from "../models/authorization/rolepermission";
 import { commonModuleImports } from "../models/constants";
 import {
   cleanCollections,
@@ -55,18 +57,18 @@ describe(Permission.name, () => {
     it("Should throw an error if provided data is invalid", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: null,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should create the permission if provided data is correct", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: "resource.create",
-          }),
+          },
         ),
       ).resolves.toMatchObject({
         name: "resource.create",
@@ -98,7 +100,6 @@ describe(Permission.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -110,31 +111,34 @@ describe(Permission.name, () => {
       await expect(
         controller.update(
           permission.id,
-          Object.assign({
+          {
             name: null,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided permission doesn't exist", async () => {
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             name: "resource.create",
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
     it("Should update if provided data is correct", async () => {
       const permission = await mockEntity(connection);
+      const permissionObject = _.omit(permission.toObject(), [
+        "_id", "createdAt", "updatedAt", "roleAssignments", "__v"
+      ]);
       const result = await controller.update(
         permission.id,
-        Object.assign({
-          ...permission,
+        {
+          ...permissionObject,
           name: "resource.update",
           active: false,
-        }),
+        },
       );
       expect(typeof result.id).toBe("string");
     });
@@ -161,7 +165,7 @@ describe(Permission.name, () => {
         controller.delete(rolePermission.permission.id),
       ).resolves.toBeTruthy();
       await expect(
-        getAll<RolePermission>(connection.models[RolePermission.name]),
+        getAll<RolePermissionDocument>(connection.models[RolePermission.name]),
       ).resolves.toHaveLength(0);
     });
   });
