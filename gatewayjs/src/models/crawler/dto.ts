@@ -8,6 +8,7 @@ export class CrawlerDTO {
 }
 
 export const crawlerJoiSchema = Joi.object({
+	currentUser: Joi.any().required(),
 	type: Joi.string().min(1).required(),
 	active: Joi.bool().optional(),
 	configs: Joi.array().items(Joi.object({

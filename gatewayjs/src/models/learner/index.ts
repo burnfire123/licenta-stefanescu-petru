@@ -1,15 +1,14 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IsNotEmpty, IsString } from "class-validator";
 import * as mongoose from "mongoose";
-import { User } from "../user";
+import { User, UserDocument } from "../user";
 
 export class LearnerConfig {
 	@IsString()
 	@IsNotEmpty()
 	name: string;
-	@IsString()
 	@IsNotEmpty()
-	value: string;
+	value: any;
 }
 
 export type LearnerStatus =
@@ -23,6 +22,7 @@ export type LearnerStatus =
 	timestamps: true,
 })
 export class Learner {
+	id?: string;
 	@Prop({
 		required: true,
 		default: true,
@@ -33,8 +33,7 @@ export class Learner {
 		type: mongoose.Schema.Types.ObjectId,
 		ref: "User",
 	})
-	user?: User;
-	userId: string;
+	user: UserDocument;
 	@Prop({
 		required: true,
 		default: "offline",

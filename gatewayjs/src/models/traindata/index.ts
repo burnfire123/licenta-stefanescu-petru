@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { Article } from "../article";
+import { ArticleDocument } from "../article";
 import * as mongoose from "mongoose";
 
 @Schema({
@@ -12,8 +12,7 @@ export class TrainData {
 		type: mongoose.Schema.Types.ObjectId,
 		ref: "Article",
 	})
-	sourceArticle?: Article;
-	articleId?: string;
+	sourceArticle?: ArticleDocument;
 	@Prop({
 		required: true,
 	})

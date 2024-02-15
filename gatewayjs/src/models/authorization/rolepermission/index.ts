@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import * as mongoose from "mongoose";
-import { Permission } from "../permission";
-import { Role } from "../role";
+import { PermissionDocument } from "../permission";
+import { RoleDocument } from "../role";
 
 @Schema({
 	timestamps: true,
@@ -17,15 +17,13 @@ export class RolePermission {
 		ref: "Permission",
 		type: mongoose.Schema.Types.ObjectId,
 	})
-	permission: Permission;
+	permission: PermissionDocument;
 	@Prop({
 		required: true,
 		ref: "Role",
 		type: mongoose.Schema.Types.ObjectId,
 	})
-	role: Role;
-	roleId?: string;
-	permissionId?: string;
+	role: RoleDocument;
 }
 
 export type RolePermissionDocument = mongoose.HydratedDocument<RolePermission>;

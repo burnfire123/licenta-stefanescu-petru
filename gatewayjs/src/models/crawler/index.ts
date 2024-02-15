@@ -1,17 +1,16 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IsNotEmpty, IsString } from "class-validator";
 import * as mongoose from "mongoose";
-import { Publication } from "../publication";
-import { PublicationCrawler } from "../publicationcrawler";
-import { User } from "../user";
+import { PublicationDocument } from "../publication";
+import { PublicationCrawlerDocument } from "../publicationcrawler";
+import { UserDocument } from "../user";
 
 export class CrawlerConfig {
 	@IsString()
 	@IsNotEmpty()
 	name: string;
-	@IsString()
 	@IsNotEmpty()
-	value: string;
+	value: unknown;
 }
 
 @Schema({
@@ -37,8 +36,8 @@ export class Crawler {
 			},
 		],
 	})
-	publicationCrawlers: PublicationCrawler[];
-	publications: Publication[];
+	publicationCrawlers: PublicationCrawlerDocument[];
+	publications: PublicationDocument[];
 	@Prop({
 		required: true,
 		default: [],
@@ -55,8 +54,7 @@ export class Crawler {
 		type: mongoose.Schema.Types.ObjectId,
 		ref: "User",
 	})
-	user?: User;
-	userId?: string;
+	user: UserDocument;
 }
 
 export type CrawlerDocument = mongoose.HydratedDocument<Crawler>;

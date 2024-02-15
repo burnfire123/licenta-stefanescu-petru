@@ -1,8 +1,8 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import * as mongoose from "mongoose";
-import { Article } from "../article";
-import { Crawler } from "../crawler";
-import { PublicationCrawler } from "../publicationcrawler";
+import { ArticleDocument } from "../article";
+import { CrawlerDocument } from "../crawler";
+import { PublicationCrawler, PublicationCrawlerDocument } from "../publicationcrawler";
 
 @Schema({
 	timestamps: true,
@@ -28,13 +28,13 @@ export class Publication {
 			},
 		],
 	})
-	articles: Article[];
+	articles: ArticleDocument[];
 	@Prop({
 		type: mongoose.Schema.Types.ObjectId,
 		ref: PublicationCrawler.name,
 	})
-	publicationCrawler: PublicationCrawler;
-	crawler: Crawler;
+	publicationCrawler: PublicationCrawlerDocument;
+	crawler: CrawlerDocument;
 	crawlerId?: string;
 }
 

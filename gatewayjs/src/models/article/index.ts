@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose, { HydratedDocument } from "mongoose";
-import { Publication } from "../publication";
+import { Publication, PublicationDocument } from "../publication";
 import { RejectedContent } from "../rejectedcontent";
 import { TargetOccurrence } from "../target/targetoccurrence";
 import { TrainData } from "../traindata";
@@ -29,8 +29,7 @@ export class Article {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Publication",
   })
-  publication?: Publication;
-  publicationId?: string;
+  publication: PublicationDocument;
   occurrences?: TargetOccurrence[];
   @Prop({
     required: true,
@@ -42,7 +41,7 @@ export class Article {
     ],
     default: [],
   })
-  rejectedContent?: RejectedContent[];
+  rejectedContent: RejectedContent[];
   @Prop({
     required: true,
     type: [
@@ -53,7 +52,7 @@ export class Article {
     ],
     default: [],
   })
-  trainingData?: TrainData[];
+  trainingData: TrainData[];
 }
 
 export type ArticleDocument = HydratedDocument<Article>;

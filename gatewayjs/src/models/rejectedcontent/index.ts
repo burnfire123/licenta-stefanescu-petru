@@ -23,7 +23,6 @@ export class RejectedContent {
 		ref: "ContentFilterRule",
 	})
 	rejectionRule: ContentFilterRuleDocument;
-	articleId?: mongoose.ObjectId;
 }
 
 export type RejectedContentDocument = mongoose.HydratedDocument<RejectedContent>;

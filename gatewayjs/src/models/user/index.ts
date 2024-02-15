@@ -5,6 +5,7 @@ import * as mongoose from "mongoose";
 import { Crawler } from "../crawler";
 import { Learner } from "../learner";
 import { UserRole } from "../userrole";
+import { Expose } from "class-transformer";
 
 @Schema({
 	timestamps: true,
@@ -13,21 +14,25 @@ export class User {
 	@Prop({
 		required: true,
 	})
+	@Expose()
 	firstName: string;
 	@Prop({
 		required: true,
 	})
+	@Expose()
 	lastName: string;
 	@Prop({
 		required: true,
 		unique: true,
 	})
+	@Expose()
 	username: string;
 	@Prop({
 		required: true,
 		default: "active",
 		enum: ["active", "disabled"],
 	})
+	@Expose()
 	status: UserStatus;
 	@Prop({
 		required: true,
@@ -44,7 +49,8 @@ export class User {
 			},
 		],
 	})
-	crawlers?: Crawler[];
+	@Expose()
+	crawlers: Crawler[];
 	@Prop({
 		required: true,
 		default: [],
@@ -55,7 +61,8 @@ export class User {
 			},
 		],
 	})
-	learners?: Learner[];
+	@Expose()
+	learners: Learner[];
 	@Prop({
 		required: true,
 		default: [],
@@ -66,6 +73,7 @@ export class User {
 			},
 		],
 	})
+	@Expose()
 	roleAssignments: UserRole[];
 }
 

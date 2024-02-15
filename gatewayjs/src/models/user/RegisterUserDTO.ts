@@ -1,5 +1,5 @@
 import Joi from "joi";
-import { idJoiSchema } from "src/src/utils/validation/id.joischema";
+import { idJoiSchema } from "../../utils/validation/id.joischema";
 
 export class RegisterUserDTO {
 	firstName: string;
