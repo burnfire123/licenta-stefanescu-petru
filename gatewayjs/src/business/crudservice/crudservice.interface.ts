@@ -1,25 +1,27 @@
-export interface ICreateService<Entity> {
-  create(data: Entity): Promise<Entity>;
+import { Document } from "mongoose";
+
+export interface ICreateService<TEntityDocument extends Document, TEntityDTO> {
+  create(data: TEntityDTO): Promise<TEntityDocument>;
 }
 
-export interface IGetAllService<Entity> {
-  getAll(): Promise<Entity[]>;
+export interface IGetAllService<TEntity> {
+  getAll(): Promise<TEntity[]>;
 }
 
-export interface IFindByIdService<Entity> {
-  findById(id: string): Promise<Entity>;
+export interface IFindByIdService<TEntityDocument extends Document> {
+  findById(id: string): Promise<TEntityDocument>;
 }
 
-export interface IDeleteService<Entity> {
-  delete(id: string): Promise<Entity>;
+export interface IDeleteService<TEntityDocument extends Document> {
+  delete(id: string): Promise<TEntityDocument>;
 }
 
-export interface IUpdateService<Entity> {
-  update(id: string, data: Entity): Promise<Entity>;
+export interface IUpdateService<TEntityDocument extends Document, TEntityDTO> {
+  update(id: string, data: TEntityDTO): Promise<TEntityDocument>;
 }
-export interface ICRUDService<T>
-  extends ICreateService<T>,
-    IUpdateService<T>,
-    IGetAllService<T>,
-    IFindByIdService<T>,
-    IDeleteService<T> {}
+export interface ICRUDService<TEntity, TEntityDocument extends Document, TEntityDTO>
+  extends ICreateService<TEntityDocument, TEntityDTO>,
+    IUpdateService<TEntityDocument, TEntityDTO>,
+    IGetAllService<TEntityDocument>,
+    IFindByIdService<TEntityDocument>,
+    IDeleteService<TEntityDocument> {}

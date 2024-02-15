@@ -1,8 +1,9 @@
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
+import { Article, ArticleDocument } from "../../models/article";
+import { ContentFilterRule } from "../../models/contentfilter";
+import { RejectedContent } from "../../models/rejectedcontent";
 import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
-import { Article } from "../../models/Article";
-import { ContentFilterRule, RejectedContent } from "../../models/ContentFilter";
 import FindByIdOperation from "../FindByIdOperation";
 import GetAllOperation from "../GetAllOperation";
 import { Operation } from "../Operation";
@@ -31,8 +32,8 @@ export default class ApplyFiltersOperation extends Operation<void, void> {
   async execute(): Promise<void> {
     const [deleteRules, rejectRules] =
       await this.contentFilterActions.getRulesGroupedByMatchAction();
-    const articles: Article[] = await this.getAllArticlesOperation.execute();
-    const newArticles: Article[] = [];
+    const articles: ArticleDocument[] = await this.getAllArticlesOperation.execute();
+    const newArticles: ArticleDocument[] = [];
     for (const rule of deleteRules) {
       for (const article of articles) {
         newArticles.push(

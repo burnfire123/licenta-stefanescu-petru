@@ -1,10 +1,15 @@
+import { IsNotEmpty, IsString } from "class-validator";
 import { Model } from "mongoose";
-import { User } from "src/src/models/User";
+import { User } from "../../models/user";
 import { Operation } from "../Operation";
 import FindUserPasswordOperation from "./FindUserPasswordOperation";
 
-interface IInput {
+class IInput {
+  @IsString()
+  @IsNotEmpty()
   username: string;
+  @IsString()
+  @IsNotEmpty()
   password: string;
 }
 

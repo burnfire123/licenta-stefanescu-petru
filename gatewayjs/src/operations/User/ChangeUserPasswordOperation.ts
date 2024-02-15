@@ -2,12 +2,19 @@ import { Operation } from "../Operation";
 import FindUserPasswordOperation from "./FindUserPasswordOperation";
 import FindByIdOperation from "../FindByIdOperation";
 import PasswordUtils from "./PasswordUtils";
-import { User } from "../../models/User";
 import { Model } from "mongoose";
+import { User } from "../../models/user";
+import { IsNotEmpty, IsString } from "class-validator";
 
-interface IInput {
+class IInput {
+  @IsString()
+  @IsNotEmpty()
   username: string;
+  @IsString()
+  @IsNotEmpty()
   oldPassword: string;
+  @IsString()
+  @IsNotEmpty()
   newPassword: string;
 }
 

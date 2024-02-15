@@ -2,17 +2,14 @@ import { Operation } from "../Operation";
 import PasswordUtils from "./PasswordUtils";
 import FindByIdOperation from "../FindByIdOperation";
 import { ConflictException } from "@nestjs/common";
-import { Role } from "../../models/Authorization";
-import { User, UserRole, UserStatus } from "../../models/User";
 import { Model } from "mongoose";
+import { User } from "../../models/user";
+import { Role } from "../../models/authorization/role";
+import { UserRole } from "../../models/userrole";
+import { UserStatus } from "../../models/user/UserStatus";
+import { RegisterUserDTO } from "../../models/user/RegisterUserDTO";
 
-interface IInput {
-  firstName: string;
-  lastName: string;
-  username: string;
-  password: string;
-  roleId: string;
-}
+type IInput = RegisterUserDTO;
 
 type IOutput = User & { token: string };
 
@@ -68,7 +65,8 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
       user: createdUserId,
       active: true,
     });
-    const dbUser = await this.findUserByIdOperation.execute(createdUserId);
-    return Object.assign(dbUser, { token });
+    const dbUser = (await this.findUserByIdOperation.execute(createdUserId)).toObject();
+    delete dbUser.passwords;
+    return { ...dbUser, token };
   }
 }

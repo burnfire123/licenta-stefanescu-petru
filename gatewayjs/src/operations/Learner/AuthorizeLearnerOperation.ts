@@ -3,11 +3,21 @@ import FindByIdOperation from "../FindByIdOperation";
 import FindUserByTokenOperation from "../User/FindUserByTokenOperation";
 import FindUserRolesPermissionsOperation from "../User/FindUserRolesPermissionsOperation";
 import { UnauthorizedException } from "@nestjs/common";
-import { Learner } from "../../models/Learner";
-import { User, UserRole, UserStatus } from "../../models/User";
 import { Model } from "mongoose";
+import { Learner } from "../../models/learner";
+import { User, UserDocument } from "../../models/user";
+import { UserRole } from "../../models/userrole";
+import { UserStatus } from "../../models/user/UserStatus";
+import { IsMongoId, IsNotEmpty, IsString } from "class-validator";
 
-export type IAuthorizeLearnerInput = { learnerId: string; token: string };
+export class IAuthorizeLearnerInput {
+  @IsString()
+  @IsMongoId()
+  learnerId: string;
+  @IsString()
+  @IsNotEmpty()
+  token: string
+};
 export type IAuthorizeLearnerOutput = void;
 
 export default class AuthorizeLearnerOperation extends Operation<
@@ -52,7 +62,7 @@ export default class AuthorizeLearnerOperation extends Operation<
         id: data.learnerId,
       });
     }
-    let user: User;
+    let user: UserDocument;
     try {
       user = await this.findUserByTokenOperation.execute(data.token);
     } catch {

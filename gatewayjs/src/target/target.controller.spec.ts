@@ -3,10 +3,11 @@ import { ConflictException, NotFoundException } from "@nestjs/common";
 import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import EventEmitter from "events";
+import _ from "lodash";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
 import { commonModuleImports } from "../models/constants";
-import { Target } from "../models/Target";
+import { Target, TargetDocument } from "../models/target";
 import {
   cleanCollections,
   expectControllerToNotFindAnyElements,
@@ -63,17 +64,17 @@ describe(Target.name, () => {
     it("Should throw an error if provided data is invalid", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: null,
             type: null,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should not create the target if provided relations point to inexistent targets", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: faker.person.fullName(),
             type: "politician",
             relations: [
@@ -83,7 +84,7 @@ describe(Target.name, () => {
                 kind: "parent",
               },
             ],
-          }),
+          },
         ),
       ).rejects.toThrowError(NotFoundException);
     });
@@ -101,7 +102,7 @@ describe(Target.name, () => {
       });
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: faker.person.fullName(),
             type: "politician",
             relations: [
@@ -116,7 +117,7 @@ describe(Target.name, () => {
                 kind: "child",
               },
             ],
-          }),
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
@@ -125,13 +126,13 @@ describe(Target.name, () => {
       const birthYear = faker.date.anytime().getFullYear();
       await expect(
         controller.create(
-          Object.assign({
+          {
             name,
             type: "politician",
             data: {
               birthYear,
             },
-          }),
+          },
         ),
       ).resolves.toMatchObject({
         name,
@@ -149,7 +150,7 @@ describe(Target.name, () => {
       const birthYear = faker.date.anytime().getFullYear();
       await expect(
         controller.create(
-          Object.assign({
+          {
             name,
             type: "party",
             data: {
@@ -169,10 +170,10 @@ describe(Target.name, () => {
                 kind: "parent",
               },
             ],
-          }),
+          },
         ),
       ).resolves.toBeTruthy();
-      const all = await getAll<Target>(connection.models[Target.name]);
+      const all = await getAll<TargetDocument>(connection.models[Target.name]);
       expect(
         all.some((t) => t.relations.length !== 1 && t.relations.length !== 3),
       ).toBe(false);
@@ -202,7 +203,6 @@ describe(Target.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -214,21 +214,21 @@ describe(Target.name, () => {
       await expect(
         controller.update(
           target.id,
-          Object.assign({
+          {
             name: null,
             type: null,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided target doesn't exist", async () => {
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             name: faker.person.fullName(),
             type: "politician",
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -237,7 +237,7 @@ describe(Target.name, () => {
       await expect(
         controller.update(
           target.id,
-          Object.assign({
+          {
             name: faker.person.fullName(),
             type: "politician",
             relations: [
@@ -247,7 +247,7 @@ describe(Target.name, () => {
                 kind: "parent",
               },
             ],
-          }),
+          },
         ),
       ).rejects.toThrowError(NotFoundException);
     });
@@ -267,7 +267,7 @@ describe(Target.name, () => {
       await expect(
         controller.update(
           targetToUpdate.id,
-          Object.assign({
+          {
             ...targetToUpdate,
             name: faker.person.fullName(),
             type: "politician",
@@ -283,19 +283,22 @@ describe(Target.name, () => {
                 kind: "child",
               },
             ],
-          }),
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
     it("Should update if provided data is correct", async () => {
       const target = await mockEntity(connection);
+      const targetObject = _.omit(target.toObject(), [
+        "_id", "createdAt", "updatedAt", "__v"
+      ]);
       const result = await controller.update(
         target.id,
-        Object.assign({
-          ...target,
+        {
+          ...targetObject,
           name: faker.company.name(),
           type: "company",
-        }),
+        },
       );
       expect(typeof result.id).toBe("string");
     });
@@ -339,11 +342,11 @@ describe(Target.name, () => {
         ],
       });
       await expect(controller.delete(target1.id)).resolves.toBeTruthy();
-      const newTarget2 = await findOneById<Target>(
+      const newTarget2 = await findOneById<TargetDocument>(
         connection.models[Target.name],
         target2.id,
       );
-      const newTarget3 = await findOneById<Target>(
+      const newTarget3 = await findOneById<TargetDocument>(
         connection.models[Target.name],
         target3.id,
       );

@@ -1,18 +1,19 @@
-import { Model, Document } from "mongoose";
+import * as mongoose from "mongoose";
 import FindByIdOperation from "./FindByIdOperation";
 import { Operation } from "./Operation";
 
-export default class DeleteOperation<Entity extends Document> extends Operation<
+export default class DeleteOperation<TEntity> extends Operation<
   string,
-  Entity
+  mongoose.HydratedDocument<TEntity>
 > {
-  protected findByIdOperation: FindByIdOperation<Entity> =
-    new FindByIdOperation<Entity>(this.model);
-  constructor(private model: Model<Entity>) {
+  protected findByIdOperation: FindByIdOperation<TEntity> =
+    new FindByIdOperation<TEntity>(this.model);
+  constructor(private model: mongoose.Model<TEntity>) {
     super();
   }
-  async execute(data: string): Promise<Entity> {
+  async execute(data: string): Promise<mongoose.HydratedDocument<TEntity>> {
     const results = await this.findByIdOperation.execute(data);
-    return results.deleteOne();
+    await results.deleteOne();
+    return results;
   }
 }

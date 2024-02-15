@@ -1,6 +1,6 @@
 import { NotFoundException } from "@nestjs/common";
 import { Model, Types } from "mongoose";
-import { UserRole } from "../../models/User";
+import { UserRole } from "../../models/userrole";
 import { Operation } from "../Operation";
 
 type IInput = string;

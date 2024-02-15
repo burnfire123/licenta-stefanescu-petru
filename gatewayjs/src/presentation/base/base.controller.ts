@@ -8,28 +8,30 @@ import {
   Put,
 } from "@nestjs/common";
 import { ICRUDService } from "../../business/crudservice/crudservice.interface";
+import { IBaseController } from "./base.controller.interface";
+import { Document } from "mongoose";
 
 @Controller()
-export abstract class BaseController<T> implements ICRUDService<T> {
-  constructor(protected service: ICRUDService<T>) {}
+export abstract class BaseController<TEntity, TEntityDocument extends Document, TEntityDTO> implements IBaseController<TEntity, TEntityDocument, TEntityDTO> {
+  constructor(protected service: ICRUDService<TEntity, TEntityDocument, TEntityDTO>) {}
   @Post()
-  create(@Body() data: T): Promise<T> {
+  async create(@Body() data: TEntityDTO): Promise<TEntityDocument> {
     return this.service.create(data);
   }
   @Put(":id")
-  update(@Param("id") id: string, @Body() data: T): Promise<T> {
+  async update(@Param("id") id: string, @Body() data: TEntityDTO): Promise<TEntityDocument> {
     return this.service.update(id, data);
   }
   @Get()
-  getAll(): Promise<T[]> {
+  getAll(): Promise<TEntityDocument[]> {
     return this.service.getAll();
   }
   @Get(":id")
-  findById(@Param("id") id: string): Promise<T> {
+  findById(@Param("id") id: string): Promise<TEntityDocument> {
     return this.service.findById(id);
   }
   @Delete(":id")
-  delete(@Param("id") id: string): Promise<T> {
+  delete(@Param("id") id: string): Promise<TEntityDocument> {
     return this.service.delete(id);
   }
 }

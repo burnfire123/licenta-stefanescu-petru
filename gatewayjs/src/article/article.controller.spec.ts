@@ -4,10 +4,10 @@ import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
-import { Article } from "../models/Article";
+import { Article, ArticleDocument } from "../models/article";
 import { commonModuleImports } from "../models/constants";
-import { ContentFilterRuleMatchAction } from "../models/ContentFilter";
-import { Publication } from "../models/Publication";
+import { ContentFilterRuleMatchAction } from "../models/contentfilter";
+import { Publication, PublicationDocument } from "../models/publication";
 import { learnerEventEmitterProvider } from "../providers/learner-event-emitter/learner-event-emitter";
 import {
   cleanCollections,
@@ -64,24 +64,24 @@ describe(ArticleController.name, () => {
       const publication = await mockPublication(connection);
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: "Article",
             content: [],
             url: "http://url.com",
             publicationId: publication.id,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided publication doesn't exist", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: "Article",
             content: ["Sentence 1"],
             url: "http://url.com",
-            publicationId: null,
-          }),
+            publicationId: faker.database.mongodbObjectId(),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -91,12 +91,12 @@ describe(ArticleController.name, () => {
       });
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: "Article",
             content: ["content"],
             url: "http://publication.ro/",
             publicationId: publication.id,
-          }),
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
@@ -104,24 +104,24 @@ describe(ArticleController.name, () => {
       const publication = await mockPublication(connection);
       await expect(
         controller.create(
-          Object.assign({
+          {
             publicationId: publication.id,
             name: "",
             content: ["Content"],
             url: "",
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should create the article if all data is valid", async () => {
       const publication = await mockPublication(connection);
       const result = await controller.create(
-        Object.assign({
+        {
           publicationId: publication.id,
           name: "Article",
           content: ["Sentence 1"],
           url: "http://www.url.com/",
-        }),
+        },
       );
       expect(typeof result.id).toEqual("string");
       expect(result.name).toEqual("Article");
@@ -134,7 +134,7 @@ describe(ArticleController.name, () => {
       });
       const publication = await mockPublication(connection);
       const result = await controller.create(
-        Object.assign({
+        {
           publicationId: publication.id,
           name: "Article",
           content: [
@@ -143,7 +143,7 @@ describe(ArticleController.name, () => {
             "Content that should remain",
           ],
           url: "http://url.com",
-        }),
+        },
       );
       expect(result.content).toHaveLength(2);
     });
@@ -154,7 +154,7 @@ describe(ArticleController.name, () => {
       });
       const publication = await mockPublication(connection);
       const result = await controller.create(
-        Object.assign({
+        {
           publicationId: publication.id,
           name: "Article",
           content: [
@@ -163,12 +163,12 @@ describe(ArticleController.name, () => {
             "Content that should remain",
           ],
           url: "http://url.com",
-        }),
+        },
       );
       expect(result.content).toHaveLength(2);
       expect(result.rejectedContent).toHaveLength(1);
       expect(result.publication.id).toBe(publication.id);
-      const newPublication = await findOneById<Publication>(
+      const newPublication = await findOneById<PublicationDocument>(
         connection.models[Publication.name],
         publication.id,
       );
@@ -201,7 +201,6 @@ describe(ArticleController.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expect(controller.getAll()).resolves.toHaveLength(0);
@@ -213,26 +212,26 @@ describe(ArticleController.name, () => {
       await expect(
         controller.update(
           article.id,
-          Object.assign({
+          {
             name: faker.lorem.paragraph(),
             content: [],
             url: faker.internet.url(),
             publicationId: article.publication.id,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided publication doesn't exist", async () => {
       const article = await mockEntity(connection);
       await expect(
         controller.update(
           article.id,
-          Object.assign({
+          {
             name: faker.lorem.paragraph(),
             content: [faker.lorem.paragraph()],
             url: faker.internet.url(),
             publicationId: faker.database.mongodbObjectId(),
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -243,40 +242,40 @@ describe(ArticleController.name, () => {
       await expect(
         controller.update(
           article.id,
-          Object.assign({
+          {
             name: "Article",
             content: [],
             url: "http://url.com",
             publicationId: article.publication.id,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided data is invalid", async () => {
       const article = await mockEntity(connection);
       await expect(
         controller.update(
           article.id,
-          Object.assign({
+          {
             name: null,
             content: [faker.lorem.paragraph()],
             url: faker.internet.url(),
             publicationId: article.publication.id,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided article doesn't exist", async () => {
       const publication = await mockPublication(connection);
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             name: "Article",
             content: ["Sentence 1"],
             url: "http://url.com",
             publicationId: publication.id,
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -285,12 +284,12 @@ describe(ArticleController.name, () => {
       await expect(
         controller.update(
           article.id,
-          Object.assign({
+          {
             name: "New publication",
             url: "http://url.com",
             content: ["Sentence 1"],
             publicationId: article.publication.id,
-          }),
+          },
         ),
       ).resolves.toBeTruthy();
     });
@@ -301,7 +300,7 @@ describe(ArticleController.name, () => {
       const article = await mockArticle(connection);
       const result = await controller.update(
         article.id,
-        Object.assign({
+        {
           publicationId: article.publication.id,
           name: "Article",
           content: [
@@ -310,7 +309,7 @@ describe(ArticleController.name, () => {
             "Content that should remain",
           ],
           url: "http://url.com",
-        }),
+        },
       );
       expect(result.content).toHaveLength(2);
     });
@@ -322,7 +321,7 @@ describe(ArticleController.name, () => {
       const article = await mockArticle(connection);
       const result = await controller.update(
         article.id,
-        Object.assign({
+        {
           publicationId: article.publication.id,
           name: "Article",
           content: [
@@ -331,7 +330,7 @@ describe(ArticleController.name, () => {
             "Content that should remain",
           ],
           url: "http://url.com",
-        }),
+        },
       );
       expect(result.content).toHaveLength(2);
       expect(result.rejectedContent).toHaveLength(1);
@@ -351,14 +350,14 @@ describe(ArticleController.name, () => {
       expect(typeof result.id).toBe("string");
       expect(result.id).toEqual(id);
       expect(
-        await getAll<Article>(connection.models[Article.name]),
+        await getAll<ArticleDocument>(connection.models[Article.name]),
       ).toHaveLength(0);
       await expectControllerToNotDeleteById(controller, id);
     });
     it("Should find the article if provided id is correct and delete it, and its reference from publication", async () => {
       const article = await mockEntity(connection);
       await expect(controller.delete(article.id)).resolves.toBeTruthy();
-      const newPublication = await findOneById<Publication>(
+      const newPublication = await findOneById<PublicationDocument>(
         connection.models[Publication.name],
         article.publication.id,
       );

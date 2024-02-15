@@ -1,4 +1,5 @@
 import { ICRUDService } from "../business/crudservice/crudservice.interface";
-import { Publication } from "../models/Publication";
+import { Publication, PublicationDocument } from "../models/publication";
+import { PublicationDTO } from "../models/publication/dto";
 
-export interface IPublicationService extends ICRUDService<Publication> {}
+export interface IPublicationService extends ICRUDService<Publication, PublicationDocument, PublicationDTO> {}

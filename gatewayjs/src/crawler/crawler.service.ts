@@ -2,41 +2,45 @@ import { ConflictException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 import CRUDService from "../business/crudservice/crudservice.service";
-import { Crawler } from "../models/Crawler";
-import { User, UserStatus, WithCurrentUser } from "../models/User";
+import { Crawler, CrawlerDocument } from "../models/crawler";
+import { CrawlerDTO, crawlerJoiSchema } from "../models/crawler/dto";
+import { User } from "../models/user";
+import { UserStatus } from "../models/user/UserStatus";
+import { WithCurrentUser } from "../models/user/WithCurrentUser";
 import ChangeCrawlerStatusOperation from "../operations/Crawler/ChangeCrawlerStatusOperation";
 import FindByIdOperation from "../operations/FindByIdOperation";
 import { ICrawlerService } from "./crawler.interface";
 
 @Injectable()
 export class CrawlerService
-  extends CRUDService<Crawler>
+  extends CRUDService<Crawler, CrawlerDocument, WithCurrentUser<CrawlerDTO>>
   implements ICrawlerService
 {
   private async changeCrawlerStatus(
     id: string,
     status: boolean,
-  ): Promise<Crawler> {
+  ): Promise<CrawlerDocument> {
     return this.changeCrawlerStatusOperation.execute({ id, status });
   }
-  async activateCrawler(id: string): Promise<Crawler> {
+  async activateCrawler(id: string): Promise<CrawlerDocument> {
     return this.changeCrawlerStatus(id, true);
   }
-  deactivateCrawler(id: string): Promise<Crawler> {
+  deactivateCrawler(id: string): Promise<CrawlerDocument> {
     return this.changeCrawlerStatus(id, false);
   }
   constructor(
-    @InjectModel(Crawler.name) model: Model<Crawler>,
+    @InjectModel(Crawler.name) model: Model<CrawlerDocument>,
     @InjectModel(User.name) private userModel: Model<User>,
   ) {
-    super(model);
+    super(model, crawlerJoiSchema);
   }
   private changeCrawlerStatusOperation: ChangeCrawlerStatusOperation =
     new ChangeCrawlerStatusOperation(this.model);
   private findUserById: FindByIdOperation<User> = new FindByIdOperation(
     this.userModel,
   );
-  async create(data: WithCurrentUser<Crawler>): Promise<Crawler> {
+  async create(data: WithCurrentUser<CrawlerDTO>): Promise<CrawlerDocument> {
+    await this.joiSchema.validateAsync(data);
     if (!data?.currentUser) {
       throw new ConflictException({
         error: "No user provided",
@@ -51,18 +55,23 @@ export class CrawlerService
       });
     }
     delete data.currentUser;
-    const results = await super.create(
-      Object.assign({
+    const results = await super.createInternal(
+      {
         active: true,
         ...data,
         user,
-      }),
+        publicationCrawlers: [],
+        publications: [],
+        configs: data.configs ?? [],
+      },
     );
     results["token"] = user.passwords.at(-1).token;
     return results;
   }
 
-  async update(id: string, data: WithCurrentUser<Crawler>): Promise<Crawler> {
+  async update(id: string, data: WithCurrentUser<CrawlerDTO>): Promise<CrawlerDocument> {
+    await this.joiSchema.validateAsync(data);
+    await this.joiSchema.validateAsync(data);
     if (!data?.currentUser) {
       throw new ConflictException({
         error: "No user provided",
@@ -77,13 +86,16 @@ export class CrawlerService
       });
     }
     delete data.currentUser;
-    const results = await super.update(
+    const results = await super.updateInternal(
       id,
-      Object.assign({
+      {
         active: true,
         ...data,
         user,
-      }),
+        publicationCrawlers: [],
+        publications: [],
+        configs: data.configs ?? [],
+      },
     );
     results["token"] = user.passwords.at(-1).token;
     return results;

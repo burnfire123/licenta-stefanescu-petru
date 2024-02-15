@@ -15,7 +15,7 @@ import { Socket } from "socket.io";
 import { EventEmitter } from "stream";
 import { IArticleService } from "../article/article.interface";
 import { ArticleService } from "../article/article.service";
-import { LearnerStatus } from "../models/Learner";
+import { LearnerStatus } from "../models/learner";
 import { ITargetService } from "../target/target.interface";
 import { EventEmittingTargetService } from "../target/target.service";
 import { ITrainDataService } from "../train-data/train-data.interface";
@@ -66,9 +66,10 @@ export class LearnerGateway
       learners.map((l) =>
         this.learnerService.update(
           l.id,
-          Object.assign({
+          {
             status: "offline",
-          }),
+            currentUser: undefined
+          },
         ),
       ),
     );
@@ -118,9 +119,10 @@ export class LearnerGateway
   async updateLearnerStatus(learnerId: string, status: LearnerStatus) {
     return this.learnerService.update(
       learnerId,
-      Object.assign({
+      {
         status,
-      }),
+        currentUser: undefined
+      },
     );
   }
 

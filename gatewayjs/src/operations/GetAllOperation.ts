@@ -1,14 +1,14 @@
-import { Model, Document } from "mongoose";
+import * as mongoose from "mongoose";
 import { Operation } from "./Operation";
 
-export default class GetAllOperation<Entity extends Document> extends Operation<
+export default class GetAllOperation<TEntity> extends Operation<
   void,
-  Entity[]
+  mongoose.HydratedDocument<TEntity>[]
 > {
-  constructor(private model: Model<Entity>) {
+  constructor(private model: mongoose.Model<TEntity>) {
     super();
   }
-  async execute(): Promise<Entity[]> {
+  async execute(): Promise<mongoose.HydratedDocument<TEntity>[]> {
     return this.model.find().exec();
   }
 }

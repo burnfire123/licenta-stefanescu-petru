@@ -1,14 +1,14 @@
-import { Publication } from "./Publication";
-import { TargetOccurrence } from "./Target";
-import { RejectedContent } from "./ContentFilter";
-import { TrainData } from "./TrainData";
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import mongoose, { Document } from "mongoose";
+import mongoose, { HydratedDocument } from "mongoose";
+import { Publication, PublicationDocument } from "../publication";
+import { RejectedContent } from "../rejectedcontent";
+import { TargetOccurrence } from "../target/targetoccurrence";
+import { TrainData } from "../traindata";
 
 @Schema({
   timestamps: true,
 })
-export class Article extends Document {
+export class Article {
   @Prop({
     required: true,
   })
@@ -29,8 +29,7 @@ export class Article extends Document {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Publication",
   })
-  publication?: Publication;
-  publicationId?: string;
+  publication: PublicationDocument;
   occurrences?: TargetOccurrence[];
   @Prop({
     required: true,
@@ -42,7 +41,7 @@ export class Article extends Document {
     ],
     default: [],
   })
-  rejectedContent?: RejectedContent[];
+  rejectedContent: RejectedContent[];
   @Prop({
     required: true,
     type: [
@@ -53,7 +52,8 @@ export class Article extends Document {
     ],
     default: [],
   })
-  trainingData?: TrainData[];
+  trainingData: TrainData[];
 }
 
+export type ArticleDocument = HydratedDocument<Article>;
 export const ArticleSchema = SchemaFactory.createForClass(Article);

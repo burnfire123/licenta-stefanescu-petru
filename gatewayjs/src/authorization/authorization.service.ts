@@ -5,7 +5,8 @@ import {
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
-import { User, UserRole } from "../models/User";
+import { User } from "../models/user";
+import { UserRole } from "../models/userrole";
 import FindUserByTokenOperation from "../operations/User/FindUserByTokenOperation";
 import FindUserRolesPermissionsOperation from "../operations/User/FindUserRolesPermissionsOperation";
 

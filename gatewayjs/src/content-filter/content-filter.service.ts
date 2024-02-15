@@ -3,8 +3,10 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 import ArticleContentFilterActions from "../article/ArticleContentFilterActions";
 import CRUDService from "../business/crudservice/crudservice.service";
-import { Article } from "../models/Article";
-import { ContentFilterRule, RejectedContent } from "../models/ContentFilter";
+import { Article } from "../models/article";
+import { ContentFilterRule, ContentFilterRuleDocument } from "../models/contentfilter";
+import { ContentFilterRuleDTO, contentFilterRuleJoiSchema } from "../models/contentfilter/dto";
+import { RejectedContent } from "../models/rejectedcontent";
 import ApplyFilterOperation from "../operations/ContentFilter/ApplyFilterOperation";
 import ApplyFiltersOperation from "../operations/ContentFilter/ApplyFiltersOperation";
 import GetAllOperation from "../operations/GetAllOperation";
@@ -12,18 +14,18 @@ import { IContentFilterService } from "./content-filter.interface";
 
 @Injectable()
 export class ContentFilterService
-  extends CRUDService<ContentFilterRule>
+  extends CRUDService<ContentFilterRule, ContentFilterRuleDocument, ContentFilterRuleDTO>
   implements IContentFilterService
 {
   constructor(
     @InjectModel(ContentFilterRule.name)
-    model: Model<ContentFilterRule>,
+    model: Model<ContentFilterRuleDocument>,
     @InjectModel(Article.name)
     private articleModel: Model<Article>,
     @InjectModel(RejectedContent.name)
     private rejectedContentModel: Model<RejectedContent>,
   ) {
-    super(model);
+    super(model, contentFilterRuleJoiSchema);
   }
   private applyFilterOperation: ApplyFilterOperation = new ApplyFilterOperation(
     this.articleModel,
@@ -51,7 +53,8 @@ export class ContentFilterService
     return this.applyFiltersOperation.execute();
   }
 
-  async create(data: ContentFilterRule): Promise<ContentFilterRule> {
+  async create(data: ContentFilterRuleDTO): Promise<ContentFilterRuleDocument> {
+    await this.validateCreateData(data);
     const rule = await super.create(data);
     const articles = await this.getAllArticlesOperation.execute();
     for (const article of articles) {

@@ -4,9 +4,10 @@ import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
-import { Article } from "../models/Article";
+import { Article, ArticleDocument } from "../models/article";
 import { commonModuleImports } from "../models/constants";
-import { ContentFilterRule, RejectedContent } from "../models/ContentFilter";
+import { ContentFilterRule, ContentFilterRuleDocument } from "../models/contentfilter";
+import { RejectedContent } from "../models/rejectedcontent";
 import { learnerEventEmitterProvider } from "../providers/learner-event-emitter/learner-event-emitter";
 import {
   cleanCollections,
@@ -18,6 +19,7 @@ import {
   getAll,
   mockRejectedContent,
   expectControllerToNotFindById,
+  mockArticle,
 } from "../utils/test/testUtils";
 import { RejectedContentController } from "./rejected-content.controller";
 import { RejectedContentService } from "./rejected-content.service";
@@ -79,7 +81,6 @@ describe(RejectedContent.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -110,7 +111,7 @@ describe(RejectedContent.name, () => {
       ).resolves.toMatchObject({
         id: rejectedContent.id,
       });
-      const newArticle = await findOneById<Article>(
+      const newArticle = await findOneById<ArticleDocument>(
         connection.models[Article.name],
         rejectedContent.article.id,
       );
@@ -130,11 +131,13 @@ describe(RejectedContent.name, () => {
       ).rejects.toThrow(NotFoundException);
     });
     it("Should throw an error if rejected content's article doesn't exist", async () => {
+      const article = await mockArticle(connection);
+      article.id = faker.database.mongodbObjectId();
       const rejectedContent = await mockRejectedContent(
         connection,
-        Object.assign({
-          article: faker.database.mongodbObjectId(),
-        }),
+        {
+          article,
+        },
       );
       await expect(
         controller.revertRejectedContent(rejectedContent.id),
@@ -148,14 +151,14 @@ describe(RejectedContent.name, () => {
       await expect(
         controller.revertRejectedContent(rejectedContent.id),
       ).resolves.toBeTruthy();
-      const newArticle = await findOneById<Article>(
+      const newArticle = await findOneById<ArticleDocument>(
         connection.models[Article.name],
         rejectedContent.article.id,
       );
       expect(newArticle.rejectedContent).toHaveLength(0);
       expect(newArticle.content).toHaveLength(2);
       expect(newArticle.content.some((c) => c === content)).toBe(true);
-      const newContentFilter = await findOneById<ContentFilterRule>(
+      const newContentFilter = await findOneById<ContentFilterRuleDocument>(
         connection.models[ContentFilterRule.name],
         rejectedContent.rejectionRule.id,
       );

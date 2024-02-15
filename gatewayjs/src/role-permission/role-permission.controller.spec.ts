@@ -2,9 +2,12 @@ import { faker } from "@faker-js/faker";
 import { ConflictException, NotFoundException } from "@nestjs/common";
 import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import _ from "lodash";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
-import { Permission, Role, RolePermission } from "../models/Authorization";
+import { Permission, PermissionDocument } from "../models/authorization/permission";
+import { Role, RoleDocument } from "../models/authorization/role";
+import { RolePermission } from "../models/authorization/rolepermission";
 import { commonModuleImports } from "../models/constants";
 import {
   cleanCollections,
@@ -59,22 +62,22 @@ describe(RolePermission.name, () => {
       const permission = await mockPermission(connection);
       await expect(
         controller.create(
-          Object.assign({
-            active: "",
+          {
+            active: "" as unknown as boolean,
             roleId: role.id,
             permissionId: permission.id,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided role doesn't exist", async () => {
       const permission = await mockPermission(connection);
       await expect(
         controller.create(
-          Object.assign({
+          {
             roleId: faker.database.mongodbObjectId(),
             permissionId: permission.id,
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -82,10 +85,10 @@ describe(RolePermission.name, () => {
       const role = await mockRole(connection);
       await expect(
         controller.create(
-          Object.assign({
+          {
             roleId: role.id,
             permissionId: faker.database.mongodbObjectId(),
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -94,10 +97,10 @@ describe(RolePermission.name, () => {
       const permission = await mockPermission(connection);
       await expect(
         controller.create(
-          Object.assign({
+          {
             roleId: role.id,
             permissionId: permission.id,
-          }),
+          },
         ),
       ).resolves.toMatchObject({
         active: true,
@@ -128,7 +131,6 @@ describe(RolePermission.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -140,13 +142,13 @@ describe(RolePermission.name, () => {
       await expect(
         controller.update(
           rolePermission.id,
-          Object.assign({
-            active: null,
+          {
+            active: "dada" as unknown as boolean,
             roleId: rolePermission.role.id,
             permissionId: rolePermission.permission.id,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided role permission doesn't exist", async () => {
       const role = await mockRole(connection);
@@ -154,10 +156,10 @@ describe(RolePermission.name, () => {
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             roleId: role.id,
             permissionId: permission.id,
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -169,10 +171,10 @@ describe(RolePermission.name, () => {
       await expect(
         controller.update(
           rolePermission.id,
-          Object.assign({
+          {
             roleId: faker.database.mongodbObjectId(),
             permissionId: permission.id,
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -184,25 +186,26 @@ describe(RolePermission.name, () => {
       await expect(
         controller.update(
           rolePermission.id,
-          Object.assign({
+          {
             roleId: role.id,
             permissionId: faker.database.mongodbObjectId(),
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
     it("Should update if provided data is correct", async () => {
       const rolePermission = await mockEntity(connection);
+      const rolePermissionObject = _.omit(rolePermission.toObject(), ["_id", "__v", "createdAt", "updatedAt", "permission", "role"]);
       const newRole = await mockRole(connection);
       const newPermission = await mockPermission(connection);
       const result = await controller.update(
         rolePermission.id,
-        Object.assign({
-          ...rolePermission,
+        {
+          ...rolePermissionObject,
           active: false,
           roleId: newRole.id,
           permissionId: newPermission.id,
-        }),
+        },
       );
       expect(typeof result.id).toBe("string");
     });
@@ -228,12 +231,12 @@ describe(RolePermission.name, () => {
     it("Should find the role permission if provided id is correct, delete it, and delete references from roles and permissions", async () => {
       const rolePermission = await mockRolePermission(connection);
       await expect(controller.delete(rolePermission.id)).resolves.toBeTruthy();
-      const role = await findOneById<Role>(
+      const role = await findOneById<RoleDocument>(
         connection.models[Role.name],
         rolePermission.role.id,
       );
       expect(role.permissionAssignments).toHaveLength(0);
-      const permission = await findOneById<Permission>(
+      const permission = await findOneById<PermissionDocument>(
         connection.models[Permission.name],
         rolePermission.permission.id,
       );

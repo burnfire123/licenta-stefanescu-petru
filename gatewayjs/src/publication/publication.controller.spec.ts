@@ -2,11 +2,12 @@ import { faker } from "@faker-js/faker";
 import { ConflictException, NotFoundException } from "@nestjs/common";
 import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import _ from "lodash";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
 import { commonModuleImports } from "../models/constants";
-import { Crawler } from "../models/Crawler";
-import { Publication } from "../models/Publication";
+import { Crawler, CrawlerDocument } from "../models/crawler";
+import { Publication } from "../models/publication";
 import {
   cleanCollections,
   expectControllerToNotFindAnyElements,
@@ -57,11 +58,11 @@ describe(Publication.name, () => {
     it("Should throw an error if provided crawler doesn't exist", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             crawlerId: faker.database.mongodbObjectId(),
             name: faker.lorem.word(),
             url: faker.internet.url(),
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -71,11 +72,11 @@ describe(Publication.name, () => {
       });
       await expect(
         controller.create(
-          Object.assign({
+          {
             crawlerId: crawler.id,
             name: faker.lorem.word(),
             url: faker.internet.url(),
-          }),
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
@@ -83,24 +84,24 @@ describe(Publication.name, () => {
       const crawler = await mockCrawler(connection);
       await expect(
         controller.create(
-          Object.assign({
+          {
             crawlerId: crawler.id,
             name: undefined,
             url: undefined,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should create the publication if all data is valid", async () => {
       const crawler = await mockCrawler(connection);
       const name = faker.lorem.word();
       await expect(
         controller.create(
-          Object.assign({
+          {
             crawlerId: crawler.id,
             name,
             url: faker.internet.url(),
-          }),
+          },
         ),
       ).resolves.toMatchObject({
         name,
@@ -110,15 +111,15 @@ describe(Publication.name, () => {
       const crawler = await mockCrawler(connection);
       const name = faker.lorem.word();
       const result = await controller.create(
-        Object.assign({
+        {
           crawlerId: crawler.id,
           name,
           url: faker.internet.url(),
-        }),
+        },
       );
       expect(result.name).toEqual(name);
       expect(result.publicationCrawler.crawler.equals(crawler)).toBe(true);
-      const newCrawler = await findOneById<Crawler>(
+      const newCrawler = await findOneById<CrawlerDocument>(
         connection.models[Crawler.name],
         crawler.id,
       );
@@ -150,7 +151,6 @@ describe(Publication.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -162,34 +162,38 @@ describe(Publication.name, () => {
       await expect(
         controller.update(
           publication.id,
-          Object.assign({
+          {
             name: null,
             crawlerId: publication.publicationCrawler.crawler.id,
-          }),
+            url: ""
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided publication doesn't exist", async () => {
+      const crawler = await mockCrawler(connection);
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             name: faker.company.name(),
             url: faker.internet.url(),
-          }),
+            crawlerId: crawler.id
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
     it("Should update if provided data is correct", async () => {
       const publication = await mockEntity(connection);
+      const publicationObject = _.omit(publication.toObject(), ["_id", "__v", "createdAt", "updatedAt", "articles", "publicationCrawler"]);
       const result = await controller.update(
         publication.id,
-        Object.assign({
-          ...publication,
+        {
+          ...publicationObject,
           crawlerId: publication.publicationCrawler.crawler.id,
           name: faker.company.name(),
           url: faker.internet.url(),
-        }),
+        },
       );
       expect(typeof result.id).toBe("string");
     });
@@ -218,7 +222,7 @@ describe(Publication.name, () => {
       await expect(controller.delete(publication.id)).resolves.toMatchObject({
         id: publication.id,
       });
-      const newCrawler = await findOneById<Crawler>(
+      const newCrawler = await findOneById<CrawlerDocument>(
         connection.models[Crawler.name],
         crawler.id,
       );

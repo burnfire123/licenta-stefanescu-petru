@@ -1,12 +1,16 @@
+import { IsMongoId, IsString } from "class-validator";
 import { Model } from "mongoose";
+import { Article } from "../../models/article";
+import { ContentFilterRule, ContentFilterRuleDocument } from "../../models/contentfilter";
+import { RejectedContent } from "../../models/rejectedcontent";
 import ArticleContentFilterActions from "../../article/ArticleContentFilterActions";
-import { Article } from "../../models/Article";
-import { ContentFilterRule, RejectedContent } from "../../models/ContentFilter";
 import FindByIdOperation from "../FindByIdOperation";
 import GetAllOperation from "../GetAllOperation";
 import { Operation } from "../Operation";
 
-interface IInput {
+class IInput {
+  @IsString()
+  @IsMongoId()
   ruleId: string;
 }
 
@@ -31,7 +35,7 @@ export default class ApplyFilterOperation extends Operation<IInput, void> {
 
   async execute(data: IInput): Promise<void> {
     const { ruleId } = data;
-    const rule: ContentFilterRule =
+    const rule: ContentFilterRuleDocument =
       await this.findContentFilterByIdOperation.execute(ruleId);
     const articles = await this.getAllArticlesOperation.execute();
     for (const article of articles) {

@@ -6,8 +6,9 @@ import { ICrawlerService } from "../crawler/crawler.interface";
 import { CrawlerService } from "../crawler/crawler.service";
 import { ILearnerService } from "../learner/learner.interface";
 import { LearnerService } from "../learner/learner.service";
-import { Permission, Role } from "../models/Authorization";
-import { User } from "../models/User";
+import { PermissionDocument } from "../models/authorization/permission";
+import { RoleDocument } from "../models/authorization/role";
+import { User, UserDocument } from "../models/user";
 import { IPermissionService } from "../permission/permission.interface";
 import { PermissionService } from "../permission/permission.service";
 import { IRolePermissionService } from "../role-permission/role-permission.interface";
@@ -40,10 +41,10 @@ export class DBCommand {
     for (const role of roleIds.entries()) {
       for (const permission of permissionIds.entries()) {
         await this.rolePermissionService.create(
-          Object.assign({
+          {
             roleId: role[1].id,
             permissionId: permission[1].id,
-          }),
+          },
         );
       }
     }
@@ -53,13 +54,13 @@ export class DBCommand {
     };
   }
   private async seedRoles() {
-    const createdRoles = new Map<string, Role>();
+    const createdRoles = new Map<string, RoleDocument>();
     const roles = ["normal", "admin"];
     for (const role of roles) {
       const result = await this.roleService.create(
-        Object.assign({
+        {
           name: role,
-        }),
+        },
       );
       createdRoles.set(role, result);
     }
@@ -72,7 +73,7 @@ export class DBCommand {
       "apply.filter",
       "apply.filters",
     ];
-    const permissionIds = new Map<string, Permission>();
+    const permissionIds = new Map<string, PermissionDocument>();
     for (const entity of [
       "publication",
       "article",
@@ -93,16 +94,16 @@ export class DBCommand {
     }
     for (const permission of permissions) {
       const createdPermission = await this.permissionService.create(
-        Object.assign({
+        {
           name: permission,
           active: true,
-        }),
+        },
       );
       permissionIds.set(permission, createdPermission);
     }
     return permissionIds;
   }
-  private async seedUser(roles: Map<string, Role>) {
+  private async seedUser(roles: Map<string, RoleDocument>) {
     const normalUser = await this.userService.register({
       firstName: "First Name",
       lastName: "Last Name",
@@ -124,9 +125,9 @@ export class DBCommand {
   }
   private async seedCrawler(user: User) {
     return this.crawlerService.create(
-      Object.assign({
+      {
         type: "recursive",
-        currentUser: user,
+        currentUser: user as UserDocument,
         configs: [
           {
             name: "url_blacklist",
@@ -144,13 +145,13 @@ export class DBCommand {
             value: 1000,
           },
         ],
-      }),
+      },
     );
   }
   private async seedLearner(user: User) {
     return this.learnerService.create(
-      Object.assign({
-        currentUser: user,
+      {
+        currentUser: user as UserDocument,
         configs: [
           {
             name: "accepted_labels",
@@ -161,7 +162,7 @@ export class DBCommand {
             value: 1,
           },
         ],
-      }),
+      },
     );
   }
   private async clearDatabase() {

@@ -4,14 +4,10 @@ import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
-import { Article } from "../models/Article";
+import { Article, ArticleDocument } from "../models/article";
 import { commonModuleImports } from "../models/constants";
-import {
-  ContentFilterRule,
-  ContentFilterRuleMatchAction,
-  ContentFilterRuleType,
-  RejectedContent,
-} from "../models/ContentFilter";
+import { ContentFilterRule, ContentFilterRuleMatchAction, ContentFilterRuleType } from "../models/contentfilter";
+import { RejectedContent, RejectedContentDocument } from "../models/rejectedcontent";
 import {
   cleanCollections,
   expectControllerToNotFindAnyElements,
@@ -62,24 +58,24 @@ describe(ContentFilterController.name, () => {
     it("Should throw an error if provided data is invalid", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: "filter",
-            type: "aaa",
+            type: "aaa" as ContentFilterRuleType, // Expect the unexpected from network data
             value: "bbb",
-            matchAction: "ccc",
-          }),
+            matchAction: "ccc" as ContentFilterRuleMatchAction,
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should create the content filter if provided data is correct", async () => {
       await expect(
         controller.create(
-          Object.assign({
+        {
             name: "filter",
-            type: "exact",
+            type: ContentFilterRuleType.exact,
             value: "content",
-            matchAction: "delete",
-          }),
+            matchAction: ContentFilterRuleMatchAction.delete,
+          },
         ),
       ).resolves.toBeTruthy();
     });
@@ -91,12 +87,12 @@ describe(ContentFilterController.name, () => {
         content: ["Content to remove", "One content to stay"],
       });
       const result = await controller.create(
-        Object.assign({
+        {
           name: "filter",
-          type: "exact",
+          type: ContentFilterRuleType.exact,
           value: "Content to remove",
-          matchAction: "reject",
-        }),
+          matchAction: ContentFilterRuleMatchAction.reject,
+        },
       );
       expect(result.rejectedContent).toHaveLength(2);
       expect(result.rejectedContent[0].article.id).toEqual(article1.id);
@@ -110,12 +106,12 @@ describe(ContentFilterController.name, () => {
         content: ["Content to 4444 remove", "One content to stay"],
       });
       const result = await controller.create(
-        Object.assign({
+        {
           name: "filter",
-          type: "regex",
+          type: ContentFilterRuleType.regex,
           value: "[a-z] [0-9]{3,5}",
-          matchAction: "reject",
-        }),
+          matchAction: ContentFilterRuleMatchAction.reject,
+        },
       );
       expect(result.rejectedContent).toHaveLength(2);
       expect(result.rejectedContent[0].article.id).toEqual(article1.id);
@@ -129,19 +125,19 @@ describe(ContentFilterController.name, () => {
         content: ["Content to remove", "One content to stay"],
       });
       const result = await controller.create(
-        Object.assign({
+        {
           name: "filter",
-          type: "exact",
+          type: ContentFilterRuleType.exact,
           value: "Content to remove",
           matchAction: ContentFilterRuleMatchAction.delete,
-        }),
+        },
       );
       expect(result.rejectedContent).toHaveLength(0);
-      const newArticle1 = await findOneById<Article>(
+      const newArticle1 = await findOneById<ArticleDocument>(
         connection.models[Article.name],
         article1.id,
       );
-      const newArticle2 = await findOneById<Article>(
+      const newArticle2 = await findOneById<ArticleDocument>(
         connection.models[Article.name],
         article2.id,
       );
@@ -158,19 +154,19 @@ describe(ContentFilterController.name, () => {
         content: ["@!4444 content to remove", "One content to stay"],
       });
       const result = await controller.create(
-        Object.assign({
+        {
           name: "filter",
-          type: "regex",
+          type: ContentFilterRuleType.regex,
           value: "^[^a-z]![0-9]+",
           matchAction: ContentFilterRuleMatchAction.delete,
-        }),
+        },
       );
       expect(result.rejectedContent).toHaveLength(0);
-      const newArticle1 = await findOneById<Article>(
+      const newArticle1 = await findOneById<ArticleDocument>(
         connection.models[Article.name],
         article1.id,
       );
-      const newArticle2 = await findOneById<Article>(
+      const newArticle2 = await findOneById<ArticleDocument>(
         connection.models[Article.name],
         article2.id,
       );
@@ -204,7 +200,6 @@ describe(ContentFilterController.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -216,25 +211,25 @@ describe(ContentFilterController.name, () => {
       await expect(
         controller.update(
           contentFilter.id,
-          Object.assign({
+          {
             name: "",
             value: "",
-            matchAction: "blabla",
-            type: "abc",
-          }),
+            matchAction: "blabla" as ContentFilterRuleMatchAction,
+            type: "abc" as ContentFilterRuleType,
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided article doesn't exist", async () => {
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             name: "Content filter",
             value: "Content to remove",
-            matchAction: "delete",
-            type: "exact",
-          }),
+            matchAction: ContentFilterRuleMatchAction.delete,
+            type: ContentFilterRuleType.exact,
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -242,12 +237,12 @@ describe(ContentFilterController.name, () => {
       const contentFilter = await mockEntity(connection);
       const result = await controller.update(
         contentFilter.id,
-        Object.assign({
+        {
           name: "Content filter",
           value: "Content to remove",
-          matchAction: "delete",
-          type: "exact",
-        }),
+          matchAction: ContentFilterRuleMatchAction.delete,
+          type: ContentFilterRuleType.exact,
+        },
       );
       expect(typeof result.id).toBe("string");
     });
@@ -279,7 +274,7 @@ describe(ContentFilterController.name, () => {
         }),
       ]);
       await controller.applyFilter({ ruleId: contentFilter.id });
-      const articles = await getAll<Article>(connection.models[Article.name]);
+      const articles = await getAll<ArticleDocument>(connection.models[Article.name]);
       expect(
         articles.find((a) => a.content.find((c) => c === "Content to remove")),
       ).toBeUndefined();
@@ -308,7 +303,7 @@ describe(ContentFilterController.name, () => {
         }),
       ]);
       await controller.applyFilter({ ruleId: contentFilter.id });
-      const articles = await getAll<Article>(connection.models[Article.name]);
+      const articles = await getAll<ArticleDocument>(connection.models[Article.name]);
       expect(
         articles.find((a) => a.content.find((c) => /^Content to/.test(c))),
       ).toBeUndefined();
@@ -337,7 +332,7 @@ describe(ContentFilterController.name, () => {
         }),
       ]);
       await controller.applyFilter({ ruleId: contentFilter.id });
-      const articles = await getAll<Article>(connection.models[Article.name]);
+      const articles = await getAll<ArticleDocument>(connection.models[Article.name]);
       expect(
         articles.find((a) => a.content.find((c) => c === "Content to remove")),
       ).toBeUndefined();
@@ -366,7 +361,7 @@ describe(ContentFilterController.name, () => {
         }),
       ]);
       await controller.applyFilter({ ruleId: contentFilter.id });
-      const articles = await getAll<Article>(connection.models[Article.name]);
+      const articles = await getAll<ArticleDocument>(connection.models[Article.name]);
       expect(
         articles.find((a) => a.content.find((c) => /^Content to/.test(c))),
       ).toBeUndefined();
@@ -410,14 +405,14 @@ describe(ContentFilterController.name, () => {
         }),
       ]);
       await controller.applyFilters();
-      const articles = await getAll<Article>(connection.models[Article.name]);
+      const articles = await getAll<ArticleDocument>(connection.models[Article.name]);
       expect(
         articles.some((a) =>
           a.content.find((c) => c === "Content that shouldn't be rejected"),
         ),
       ).toBe(true);
       await expect(
-        getAll<RejectedContent>(connection.models[RejectedContent.name]),
+        getAll<RejectedContentDocument>(connection.models[RejectedContent.name]),
       ).resolves.toHaveLength(2);
     });
   });

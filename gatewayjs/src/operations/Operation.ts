@@ -5,5 +5,5 @@ export interface IOperation<IInput, IOutput> {
 export abstract class Operation<IInput, IOutput>
   implements IOperation<IInput, IOutput>
 {
-  abstract execute(data: Partial<IInput>): Promise<IOutput>;
+  abstract execute(data: IInput): Promise<IOutput>;
 }

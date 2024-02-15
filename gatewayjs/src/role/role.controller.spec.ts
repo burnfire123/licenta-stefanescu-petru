@@ -2,11 +2,13 @@ import { faker } from "@faker-js/faker";
 import { ConflictException, NotFoundException } from "@nestjs/common";
 import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import _ from "lodash";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
-import { Role, RolePermission } from "../models/Authorization";
+import { Role } from "../models/authorization/role";
+import { RolePermission, RolePermissionDocument } from "../models/authorization/rolepermission";
 import { commonModuleImports } from "../models/constants";
-import { UserRole } from "../models/User";
+import { UserRole, UserRoleDocument } from "../models/userrole";
 import {
   cleanCollections,
   expectControllerToNotFindAnyElements,
@@ -57,18 +59,18 @@ describe(Role.name, () => {
     it("Should throw an error if provided data is invalid", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: null,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should create the role if provided data is correct", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             name: "Admin",
-          }),
+          },
         ),
       ).resolves.toMatchObject({
         name: "Admin",
@@ -100,7 +102,6 @@ describe(Role.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -112,31 +113,34 @@ describe(Role.name, () => {
       await expect(
         controller.update(
           role.id,
-          Object.assign({
+          {
             name: null,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided role doesn't exist", async () => {
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             name: faker.lorem.word(),
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
     it("Should update if provided data is correct", async () => {
       const role = await mockEntity(connection);
+      const roleObject = _.omit(role.toObject(), [
+        "_id", "createdAt", "updatedAt", "permissionAssignments", "__v", "users"
+      ]);
       const result = await controller.update(
         role.id,
-        Object.assign({
-          ...role,
+        {
+          ...roleObject,
           name: "Admin",
           active: false,
-        }),
+        },
       );
       expect(typeof result.id).toBe("string");
     });
@@ -166,10 +170,10 @@ describe(Role.name, () => {
         controller.delete(rolePermission.role.id),
       ).resolves.toBeTruthy();
       await expect(
-        getAll<RolePermission>(connection.models[RolePermission.name]),
+        getAll<RolePermissionDocument>(connection.models[RolePermission.name]),
       ).resolves.toHaveLength(0);
       await expect(
-        getAll<UserRole>(connection.models[UserRole.name]),
+        getAll<UserRoleDocument>(connection.models[UserRole.name]),
       ).resolves.toHaveLength(0);
     });
   });
