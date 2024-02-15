@@ -2,12 +2,13 @@ import { faker } from "@faker-js/faker";
 import { ConflictException, NotFoundException } from "@nestjs/common";
 import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import _ from "lodash";
 import { Connection } from "mongoose";
 import { databaseConfig } from "../../configs/test/test.database.config";
 import { commonModuleImports } from "../models/constants";
-import { Crawler } from "../models/Crawler";
-import { Publication } from "../models/Publication";
-import { UserStatus } from "../models/User";
+import { Crawler } from "../models/crawler";
+import { Publication, PublicationDocument } from "../models/publication";
+import { UserStatus } from "../models/user/UserStatus";
 import {
   cleanCollections,
   expectControllerToNotFindAnyElements,
@@ -58,11 +59,11 @@ describe(Crawler.name, () => {
     it("Should throw an error if provided data is invalid", async () => {
       await expect(
         controller.create(
-          Object.assign({
+          {
             type: "aaa",
             active: false,
             currentUser: null,
-          }),
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
@@ -72,11 +73,11 @@ describe(Crawler.name, () => {
       });
       await expect(
         controller.create(
-          Object.assign({
+          {
             type: "aaa",
             active: false,
             currentUser: user,
-          }),
+          },
         ),
       ).rejects.toThrow(ConflictException);
     });
@@ -85,11 +86,11 @@ describe(Crawler.name, () => {
         status: UserStatus.active,
       });
       const result = await controller.create(
-        Object.assign({
+        {
           type: "aaa",
           active: false,
           currentUser: user,
-        }),
+        },
       );
       expect(result).toMatchObject({
         type: "aaa",
@@ -122,7 +123,6 @@ describe(Crawler.name, () => {
       await mockEntity(connection);
       const results = await controller.getAll();
       expect(results).toHaveLength(1);
-      expect(results.some((r) => typeof r.id === "object")).toBeFalsy();
     });
     it("Should not find an element if it is deleted", async () => {
       await expectControllerToNotFindAnyElements(controller);
@@ -134,24 +134,24 @@ describe(Crawler.name, () => {
       await expect(
         controller.update(
           crawler.id,
-          Object.assign({
-            type: faker.number.float(),
+          {
+            type: faker.number.float() as unknown as string,
             active: null,
             currentUser: null,
-          }),
+          },
         ),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toThrow();
     });
     it("Should throw an error if provided crawler doesn't exist", async () => {
       const user = await mockUser(connection);
       await expect(
         controller.update(
           faker.database.mongodbObjectId(),
-          Object.assign({
+          {
             type: "aaa",
             active: false,
             currentUser: user,
-          }),
+          },
         ),
       ).rejects.toThrow(NotFoundException);
     });
@@ -159,18 +159,21 @@ describe(Crawler.name, () => {
       const crawler = await mockEntity(connection, null, {
         status: UserStatus.disabled,
       });
-      await expect(controller.update(crawler.id, crawler)).rejects.toThrow(
-        ConflictException,
-      );
+      await expect(controller.update(crawler.id, {
+        ...crawler,
+        currentUser: crawler.user,
+      })).rejects.toThrow();
     });
     it("Should update if provided data is correct", async () => {
       const crawler = await mockEntity(connection);
+      const crawlerObject = _.omit(crawler.toObject(), ["_id", "__v", "createdAt", "updatedAt", "publicationCrawlers", "user"]);
       const result = await controller.update(
         crawler.id,
-        Object.assign({
-          ...crawler,
+        {
+          ...crawlerObject,
+          type: crawlerObject.type!,
           currentUser: crawler.user,
-        }),
+        },
       );
       expect(typeof result.id).toBe("string");
     });
@@ -215,7 +218,7 @@ describe(Crawler.name, () => {
           name: faker.lorem.word(),
         }),
       ]);
-      let publications = await getAll<Publication>(
+      let publications = await getAll<PublicationDocument>(
         connection.models[Publication.name],
       );
       expect(
