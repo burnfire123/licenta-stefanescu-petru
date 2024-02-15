@@ -4,18 +4,23 @@ import { Model } from "mongoose";
 import { EventEmitter } from "stream";
 import CRUDService from "../business/crudservice/crudservice.service";
 import EmitEventServiceDecorator from "../business/decorators/EmitEventServiceDecorator";
-import { Learner } from "../models/Learner";
-import { User, UserRole, UserStatus, WithCurrentUser } from "../models/User";
+import { Learner, LearnerDocument } from "../models/learner";
+import { LearnerDTO, learnerJoiSchema } from "../models/learner/dto";
+import { User } from "../models/user";
+import { UserStatus } from "../models/user/UserStatus";
+import { WithCurrentUser } from "../models/user/WithCurrentUser";
+import { UserRole } from "../models/userrole";
 import FindByIdOperation from "../operations/FindByIdOperation";
 import AuthorizeLearnerOperation, {
   IAuthorizeLearnerInput,
   IAuthorizeLearnerOutput,
 } from "../operations/Learner/AuthorizeLearnerOperation";
+import { idJoiSchema } from "../utils/validation/id.joischema";
 import { ILearnerService } from "./learner.interface";
 
 @Injectable()
 export class LearnerService
-  extends CRUDService<Learner>
+  extends CRUDService<Learner, LearnerDocument, WithCurrentUser<LearnerDTO>>
   implements ILearnerService
 {
   constructor(
@@ -23,7 +28,7 @@ export class LearnerService
     @InjectModel(User.name) private userModel: Model<User>,
     @InjectModel(UserRole.name) private userRoleModel: Model<UserRole>,
   ) {
-    super(model);
+    super(model, learnerJoiSchema);
   }
   authorizeLearner(
     args: IAuthorizeLearnerInput,
@@ -38,7 +43,8 @@ export class LearnerService
       this.userModel,
       this.userRoleModel,
     );
-  async create(data: WithCurrentUser<Learner>): Promise<Learner> {
+  async create(data: WithCurrentUser<LearnerDTO>): Promise<LearnerDocument> {
+    await this.validateCreateData(data);
     if (!data.currentUser) {
       throw new ConflictException({
         error: "User not provided",
@@ -51,15 +57,20 @@ export class LearnerService
     }
     const user = await this.findUserByIdOperation.execute(data.currentUser.id);
     delete data.currentUser;
-    return super.create(
-      Object.assign({
+    return super.createInternal(
+      {
         ...data,
         user,
-      }),
+        active: data.active ?? true,
+        configs: data.configs ?? [],
+        status: data.status ?? "offline"
+      },
     );
   }
 
-  async update(id: string, data: WithCurrentUser<Learner>): Promise<Learner> {
+  async update(id: string, data: WithCurrentUser<LearnerDTO>): Promise<LearnerDocument> {
+    await idJoiSchema.validateAsync(id);
+    await this.joiSchema.validateAsync(data);
     const currentLearner = await this.findById(id);
     const currentUser = data?.currentUser || currentLearner.user;
     if (!currentUser) {
@@ -74,19 +85,22 @@ export class LearnerService
     }
     const user = await this.findUserByIdOperation.execute(currentUser.id);
     delete data.currentUser;
-    return super.update(
+    return super.updateInternal(
       id,
-      Object.assign({
+      {
         ...data,
         user,
-      }),
+        active: data.active ?? true,
+        configs: data.configs ?? [],
+        status: data.status ?? "offline"
+      },
     );
   }
 }
 
 @Injectable()
 export class EventEmittingLearnerService
-  extends EmitEventServiceDecorator<Learner>
+  extends EmitEventServiceDecorator<Learner, LearnerDocument, WithCurrentUser<LearnerDTO>>
   implements ILearnerService
 {
   service: ILearnerService;
