@@ -112,7 +112,7 @@ export const commonModuleImports = (
             },
           ]);
         });
-        schema.pre("find", async function () {
+        schema.pre("find", function () {
           this.populate([
             {
               path: "publication",
