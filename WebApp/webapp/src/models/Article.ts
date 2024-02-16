@@ -5,7 +5,15 @@ export interface Article {
 	description?: string;
 	content: string[];
 	url: string;
-	publication?: Publication;
+	publication: Publication;
 	// occurrences?: TargetOccurrence[];
 	// trainingData?: TrainData[];
-  }
+}
+
+export interface ArticleDTO {
+	name: string;
+	description?: string;
+	content: string[];
+	url: string;
+	publicationId: string;
+}
