@@ -112,6 +112,13 @@ export const commonModuleImports = (
             },
           ]);
         });
+        schema.pre("find", async function () {
+          this.populate([
+            {
+              path: "publication",
+            }
+          ]);
+        });
         schema.post("save", async function () {
           await this.$model(Publication.name).updateOne(
             {
