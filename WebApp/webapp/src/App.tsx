@@ -12,6 +12,7 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from './store';
 import { useEffect } from 'react';
 import { getCurrentUserThunk } from './store/user.slice';
+import { ArticlesPage } from './pages/Articles';
 
 function App() {
   const isUserAuthenticated = function () {
@@ -52,6 +53,12 @@ function App() {
                 </Route>
                 <Route path={ROUTE_NAMES.learners}>
                   <LearnersPage/>
+                </Route>
+                <Route path={ROUTE_NAMES.article}>
+                  <ArticlesPage/>
+                </Route>
+                <Route path={ROUTE_NAMES.articles}>
+                  <ArticlesPage/>
                 </Route>
                       <Route>
                         <NotFoundPage/>
