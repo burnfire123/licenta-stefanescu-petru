@@ -1,6 +1,7 @@
 import { Publication } from "./Publication";
+import { Id } from "./WithId";
 
-export interface Article {
+export interface Article extends Id {
 	name: string;
 	description?: string;
 	content: string[];
