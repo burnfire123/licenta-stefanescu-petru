@@ -22,7 +22,7 @@ export function PublicationDialog() {
 		dispatch(getAllCrawlersThunk!());
 	}, [dispatch]);
 
-	const Dialog = createEntityDialogs<Publication, PublicationDTO, ThunksObject>({
+	const Dialog = createEntityDialogs<Publication, PublicationDTO, ThunksObject<Publication, PublicationDTO>>({
 		sliceName: "publication",
 		thunks,
 		slice: publicationSlice,
@@ -52,8 +52,8 @@ export function PublicationDialog() {
 			{
 				type: "link",
 				name: "Found by",
-				url: `${ROUTE_NAMES.crawlers}/${current?.publicationCrawler.crawler._id}`,
-				value: current?.publicationCrawler.crawler._id
+				url: `${ROUTE_NAMES.crawlers}/${current?.crawler}`,
+				value: current?.crawler._id
 			}
 		],
 		formDialogFields: current => ({
