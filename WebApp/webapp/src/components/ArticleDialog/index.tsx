@@ -9,7 +9,34 @@ export function ArticleDialog() {
 		slice: articleSlice,
 		entityName: "article",
 		relatedEntities: {},
-		infoDialogFields: (current?: Article) => [],
+		infoDialogFields: (current?: Article) => [
+			{
+				name: "ID",
+				type: "plain",
+				value: current?._id
+			},
+			{
+				name: "Title",
+				type: "plain",
+				value: current?.name
+			},
+			{
+				name: "Link",
+				type: "link",
+				url: current?.url
+			},
+			{
+				name: "Description",
+				type: "plain",
+				value: current?.description
+			},
+			{
+				name: "Published by",
+				type: "link",
+				url: `/publications/${current?.publication?._id}`,
+				value: current?.publication?.name
+			}
+		],
 		formDialogFields: (current?: Article) => ({
 
 		})
