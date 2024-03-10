@@ -10,7 +10,7 @@ export class PublicationDTO {
 
 export const publicationJoiSchema = Joi.object({
 	name: Joi.string().min(1).required(),
-	description: Joi.string().min(1).optional(),
+	description: Joi.string().allow('').optional(),
 	url: Joi.string().uri({
 		allowRelative: true
 	}).required(),
