@@ -1,5 +1,5 @@
 import { GridColDef } from "@mui/x-data-grid";
-import { CrawlerDialog } from "../../components/CrawlerDialog";
+import { ArticleDialog } from "../../components/ArticleDialog";
 import { ROUTE_NAMES } from "../../constants";
 import { Article, ArticleDTO } from "../../models/Article";
 import { thunks } from "../../store/article.slice";
@@ -50,7 +50,7 @@ const columns: GridColDef[] = [
 export const ArticlesPage = createEntityPage<Article, ArticleDTO>({
 	columns,
 	pageName: "articles",
-	EntityDialog: CrawlerDialog,
+	EntityDialog: ArticleDialog,
 	sliceName: "article",
 	thunks: {
 		findById: findByIdThunk!,
