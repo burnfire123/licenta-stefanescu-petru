@@ -2,14 +2,14 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { CreateArticleDto } from "../dto/create-article.dto";
 import { UpdateArticleDto } from "../dto/update-article.dto";
-import { Article, ArticleDocument } from "../entities/article.entity";
+import { Article } from "../entities/article.entity";
 import { IArticlesRepository } from "./interfaces/article.repository.interface";
-import { Model } from "mongoose";
+import { Document, Model, Types } from "mongoose";
 
 @Injectable()
 export class ArticlesRepository implements IArticlesRepository {
 	constructor(@InjectModel(Article.name) private articleModel: Model<Article>) { }
-	private getArticleFromArticleDocument(document: ArticleDocument): Article {
+	getEntityFromDocument(document: Document<unknown, {}, Article> & Article & { _id: Types.ObjectId; }): Article {
 		return {
 			name: document.name,
 			id: document.id,
@@ -30,7 +30,7 @@ export class ArticlesRepository implements IArticlesRepository {
 			publication: data.publicationId,
 			url: data.url,
 		});
-		return this.getArticleFromArticleDocument(result);
+		return this.getEntityFromDocument(result);
 	}
 	async update(id: string, data: UpdateArticleDto): Promise<Article> {
 		const result = await this.articleModel.findByIdAndUpdate(id, {
@@ -42,7 +42,7 @@ export class ArticlesRepository implements IArticlesRepository {
 				url: data.url,
 			}
 		});
-		return this.getArticleFromArticleDocument(result);
+		return this.getEntityFromDocument(result);
 	}
 	async findById(id: string): Promise<Article> {
 		if (!id) {
@@ -56,11 +56,11 @@ export class ArticlesRepository implements IArticlesRepository {
 				id,
 			});
 		}
-		return this.getArticleFromArticleDocument(result);
+		return this.getEntityFromDocument(result);
 	}
 	async getAll(): Promise<Article[]> {
 		const result = await this.articleModel.find({});
-		return result.map(this.getArticleFromArticleDocument);
+		return result.map(this.getEntityFromDocument);
 	}
 	async delete(id: string): Promise<Article> {
 		const result = await this.findById(id);
