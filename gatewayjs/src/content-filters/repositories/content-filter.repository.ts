@@ -4,6 +4,7 @@ import { UpdateContentFilterDto } from "../dto/update-content-filter.dto";
 import { ContentFilter } from "../entities/content-filter.entity";
 import { IContentFilterRepository } from "./interfaces/content-filter.repository.interface";
 import { Document, Model, Types } from "mongoose";
+import { NotFoundException } from "@nestjs/common";
 
 export class ContentFilterRepository implements IContentFilterRepository {
 	constructor(@InjectModel(ContentFilter.name) private contentFilterModel: Model<ContentFilter>) { }
@@ -40,7 +41,17 @@ export class ContentFilterRepository implements IContentFilterRepository {
 		return this.getEntityFromDocument(result);
 	}
 	async findById(id: string): Promise<ContentFilter> {
+		if (!id) {
+			throw new NotFoundException({
+				id,
+			});
+		}
 		const result = await this.contentFilterModel.findById(id);
+		if (!result) {
+			throw new NotFoundException({
+				id,
+			});
+		}
 		return this.getEntityFromDocument(result);
 	}
 	async getAll(): Promise<ContentFilter[]> {
