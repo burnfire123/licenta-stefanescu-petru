@@ -1,14 +1,14 @@
-import * as mongoose from "mongoose";
+import { IGetAllRepository } from "../generics/repositories/interfaces/getallrepository.interface";
 import { Operation } from "./Operation";
 
 export default class GetAllOperation<TEntity> extends Operation<
   void,
-  mongoose.HydratedDocument<TEntity>[]
+  TEntity[]
 > {
-  constructor(private model: mongoose.Model<TEntity>) {
+  constructor(private repository: IGetAllRepository<TEntity>) {
     super();
   }
-  async execute(): Promise<mongoose.HydratedDocument<TEntity>[]> {
-    return this.model.find().exec();
+  async execute(): Promise<TEntity[]> {
+    return this.repository.getAll();
   }
 }

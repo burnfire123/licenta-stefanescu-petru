@@ -1,19 +1,14 @@
-import * as mongoose from "mongoose";
-import FindByIdOperation from "./FindByIdOperation";
+import { IDeleteRepository } from "../generics/repositories/interfaces/deleterepository.interface";
 import { Operation } from "./Operation";
 
 export default class DeleteOperation<TEntity> extends Operation<
   string,
-  mongoose.HydratedDocument<TEntity>
+  TEntity
 > {
-  protected findByIdOperation: FindByIdOperation<TEntity> =
-    new FindByIdOperation<TEntity>(this.model);
-  constructor(private model: mongoose.Model<TEntity>) {
+  constructor(private repository: IDeleteRepository<TEntity>) {
     super();
   }
-  async execute(data: string): Promise<mongoose.HydratedDocument<TEntity>> {
-    const results = await this.findByIdOperation.execute(data);
-    await results.deleteOne();
-    return results;
+  async execute(data: string): Promise<TEntity> {
+    return this.repository.delete(data);
   }
 }
