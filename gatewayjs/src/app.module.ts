@@ -9,27 +9,27 @@ import { AppService } from "./app.service";
 import {
   ArticleService,
   EventEmittingArticleService,
-} from "./article/article.service";
-import { ArticleController } from "./article/article.controller";
+} from "./old_files/article/article.service";
+import { ArticleController } from "./old_files/article/article.controller";
 import { rmqProvider } from "./providers/rmqprovider/rmqprovider";
-import { CrawlerService } from "./crawler/crawler.service";
-import { CrawlerController } from "./crawler/crawler.controller";
-import { ContentFilterService } from "./content-filter/content-filter.service";
-import { ContentFilterController } from "./content-filter/content-filter.controller";
+import { CrawlerService } from "./old_files/crawler/crawler.service";
+import { CrawlerController } from "./old_files/crawler/crawler.controller";
+import { ContentFilterService } from "./old_files/content-filter/content-filter.service";
+import { ContentFilterController } from "./old_files/content-filter/content-filter.controller";
 import {
   EventEmittingLearnerService,
   LearnerService,
 } from "./learner/learner.service";
 import { LearnerController } from "./learner/learner.controller";
 import { learnerEventEmitterProvider } from "./providers/learner-event-emitter/learner-event-emitter";
-import { PermissionService } from "./permission/permission.service";
-import { PermissionController } from "./permission/permission.controller";
+import { PermissionService } from "./old_files/permission/permission.service";
+import { PermissionController } from "./old_files/permission/permission.controller";
 import { PublicationService } from "./publication/publication.service";
 import { PublicationController } from "./publication/publication.controller";
 import { RejectedContentService } from "./rejected-content/rejected-content.service";
 import { RejectedContentController } from "./rejected-content/rejected-content.controller";
-import { RoleService } from "./role/role.service";
-import { RoleController } from "./role/role.controller";
+import { RoleService } from "./old_files/role/role.service";
+import { RoleController } from "./old_files/role/role.controller";
 import {
   EventEmittingTargetService,
   TargetService,
@@ -54,11 +54,15 @@ import { commonModuleImports } from "./models/constants";
 import { databaseConfig } from "src/configs/dev/database.config";
 import { AuthorizationMiddleware } from "./authorization/authorization.middleware";
 import { RolePermissionController } from "./role-permission/role-permission.controller";
+import { ArticlesModule } from './articles/articles.module';
+import { ContentFiltersModule } from './content-filters/content-filters.module';
 
 @Module({
   imports: [
     ...commonModuleImports("./configs/dev/.env", databaseConfig),
     CommandModule,
+    ArticlesModule,
+    ContentFiltersModule,
   ],
   controllers: [
     AppController,
