@@ -2,13 +2,14 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Document, Types } from "mongoose";
 import { CreateCrawlerDto } from "../dto/create-crawler.dto";
 import { UpdateCrawlerDto } from "../dto/update-crawler.dto";
-import { Crawler } from "../entities/crawler.entity";
+import { Crawler, CrawlerDocument } from "../entities/crawler.entity";
 import { ICrawlerRepository } from "./interfaces/crawler.repository.interface";
 import { Model } from "mongoose";
+import { MongoRepository } from "../../generics/repositories/mongorepository";
 
-export class CrawlerRepository implements ICrawlerRepository {
-  constructor(@InjectModel(Crawler.name) private crawlerModel: Model<Crawler>) {
-
+export class CrawlerRepository extends MongoRepository<Crawler, CrawlerDocument, CreateCrawlerDto, UpdateCrawlerDto> implements ICrawlerRepository {
+  constructor(@InjectModel(Crawler.name) crawlerModel: Model<Crawler>) {
+    super(crawlerModel);
   }
   getEntityFromDocument(
     document: Document<unknown, {}, Crawler> &
@@ -23,30 +24,23 @@ export class CrawlerRepository implements ICrawlerRepository {
     };
   }
   async create(data: CreateCrawlerDto): Promise<Crawler> {
-    const result = await this.crawlerModel.create(data);
+    const result = await this.model.create({
+      active: data.active,
+      configs: data.configs,
+      type: data.type,
+      user: data.userId,
+    });
     return this.getEntityFromDocument(result);
   }
   async update(id: string, data: UpdateCrawlerDto): Promise<Crawler> {
-    const result = await this.crawlerModel.findByIdAndUpdate(id, {
+    const result = await this.model.findByIdAndUpdate(id, {
       $set: {
         active: data.active,
         configs: data.configs,
         type: data.type,
-        user: data.user,
+        user: data.userId,
       }
     });
-    return this.getEntityFromDocument(result);
-  }
-  async findById(id: string): Promise<Crawler> {
-    const result = await this.crawlerModel.findById(id);
-    return this.getEntityFromDocument(result);
-  }
-  async getAll(): Promise<Crawler[]> {
-    const result = await this.crawlerModel.find({});
-    return result.map(this.getEntityFromDocument);
-  }
-  async delete(id: string): Promise<Crawler> {
-    const result = await this.crawlerModel.findByIdAndDelete(id);
     return this.getEntityFromDocument(result);
   }
 }

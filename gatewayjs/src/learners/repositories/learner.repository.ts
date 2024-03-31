@@ -2,12 +2,15 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Document, Types } from "mongoose";
 import { CreateLearnerDto } from "../dto/create-learner.dto";
 import { UpdateLearnerDto } from "../dto/update-learner.dto";
-import { Learner } from "../entities/learner.entity";
+import { Learner, LearnerDocument } from "../entities/learner.entity";
 import { ILearnerRepository } from "./interfaces/learner.repository.interface";
 import { Model } from "mongoose";
+import { MongoRepository } from "src/src/generics/repositories/mongorepository";
 
-export class LearnerRepository implements ILearnerRepository {
-	constructor(@InjectModel(Learner.name) private learnerModel: Model<Learner>) { }
+export class LearnerRepository extends MongoRepository<Learner, LearnerDocument, CreateLearnerDto, UpdateLearnerDto> implements ILearnerRepository {
+	constructor(@InjectModel(Learner.name) learnerModel: Model<Learner>) {
+		super(learnerModel);
+	}
 	getEntityFromDocument(document: Document<unknown, {}, Learner> & Learner & { _id: Types.ObjectId; }): Learner {
 		return {
 			id: document.id,
@@ -18,7 +21,7 @@ export class LearnerRepository implements ILearnerRepository {
 		};
 	}
 	async create(data: CreateLearnerDto): Promise<Learner> {
-		const result = await this.learnerModel.create({
+		const result = await this.model.create({
 			active: data.active,
 			configs: data.configs,
 			status: data.status,
@@ -27,7 +30,7 @@ export class LearnerRepository implements ILearnerRepository {
 		return this.getEntityFromDocument(result);
 	}
 	async update(id: string, data: UpdateLearnerDto): Promise<Learner> {
-		const result = await this.learnerModel.findByIdAndUpdate(id, {
+		const result = await this.model.findByIdAndUpdate(id, {
 			$set: {
 				active: data.active,
 				configs: data.configs,
@@ -37,17 +40,4 @@ export class LearnerRepository implements ILearnerRepository {
 		});
 		return this.getEntityFromDocument(result);
 	}
-	async findById(id: string): Promise<Learner> {
-		const result = await this.learnerModel.findById(id);
-		return this.getEntityFromDocument(result);
-	}
-	async getAll(): Promise<Learner[]> {
-		const result = await this.learnerModel.find({});
-		return result.map(this.getEntityFromDocument);
-	}
-	async delete(id: string): Promise<Learner> {
-		const result = await this.learnerModel.findByIdAndDelete(id);
-		return this.getEntityFromDocument(result);
-	}
-
 }
