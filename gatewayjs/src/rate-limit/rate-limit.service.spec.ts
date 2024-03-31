@@ -3,9 +3,8 @@ import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { RedisClientType, RedisFlushModes } from "@redis/client";
 import { Connection } from "amqplib";
-import { databaseConfig } from "../../configs/test/test.database.config";
-import { commonModuleImports, testEnvFilePath } from "../models/constants";
-import { redisConnection } from "../providers/redis-connection/redis-connection";
+import { databaseConfig } from "../../../configs/test/test.database.config";
+import { commonModuleImports, testEnvFilePath } from "../../models/constants";
 import { RateLimitService } from "./rate-limit.service";
 
 describe("RateLimitService", () => {
