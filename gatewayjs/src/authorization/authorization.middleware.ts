@@ -4,9 +4,9 @@ import {
   NestMiddleware,
   UnauthorizedException,
 } from "@nestjs/common";
-import { IUserService } from "../user/user.interface";
-import { UserService } from "../user/user.service";
-import { AuthorizationService } from "./authorization.service";
+import { IUserService } from "../old_files/user/user.interface";
+import { UserService } from "../old_files/user/user.service";
+import { AuthorizationService } from "./services/authorization.service";
 
 @Injectable()
 export class AuthorizationMiddleware implements NestMiddleware {
@@ -14,7 +14,7 @@ export class AuthorizationMiddleware implements NestMiddleware {
     @Inject(AuthorizationService)
     private authorizationService: AuthorizationService,
     @Inject(UserService) private userService: IUserService,
-  ) {}
+  ) { }
   async use(req: any, res: any, next: () => void) {
     const {
       headers: { authorization },

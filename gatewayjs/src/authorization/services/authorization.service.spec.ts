@@ -1,13 +1,13 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { databaseConfig } from "../../configs/test/test.database.config";
-import { commonModuleImports } from "../models/constants";
+import { databaseConfig } from "../../../configs/test/test.database.config";
+import { commonModuleImports } from "../../models/constants";
 import {
   cleanCollections,
   mockRole,
   mockRolePermission,
   mockUser,
   mockUserRole,
-} from "../utils/test/testUtils";
+} from "../../utils/test/testUtils";
 import { AuthorizationService } from "./authorization.service";
 import { Connection } from "mongoose";
 import { getConnectionToken } from "@nestjs/mongoose";
@@ -16,8 +16,8 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from "@nestjs/common";
-import PasswordUtils from "../operations/User/PasswordUtils";
-import { UserStatus } from "../models/user/UserStatus";
+import PasswordUtils from "../../operations/User/PasswordUtils";
+import { UserStatus } from "../../models/user/UserStatus";
 
 describe("AuthorizationService", () => {
   let service: AuthorizationService;
