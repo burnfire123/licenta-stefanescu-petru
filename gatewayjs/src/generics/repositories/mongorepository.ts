@@ -1,9 +1,9 @@
 import { Entity } from "../domain/entity.interface";
-import { IMongoRepository } from "./interfaces/mongorepository.interface";
 import { Model, HydratedDocument } from "mongoose";
 import { NotFoundException } from "@nestjs/common";
+import { ICRUDRepository } from "./interfaces/crudrepository.interface";
 
-export abstract class MongoRepository<TEntity extends Entity, TEntityDocument extends HydratedDocument<TEntity>, TEntityCreateDTO, TEntityUpdateDTO> implements IMongoRepository<TEntity, TEntityDocument, TEntityCreateDTO, TEntityUpdateDTO> {
+export abstract class MongoRepository<TEntity extends Entity, TEntityCreateDTO, TEntityUpdateDTO> implements ICRUDRepository<TEntity, TEntityCreateDTO, TEntityUpdateDTO> {
 	constructor(protected readonly model: Model<TEntity>) { }
 
 	abstract getEntityFromDocument(document: HydratedDocument<TEntity>): TEntity;

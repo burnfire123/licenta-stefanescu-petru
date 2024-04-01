@@ -1,3 +1,3 @@
 export interface IGetAllService<TEntity> {
-	getAll(): Promise<TEntity[]>;
+  getAll(): Promise<TEntity[]>;
 }
