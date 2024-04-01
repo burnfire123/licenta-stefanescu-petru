@@ -2,12 +2,12 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Document, Types } from "mongoose";
 import { CreateCrawlerDto } from "../dto/create-crawler.dto";
 import { UpdateCrawlerDto } from "../dto/update-crawler.dto";
-import { Crawler, CrawlerDocument } from "../entities/crawler.entity";
+import { Crawler } from "../entities/crawler.entity";
 import { ICrawlerRepository } from "./interfaces/crawler.repository.interface";
 import { Model } from "mongoose";
 import { MongoRepository } from "../../generics/repositories/mongorepository";
 
-export class CrawlerRepository extends MongoRepository<Crawler, CrawlerDocument, CreateCrawlerDto, UpdateCrawlerDto> implements ICrawlerRepository {
+export class CrawlerRepository extends MongoRepository<Crawler, CreateCrawlerDto, UpdateCrawlerDto> implements ICrawlerRepository {
   constructor(@InjectModel(Crawler.name) crawlerModel: Model<Crawler>) {
     super(crawlerModel);
   }

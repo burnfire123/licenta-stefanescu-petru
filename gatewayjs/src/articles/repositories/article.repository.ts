@@ -2,13 +2,13 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { CreateArticleDto } from "../dto/create-article.dto";
 import { UpdateArticleDto } from "../dto/update-article.dto";
-import { Article, ArticleDocument } from "../entities/article.entity";
+import { Article } from "../entities/article.entity";
 import { IArticlesRepository } from "./interfaces/article.repository.interface";
 import { Document, Model, Types } from "mongoose";
 import { MongoRepository } from "src/src/generics/repositories/mongorepository";
 
 @Injectable()
-export class ArticlesRepository extends MongoRepository<Article, ArticleDocument, CreateArticleDto, UpdateArticleDto> implements IArticlesRepository {
+export class ArticlesRepository extends MongoRepository<Article, CreateArticleDto, UpdateArticleDto> implements IArticlesRepository {
   constructor(
     @InjectModel(Article.name) articleModel: Model<Article>,
   ) {

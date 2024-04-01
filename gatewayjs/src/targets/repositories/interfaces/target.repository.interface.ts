@@ -1,8 +1,8 @@
-import { IMongoRepository } from "src/src/generics/repositories/interfaces/mongorepository.interface";
+import { ICRUDRepository } from "src/src/generics/repositories/interfaces/crudrepository.interface";
 import { CreateTargetDto } from "../../dto/create-target.dto";
 import { UpdateTargetDto } from "../../dto/update-target.dto";
-import { Target, TargetDocument } from "../../entities/target.entity";
+import { Target } from "../../entities/target.entity";
 
-export interface ITargetRepository extends IMongoRepository<Target, TargetDocument, CreateTargetDto, UpdateTargetDto> {
+export interface ITargetRepository extends ICRUDRepository<Target, CreateTargetDto, UpdateTargetDto> {
 
 }

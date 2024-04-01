@@ -2,12 +2,12 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Document, Types } from "mongoose";
 import { CreateRejectedContentDto } from "../dto/create-rejected-content.dto";
 import { UpdateRejectedContentDto } from "../dto/update-rejected-content.dto";
-import { RejectedContent, RejectedContentDocument } from "../entities/rejected-content.entity";
+import { RejectedContent } from "../entities/rejected-content.entity";
 import { IRejectedContentRepository } from "./interfaces/rejected-content.repository.interface";
 import { Model } from "mongoose";
-import { MongoRepository } from "src/src/generics/repositories/mongorepository";
+import { MongoRepository } from "../../generics/repositories/mongorepository";
 
-export class RejectedContentRepository extends MongoRepository<RejectedContent, RejectedContentDocument, CreateRejectedContentDto, UpdateRejectedContentDto> implements IRejectedContentRepository {
+export class RejectedContentRepository extends MongoRepository<RejectedContent, CreateRejectedContentDto, UpdateRejectedContentDto> implements IRejectedContentRepository {
 	constructor(@InjectModel(RejectedContent.name) rejectedContentModel: Model<RejectedContent>) {
 		super(rejectedContentModel);
 	}

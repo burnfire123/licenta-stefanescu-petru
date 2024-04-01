@@ -1,12 +1,12 @@
 import { InjectModel } from "@nestjs/mongoose";
 import { CreateContentFilterDto } from "../dto/create-content-filter.dto";
 import { UpdateContentFilterDto } from "../dto/update-content-filter.dto";
-import { ContentFilter, ContentFilterDocument } from "../entities/content-filter.entity";
+import { ContentFilter } from "../entities/content-filter.entity";
 import { IContentFilterRepository } from "./interfaces/content-filter.repository.interface";
 import { Document, Model, Types } from "mongoose";
 import { MongoRepository } from "../../generics/repositories/mongorepository";
 
-export class ContentFilterRepository extends MongoRepository<ContentFilter, ContentFilterDocument, CreateContentFilterDto, UpdateContentFilterDto> implements IContentFilterRepository {
+export class ContentFilterRepository extends MongoRepository<ContentFilter, CreateContentFilterDto, UpdateContentFilterDto> implements IContentFilterRepository {
   constructor(
     @InjectModel(ContentFilter.name)
     contentFilterModel: Model<ContentFilter>,

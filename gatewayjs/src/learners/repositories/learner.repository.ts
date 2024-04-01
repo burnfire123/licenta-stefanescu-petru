@@ -2,12 +2,12 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Document, Types } from "mongoose";
 import { CreateLearnerDto } from "../dto/create-learner.dto";
 import { UpdateLearnerDto } from "../dto/update-learner.dto";
-import { Learner, LearnerDocument } from "../entities/learner.entity";
+import { Learner } from "../entities/learner.entity";
 import { ILearnerRepository } from "./interfaces/learner.repository.interface";
 import { Model } from "mongoose";
 import { MongoRepository } from "src/src/generics/repositories/mongorepository";
 
-export class LearnerRepository extends MongoRepository<Learner, LearnerDocument, CreateLearnerDto, UpdateLearnerDto> implements ILearnerRepository {
+export class LearnerRepository extends MongoRepository<Learner, CreateLearnerDto, UpdateLearnerDto> implements ILearnerRepository {
 	constructor(@InjectModel(Learner.name) learnerModel: Model<Learner>) {
 		super(learnerModel);
 	}

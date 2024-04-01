@@ -2,12 +2,12 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Document, Types } from "mongoose";
 import { CreatePublicationDto } from "../dto/create-publication.dto";
 import { UpdatePublicationDto } from "../dto/update-publication.dto";
-import { Publication, PublicationDocument } from "../entities/publication.entity";
+import { Publication } from "../entities/publication.entity";
 import { IPublicationRepository } from "./interfaces/publication.repository.interface";
 import { Model } from "mongoose";
 import { MongoRepository } from "../../generics/repositories/mongorepository";
 
-export class PublicationRepository extends MongoRepository<Publication, PublicationDocument, CreatePublicationDto, UpdatePublicationDto> implements IPublicationRepository {
+export class PublicationRepository extends MongoRepository<Publication, CreatePublicationDto, UpdatePublicationDto> implements IPublicationRepository {
 	constructor(@InjectModel(Publication.name) publicationModel: Model<Publication>) {
 		super(publicationModel);
 	}

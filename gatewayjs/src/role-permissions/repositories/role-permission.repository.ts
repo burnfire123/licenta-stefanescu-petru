@@ -2,12 +2,12 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Document, Types } from "mongoose";
 import { CreateRolePermissionDto } from "../dto/create-role-permission.dto";
 import { UpdateRolePermissionDto } from "../dto/update-role-permission.dto";
-import { RolePermission, RolePermissionDocument } from "../entities/role-permission.entity";
+import { RolePermission } from "../entities/role-permission.entity";
 import { IRolePermissionRepository } from "./interfaces/role-permission.repository.interface";
 import { Model } from "mongoose";
 import { MongoRepository } from "src/src/generics/repositories/mongorepository";
 
-export class RolePermissionRepository extends MongoRepository<RolePermission, RolePermissionDocument, CreateRolePermissionDto, UpdateRolePermissionDto> implements IRolePermissionRepository {
+export class RolePermissionRepository extends MongoRepository<RolePermission, CreateRolePermissionDto, UpdateRolePermissionDto> implements IRolePermissionRepository {
 	constructor(@InjectModel(RolePermission.name) rolePermissionModel: Model<RolePermission>) {
 		super(rolePermissionModel);
 	}

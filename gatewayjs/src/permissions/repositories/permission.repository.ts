@@ -2,12 +2,12 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Document, Types } from "mongoose";
 import { CreatePermissionDto } from "../dto/create-permission.dto";
 import { UpdatePermissionDto } from "../dto/update-permission.dto";
-import { Permission, PermissionDocument } from "../entities/permission.entity";
+import { Permission } from "../entities/permission.entity";
 import { IPermissionRepository } from "./interfaces/permission.repository.interface";
 import { Model } from "mongoose";
 import { MongoRepository } from "../../generics/repositories/mongorepository";
 
-export class PermissionRepository extends MongoRepository<Permission, PermissionDocument, CreatePermissionDto, UpdatePermissionDto> implements IPermissionRepository {
+export class PermissionRepository extends MongoRepository<Permission, CreatePermissionDto, UpdatePermissionDto> implements IPermissionRepository {
 	constructor(@InjectModel(Permission.name) permissionModel: Model<Permission>) {
 		super(permissionModel);
 	}
