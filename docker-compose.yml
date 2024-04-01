@@ -5,12 +5,13 @@ volumes:
   rmq-data:
   redis-data:
 
+
 services:
   rmq:
     image: rabbitmq:3.12.1-management-alpine
     container_name: 'rmq'
     healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -20,13 +21,13 @@ services:
       - "5672:5672"
     volumes:
       - "rmq-data:/var/lib/rabbitmq"
-  
+
   redis:
     image: 'redis:latest'
     container_name: 'redis-cache'
     hostname: 'redis'
     healthcheck:
-      test: ["CMD", "redis-cli","ping"]
+      test: [ "CMD", "redis-cli", "ping" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -45,20 +46,19 @@ services:
       - '27017:27017'
     volumes:
       - mongo-data:/data/db
-  
-  gateway:
-    image: 'node:20-alpine'
-    container_name: gateway
-    build: ./GatewayJS
-    ports:
-      - "${GATEWAY_PORT}:8080"
-      - "8888:8888"
-      - "54995:54995"
-    depends_on:
-      rmq:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    volumes:
-      - "./GatewayJS:/opt/app"
-    command: 'npm run start:dev'
+  # gateway:
+  #   image: 'node:20-alpine'
+  #   container_name: gateway
+  #   build: ./GatewayJS
+  #   ports:
+  #     - "${GATEWAY_PORT}:8080"
+  #     - "8888:8888"
+  #     - "54995:54995"
+  #   depends_on:
+  #     rmq:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #   volumes:
+  #     - "./GatewayJS:/opt/app"
+  #   command: 'npm run start:dev'
