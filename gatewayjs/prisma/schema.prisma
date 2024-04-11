@@ -1,0 +1,193 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  active
+  disabled
+}
+
+model UserPassword {
+  id     String  @id @default(uuid())
+  value  String
+  active Boolean
+  token  String
+  User   User?   @relation(fields: [userId], references: [id])
+  userId String?
+}
+
+model User {
+  id              String         @id @default(uuid())
+  firstName       String
+  lastName        String
+  username        String         @unique
+  status          UserStatus     @default(active)
+  passwords       UserPassword[]
+  crawlers        Crawler[]
+  learners        Learner[]
+  roleAssignments UserRole[]
+}
+
+model Crawler {
+  id           String        @id @default(uuid())
+  type         String
+  active       Boolean
+  configs      Json
+  publications Publication[]
+  User         User?         @relation(fields: [userId], references: [id])
+  userId       String?
+}
+
+model Learner {
+  id      String        @id @default(uuid())
+  active  Boolean
+  user    User          @relation(fields: [userId], references: [id])
+  status  LearnerStatus
+  configs Json
+  userId  String
+}
+
+enum LearnerStatus {
+  offline
+  idle
+  waiting_train_data
+  training
+  finding_targets
+}
+
+model Publication {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  url         String
+  articles    Article[]
+  Crawler     Crawler?  @relation(fields: [crawlerId], references: [id])
+  crawlerId   String?
+}
+
+model Article {
+  id               String             @id @default(uuid())
+  name             String
+  description      String?
+  content          String[]
+  url              String
+  Publication      Publication        @relation(fields: [publicationId], references: [id])
+  rejectedContent  RejectedContent[]
+  trainingData     TrainData[]
+  publicationId    String
+  TargetOccurrence TargetOccurrence[]
+}
+
+model UserRole {
+  id     String  @id @default(uuid())
+  active Boolean
+  role   Role    @relation(fields: [roleId], references: [id])
+  user   User    @relation(fields: [userId], references: [id])
+  roleId String
+  userId String
+}
+
+model Role {
+  id                    String           @id @default(uuid())
+  active                Boolean
+  name                  String
+  permissionAssignments RolePermission[]
+  users                 UserRole[]
+}
+
+model RolePermission {
+  id           String     @id @default(uuid())
+  active       Boolean
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  role         Role       @relation(fields: [roleId], references: [id])
+  permissionId String
+  roleId       String
+}
+
+model Permission {
+  id             String           @id @default(uuid())
+  name           String
+  active         Boolean
+  RolePermission RolePermission[]
+}
+
+model RejectedContent {
+  id              String        @id @default(uuid())
+  content         String
+  article         Article       @relation(fields: [articleId], references: [id])
+  rejectionRule   ContentFilter @relation(fields: [contentFilterId], references: [id])
+  contentFilterId String
+  articleId       String
+}
+
+model ContentFilter {
+  id              String                   @id @default(uuid())
+  name            String?
+  type            ContentFilterType
+  value           String
+  matchAction     ContentFilterMatchAction
+  rejectedContent RejectedContent[]
+}
+
+enum ContentFilterType {
+  exact
+  regex
+}
+
+enum ContentFilterMatchAction {
+  delete
+  reject
+}
+
+model TrainData {
+  id            String   @id @default(uuid())
+  sourceArticle Article? @relation(fields: [articleId], references: [id])
+  paragraph     String
+  labels        Json
+  articleId     String?
+}
+
+model Target {
+  id               String             @id @default(uuid())
+  name             String
+  type             String
+  data             Json?
+  aliases          String[]
+  occurrences      TargetOccurrence[]
+  targetRelationsA TargetRelation[]   @relation("targetRelation1")
+  targetRelationsB TargetRelation[]   @relation("targetRelation2")
+}
+
+model TargetOccurrence {
+  id        String  @id @default(uuid())
+  target    Target  @relation(fields: [targetId], references: [id])
+  article   Article @relation(fields: [articleId], references: [id])
+  targetId  String
+  articleId String
+}
+
+model TargetRelation {
+  id        String             @id @default(uuid())
+  targetA   Target             @relation(name: "targetRelation1", fields: [targetAId], references: [id])
+  targetB   Target             @relation(name: "targetRelation2", fields: [targetBId], references: [id])
+  kind      TargetRelationKind
+  data      Json?
+  targetAId String
+  targetBId String
+}
+
+enum TargetRelationKind {
+  parent
+  child
+}

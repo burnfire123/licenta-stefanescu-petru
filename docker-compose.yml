@@ -1,7 +1,7 @@
 version: '3.9'
 
 volumes:
-  mongo-data:
+  postgres-data:
   rmq-data:
   redis-data:
 
@@ -37,15 +37,16 @@ services:
     ports:
       - ${REDIS_PORT}:${REDIS_PORT}
 
-  mongodb:
-    image: mongo
-    container_name: mongodb
-    hostname: mongodb
-    command: --logpath /dev/null
-    ports:
-      - '27017:27017'
+  postgres:
+    image: 'postgres:16'
+    container_name: postgres
+    hostname: 'postgres'
     volumes:
-      - mongo-data:/data/db
+      - "postgres-data:/var/lib/postgresql/data"
+    environment:
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    ports:
+      - 5432:5432
   # gateway:
   #   image: 'node:20-alpine'
   #   container_name: gateway
