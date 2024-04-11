@@ -6,12 +6,20 @@ import { Operation } from "../operation";
 import { ValidateIdOperation } from "../validation/validate-id.operation";
 import { ValidateInputOperation } from "../validation/validate-input.operation";
 
-export class UpdateOperation<TUpdateEntityDto, TEntity extends Entity> extends Operation<TUpdateEntityDto & { id: string }, TEntity> {
-	constructor(private repository: IUpdateRepository<TUpdateEntityDto, TEntity>, private joiSchema: Joi.Schema) {
+export class UpdateOperation<
+	TUpdateEntityDto,
+	TEntity extends Entity,
+> extends Operation<TUpdateEntityDto & { id: string }, TEntity> {
+	constructor(
+		private repository: IUpdateRepository<TUpdateEntityDto, TEntity>,
+		private joiSchema: Joi.Schema,
+	) {
 		super();
 	}
-	private readonly validateInputOperation: ValidateInputOperation<TUpdateEntityDto> = new ValidateInputOperation(this.joiSchema);
-	private readonly validateIdOperation: ValidateIdOperation = new ValidateIdOperation();
+	private readonly validateInputOperation: ValidateInputOperation<TUpdateEntityDto> =
+		new ValidateInputOperation(this.joiSchema);
+	private readonly validateIdOperation: ValidateIdOperation =
+		new ValidateIdOperation();
 	protected async validateUpdateData(id: string, data: TUpdateEntityDto) {
 		return Promise.all([
 			this.validateIdOperation.execute(id),
@@ -22,5 +30,4 @@ export class UpdateOperation<TUpdateEntityDto, TEntity extends Entity> extends O
 		await this.validateUpdateData(data.id, data);
 		return this.repository.update(data.id, data);
 	}
-
 }

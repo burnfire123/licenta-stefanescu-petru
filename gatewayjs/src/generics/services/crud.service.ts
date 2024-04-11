@@ -9,37 +9,42 @@ import { UpdateOperation } from "../operations/crud/update.operation";
 import { Operation } from "../operations/operation";
 
 export default abstract class CRUDService<
-  TEntity extends Entity,
-  TEntityCreateDTO,
-  TEntityUpdateDTO,
+	TEntity extends Entity,
+	TEntityCreateDTO,
+	TEntityUpdateDTO,
 > implements ICRUDService<TEntity, TEntityCreateDTO, TEntityUpdateDTO>
 {
-  protected getAllOperation: GetAllOperation<TEntity> = new GetAllOperation(
-    this.repository,
-  );
-  protected findByIdOperation: FindByIdOperation<TEntity> = new FindByIdOperation(
-    this.repository,
-  );
-  protected createOperation: Operation<TEntityCreateDTO, TEntity> = new CreateOperation(this.repository, this.joiSchema);
-  protected updateOperation: Operation<TEntityUpdateDTO, TEntity> = new UpdateOperation(this.repository, this.joiSchema);
-  constructor(
-    protected readonly repository: ICRUDRepository<TEntity, TEntityCreateDTO, TEntityUpdateDTO>,
-    protected readonly joiSchema: Joi.Schema,
-  ) { }
+	protected getAllOperation: GetAllOperation<TEntity> = new GetAllOperation(
+		this.repository,
+	);
+	protected findByIdOperation: FindByIdOperation<TEntity> =
+		new FindByIdOperation(this.repository);
+	protected createOperation: Operation<TEntityCreateDTO, TEntity> =
+		new CreateOperation(this.repository, this.joiSchema);
+	protected updateOperation: Operation<TEntityUpdateDTO, TEntity> =
+		new UpdateOperation(this.repository, this.joiSchema);
+	constructor(
+		protected readonly repository: ICRUDRepository<
+			TEntity,
+			TEntityCreateDTO,
+			TEntityUpdateDTO
+		>,
+		protected readonly joiSchema: Joi.Schema,
+	) {}
 
-  async create(data: TEntityCreateDTO): Promise<TEntity> {
-    return this.createOperation.execute(data);
-  }
-  async update(id: string, data: TEntityUpdateDTO): Promise<TEntity> {
-    return this.updateOperation.execute({ ...data, id });
-  }
-  async getAll(): Promise<TEntity[]> {
-    return this.getAllOperation.execute();
-  }
-  async findById(id: string): Promise<TEntity> {
-    return this.findByIdOperation.execute(id);
-  }
-  async delete(id: string): Promise<TEntity> {
-    return this.repository.delete(id);
-  }
+	async create(data: TEntityCreateDTO): Promise<TEntity> {
+		return this.createOperation.execute(data);
+	}
+	async update(id: string, data: TEntityUpdateDTO): Promise<TEntity> {
+		return this.updateOperation.execute({ ...data, id });
+	}
+	async getAll(): Promise<TEntity[]> {
+		return this.getAllOperation.execute();
+	}
+	async findById(id: string): Promise<TEntity> {
+		return this.findByIdOperation.execute(id);
+	}
+	async delete(id: string): Promise<TEntity> {
+		return this.repository.delete(id);
+	}
 }

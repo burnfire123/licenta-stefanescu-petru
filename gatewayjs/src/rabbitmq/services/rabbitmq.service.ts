@@ -1,14 +1,16 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CreateArticleDto } from 'src/src/articles/dto/create-article.dto';
-import { Article } from 'src/src/articles/entities/article.entity';
-import { ICreateService } from 'src/src/generics/services/interfaces/createservice.interface';
-import { IRabbitMQInterface } from './interfaces/rabbitmq.service.interface';
+import { Inject, Injectable } from "@nestjs/common";
+import { CreateArticleDto } from "../../articles/dto/create-article.dto";
+import { Article } from "../../articles/entities/article.entity";
+import { ICreateService } from "../../generics/services/interfaces/createservice.interface";
+import { IRabbitMQInterface } from "./interfaces/rabbitmq.service.interface";
 import { Channel } from "amqplib";
 
 @Injectable()
 export class RabbitmqService implements IRabbitMQInterface {
 	constructor(@Inject("rmqConnection") private rabbitmqChannel: Channel) { }
-	registerArticleService(articleService: ICreateService<Article, CreateArticleDto>): void {
+	registerArticleService(
+		articleService: ICreateService<Article, CreateArticleDto>,
+	): void {
 		this.rabbitmqChannel.consume(
 			"articles",
 			async (msg) => {

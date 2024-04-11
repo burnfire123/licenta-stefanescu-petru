@@ -1,10 +1,15 @@
-import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
-import { AuthorizationMiddleware } from './authorization.middleware';
-import { AuthorizationService } from './services/authorization.service';
+import {
+	MiddlewareConsumer,
+	Module,
+	NestModule,
+	RequestMethod,
+} from "@nestjs/common";
+import { AuthorizationMiddleware } from "./authorization.middleware";
+import { AuthorizationService } from "./services/authorization.service";
 
 @Module({
 	providers: [AuthorizationMiddleware, AuthorizationService],
-	exports: [AuthorizationMiddleware]
+	exports: [AuthorizationMiddleware],
 })
 export class AuthorizationModule implements NestModule {
 	configure(consumer: MiddlewareConsumer) {

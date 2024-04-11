@@ -2,8 +2,14 @@ import { Entity } from "../domain/entity.interface";
 import { Model, HydratedDocument } from "mongoose";
 import { NotFoundException } from "@nestjs/common";
 import { ICRUDRepository } from "./interfaces/crudrepository.interface";
+import { IMongoRepository } from "./interfaces/mongo.repository.interface";
 
-export abstract class MongoRepository<TEntity extends Entity, TEntityCreateDTO, TEntityUpdateDTO> implements ICRUDRepository<TEntity, TEntityCreateDTO, TEntityUpdateDTO> {
+export abstract class MongoRepository<
+	TEntity extends Entity,
+	TEntityCreateDTO,
+	TEntityUpdateDTO,
+> implements ICRUDRepository<TEntity, TEntityCreateDTO, TEntityUpdateDTO>, IMongoRepository<TEntity>
+{
 	constructor(protected readonly model: Model<TEntity>) { }
 
 	abstract getEntityFromDocument(document: HydratedDocument<TEntity>): TEntity;
@@ -14,7 +20,6 @@ export abstract class MongoRepository<TEntity extends Entity, TEntityCreateDTO, 
 	async create(data: TEntityCreateDTO): Promise<TEntity> {
 		const result = await this.model.create(data);
 		return this.getEntityFromDocument(result);
-
 	}
 	/**
 	 * Precondition: data should only have correct fields
@@ -23,23 +28,13 @@ export abstract class MongoRepository<TEntity extends Entity, TEntityCreateDTO, 
 		const result = await this.model.findByIdAndUpdate(id, {
 			$set: {
 				...data,
-			}
+			},
 		});
 		return this.getEntityFromDocument(result);
 	}
 	async findById(id: string): Promise<TEntity> {
-		if (!id) {
-			throw new NotFoundException({
-				id,
-			});
-		}
 		const result = await this.model.findById(id);
-		if (!result) {
-			throw new NotFoundException({
-				id,
-			});
-		}
-		return this.getEntityFromDocument(result);
+		return result && this.getEntityFromDocument(result);
 	}
 	async getAll(): Promise<TEntity[]> {
 		const result = await this.model.find({});

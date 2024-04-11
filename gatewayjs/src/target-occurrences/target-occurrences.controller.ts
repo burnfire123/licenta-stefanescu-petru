@@ -1,34 +1,47 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { TargetOccurrencesService } from './target-occurrences.service';
-import { CreateTargetOccurrenceDto } from './dto/create-target-occurrence.dto';
-import { UpdateTargetOccurrenceDto } from './dto/update-target-occurrence.dto';
+import {
+	Controller,
+	Get,
+	Post,
+	Body,
+	Patch,
+	Param,
+	Delete,
+} from "@nestjs/common";
+import { TargetOccurrencesService } from "./target-occurrences.service";
+import { CreateTargetOccurrenceDto } from "./dto/create-target-occurrence.dto";
+import { UpdateTargetOccurrenceDto } from "./dto/update-target-occurrence.dto";
 
-@Controller('target-occurrences')
+@Controller("target-occurrences")
 export class TargetOccurrencesController {
-  constructor(private readonly targetOccurrencesService: TargetOccurrencesService) {}
+	constructor(
+		private readonly targetOccurrencesService: TargetOccurrencesService,
+	) {}
 
-  @Post()
-  create(@Body() createTargetOccurrenceDto: CreateTargetOccurrenceDto) {
-    return this.targetOccurrencesService.create(createTargetOccurrenceDto);
-  }
+	@Post()
+	create(@Body() createTargetOccurrenceDto: CreateTargetOccurrenceDto) {
+		return this.targetOccurrencesService.create(createTargetOccurrenceDto);
+	}
 
-  @Get()
-  findAll() {
-    return this.targetOccurrencesService.findAll();
-  }
+	@Get()
+	findAll() {
+		return this.targetOccurrencesService.findAll();
+	}
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.targetOccurrencesService.findOne(+id);
-  }
+	@Get(":id")
+	findOne(@Param("id") id: string) {
+		return this.targetOccurrencesService.findOne(+id);
+	}
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateTargetOccurrenceDto: UpdateTargetOccurrenceDto) {
-    return this.targetOccurrencesService.update(+id, updateTargetOccurrenceDto);
-  }
+	@Patch(":id")
+	update(
+		@Param("id") id: string,
+		@Body() updateTargetOccurrenceDto: UpdateTargetOccurrenceDto,
+	) {
+		return this.targetOccurrencesService.update(+id, updateTargetOccurrenceDto);
+	}
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.targetOccurrencesService.remove(+id);
-  }
+	@Delete(":id")
+	remove(@Param("id") id: string) {
+		return this.targetOccurrencesService.remove(+id);
+	}
 }

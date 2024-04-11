@@ -1,3 +1,3 @@
 export interface ICreateService<TEntity, TEntityDTO> {
-  create(data: TEntityDTO): Promise<TEntity>;
+	create(data: TEntityDTO): Promise<TEntity>;
 }

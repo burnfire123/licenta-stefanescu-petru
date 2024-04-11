@@ -1,3 +1,3 @@
 export interface IUpdateRepository<TUpdateEntityDTO, TEntity> {
-  update(id: string, data: TUpdateEntityDTO): Promise<TEntity>;
+	update(id: string, data: TUpdateEntityDTO): Promise<TEntity>;
 }

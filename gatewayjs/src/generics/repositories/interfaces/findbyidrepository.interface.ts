@@ -1,3 +1,3 @@
 export interface IFindByIdRepository<TEntity> {
-  findById(id: string): Promise<TEntity>;
+	findById(id: string): Promise<TEntity>;
 }

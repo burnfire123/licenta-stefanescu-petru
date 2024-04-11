@@ -6,11 +6,11 @@ import { IGetAllRepository } from "./getallrepository.interface";
 import { IUpdateRepository } from "./updaterepository.interface";
 
 export interface ICRUDRepository<
-  TEntity extends Entity,
-  TEntityCreateDTO,
-  TEntityUpdateDTO,
+	TEntity extends Entity,
+	TEntityCreateDTO,
+	TEntityUpdateDTO,
 > extends ICreateRepository<TEntityCreateDTO, TEntity>,
-    IUpdateRepository<TEntityUpdateDTO, TEntity>,
-    IFindByIdRepository<TEntity>,
-    IGetAllRepository<TEntity>,
-    IDeleteRepository<TEntity> {}
+		IUpdateRepository<TEntityUpdateDTO, TEntity>,
+		IFindByIdRepository<TEntity>,
+		IGetAllRepository<TEntity>,
+		IDeleteRepository<TEntity> {}

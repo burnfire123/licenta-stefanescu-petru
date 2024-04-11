@@ -1,18 +1,18 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { TargetOccurrencesService } from './target-occurrences.service';
+import { Test, TestingModule } from "@nestjs/testing";
+import { TargetOccurrencesService } from "./target-occurrences.service";
 
-describe('TargetOccurrencesService', () => {
-  let service: TargetOccurrencesService;
+describe("TargetOccurrencesService", () => {
+	let service: TargetOccurrencesService;
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [TargetOccurrencesService],
-    }).compile();
+	beforeEach(async () => {
+		const module: TestingModule = await Test.createTestingModule({
+			providers: [TargetOccurrencesService],
+		}).compile();
 
-    service = module.get<TargetOccurrencesService>(TargetOccurrencesService);
-  });
+		service = module.get<TargetOccurrencesService>(TargetOccurrencesService);
+	});
 
-  it('should be defined', () => {
-    expect(service).toBeDefined();
-  });
+	it("should be defined", () => {
+		expect(service).toBeDefined();
+	});
 });

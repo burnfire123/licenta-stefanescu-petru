@@ -1,18 +1,21 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { RabbitmqService } from './rabbitmq.service';
+import { Test, TestingModule } from "@nestjs/testing";
+import { ConfigurationModule } from "../../configuration/configuration.module";
+import { rmqProvider } from "../rmqprovider";
+import { RabbitmqService } from "./rabbitmq.service";
 
-describe('RabbitmqService', () => {
-  let service: RabbitmqService;
+describe("RabbitmqService", () => {
+	let service: RabbitmqService;
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [RabbitmqService],
-    }).compile();
+	beforeEach(async () => {
+		const module: TestingModule = await Test.createTestingModule({
+			providers: [RabbitmqService, rmqProvider],
+			imports: [ConfigurationModule]
+		}).compile();
 
-    service = module.get<RabbitmqService>(RabbitmqService);
-  });
+		service = module.get<RabbitmqService>(RabbitmqService);
+	});
 
-  it('should be defined', () => {
-    expect(service).toBeDefined();
-  });
+	it("should be defined", () => {
+		expect(service).toBeDefined();
+	});
 });

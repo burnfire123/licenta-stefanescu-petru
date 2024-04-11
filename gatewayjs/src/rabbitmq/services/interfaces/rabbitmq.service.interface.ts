@@ -1,7 +1,9 @@
-import { CreateArticleDto } from "src/src/articles/dto/create-article.dto";
-import { Article } from "src/src/articles/entities/article.entity";
-import { ICreateService } from "src/src/generics/services/interfaces/createservice.interface";
+import { CreateArticleDto } from "../../articles/dto/create-article.dto";
+import { Article } from "../../articles/entities/article.entity";
+import { ICreateService } from "../../generics/services/interfaces/createservice.interface";
 
 export interface IRabbitMQInterface {
-	registerArticleService(articleService: ICreateService<Article, CreateArticleDto>): void;
+	registerArticleService(
+		articleService: ICreateService<Article, CreateArticleDto>,
+	): void;
 }
