@@ -1,12 +1,14 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import * as mongoose from "mongoose";
-import { Role } from "src/src/roles/entities/role.entity";
-import { User } from "src/src/users/entities/user.entity";
+import { Entity } from "../../generics/domain/entity.interface";
+import { Role } from "../../roles/entities/role.entity";
+import { User } from "../../users/entities/user.entity";
 
 @Schema({
 	timestamps: true,
 })
-export class UserRole {
+export class UserRole implements Entity {
+	id: string;
 	@Prop({
 		required: true,
 		default: true,

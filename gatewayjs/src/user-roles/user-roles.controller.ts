@@ -1,7 +1,7 @@
-import { Controller } from '@nestjs/common';
-import { UserRolesService } from './user-roles.service';
+import { Controller } from "@nestjs/common";
+import { UserRolesService } from "./services/user-roles.service";
 
-@Controller('user-roles')
+@Controller("user-roles")
 export class UserRolesController {
-  constructor(private readonly userRolesService: UserRolesService) {}
+	constructor(private readonly userRolesService: UserRolesService) { }
 }
