@@ -6,5 +6,5 @@ export const articleJoiSchema = Joi.object({
 	description: Joi.string().optional(),
 	url: Joi.string().uri().required(),
 	content: Joi.array().items(Joi.string()).min(1).required(),
-	publicationId: idJoiSchema.required()
+	publicationId: idJoiSchema.required(),
 });
