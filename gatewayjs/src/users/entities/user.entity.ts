@@ -4,11 +4,14 @@ import { UserStatus } from "./user-status.entity";
 import mongoose from "mongoose";
 import { Crawler } from "../../crawlers/entities/crawler.entity";
 import { Learner } from "../../learners/entities/learner.entity";
+import { Entity } from "../../generics/domain/entity.interface";
+import { UserRole } from "../../user-roles/entities/user-role.entity";
 
 @Schema({
 	timestamps: true,
 })
-export class User {
+export class User implements Entity {
+	id: string;
 	@Prop({
 		required: true,
 	})

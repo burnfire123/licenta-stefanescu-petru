@@ -1,4 +1,55 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
+import { RoleRepository } from "../../roles/repositories/role.repository";
+import { UserRoleRepository } from "../../user-roles/repositories/user-role.repository";
+import { IRoleRepository } from "../../roles/repositories/interfaces/role.repository.interface";
+import { IUserRoleRepository } from "../../user-roles/repositories/interfaces/user-role.repository.interface";
+import { ChangeUserPasswordDto } from "../dto/change-user-password";
+import { LoginUserDto } from "../dto/login-user";
+import { RegisterUserDto } from "../dto/register-user";
+import { User } from "../entities/user.entity";
+import ChangeUserPasswordOperation from "../operations/change-user-password.operation";
+import FindUserByTokenOperation from "../operations/find-user-by-token.operation";
+import LoginUserOperation from "../operations/login-user.operation";
+import RegisterUserOperation from "../operations/register-user.operation";
+import { IUserRepository } from "../repositories/interfaces/user.repository.interface";
+import { UserRepository } from "../repositories/user.repository";
+import { IUserService } from "./user.service.interface";
 
 @Injectable()
-export class UsersService {}
+export class UsersService implements IUserService {
+	private registerUserOperation: RegisterUserOperation;
+	private loginUserOperation: LoginUserOperation;
+	private changeUserPasswordOperation: ChangeUserPasswordOperation;
+	private findUserByTokenOperation: FindUserByTokenOperation;
+	constructor(
+		@Inject(UserRepository)
+		userRepository: IUserRepository,
+		@Inject(RoleRepository)
+		roleRepository: IRoleRepository,
+		@Inject(UserRoleRepository)
+		userRoleRepository: IUserRoleRepository,
+	) {
+		this.registerUserOperation = new RegisterUserOperation(
+			userRepository,
+			roleRepository,
+			userRoleRepository,
+		);
+		this.loginUserOperation = new LoginUserOperation(userRepository);
+		this.changeUserPasswordOperation = new ChangeUserPasswordOperation(userRepository);
+		this.findUserByTokenOperation = new FindUserByTokenOperation(userRepository);
+	}
+	findUserByToken(token: string): Promise<User> {
+		return this.findUserByTokenOperation.execute(token);
+	}
+	register(data: RegisterUserDto): Promise<Omit<User, "passwords"> & { token: string }> {
+		return this.registerUserOperation.execute(data);
+	}
+	async login(data: LoginUserDto): Promise<{ token: string }> {
+		return this.loginUserOperation.execute(data);
+	}
+	async changePassword(
+		data: ChangeUserPasswordDto,
+	): Promise<{ token: string }> {
+		return this.changeUserPasswordOperation.execute(data);
+	}
+}
