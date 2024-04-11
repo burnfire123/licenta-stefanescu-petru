@@ -5,19 +5,31 @@ import { UpdateRejectedContentDto } from "../dto/update-rejected-content.dto";
 import { RejectedContent } from "../entities/rejected-content.entity";
 import { IRejectedContentRepository } from "./interfaces/rejected-content.repository.interface";
 import { Model } from "mongoose";
-import { MongoRepository } from "../../generics/repositories/mongorepository";
+import { MongoRepository } from "../../generics/repositories/mongo.repository";
 
-export class RejectedContentRepository extends MongoRepository<RejectedContent, CreateRejectedContentDto, UpdateRejectedContentDto> implements IRejectedContentRepository {
-	constructor(@InjectModel(RejectedContent.name) rejectedContentModel: Model<RejectedContent>) {
+export class RejectedContentRepository
+	extends MongoRepository<
+		RejectedContent,
+		CreateRejectedContentDto,
+		UpdateRejectedContentDto
+	>
+	implements IRejectedContentRepository {
+	constructor(
+		@InjectModel(RejectedContent.name)
+		rejectedContentModel: Model<RejectedContent>,
+	) {
 		super(rejectedContentModel);
 	}
-	getEntityFromDocument(document: Document<unknown, {}, RejectedContent> & RejectedContent & { _id: Types.ObjectId; }): RejectedContent {
+	getEntityFromDocument(
+		document: Document<unknown, {}, RejectedContent> &
+			RejectedContent & { _id: Types.ObjectId },
+	): RejectedContent {
 		return {
 			id: document.id,
 			article: document.article,
 			content: document.content,
 			rejectionRule: document.rejectionRule,
-		}
+		};
 	}
 	async create(data: CreateRejectedContentDto): Promise<RejectedContent> {
 		const result = await this.model.create({
@@ -27,13 +39,16 @@ export class RejectedContentRepository extends MongoRepository<RejectedContent, 
 		});
 		return this.getEntityFromDocument(result);
 	}
-	async update(id: string, data: UpdateRejectedContentDto): Promise<RejectedContent> {
+	async update(
+		id: string,
+		data: UpdateRejectedContentDto,
+	): Promise<RejectedContent> {
 		const result = await this.model.findByIdAndUpdate(id, {
 			$set: {
 				article: data.articleId,
 				content: data.content,
 				rejectionRule: data.rejectionRuleId,
-			}
+			},
 		});
 		return this.getEntityFromDocument(result);
 	}

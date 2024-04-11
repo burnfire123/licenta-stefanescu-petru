@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose from "mongoose";
+import { User } from "../../users/entities/user.entity";
 import { Entity } from "../../generics/domain/entity.interface";
 import { LearnerStatus } from "./learner-status.entity";
 
@@ -18,7 +19,7 @@ export class Learner implements Entity {
 		type: mongoose.Schema.Types.ObjectId,
 		ref: "User",
 	})
-	user: UserDocument;
+	user: User;
 	@Prop({
 		required: true,
 		default: "offline",

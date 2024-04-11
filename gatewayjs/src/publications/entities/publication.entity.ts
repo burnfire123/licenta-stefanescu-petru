@@ -1,7 +1,8 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose from "mongoose";
-import { Article } from "src/src/articles/entities/article.entity";
-import { Entity } from "src/src/generics/domain/entity.interface";
+import { Article } from "../../articles/entities/article.entity";
+import { Crawler } from "../../crawlers/entities/crawler.entity";
+import { Entity } from "../../generics/domain/entity.interface";
 
 @Schema({
 	timestamps: true,
@@ -29,12 +30,12 @@ export class Publication implements Entity {
 		],
 	})
 	articles: Article[];
-	// @Prop({
-	// 	type: mongoose.Schema.Types.ObjectId,
-	// 	ref: PublicationCrawler.name,
-	// })
-	// publicationCrawler: PublicationCrawlerDocument;
-	// crawler: CrawlerDocument;
+	@Prop({
+		type: mongoose.Schema.Types.ObjectId,
+		ref: Crawler.name,
+		required: true,
+	})
+	crawler: Crawler;
 }
 
 export type PublicationDocument = mongoose.HydratedDocument<Publication>;

@@ -1,45 +1,35 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose from "mongoose";
-import { Entity } from "src/src/generics/domain/entity.interface";
+import { Publication } from "../../publications/entities/publication.entity";
+import { User } from "../../users/entities/user.entity";
+import { Entity } from "../../generics/domain/entity.interface";
 
 @Schema({
-  timestamps: true,
+	timestamps: true,
 })
 export class Crawler implements Entity {
-  id: string;
-  @Prop({
-    required: true,
-  })
-  type: string;
-  @Prop({
-    required: true,
-    default: true,
-  })
-  active: boolean;
-  // @Prop({
-  // 	required: true,
-  // 	default: [],
-  // 	type: [
-  // 		{
-  // 			type: mongoose.Schema.Types.ObjectId,
-  // 			ref: "PublicationCrawler",
-  // 		},
-  // 	],
-  // })
-  // publicationCrawlers: PublicationCrawlerDocument[];
-  // publications: PublicationDocument[];
-  @Prop({
-    required: true,
-    default: {},
-    type: {},
-  })
-  configs: object;
-  @Prop({
-    required: true,
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-  })
-  user: UserDocument;
+	id: string;
+	@Prop({
+		required: true,
+	})
+	type: string;
+	@Prop({
+		required: true,
+		default: true,
+	})
+	active: boolean;
+	@Prop({
+		required: true,
+		default: {},
+		type: {},
+	})
+	configs: object;
+	@Prop({
+		required: true,
+		type: mongoose.Schema.Types.ObjectId,
+		ref: "User",
+	})
+	user: User;
 }
 
 export type CrawlerDocument = mongoose.HydratedDocument<Crawler>;
