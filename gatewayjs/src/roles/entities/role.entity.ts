@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose from "mongoose";
+import { UserRole } from "../../user-roles/entities/user-role.entity";
 import { Entity } from "../../generics/domain/entity.interface";
 import { RolePermission } from "../../role-permissions/entities/role-permission.entity";
 

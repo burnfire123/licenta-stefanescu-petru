@@ -1,26 +1,17 @@
-import { Injectable } from "@nestjs/common";
-import { CreateRoleDto } from "./dto/create-role.dto";
-import { UpdateRoleDto } from "./dto/update-role.dto";
-
+import { Inject, Injectable } from "@nestjs/common";
+import CRUDService from "../../generics/services/crud.service";
+import { CreateRoleDto } from "../dto/create-role.dto";
+import { roleJoiSchema } from "../dto/role.joischema";
+import { UpdateRoleDto } from "../dto/update-role.dto";
+import { Role } from "../entities/role.entity";
+import { IRoleRepository } from "../repositories/interfaces/role.repository.interface";
+import { RoleRepository } from "../repositories/role.repository";
+import { IRoleService } from "./role.service.interface";
 @Injectable()
-export class RolesService {
-  create(createRoleDto: CreateRoleDto) {
-    return "This action adds a new role";
-  }
-
-  findAll() {
-    return `This action returns all roles`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} role`;
-  }
-
-  update(id: number, updateRoleDto: UpdateRoleDto) {
-    return `This action updates a #${id} role`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} role`;
-  }
+export class RoleService
+	extends CRUDService<Role, CreateRoleDto, UpdateRoleDto>
+	implements IRoleService {
+	constructor(@Inject(RoleRepository) roleRepository: IRoleRepository) {
+		super(roleRepository, roleJoiSchema);
+	}
 }
