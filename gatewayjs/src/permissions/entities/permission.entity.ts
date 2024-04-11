@@ -1,22 +1,3 @@
-import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import mongoose from "mongoose";
-import { Entity } from "../../generics/domain/entity.interface";
+import { Permission as PrismaPermission } from "@prisma/client";
 
-@Schema({
-	timestamps: true,
-})
-export class Permission implements Entity {
-	id: string;
-	@Prop({
-		required: true,
-	})
-	name: string;
-	@Prop({
-		required: true,
-		default: true,
-	})
-	active: boolean;
-}
-
-export type PermissionDocument = mongoose.HydratedDocument<Permission>;
-export const PermissionSchema = SchemaFactory.createForClass(Permission);
+export type Permission = PrismaPermission;

@@ -1,8 +1,3 @@
-import { TargetRelationKind } from "./target-relation-kind.entity";
+import { TargetRelation as PrismaTargetRelation } from "@prisma/client";
 
-export class TargetRelation {
-	otherId: string;
-	active?: boolean;
-	kind: TargetRelationKind;
-	data?: object;
-}
+export type TargetRelation = PrismaTargetRelation;

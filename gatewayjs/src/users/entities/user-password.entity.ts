@@ -1,5 +1,3 @@
-export class UserPassword {
-	value: string;
-	active: boolean;
-	token: string;
-}
+import { UserPassword as PrismaUserPassword } from "@prisma/client";
+
+export type UserPassword = PrismaUserPassword;
