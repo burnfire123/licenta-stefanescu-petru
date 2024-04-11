@@ -5,13 +5,17 @@ import { UpdateTargetDto } from "../dto/update-target.dto";
 import { Target } from "../entities/target.entity";
 import { ITargetRepository } from "./interfaces/target.repository.interface";
 import { Model } from "mongoose";
-import { MongoRepository } from "src/src/generics/repositories/mongorepository";
+import { MongoRepository } from "../../generics/repositories/mongo.repository";
 
-export class TargetRepository extends MongoRepository<Target, CreateTargetDto, UpdateTargetDto> implements ITargetRepository {
+export class TargetRepository
+	extends MongoRepository<Target, CreateTargetDto, UpdateTargetDto>
+	implements ITargetRepository {
 	constructor(@InjectModel(Target.name) targetModel: Model<Target>) {
 		super(targetModel);
 	}
-	getEntityFromDocument(document: Document<unknown, {}, Target> & Target & { _id: Types.ObjectId; }): Target {
+	getEntityFromDocument(
+		document: Document<unknown, {}, Target> & Target & { _id: Types.ObjectId },
+	): Target {
 		return {
 			id: document.id,
 			aliases: document.aliases,

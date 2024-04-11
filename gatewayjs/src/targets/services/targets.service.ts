@@ -1,26 +1,25 @@
-import { Injectable } from "@nestjs/common";
-import { CreateTargetDto } from "./dto/create-target.dto";
-import { UpdateTargetDto } from "./dto/update-target.dto";
+import { Inject, Injectable } from "@nestjs/common";
+import CRUDService from "../../generics/services/crud.service";
+import { CreateTargetDto } from "../dto/create-target.dto";
+import { targetJoiSchema } from "../dto/target.joischema";
+import { UpdateTargetDto } from "../dto/update-target.dto";
+import { Target } from "../entities/target.entity";
+import { CreateTargetOperation } from "../operations/create-target.operation";
+import FindTargetCyclicDependenciesOperation from "../operations/find-target-cyclic-dependency.operation";
+import { UpdateTargetOperation } from "../operations/update-target.operation";
+import { ITargetRepository } from "../repositories/interfaces/target.repository.interface";
+import { TargetRepository } from "../repositories/target.repository";
+import { ITargetService } from "./target.service.interface";
 
 @Injectable()
-export class TargetsService {
-  create(createTargetDto: CreateTargetDto) {
-    return "This action adds a new target";
-  }
-
-  findAll() {
-    return `This action returns all targets`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} target`;
-  }
-
-  update(id: number, updateTargetDto: UpdateTargetDto) {
-    return `This action updates a #${id} target`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} target`;
-  }
+export class TargetService
+	extends CRUDService<Target, CreateTargetDto, UpdateTargetDto>
+	implements ITargetService {
+	constructor(
+		@Inject(TargetRepository) targetRepository: ITargetRepository
+	) {
+		super(targetRepository, targetJoiSchema);
+		this.createOperation = new CreateTargetOperation(targetRepository, targetJoiSchema);
+		this.updateOperation = new UpdateTargetOperation(targetRepository, targetJoiSchema);
+	}
 }
