@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose from "mongoose";
-import { Entity } from "src/src/generics/domain/entity.interface";
+import { Entity } from "../../generics/domain/entity.interface";
 import { Article } from "../../articles/entities/article.entity";
 
 @Schema({
