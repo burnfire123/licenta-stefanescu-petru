@@ -3,6 +3,7 @@ import { ContentFilterMatchAction } from "./content-filter-match-action.entity";
 import { ContentFilterType } from "./content-filter-type.entity";
 import { Entity } from "../../generics/domain/entity.interface";
 import mongoose from "mongoose";
+import { RejectedContent } from "../../rejected-contents/entities/rejected-content.entity";
 
 @Schema({
 	timestamps: true,
@@ -36,10 +37,8 @@ export class ContentFilter implements Entity {
 		],
 		default: [],
 	})
-	rejectedContent: RejectedContentDocument[];
+	rejectedContent: RejectedContent[];
 }
 
 export type ContentFilterDocument = mongoose.HydratedDocument<ContentFilter>;
-export const ContentFilterSchema =
-	SchemaFactory.createForClass(ContentFilter);
-
+export const ContentFilterSchema = SchemaFactory.createForClass(ContentFilter);

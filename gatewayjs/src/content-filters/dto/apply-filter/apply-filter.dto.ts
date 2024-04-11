@@ -1,0 +1,3 @@
+class ApplyFilterDto {
+	ruleId: string;
+}
