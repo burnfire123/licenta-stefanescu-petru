@@ -1,4 +1,3 @@
-import { Connection, Model } from "mongoose";
 import { faker } from "@faker-js/faker";
 import { NotFoundException } from "@nestjs/common";
 import { ICreateRepository } from "../../generics/repositories/interfaces/createrepository.interface";
@@ -11,7 +10,6 @@ import { CreateCrawlerDto } from "../../crawlers/dto/create-crawler.dto";
 import { Publication } from "../../publications/entities/publication.entity";
 import { PublicationRepository } from "../../publications/repositories/publication.repository";
 import { Learner } from "../../learners/entities/learner.entity";
-import { User } from "../../users/entities/user.entity";
 import { CreateLearnerDto } from "../../learners/dto/create-learner.dto";
 import { LearnerRepository } from "../../learners/repositories/learner.repository";
 import { UserRepository } from "../../users/repositories/user.repository";
@@ -48,14 +46,7 @@ import { ContentFilterRepository } from "../../content-filters/repositories/cont
 import { ContentFilterType } from "../../content-filters/entities/content-filter-type.entity";
 import { ContentFilterMatchAction } from "../../content-filters/entities/content-filter-match-action.entity";
 import { WithCurrentUser } from "../../users/entities/with-current-user.entity";
-
-export async function cleanCollection(model: Model<any>) {
-	return model.deleteMany();
-}
-
-export async function cleanCollections(models: Model<any>[]) {
-	return Promise.all(models.map((model) => cleanCollection(model)));
-}
+import { DatabaseService } from "src/src/database/database.service";
 
 export async function insertData<TEntity extends Entity, TCreateEntityDto>(
 	repository: ICreateRepository<TCreateEntityDto, TEntity>,
@@ -83,12 +74,12 @@ export async function findOneById<TEntity extends Entity>(
 }
 
 export async function mockPublication(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreatePublicationDto,
 	crawlerData?: WithCurrentUser<CreateCrawlerDto>,
 ) {
-	const crawler = data?.crawlerId || (await mockCrawler(connection, crawlerData)).id;
-	return insertData<Publication, CreatePublicationDto>(new PublicationRepository(connection.models[Publication.name]), {
+	const crawler = data?.crawlerId || (await mockCrawler(databaseService, crawlerData)).id;
+	return insertData<Publication, CreatePublicationDto>(new PublicationRepository(databaseService), {
 		name: "Publication",
 		url: "http://www.url.com",
 		crawlerId: crawler,
@@ -97,21 +88,22 @@ export async function mockPublication(
 }
 
 export async function mockLearner(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreateLearnerDto,
 	userData?: RegisterUserDto,
 ) {
-	const user = data?.userId || (await mockUser(connection, userData)).id;
-	return insertData<Learner, CreateLearnerDto>(new LearnerRepository(connection.models[Learner.name]), {
+	const userId = data?.userId || (await mockUser(databaseService, userData)).id;
+	const user = await findOneById(new UserRepository(databaseService), userId);
+	return insertData<Learner, WithCurrentUser<CreateLearnerDto>>(new LearnerRepository(databaseService), {
 		active: true,
 		configs: [],
-		userId: user,
+		currentUser: user,
 		...data,
 	});
 }
 
-export async function mockUser(connection: Connection, data?: Partial<RegisterUserDto>) {
-	const userRepository = new UserRepository(connection.models[User.name]);
+export async function mockUser(databaseService: DatabaseService, data?: Partial<RegisterUserDto>) {
+	const userRepository = new UserRepository(databaseService);
 	return userRepository.create({
 		firstName: faker.person.firstName(),
 		lastName: faker.person.lastName(),
@@ -122,8 +114,8 @@ export async function mockUser(connection: Connection, data?: Partial<RegisterUs
 	});
 }
 
-export async function mockRole(connection: Connection, data?: CreateRoleDto) {
-	return insertData<Role, CreateRoleDto>(new RoleRepository(connection.models[Role.name]), {
+export async function mockRole(databaseService: DatabaseService, data?: CreateRoleDto) {
+	return insertData<Role, CreateRoleDto>(new RoleRepository(databaseService), {
 		active: true,
 		name: "Role name",
 		...data,
@@ -131,10 +123,10 @@ export async function mockRole(connection: Connection, data?: CreateRoleDto) {
 }
 
 export async function mockPermission(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreatePermissionDto,
 ) {
-	return insertData<Permission, CreatePermissionDto>(new PermissionRepository(connection.models[Permission.name]), {
+	return insertData<Permission, CreatePermissionDto>(new PermissionRepository(databaseService), {
 		active: true,
 		name: "permission.name",
 		...data,
@@ -142,16 +134,16 @@ export async function mockPermission(
 }
 
 export async function mockRolePermission(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreateRolePermissionDto,
 	roleData?: CreateRoleDto,
 	permissionData?: CreatePermissionDto,
 ) {
-	const role = data?.roleId || (await mockRole(connection, roleData)).id;
+	const role = data?.roleId || (await mockRole(databaseService, roleData)).id;
 	const permission =
-		data?.permissionId || (await mockPermission(connection, permissionData)).id;
+		data?.permissionId || (await mockPermission(databaseService, permissionData)).id;
 	return insertData<RolePermission, CreateRolePermissionDto>(
-		new RolePermissionRepository(connection.models[RolePermission.name]),
+		new RolePermissionRepository(databaseService),
 		{
 			active: true,
 			roleId: role,
@@ -161,13 +153,13 @@ export async function mockRolePermission(
 }
 
 export async function mockUserRole(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreateUserRoleDto,
 	roleData?: CreateRoleDto,
 ) {
-	const role = data?.roleId || (await mockRole(connection, roleData)).id;
-	const user = data?.userId || (await mockUser(connection)).id;
-	return insertData<UserRole, CreateUserRoleDto>(new UserRoleRepository(connection.models[UserRole.name]), {
+	const role = data?.roleId || (await mockRole(databaseService, roleData)).id;
+	const user = data?.userId || (await mockUser(databaseService)).id;
+	return insertData<UserRole, CreateUserRoleDto>(new UserRoleRepository(databaseService), {
 		active: true,
 		roleId: role,
 		userId: user,
@@ -176,12 +168,12 @@ export async function mockUserRole(
 }
 
 export async function mockCrawler(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreateCrawlerDto,
 	userData?: Partial<RegisterUserDto>,
 ) {
-	const user = await mockUser(connection, userData);
-	return insertData<Crawler, WithCurrentUser<CreateCrawlerDto>>(new CrawlerRepository(connection.models[Crawler.name]), {
+	const user = await mockUser(databaseService, userData);
+	return insertData<Crawler, WithCurrentUser<CreateCrawlerDto>>(new CrawlerRepository(databaseService), {
 		active: true,
 		configs: [],
 		type: "manual",
@@ -191,17 +183,17 @@ export async function mockCrawler(
 }
 
 export async function mockArticle(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreateArticleDto,
 	publicationData?: CreatePublicationDto,
 	crawlerData?: WithCurrentUser<CreateCrawlerDto>,
 ) {
 	const publication = data?.publicationId || (await mockPublication(
-		connection,
+		databaseService,
 		publicationData,
 		crawlerData,
 	)).id;
-	return insertData<Article, CreateArticleDto>(new ArticlesRepository(connection.models[Article.name]), {
+	return insertData<Article, CreateArticleDto>(new ArticlesRepository(databaseService), {
 		name: "Article",
 		content: ["Sentence that comes from an article"],
 		url: "http://www.url.com",
@@ -211,19 +203,19 @@ export async function mockArticle(
 }
 
 export async function mockTrainData(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreateTrainDataDto,
 ) {
 	const paragraph = faker.lorem.paragraph();
 	const sourceArticle =
 		data?.articleId ||
-		(await mockArticle(connection, {
+		(await mockArticle(databaseService, {
 			content: [paragraph],
 			name: faker.lorem.words(),
 			url: faker.internet.url(),
 			publicationId: faker.database.mongodbObjectId()
 		})).id;
-	return insertData<TrainData, CreateTrainDataDto>(new TrainDataRepository(connection.models[TrainData.name]), {
+	return insertData<TrainData, CreateTrainDataDto>(new TrainDataRepository(databaseService), {
 		paragraph,
 		articleId: sourceArticle,
 		labels: {
@@ -235,8 +227,8 @@ export async function mockTrainData(
 	});
 }
 
-export async function mockTarget(connection, data?: CreateTargetDto) {
-	return insertData<Target, CreateTargetDto>(new TargetRepository(connection.models[Target.name]), {
+export async function mockTarget(databaseService, data?: CreateTargetDto) {
+	return insertData<Target, CreateTargetDto>(new TargetRepository(databaseService), {
 		name: faker.person.fullName(),
 		type: "politician",
 		data: {
@@ -249,17 +241,17 @@ export async function mockTarget(connection, data?: CreateTargetDto) {
 }
 
 export async function mockRejectedContent(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreateRejectedContentDto,
 	articleData?: CreateArticleDto,
 	rejectionRuleData?: CreateContentFilterDto,
 ) {
-	const article = data?.articleId || (await mockArticle(connection, articleData)).id;
+	const article = data?.articleId || (await mockArticle(databaseService, articleData)).id;
 	const rejectionRule =
 		data?.rejectionRuleId ||
-		(await mockContentFilter(connection, rejectionRuleData)).id;
+		(await mockContentFilter(databaseService, rejectionRuleData)).id;
 	return insertData<RejectedContent, CreateRejectedContentDto>(
-		new RejectedContentRepository(connection.models[RejectedContent.name]),
+		new RejectedContentRepository(databaseService),
 		{
 			content: faker.lorem.sentence(),
 			articleId: article,
@@ -270,11 +262,11 @@ export async function mockRejectedContent(
 }
 
 export async function mockContentFilter(
-	connection: Connection,
+	databaseService: DatabaseService,
 	data?: CreateContentFilterDto,
 ) {
 	return insertData<ContentFilter, CreateContentFilterDto>(
-		new ContentFilterRepository(connection.models[ContentFilter.name]),
+		new ContentFilterRepository(databaseService),
 		{
 			name: "Mock content filter",
 			value: "Mock value",
