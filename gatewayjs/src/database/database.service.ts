@@ -1,15 +1,24 @@
-import { Injectable } from '@nestjs/common';
-import { InjectConnection } from '@nestjs/mongoose';
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { PrismaClient } from '@prisma/client';
 import { IDatabaseService } from './database.service.interface';
-import { Connection } from "mongoose";
 
 @Injectable()
-export class DatabaseService implements IDatabaseService {
-	constructor(@InjectConnection() private readonly connection: Connection) {
-
+export class DatabaseService extends PrismaClient implements IDatabaseService, OnModuleInit, OnModuleDestroy {
+	constructor() {
+		super();
+	}
+	onModuleDestroy() {
+		return this.$disconnect();
+	}
+	onModuleInit() {
+		return this.$connect();
 	}
 	async clearDatabase(): Promise<void> {
-		await Promise.all(Object.values(this.connection.models).map(model => model.deleteMany()));
+		await Promise.all([
+			this.article.deleteMany(),
+			this.contentFilter.deleteMany(),
+			this.user.deleteMany()
+		])
 	}
 
 }
