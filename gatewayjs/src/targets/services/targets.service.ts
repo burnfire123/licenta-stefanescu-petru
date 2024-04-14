@@ -5,7 +5,7 @@ import { targetJoiSchema } from "../dto/target.joischema";
 import { UpdateTargetDto } from "../dto/update-target.dto";
 import { Target } from "../entities/target.entity";
 import { CreateTargetOperation } from "../operations/create-target.operation";
-import FindTargetCyclicDependenciesOperation from "../operations/find-target-cyclic-dependency.operation";
+import FindTargetCyclicDependenciesOperation from "../../target-relations/operations/find-target-cyclic-dependency.operation";
 import { UpdateTargetOperation } from "../operations/update-target.operation";
 import { ITargetRepository } from "../repositories/interfaces/target.repository.interface";
 import { TargetRepository } from "../repositories/target.repository";

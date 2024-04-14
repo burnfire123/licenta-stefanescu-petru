@@ -20,6 +20,7 @@ import { UserRolesModule } from "./user-roles/user-roles.module";
 import { ConfigurationModule } from "./configuration/configuration.module";
 import { EventEmittersModule } from "./event-emitters/event-emitters.module";
 import { DatabaseModule } from './database/database.module';
+import { TargetRelationsModule } from './target-relations/target-relations.module';
 
 @Module({
 	imports: [
@@ -44,6 +45,7 @@ import { DatabaseModule } from './database/database.module';
 		ConfigurationModule,
 		EventEmittersModule,
 		DatabaseModule,
+		TargetRelationsModule,
 	],
 })
 export class AppModule implements NestModule {
