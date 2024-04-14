@@ -22,7 +22,7 @@ export class EventEmittingLearnerService
 		@Inject(LearnerService) service: ILearnerService,
 		@Inject("learnerEventEmitter") eventEmitter: EventEmitter,
 	) {
-		super(service, eventEmitter, Learner.name);
+		super(service, eventEmitter, "Learner");
 	}
 	authorizeLearner(args: AuthorizeLearnerDto): Promise<void> {
 		return this.service.authorizeLearner(args);

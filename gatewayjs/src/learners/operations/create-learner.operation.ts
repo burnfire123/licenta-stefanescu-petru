@@ -2,7 +2,7 @@ import { ConflictException } from "@nestjs/common";
 import Joi from "joi";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
-import { UserStatus } from "../../users/entities/user-status.entity";
+import { UserStatusEnum } from "../../users/entities/user-status.entity";
 import { User } from "../../users/entities/user.entity";
 import { WithCurrentUser } from "../../users/entities/with-current-user.entity";
 import { IUserRepository } from "../../users/repositories/interfaces/user.repository.interface";
@@ -23,7 +23,7 @@ export class CreateLearnerOperation extends Operation<WithCurrentUser<CreateLear
 	async execute(data: WithCurrentUser<CreateLearnerDto>): Promise<Learner> {
 		await this.learnerJoiSchema.validateAsync(data, { abortEarly: false });
 		const user = await this.findUserByIdOperation.execute(data.currentUser.id);
-		if (user.status === UserStatus.disabled) {
+		if (user.status === UserStatusEnum.disabled) {
 			throw new ConflictException({
 				error: "User is disabled",
 			});
