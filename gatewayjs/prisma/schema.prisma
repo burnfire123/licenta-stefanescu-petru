@@ -53,7 +53,7 @@ model Learner {
   id      String        @id @default(uuid())
   active  Boolean       @default(true)
   user    User          @relation(fields: [userId], references: [id])
-  status  LearnerStatus
+  status  LearnerStatus @default(offline)
   configs Json
   userId  String
 }
@@ -165,8 +165,8 @@ model Target {
   data             Json?
   aliases          String[]
   occurrences      TargetOccurrence[]
-  targetRelationsA TargetRelation[]   @relation("targetRelation1")
-  targetRelationsB TargetRelation[]   @relation("targetRelation2")
+  TargetRelationsA TargetRelation[]   @relation("targetA")
+  TargetRelationsB TargetRelation[]   @relation("targetB")
 }
 
 model TargetOccurrence {
@@ -179,8 +179,8 @@ model TargetOccurrence {
 
 model TargetRelation {
   id        String             @id @default(uuid())
-  targetA   Target             @relation(name: "targetRelation1", fields: [targetAId], references: [id])
-  targetB   Target             @relation(name: "targetRelation2", fields: [targetBId], references: [id])
+  targetA   Target             @relation("targetA", fields: [targetAId], references: [id])
+  targetB   Target             @relation("targetB", fields: [targetBId], references: [id])
   kind      TargetRelationKind
   data      Json?
   targetAId String
