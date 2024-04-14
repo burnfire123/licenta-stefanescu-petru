@@ -3,7 +3,6 @@ import { DatabaseService } from '../../database/database.service';
 import { IDatabaseService } from '../../database/database.service.interface';
 import { Permission } from '../../permissions/entities/permission.entity';
 import { Role } from '../../roles/entities/role.entity';
-import { User } from '../../users/entities/user.entity';
 import { CrawlerRepository } from '../../crawlers/repositories/crawler.repository';
 import { ICrawlerRepository } from '../../crawlers/repositories/interfaces/crawler.repository.interface';
 import { ILearnerRepository } from '../../learners/repositories/interfaces/learner.repository.interface';
@@ -17,6 +16,7 @@ import { RoleRepository } from '../../roles/repositories/role.repository';
 import { IUserRepository } from '../../users/repositories/interfaces/user.repository.interface';
 import { UserRepository } from '../../users/repositories/user.repository';
 import { ISeedService } from './seed.service.interface';
+import { User } from '../../users/entities/user.entity';
 
 @Injectable()
 export class SeedService implements ISeedService {
@@ -161,7 +161,7 @@ export class SeedService implements ISeedService {
 		const { roleIds } = await this.seedAuthorization();
 		const { adminUser } = await this.seedUser(roleIds);
 		await this.seedCrawler(adminUser);
-		// await this.seedLearner(adminUser);
+		await this.seedLearner(adminUser);
 	}
 
 }
