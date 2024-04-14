@@ -7,6 +7,7 @@ import { Entity } from "../domain/entity.interface";
 import { CreateOperation } from "../operations/crud/create.operation";
 import { UpdateOperation } from "../operations/crud/update.operation";
 import { Operation } from "../operations/operation";
+import DeleteOperation from "../operations/crud/delete.operation";
 
 export default abstract class CRUDService<
 	TEntity extends Entity,
@@ -23,6 +24,7 @@ export default abstract class CRUDService<
 		new CreateOperation(this.repository, this.joiSchema);
 	protected updateOperation: Operation<TEntityUpdateDTO, TEntity> =
 		new UpdateOperation(this.repository, this.joiSchema);
+	protected deleteOperation: DeleteOperation<TEntity> = new DeleteOperation(this.repository);
 	constructor(
 		protected readonly repository: ICRUDRepository<
 			TEntity,
@@ -30,7 +32,7 @@ export default abstract class CRUDService<
 			TEntityUpdateDTO
 		>,
 		protected readonly joiSchema: Joi.Schema,
-	) {}
+	) { }
 
 	async create(data: TEntityCreateDTO): Promise<TEntity> {
 		return this.createOperation.execute(data);
@@ -45,6 +47,6 @@ export default abstract class CRUDService<
 		return this.findByIdOperation.execute(id);
 	}
 	async delete(id: string): Promise<TEntity> {
-		return this.repository.delete(id);
+		return this.deleteOperation.execute(id);
 	}
 }

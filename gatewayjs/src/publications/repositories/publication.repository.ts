@@ -1,10 +1,11 @@
-import { Inject } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseService } from "../../database/database.service";
 import { CreatePublicationDto } from "../dto/create-publication.dto";
 import { UpdatePublicationDto } from "../dto/update-publication.dto";
 import { Publication } from "../entities/publication.entity";
 import { IPublicationRepository } from "./interfaces/publication.repository.interface";
 
+@Injectable()
 export class PublicationRepository
 	implements IPublicationRepository {
 	constructor(
@@ -14,7 +15,10 @@ export class PublicationRepository
 	}
 	create(data: CreatePublicationDto): Promise<Publication> {
 		return this.databaseService.publication.create({
-			data
+			data,
+			include: {
+				articles: true,
+			}
 		});
 	}
 	update(id: string, data: UpdatePublicationDto): Promise<Publication> {
@@ -22,23 +26,36 @@ export class PublicationRepository
 			where: {
 				id
 			},
-			data
+			data,
+			include: {
+				articles: true,
+			}
 		});
 	}
 	findById(id: string): Promise<Publication> {
 		return this.databaseService.publication.findFirst({
 			where: {
 				id
+			},
+			include: {
+				articles: true,
 			}
 		});
 	}
 	getAll(): Promise<Publication[]> {
-		return this.databaseService.publication.findMany();
+		return this.databaseService.publication.findMany({
+			include: {
+				articles: true,
+			}
+		});
 	}
 	delete(id: string): Promise<Publication> {
 		return this.databaseService.publication.delete({
 			where: {
 				id
+			},
+			include: {
+				articles: true,
 			}
 		})
 	}

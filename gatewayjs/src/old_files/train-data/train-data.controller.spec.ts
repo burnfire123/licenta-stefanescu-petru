@@ -78,7 +78,7 @@ describe(TrainData.name, () => {
 		it("Should not create the train data if provided article doesn't exist", async () => {
 			await expect(
 				controller.create({
-					articleId: faker.database.mongodbObjectId(),
+					articleId: faker.string.uuid(),
 					paragraph: faker.lorem.paragraph(),
 					labels: {
 						happy: 1,
@@ -171,7 +171,7 @@ describe(TrainData.name, () => {
 		it("Should throw an error if provided train data doesn't exist", async () => {
 			const trainData = await mockEntity(connection);
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					paragraph: trainData.sourceArticle.content[0],
 					articleId: trainData.sourceArticle.id,
 					labels: {},
@@ -182,7 +182,7 @@ describe(TrainData.name, () => {
 			const trainData = await mockTrainData(connection);
 			await expect(
 				controller.update(trainData.id, {
-					articleId: faker.database.mongodbObjectId(),
+					articleId: faker.string.uuid(),
 					paragraph: faker.lorem.paragraph(),
 					labels: {},
 				}),

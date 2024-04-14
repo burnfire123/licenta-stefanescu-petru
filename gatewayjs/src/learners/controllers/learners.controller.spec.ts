@@ -73,7 +73,7 @@ describe(Learner.name, () => {
 		});
 		it("Should throw an error if provided user doesn't exist", async () => {
 			const currentUser = await mockUser(connection);
-			currentUser.id = faker.database.mongodbObjectId();
+			currentUser.id = faker.string.uuid();
 			await expect(
 				controller.create({
 					currentUser,
@@ -154,7 +154,7 @@ describe(Learner.name, () => {
 		it("Should throw an error if provided learner doesn't exist", async () => {
 			const user = await mockUser(connection);
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					currentUser: user,
 				}),
 			).rejects.toThrow(NotFoundException);
@@ -223,7 +223,7 @@ describe(Learner.name, () => {
 	//     const user = await mockUser(connection);
 	//     await expect(
 	//       controller.authorizeLearner({
-	//         learnerId: faker.database.mongodbObjectId(),
+	//         learnerId: faker.string.uuid(),
 	//         token: user.passwords.at(-1).token,
 	//       }),
 	//     ).rejects.toThrow(UnauthorizedException);

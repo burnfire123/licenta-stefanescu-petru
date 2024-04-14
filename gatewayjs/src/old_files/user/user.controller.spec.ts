@@ -175,7 +175,7 @@ describe(User.name, () => {
 					firstName: faker.person.firstName(),
 					lastName: faker.person.lastName(),
 					password: faker.internet.password(),
-					roleId: faker.database.mongodbObjectId(),
+					roleId: faker.string.uuid(),
 					username,
 				}),
 			).rejects.toThrow(ConflictException);

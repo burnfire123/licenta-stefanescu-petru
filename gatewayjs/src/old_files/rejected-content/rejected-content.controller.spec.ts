@@ -124,18 +124,18 @@ describe(RejectedContent.name, () => {
 	describe("Revert rejected content", () => {
 		it("Should throw an error if no id is provided", async () => {
 			await expect(
-				controller.revertRejectedContent(faker.database.mongodbObjectId()),
+				controller.revertRejectedContent(faker.string.uuid()),
 			).rejects.toThrow(NotFoundException);
 		});
 		it("Should throw an error if provided id doesn't exist", async () => {
 			await mockRejectedContent(connection);
 			await expect(
-				controller.revertRejectedContent(faker.database.mongodbObjectId()),
+				controller.revertRejectedContent(faker.string.uuid()),
 			).rejects.toThrow(NotFoundException);
 		});
 		it("Should throw an error if rejected content's article doesn't exist", async () => {
 			const article = await mockArticle(connection);
-			article.id = faker.database.mongodbObjectId();
+			article.id = faker.string.uuid();
 			const rejectedContent = await mockRejectedContent(connection, {
 				article,
 			});

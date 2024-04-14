@@ -115,7 +115,7 @@ describe(Permission.name, () => {
 		});
 		it("Should throw an error if provided permission doesn't exist", async () => {
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					name: "resource.create",
 				}),
 			).rejects.toThrow(NotFoundException);

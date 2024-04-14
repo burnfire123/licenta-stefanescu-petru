@@ -23,7 +23,7 @@ export default class ApplyFiltersOperation extends Operation<void, void> {
 	}
 
 	async execute(): Promise<void> {
-		const { deleteRules, reject: rejectRules } =
+		const { delete: deleteRules, reject: rejectRules } =
 			await this.getContentFiltersGroupedByMatchActionOperation.execute();
 		const articles: Article[] =
 			await this.getAllArticlesOperation.execute();

@@ -4,8 +4,9 @@ import { Crawler } from "../entities/crawler.entity";
 import { ICrawlerRepository } from "./interfaces/crawler.repository.interface";
 import { WithCurrentUser } from "../../users/entities/with-current-user.entity";
 import { DatabaseService } from "../../database/database.service";
-import { Inject } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 
+@Injectable()
 export class CrawlerRepository
 	implements ICrawlerRepository {
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {

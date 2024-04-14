@@ -58,7 +58,7 @@ describe(Publication.name, () => {
 		it("Should throw an error if provided crawler doesn't exist", async () => {
 			await expect(
 				controller.create({
-					crawlerId: faker.database.mongodbObjectId(),
+					crawlerId: faker.string.uuid(),
 					name: faker.lorem.word(),
 					url: faker.internet.url(),
 				}),
@@ -160,7 +160,7 @@ describe(Publication.name, () => {
 		it("Should throw an error if provided publication doesn't exist", async () => {
 			const crawler = await mockCrawler(connection);
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					name: faker.company.name(),
 					url: faker.internet.url(),
 					crawlerId: crawler.id,

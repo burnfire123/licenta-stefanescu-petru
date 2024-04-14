@@ -75,7 +75,7 @@ describe(RolePermission.name, () => {
 			const permission = await mockPermission(connection);
 			await expect(
 				controller.create({
-					roleId: faker.database.mongodbObjectId(),
+					roleId: faker.string.uuid(),
 					permissionId: permission.id,
 				}),
 			).rejects.toThrow(NotFoundException);
@@ -85,7 +85,7 @@ describe(RolePermission.name, () => {
 			await expect(
 				controller.create({
 					roleId: role.id,
-					permissionId: faker.database.mongodbObjectId(),
+					permissionId: faker.string.uuid(),
 				}),
 			).rejects.toThrow(NotFoundException);
 		});
@@ -146,7 +146,7 @@ describe(RolePermission.name, () => {
 			const role = await mockRole(connection);
 			const permission = await mockPermission(connection);
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					roleId: role.id,
 					permissionId: permission.id,
 				}),
@@ -159,7 +159,7 @@ describe(RolePermission.name, () => {
 			});
 			await expect(
 				controller.update(rolePermission.id, {
-					roleId: faker.database.mongodbObjectId(),
+					roleId: faker.string.uuid(),
 					permissionId: permission.id,
 				}),
 			).rejects.toThrow(NotFoundException);
@@ -172,7 +172,7 @@ describe(RolePermission.name, () => {
 			await expect(
 				controller.update(rolePermission.id, {
 					roleId: role.id,
-					permissionId: faker.database.mongodbObjectId(),
+					permissionId: faker.string.uuid(),
 				}),
 			).rejects.toThrow(NotFoundException);
 		});

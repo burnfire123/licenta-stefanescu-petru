@@ -17,6 +17,7 @@ import { ArticleUpdateOperation } from "../operations/update-article.operation";
 import { ArticlesRepository } from "../repositories/article.repository";
 import { IArticlesRepository } from "../repositories/interfaces/article.repository.interface";
 import { IArticleService } from "./interfaces/article.interface";
+import { articleJoiSchema } from "../dto/article.joischema";
 
 @Injectable()
 export class ArticlesService
@@ -24,7 +25,6 @@ export class ArticlesService
 	implements IArticleService {
 	constructor(
 		@Inject(ArticlesRepository) articleRepository: IArticlesRepository,
-		articleJoiSchema: Joi.ObjectSchema,
 		@Inject(PublicationRepository)
 		publicationRepository: IPublicationRepository,
 		@Inject(CrawlerRepository) crawlerRepository: ICrawlerRepository,

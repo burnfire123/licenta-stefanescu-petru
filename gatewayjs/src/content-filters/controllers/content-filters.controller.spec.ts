@@ -76,13 +76,13 @@ describe(ContentFiltersController.name, () => {
 				content: ["Content to stay", "Content to remove"],
 				name: faker.lorem.word(),
 				url: faker.internet.url(),
-				publicationId: faker.database.mongodbObjectId()
+				publicationId: faker.string.uuid()
 			});
 			const article2 = await mockArticle(connection, {
 				content: ["Content to remove", "One content to stay"],
 				name: faker.lorem.word(),
 				url: faker.internet.url(),
-				publicationId: faker.database.mongodbObjectId()
+				publicationId: faker.string.uuid()
 			});
 			const result = await controller.create({
 				name: "filter",
@@ -227,7 +227,7 @@ describe(ContentFiltersController.name, () => {
 		});
 		it("Should throw an error if provided article doesn't exist", async () => {
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					name: "Content filter",
 					value: "Content to remove",
 					matchAction: ContentFilterMatchAction.delete,

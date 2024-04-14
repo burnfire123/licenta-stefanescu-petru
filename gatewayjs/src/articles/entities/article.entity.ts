@@ -1,3 +1,6 @@
-import { Article as PrismaArticle } from "@prisma/client";
+import { Article as PrismaArticle, Publication, RejectedContent } from "@prisma/client";
 
-export type Article = PrismaArticle;
+export type Article = PrismaArticle & {
+	rejectedContent: RejectedContent[],
+	Publication: Publication,
+};

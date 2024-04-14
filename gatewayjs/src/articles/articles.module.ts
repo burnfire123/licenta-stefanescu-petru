@@ -1,5 +1,9 @@
-import { Module } from "@nestjs/common";
+import { forwardRef, Module } from "@nestjs/common";
+import { ContentFiltersModule } from "../content-filters/content-filters.module";
+import { CrawlersModule } from "../crawlers/crawlers.module";
 import { DatabaseModule } from "../database/database.module";
+import { PublicationsModule } from "../publications/publications.module";
+import { RejectedContentsModule } from "../rejected-contents/rejected-contents.module";
 import { ArticlesController } from "./controllers/articles.controller";
 import { ArticlesRepository } from "./repositories/article.repository";
 import { ArticlesService } from "./services/articles.service";
@@ -9,6 +13,13 @@ import { ArticlesService } from "./services/articles.service";
 	providers: [ArticlesService, ArticlesRepository],
 	imports: [
 		DatabaseModule,
+		PublicationsModule,
+		CrawlersModule,
+		forwardRef(() => RejectedContentsModule),
+		forwardRef(() => ContentFiltersModule),
 	],
+	exports: [
+		ArticlesRepository,
+	]
 })
 export class ArticlesModule { }

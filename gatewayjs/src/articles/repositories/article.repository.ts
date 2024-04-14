@@ -14,16 +14,29 @@ export class ArticlesRepository
 		return this.databaseService.article.findFirst({
 			where: {
 				id
+			},
+			include: {
+				rejectedContent: true,
+				Publication: true,
 			}
 		});
 	}
 	getAll(): Promise<Article[]> {
-		return this.databaseService.article.findMany({});
+		return this.databaseService.article.findMany({
+			include: {
+				rejectedContent: true,
+				Publication: true,
+			}
+		});
 	}
 	delete(id: string): Promise<Article> {
 		return this.databaseService.article.delete({
 			where: {
 				id
+			},
+			include: {
+				rejectedContent: true,
+				Publication: true,
 			}
 		});
 	}
@@ -35,6 +48,10 @@ export class ArticlesRepository
 				name: data.name,
 				publicationId: data.publicationId,
 				url: data.url,
+			},
+			include: {
+				rejectedContent: true,
+				Publication: true,
 			}
 		});
 		return result;
@@ -50,6 +67,10 @@ export class ArticlesRepository
 				name: data.name,
 				publicationId: data.publicationId,
 				url: data.url,
+			},
+			include: {
+				rejectedContent: true,
+				Publication: true,
 			}
 		});
 		return result;

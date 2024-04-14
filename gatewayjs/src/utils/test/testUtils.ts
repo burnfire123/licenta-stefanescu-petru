@@ -109,7 +109,7 @@ export async function mockUser(databaseService: DatabaseService, data?: Partial<
 		lastName: faker.person.lastName(),
 		username: faker.internet.userName(),
 		password: faker.internet.password(),
-		roleId: faker.database.mongodbObjectId(),
+		roleId: faker.string.uuid(),
 		...data
 	});
 }
@@ -213,7 +213,7 @@ export async function mockTrainData(
 			content: [paragraph],
 			name: faker.lorem.words(),
 			url: faker.internet.url(),
-			publicationId: faker.database.mongodbObjectId()
+			publicationId: faker.string.uuid()
 		})).id;
 	return insertData<TrainData, CreateTrainDataDto>(new TrainDataRepository(databaseService), {
 		paragraph,
@@ -282,7 +282,7 @@ export async function expectControllerToNotFindById(controller, id) {
 export async function expectControllerToNotFindRandomId(controller) {
 	return expectControllerToNotFindById(
 		controller,
-		faker.database.mongodbObjectId(),
+		faker.string.uuid(),
 	);
 }
 
@@ -293,7 +293,7 @@ export async function expectControllerToNotDeleteById(controller, id) {
 export async function expectControllerToNotDeleteByRandomId(controller) {
 	return expectControllerToNotDeleteById(
 		controller,
-		faker.database.mongodbObjectId(),
+		faker.string.uuid(),
 	);
 }
 

@@ -53,7 +53,7 @@ export class ArticleCreateOperation extends Operation<
 			data.publicationId,
 		);
 		const crawler = await this.findCrawlerByIdOperation.execute(
-			publication.crawler.id,
+			publication.crawlerId,
 		);
 		if (!crawler.active) {
 			throw new ConflictException({
@@ -64,7 +64,7 @@ export class ArticleCreateOperation extends Operation<
 		const article = await this.articleRepository.create(data);
 		const groupedContentFilters =
 			await this.getContentFiltersByMatchActionOperation.execute();
-		for (const rule of groupedContentFilters.deleteRules) {
+		for (const rule of groupedContentFilters.delete) {
 			await this.filterArticleContentOperation.execute({
 				article,
 				rule,

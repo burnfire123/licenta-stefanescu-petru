@@ -117,7 +117,7 @@ describe(Role.name, () => {
 		});
 		it("Should throw an error if provided role doesn't exist", async () => {
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					name: faker.lorem.word(),
 				}),
 			).rejects.toThrow(NotFoundException);

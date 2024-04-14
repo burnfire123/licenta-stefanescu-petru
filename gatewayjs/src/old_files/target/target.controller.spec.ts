@@ -76,7 +76,7 @@ describe(Target.name, () => {
 					type: "politician",
 					relations: [
 						{
-							otherId: faker.database.mongodbObjectId(),
+							otherId: faker.string.uuid(),
 							active: true,
 							kind: "parent",
 						},
@@ -210,7 +210,7 @@ describe(Target.name, () => {
 		});
 		it("Should throw an error if provided target doesn't exist", async () => {
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					name: faker.person.fullName(),
 					type: "politician",
 				}),
@@ -224,7 +224,7 @@ describe(Target.name, () => {
 					type: "politician",
 					relations: [
 						{
-							otherId: faker.database.mongodbObjectId(),
+							otherId: faker.string.uuid(),
 							active: true,
 							kind: "parent",
 						},

@@ -1,3 +1,6 @@
 import { Publication as PrismaPublication } from "@prisma/client";
+import { Article } from "@prisma/client";
 
-export type Publication = PrismaPublication;
+export type Publication = PrismaPublication & {
+	articles: Article[],
+};

@@ -1,4 +1,4 @@
-import { Inject } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { $Enums } from "@prisma/client";
 import { DatabaseService } from "../../database/database.service";
 import { CreateContentFilterDto } from "../dto/create-content-filter.dto";
@@ -6,6 +6,7 @@ import { UpdateContentFilterDto } from "../dto/update-content-filter.dto";
 import { ContentFilter } from "../entities/content-filter.entity";
 import { IContentFilterRepository } from "./interfaces/content-filter.repository.interface";
 
+@Injectable()
 export class ContentFilterRepository
 	implements IContentFilterRepository {
 	constructor(

@@ -48,7 +48,7 @@ export default class FindTargetCyclicDependenciesOperation extends Operation<
 		return graph;
 	}
 	async execute(data: IInput): Promise<boolean> {
-		const currentTargetId = data.id || faker.database.mongodbObjectId();
+		const currentTargetId = data.id || faker.string.uuid();
 		const graph = await this.createDependenciesGraph({
 			...data,
 			id: currentTargetId,

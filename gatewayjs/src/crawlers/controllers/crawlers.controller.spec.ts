@@ -121,7 +121,7 @@ describe(Crawler.name, () => {
 		it("Should throw an error if provided crawler doesn't exist", async () => {
 			const user = await mockUser(connection);
 			await expect(
-				controller.update(faker.database.mongodbObjectId(), {
+				controller.update(faker.string.uuid(), {
 					type: "aaa",
 					active: false,
 					currentUser: user,
@@ -206,7 +206,7 @@ describe(Crawler.name, () => {
 		describe("Activate crawler", () => {
 			it("Should throw an error if crawler isn't found", async () => {
 				await expect(
-					controller.activateCrawler(faker.database.mongodbObjectId()),
+					controller.activateCrawler(faker.string.uuid()),
 				).rejects.toThrow(NotFoundException);
 			});
 			it("Should set active to true for a deactivated crawler", async () => {
@@ -225,7 +225,7 @@ describe(Crawler.name, () => {
 		describe("Deactivate crawler", () => {
 			it("Should throw an error if crawler isn't found", async () => {
 				await expect(
-					controller.deactivateCrawler(faker.database.mongodbObjectId()),
+					controller.deactivateCrawler(faker.string.uuid()),
 				).rejects.toThrow(NotFoundException);
 			});
 			it("Should set active to false for an activated crawler", async () => {

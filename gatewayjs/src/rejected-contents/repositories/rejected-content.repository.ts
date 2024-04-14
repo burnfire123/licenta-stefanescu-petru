@@ -1,10 +1,11 @@
-import { Inject } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseService } from "../../database/database.service";
 import { CreateRejectedContentDto } from "../dto/create-rejected-content.dto";
 import { UpdateRejectedContentDto } from "../dto/update-rejected-content.dto";
 import { RejectedContent } from "../entities/rejected-content.entity";
 import { IRejectedContentRepository } from "./interfaces/rejected-content.repository.interface";
 
+@Injectable()
 export class RejectedContentRepository
 	implements IRejectedContentRepository {
 	constructor(

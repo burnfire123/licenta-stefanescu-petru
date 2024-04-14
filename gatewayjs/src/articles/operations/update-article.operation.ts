@@ -23,6 +23,7 @@ export class ArticleUpdateOperation extends Operation<TInput, TOutput> {
 	private findCrawlerByIdOperation: FindByIdOperation<Crawler>;
 	private getContentFiltersByMatchActionOperation: GetContentFiltersGroupedByMatchActionOperation;
 	private filterArticleContentOperation: FilterArticleContentOperation;
+	private findArticleByIdOperation: FindByIdOperation<Article>;
 	constructor(
 		private readonly articleRepository: IArticlesRepository,
 		articleJoiSchema: Joi.ObjectSchema,
@@ -45,19 +46,21 @@ export class ArticleUpdateOperation extends Operation<TInput, TOutput> {
 			articleRepository,
 			rejectedContentRepository,
 		);
+		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
 	}
 	async execute(data: TInput): Promise<Article> {
 		await this.validateOperation.execute(data);
+		await this.findArticleByIdOperation.execute(data.id);
 		const publication = await this.findPublicationByIdOperation.execute(
 			data.publicationId,
 		);
 		const crawler = await this.findCrawlerByIdOperation.execute(
-			publication.crawler.id,
+			publication.crawlerId,
 		);
 		const article = await this.articleRepository.update(data.id, data);
 		const groupedContentFilters =
 			await this.getContentFiltersByMatchActionOperation.execute();
-		for (const rule of groupedContentFilters.deleteRules) {
+		for (const rule of groupedContentFilters.delete) {
 			await this.filterArticleContentOperation.execute({
 				article,
 				rule,

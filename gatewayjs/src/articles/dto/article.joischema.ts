@@ -2,6 +2,7 @@ import Joi from "joi";
 import { idJoiSchema } from "../../generics/joischemas/id.joischema";
 
 export const articleJoiSchema = Joi.object({
+	id: idJoiSchema,
 	name: Joi.string().required().min(1),
 	description: Joi.string().optional(),
 	url: Joi.string().uri().required(),
