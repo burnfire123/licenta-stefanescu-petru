@@ -6,7 +6,6 @@ import { IUserRoleRepository } from "../../user-roles/repositories/interfaces/us
 import { ChangeUserPasswordDto } from "../dto/change-user-password";
 import { LoginUserDto } from "../dto/login-user";
 import { RegisterUserDto } from "../dto/register-user";
-import { User } from "../entities/user.entity";
 import ChangeUserPasswordOperation from "../operations/change-user-password.operation";
 import FindUserByTokenOperation from "../operations/find-user-by-token.operation";
 import LoginUserOperation from "../operations/login-user.operation";
@@ -14,6 +13,7 @@ import RegisterUserOperation from "../operations/register-user.operation";
 import { IUserRepository } from "../repositories/interfaces/user.repository.interface";
 import { UserRepository } from "../repositories/user.repository";
 import { IUserService } from "./user.service.interface";
+import { User } from "../entities/user.entity";
 
 @Injectable()
 export class UsersService implements IUserService {

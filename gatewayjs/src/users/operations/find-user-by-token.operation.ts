@@ -1,5 +1,4 @@
 import { ConflictException, NotFoundException } from "@nestjs/common";
-import { Model } from "mongoose";
 import { Operation } from "../../generics/operations/operation";
 import { User } from "../entities/user.entity";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";

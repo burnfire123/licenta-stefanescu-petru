@@ -6,5 +6,5 @@ export class RegisterUserDto {
 	username: string;
 	password: string;
 	roleId: string;
-	status?: UserStatus;
+	status?: typeof UserStatus;
 }

@@ -1,9 +1,6 @@
 import FindUserPasswordOperation from "./find-user-password-operation";
-import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import PasswordUtils from "../helpers/PasswordUtils";
-import { Model } from "mongoose";
 import { Operation } from "../../generics/operations/operation";
-import { User } from "../entities/user.entity";
 import { ChangeUserPasswordDto } from "../dto/change-user-password";
 import { changeUserPasswordJoiSchema } from "../dto/change-user-password/joischema";
 import { IUserRepository } from "../repositories/interfaces/user.repository.interface";

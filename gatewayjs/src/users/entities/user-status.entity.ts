@@ -1,3 +1,7 @@
 import { UserStatus as PrismaUserStatus } from "@prisma/client";
 
-export type UserStatus = PrismaUserStatus;
+export const UserStatus = PrismaUserStatus;
+export const UserStatusEnum = {
+	active: "active",
+	disabled: "disabled"
+}
