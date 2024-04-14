@@ -1,55 +1,58 @@
-import { InjectModel } from "@nestjs/mongoose";
-import { Document, Types } from "mongoose";
+import { Inject } from "@nestjs/common";
+import { DatabaseService } from "../../database/database.service";
 import { CreateRolePermissionDto } from "../dto/create-role-permission.dto";
 import { UpdateRolePermissionDto } from "../dto/update-role-permission.dto";
 import { RolePermission } from "../entities/role-permission.entity";
 import { IRolePermissionRepository } from "./interfaces/role-permission.repository.interface";
-import { Model } from "mongoose";
-import { MongoRepository } from "../../generics/repositories/mongo.repository";
 
 export class RolePermissionRepository
-	extends MongoRepository<
-		RolePermission,
-		CreateRolePermissionDto,
-		UpdateRolePermissionDto
-	>
 	implements IRolePermissionRepository {
 	constructor(
-		@InjectModel(RolePermission.name)
-		rolePermissionModel: Model<RolePermission>,
+		@Inject(DatabaseService)
+		private readonly databaseService: DatabaseService,
 	) {
-		super(rolePermissionModel);
 	}
-	getEntityFromDocument(
-		document: Document<unknown, {}, RolePermission> &
-			RolePermission & { _id: Types.ObjectId },
-	): RolePermission {
-		return {
-			id: document.id,
-			active: document.active,
-			role: document.role,
-			permission: document.permission,
-		};
+	findById(id: string): Promise<RolePermission> {
+		return this.databaseService.rolePermission.findFirst({
+			where: {
+				id
+			}
+		});
+	}
+	getAll(): Promise<RolePermission[]> {
+		return this.databaseService.rolePermission.findMany();
+	}
+	delete(id: string): Promise<RolePermission> {
+		return this.databaseService.rolePermission.delete({
+			where: {
+				id
+			}
+		});
 	}
 	async create(data: CreateRolePermissionDto): Promise<RolePermission> {
-		const result = await this.model.create({
-			active: data.active,
-			permission: data.permissionId,
-			role: data.roleId,
+		const result = await this.databaseService.rolePermission.create({
+			data: {
+				active: data.active,
+				permissionId: data.permissionId,
+				roleId: data.roleId,
+			},
 		});
-		return this.getEntityFromDocument(result);
+		return result;
 	}
 	async update(
 		id: string,
 		data: UpdateRolePermissionDto,
 	): Promise<RolePermission> {
-		const result = await this.model.findByIdAndUpdate(id, {
-			$set: {
+		const result = await this.databaseService.rolePermission.update({
+			where: {
+				id
+			},
+			data: {
 				active: data.active,
-				permission: data.permissionId,
-				role: data.roleId,
+				permissionId: data.permissionId,
+				roleId: data.roleId,
 			},
 		});
-		return this.getEntityFromDocument(result);
+		return result;
 	}
 }

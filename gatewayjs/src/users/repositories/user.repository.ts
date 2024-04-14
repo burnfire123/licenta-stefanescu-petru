@@ -1,119 +1,102 @@
-import { InjectModel } from "@nestjs/mongoose";
 import { RegisterUserDto } from "../dto/register-user";
-import { User } from "../entities/user.entity";
 import { IUserRepository } from "./interfaces/user.repository.interface";
-import { Document, Model, Types } from "mongoose";
 import { UserStatus } from "../entities/user-status.entity";
 import PasswordUtils from "../helpers/PasswordUtils";
-import { Injectable, NotFoundException } from "@nestjs/common";
-import { IMongoRepository } from "../../generics/repositories/interfaces/mongo.repository.interface";
+import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { UserPassword } from "../entities/user-password.entity";
+import { DatabaseService } from "../../database/database.service";
+import { User } from "../entities/user.entity";
 
 @Injectable()
-export class UserRepository implements IUserRepository, IMongoRepository<User> {
-	constructor(@InjectModel(User.name) private model: Model<User>) { }
+export class UserRepository implements IUserRepository {
+	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) { }
 	async findUserByToken(token: string): Promise<User> {
-		const result = await this.model.findOne({
-			passwords: {
-				$elemMatch: {
-					active: true,
-					token,
-				},
-			},
+		const result = await this.databaseService.user.findFirst({
+			where: {
+				passwords: {
+					some: {
+						active: true,
+						token,
+					}
+				}
+			}
 		});
-		return this.getEntityFromDocument(result);
+		return result;
 	}
 	async findUserActivePasswordByUsername(username: string): Promise<UserPassword & { userId: string }> {
-		const result = await this.model.findOne({
-			username,
-			status: UserStatus.active,
-			passwords: {
-				$elemMatch: {
-					active: true,
-				},
+		const result = await this.databaseService.userPassword.findFirst({
+			select: {
+				User: true,
+				active: true,
+				token: true,
+				value: true,
+				id: true,
 			},
+			where: {
+				User: {
+					username,
+					status: UserStatus.active,
+				},
+				active: true,
+			}
 		});
-		const userPassword = result.passwords.at(-1);
 		return {
-			active: userPassword.active,
-			token: userPassword.token,
-			value: userPassword.value,
-			userId: result.id,
+			id: result.id,
+			active: result.active,
+			token: result.token,
+			value: result.value,
+			userId: result.User.id,
 		};
 	}
 	async addNewPasswordToUserAndReturnToken(userId: string, password: string): Promise<string> {
 		const token = PasswordUtils.generateToken();
-		await this.model.findByIdAndUpdate(userId, {
-			$addToSet: {
-				passwords: {
-					active: true,
-					token,
-					value: PasswordUtils.generatePasswordHash(password),
-				},
-			},
+		await this.databaseService.userPassword.create({
+			data: {
+				active: true,
+				token,
+				value: PasswordUtils.generatePasswordHash(password),
+				userId,
+			}
 		});
 		return token;
 	}
 	async deactivateAllUserPasswords(userId: string): Promise<void> {
-		await this.model.updateOne({
-			id: userId,
-		}, {
-			$set: {
-				passwords: {
-					active: false,
-				}
+		await this.databaseService.userPassword.updateMany({
+			where: {
+				userId,
+			},
+			data: {
+				active: false,
 			}
 		});
 	}
 	async findByUsername(username: string): Promise<User> {
-		const result = await this.model.findOne({
-			username,
+		const result = await this.databaseService.user.findFirst({
+			where: {
+				username
+			},
 		});
-		return this.getEntityFromDocument(result);
-	}
-	getEntityFromDocument(document: Document<unknown, {}, User> & User & { _id: Types.ObjectId; }): User {
-		return {
-			id: document.id,
-			crawlers: document.crawlers,
-			firstName: document.firstName,
-			lastName: document.lastName,
-			learners: document.learners,
-			passwords: document.passwords,
-			roleAssignments: document.roleAssignments,
-			status: document.status,
-			username: document.username,
-		}
+		return result;
 	}
 	async findById(id: string): Promise<User> {
-		if (!id) {
-			throw new NotFoundException({
-				id,
-			});
-		}
-		const result = await this.model.findById(id);
-		if (!result) {
-			throw new NotFoundException({
-				id,
-			});
-		}
-		return this.getEntityFromDocument(result);
+		const result = await this.databaseService.user.findFirst({
+			where: {
+				id
+			},
+		});
+		return result;
 	}
 	async create(data: RegisterUserDto): Promise<User> {
 		const { firstName, lastName, username, password } = data;
-		const result = await this.model.create({
-			firstName,
-			lastName,
-			username,
-			status: UserStatus.active,
-			passwords: [
-				{
-					value: PasswordUtils.generatePasswordHash(password),
-					token: PasswordUtils.generateToken(),
-					active: true,
-				},
-			],
+		const result = await this.databaseService.user.create({
+			data: {
+				firstName,
+				lastName,
+				username,
+			},
 		});
-		return this.getEntityFromDocument(result);
+		await this.addNewPasswordToUserAndReturnToken(result.id, password);
+		return result;
 	}
 
 }

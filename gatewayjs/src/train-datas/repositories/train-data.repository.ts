@@ -1,22 +1,46 @@
-import { Document, Types } from "mongoose";
-import { MongoRepository } from "../../generics/repositories/mongo.repository";
+import { Inject } from "@nestjs/common";
+import { Prisma } from "@prisma/client";
+import { DatabaseService } from "../../database/database.service";
 import { CreateTrainDataDto } from "../dto/create-train-data.dto";
 import { UpdateTrainDataDto } from "../dto/update-train-data.dto";
 import { TrainData } from "../entities/train-data.entity";
 import { ITrainDataRepository } from "./interfaces/train-data.repository.interface";
 
 export class TrainDataRepository
-	extends MongoRepository<TrainData, CreateTrainDataDto, UpdateTrainDataDto>
 	implements ITrainDataRepository {
-	getEntityFromDocument(
-		document: Document<unknown, {}, TrainData> &
-			TrainData & { _id: Types.ObjectId },
-	): TrainData {
-		return {
-			id: document.id,
-			labels: document.labels,
-			paragraph: document.paragraph,
-			sourceArticle: document.sourceArticle,
-		};
+	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
+
+	}
+	create(data: CreateTrainDataDto): Promise<TrainData> {
+		return this.databaseService.trainData.create({
+			data
+		});
+	}
+	update(id: string, data: UpdateTrainDataDto): Promise<TrainData> {
+		return this.databaseService.trainData.update({
+			where: {
+				id
+			},
+			data
+		});
+	}
+	findById(id: string): Promise<TrainData> {
+		return this.databaseService.trainData.findFirst({
+			where: {
+				id
+			}
+		});
+	}
+	getAll(): Promise<TrainData[]> {
+		return this.databaseService.trainData.findMany();
+	}
+	delete(id: string): Promise<TrainData> {
+		return this.databaseService.trainData.delete(
+			{
+				where: {
+					id
+				}
+			}
+		);
 	}
 }

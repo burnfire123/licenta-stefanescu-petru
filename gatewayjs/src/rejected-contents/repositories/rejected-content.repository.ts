@@ -1,55 +1,58 @@
-import { InjectModel } from "@nestjs/mongoose";
-import { Document, Types } from "mongoose";
+import { Inject } from "@nestjs/common";
+import { DatabaseService } from "../../database/database.service";
 import { CreateRejectedContentDto } from "../dto/create-rejected-content.dto";
 import { UpdateRejectedContentDto } from "../dto/update-rejected-content.dto";
 import { RejectedContent } from "../entities/rejected-content.entity";
 import { IRejectedContentRepository } from "./interfaces/rejected-content.repository.interface";
-import { Model } from "mongoose";
-import { MongoRepository } from "../../generics/repositories/mongo.repository";
 
 export class RejectedContentRepository
-	extends MongoRepository<
-		RejectedContent,
-		CreateRejectedContentDto,
-		UpdateRejectedContentDto
-	>
 	implements IRejectedContentRepository {
 	constructor(
-		@InjectModel(RejectedContent.name)
-		rejectedContentModel: Model<RejectedContent>,
+		@Inject(DatabaseService) private readonly databaseService: DatabaseService,
 	) {
-		super(rejectedContentModel);
+
 	}
-	getEntityFromDocument(
-		document: Document<unknown, {}, RejectedContent> &
-			RejectedContent & { _id: Types.ObjectId },
-	): RejectedContent {
-		return {
-			id: document.id,
-			article: document.article,
-			content: document.content,
-			rejectionRule: document.rejectionRule,
-		};
+	findById(id: string): Promise<RejectedContent> {
+		return this.databaseService.rejectedContent.findFirst({
+			where: {
+				id
+			}
+		});
+	}
+	getAll(): Promise<RejectedContent[]> {
+		return this.databaseService.rejectedContent.findMany();
+	}
+	delete(id: string): Promise<RejectedContent> {
+		return this.databaseService.rejectedContent.delete({
+			where: {
+				id
+			}
+		});
 	}
 	async create(data: CreateRejectedContentDto): Promise<RejectedContent> {
-		const result = await this.model.create({
-			article: data.articleId,
-			content: data.content,
-			rejectionRule: data.rejectionRuleId,
+		const result = await this.databaseService.rejectedContent.create({
+			data: {
+				articleId: data.articleId,
+				content: data.content,
+				contentFilterId: data.rejectionRuleId,
+			}
 		});
-		return this.getEntityFromDocument(result);
+		return result;
 	}
 	async update(
 		id: string,
 		data: UpdateRejectedContentDto,
 	): Promise<RejectedContent> {
-		const result = await this.model.findByIdAndUpdate(id, {
-			$set: {
-				article: data.articleId,
-				content: data.content,
-				rejectionRule: data.rejectionRuleId,
+		const result = await this.databaseService.rejectedContent.update({
+			where: {
+				id
 			},
+			data: {
+				articleId: data.articleId,
+				content: data.content,
+				contentFilterId: data.rejectionRuleId,
+			}
 		});
-		return this.getEntityFromDocument(result);
+		return result;
 	}
 }

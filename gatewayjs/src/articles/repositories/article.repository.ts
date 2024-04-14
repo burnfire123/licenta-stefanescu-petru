@@ -1,55 +1,57 @@
-import { Injectable } from "@nestjs/common";
-import { InjectModel } from "@nestjs/mongoose";
+import { Inject, Injectable } from "@nestjs/common";
+import { DatabaseService } from "../../database/database.service";
 import { CreateArticleDto } from "../dto/create-article.dto";
 import { UpdateArticleDto } from "../dto/update-article.dto";
 import { Article } from "../entities/article.entity";
 import { IArticlesRepository } from "./interfaces/article.repository.interface";
-import { Document, Model, Types } from "mongoose";
-import { MongoRepository } from "../../generics/repositories/mongo.repository";
 
 @Injectable()
 export class ArticlesRepository
-	extends MongoRepository<Article, CreateArticleDto, UpdateArticleDto>
 	implements IArticlesRepository {
-	constructor(@InjectModel(Article.name) articleModel: Model<Article>) {
-		super(articleModel);
+	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
 	}
-	getEntityFromDocument(
-		document: Document<unknown, {}, Article> &
-			Article & { _id: Types.ObjectId },
-	): Article {
-		return {
-			name: document.name,
-			id: document.id,
-			content: document.content,
-			publication: document.publication,
-			rejectedContent: document.rejectedContent,
-			trainingData: document.trainingData,
-			url: document.url,
-			description: document.description,
-			occurrences: document.occurrences,
-		};
+	findById(id: string): Promise<Article> {
+		return this.databaseService.article.findFirst({
+			where: {
+				id
+			}
+		});
+	}
+	getAll(): Promise<Article[]> {
+		return this.databaseService.article.findMany({});
+	}
+	delete(id: string): Promise<Article> {
+		return this.databaseService.article.delete({
+			where: {
+				id
+			}
+		});
 	}
 	async create(data: CreateArticleDto): Promise<Article> {
-		const result = await this.model.create({
-			content: data.content,
-			description: data.description,
-			name: data.name,
-			publication: data.publicationId,
-			url: data.url,
-		});
-		return this.getEntityFromDocument(result);
-	}
-	async update(id: string, data: UpdateArticleDto): Promise<Article> {
-		const result = await this.model.findByIdAndUpdate(id, {
-			$set: {
+		const result = await this.databaseService.article.create({
+			data: {
 				content: data.content,
 				description: data.description,
 				name: data.name,
-				publication: data.publicationId,
+				publicationId: data.publicationId,
 				url: data.url,
-			},
+			}
 		});
-		return this.getEntityFromDocument(result);
+		return result;
+	}
+	async update(id: string, data: UpdateArticleDto): Promise<Article> {
+		const result = await this.databaseService.article.update({
+			where: {
+				id
+			},
+			data: {
+				content: data.content,
+				description: data.description,
+				name: data.name,
+				publicationId: data.publicationId,
+				url: data.url,
+			}
+		});
+		return result;
 	}
 }

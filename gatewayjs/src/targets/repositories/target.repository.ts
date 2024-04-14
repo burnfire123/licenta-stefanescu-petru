@@ -1,29 +1,43 @@
-import { InjectModel } from "@nestjs/mongoose";
-import { Document, Types } from "mongoose";
+import { Inject } from "@nestjs/common";
+import { Prisma } from "@prisma/client";
+import { DatabaseService } from "../../database/database.service";
 import { CreateTargetDto } from "../dto/create-target.dto";
 import { UpdateTargetDto } from "../dto/update-target.dto";
 import { Target } from "../entities/target.entity";
 import { ITargetRepository } from "./interfaces/target.repository.interface";
-import { Model } from "mongoose";
-import { MongoRepository } from "../../generics/repositories/mongo.repository";
 
 export class TargetRepository
-	extends MongoRepository<Target, CreateTargetDto, UpdateTargetDto>
 	implements ITargetRepository {
-	constructor(@InjectModel(Target.name) targetModel: Model<Target>) {
-		super(targetModel);
+	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
 	}
-	getEntityFromDocument(
-		document: Document<unknown, {}, Target> & Target & { _id: Types.ObjectId },
-	): Target {
-		return {
-			id: document.id,
-			aliases: document.aliases,
-			data: document.data,
-			name: document.name,
-			occurrences: document.occurrences,
-			relations: document.relations,
-			type: document.type,
-		};
+	create(data: CreateTargetDto): Promise<Target> {
+		return this.databaseService.target.create({
+			data
+		});
+	}
+	update(id: string, data: UpdateTargetDto): Promise<Target> {
+		return this.databaseService.target.update({
+			where: {
+				id
+			},
+			data,
+		});
+	}
+	findById(id: string): Promise<Target> {
+		return this.databaseService.target.findFirst({
+			where: {
+				id
+			}
+		});
+	}
+	getAll(): Promise<Target[]> {
+		return this.databaseService.target.findMany();
+	}
+	delete(id: string): Promise<Target> {
+		return this.databaseService.target.delete({
+			where: {
+				id
+			}
+		});
 	}
 }

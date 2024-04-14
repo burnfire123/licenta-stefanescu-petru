@@ -17,6 +17,18 @@ export class DatabaseService extends PrismaClient implements IDatabaseService, O
 		await Promise.all([
 			this.article.deleteMany(),
 			this.contentFilter.deleteMany(),
+			this.crawler.deleteMany(),
+			this.learner.deleteMany(),
+			this.permission.deleteMany(),
+			this.publication.deleteMany(),
+			this.rejectedContent.deleteMany(),
+			this.rolePermission.deleteMany(),
+			this.role.deleteMany(),
+			this.targetOccurrence.deleteMany(),
+			this.target.deleteMany(),
+			this.trainData.deleteMany(),
+			this.userRole.deleteMany(),
+			this.userPassword.deleteMany(),
 			this.user.deleteMany()
 		])
 	}
