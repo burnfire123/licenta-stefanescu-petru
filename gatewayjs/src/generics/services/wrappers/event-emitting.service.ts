@@ -1,4 +1,3 @@
-import { ObjectId } from "mongodb";
 import EventEmitter from "events";
 import { ICRUDService } from "../interfaces/crudservice.interface";
 
@@ -16,7 +15,7 @@ export default class EventEmittingService<
 		>,
 		protected eventEmitter: EventEmitter,
 		private entityName: string,
-	) {}
+	) { }
 	getAll(): Promise<TEntity[]> {
 		return this.service.getAll();
 	}
@@ -26,7 +25,7 @@ export default class EventEmittingService<
 	private emitEvent(
 		eventType: string,
 		payload: {
-			id: string | ObjectId;
+			id: string;
 			data: unknown;
 		},
 	) {
