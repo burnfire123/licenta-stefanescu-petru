@@ -1,11 +1,14 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Inject, Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PrismaClient } from '@prisma/client';
 import { IDatabaseService } from './database.service.interface';
 
 @Injectable()
 export class DatabaseService extends PrismaClient implements IDatabaseService, OnModuleInit, OnModuleDestroy {
-	constructor() {
-		super();
+	constructor(@Inject(ConfigService) configService: ConfigService) {
+		super({
+			datasourceUrl: configService.getOrThrow("DB_URL"),
+		});
 	}
 	onModuleDestroy() {
 		return this.$disconnect();
