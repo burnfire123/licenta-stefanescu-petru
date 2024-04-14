@@ -28,7 +28,7 @@ export default class RevertRejectedContentOperation extends Operation<
 	async execute(id: string): Promise<RejectedContent> {
 		const rejectedContent = await this.findRejectedContentByIdOperation.execute(id);
 		const article = await this.findArticleByIdOperation.execute(
-			rejectedContent.article.id,
+			rejectedContent.articleId,
 		);
 		article.content.push(rejectedContent.content);
 

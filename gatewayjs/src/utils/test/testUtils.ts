@@ -235,7 +235,6 @@ export async function mockTarget(databaseService, data?: CreateTargetDto) {
 			birthYear: faker.date.anytime().getFullYear(),
 		},
 		aliases: [faker.person.jobTitle(), faker.person.middleName()],
-		relations: [],
 		...data,
 	});
 }
