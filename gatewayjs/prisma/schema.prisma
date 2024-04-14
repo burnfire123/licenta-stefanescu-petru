@@ -10,7 +10,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = env("DB_URL")
 }
 
 enum UserStatus {
@@ -21,7 +21,7 @@ enum UserStatus {
 model UserPassword {
   id     String  @id @default(uuid())
   value  String
-  active Boolean
+  active Boolean @default(true)
   token  String
   User   User?   @relation(fields: [userId], references: [id])
   userId String?
@@ -42,7 +42,7 @@ model User {
 model Crawler {
   id           String        @id @default(uuid())
   type         String
-  active       Boolean
+  active       Boolean       @default(true)
   configs      Json
   publications Publication[]
   User         User?         @relation(fields: [userId], references: [id])
@@ -51,7 +51,7 @@ model Crawler {
 
 model Learner {
   id      String        @id @default(uuid())
-  active  Boolean
+  active  Boolean       @default(true)
   user    User          @relation(fields: [userId], references: [id])
   status  LearnerStatus
   configs Json
@@ -91,7 +91,7 @@ model Article {
 
 model UserRole {
   id     String  @id @default(uuid())
-  active Boolean
+  active Boolean @default(true)
   role   Role    @relation(fields: [roleId], references: [id])
   user   User    @relation(fields: [userId], references: [id])
   roleId String
@@ -100,7 +100,7 @@ model UserRole {
 
 model Role {
   id                    String           @id @default(uuid())
-  active                Boolean
+  active                Boolean          @default(true)
   name                  String
   permissionAssignments RolePermission[]
   users                 UserRole[]
@@ -108,7 +108,7 @@ model Role {
 
 model RolePermission {
   id           String     @id @default(uuid())
-  active       Boolean
+  active       Boolean    @default(true)
   permission   Permission @relation(fields: [permissionId], references: [id])
   role         Role       @relation(fields: [roleId], references: [id])
   permissionId String
@@ -118,7 +118,7 @@ model RolePermission {
 model Permission {
   id             String           @id @default(uuid())
   name           String
-  active         Boolean
+  active         Boolean          @default(true)
   RolePermission RolePermission[]
 }
 
