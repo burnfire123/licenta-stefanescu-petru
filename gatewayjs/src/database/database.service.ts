@@ -17,23 +17,23 @@ export class DatabaseService extends PrismaClient implements IDatabaseService, O
 		return this.$connect();
 	}
 	async clearDatabase(): Promise<void> {
-		await Promise.all([
+		for await (const promise of [
+			this.rolePermission.deleteMany(),
+			this.userRole.deleteMany(),
+			this.targetOccurrence.deleteMany(),
+			this.rejectedContent.deleteMany(),
 			this.article.deleteMany(),
 			this.contentFilter.deleteMany(),
 			this.crawler.deleteMany(),
 			this.learner.deleteMany(),
 			this.permission.deleteMany(),
 			this.publication.deleteMany(),
-			this.rejectedContent.deleteMany(),
-			this.rolePermission.deleteMany(),
 			this.role.deleteMany(),
-			this.targetOccurrence.deleteMany(),
 			this.target.deleteMany(),
 			this.trainData.deleteMany(),
-			this.userRole.deleteMany(),
 			this.userPassword.deleteMany(),
 			this.user.deleteMany()
-		])
+		]);
 	}
 
 }
