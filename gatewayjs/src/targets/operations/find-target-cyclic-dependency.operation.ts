@@ -5,8 +5,9 @@ import { faker } from "@faker-js/faker";
 import { Target } from "../entities/target.entity";
 import { Operation } from "../../generics/operations/operation";
 import { ITargetRepository } from "../repositories/interfaces/target.repository.interface";
+import { GetTargetRelationsOperation } from "./get-target-relations.operation";
 
-type IInput = Pick<Target, "relations"> & { id?: string };
+type IInput = { id: string };
 type IOutput = boolean;
 
 export default class FindTargetCyclicDependenciesOperation extends Operation<
@@ -16,20 +17,32 @@ export default class FindTargetCyclicDependenciesOperation extends Operation<
 	constructor(targetRepository: ITargetRepository) {
 		super();
 		this.getTargetsOperation = new GetAllOperation(targetRepository);
+		this.getTargetRelationsOperation = new GetTargetRelationsOperation(targetRepository);
 	}
-	private getTargetsOperation: GetAllOperation<Target>;
+	private readonly getTargetsOperation: GetAllOperation<Target>;
+	private readonly getTargetRelationsOperation: GetTargetRelationsOperation;
 	private async createDependenciesGraph(
 		currentTarget: IInput,
 	): Promise<Graph<string>> {
 		const graph = new Graph<string>();
 		const targets = await this.getTargetsOperation.execute();
 		for (const target of targets) {
-			for (const relation of target.relations) {
-				graph.addEdge(target.id, relation.otherId.toString());
+			const targetRelations = await this.getTargetRelationsOperation.execute(target.id);
+			for (const relation of targetRelations) {
+				if (relation.targetAId === target.id) {
+					graph.addEdge(target.id, relation.targetBId);
+				} else if (relation.targetBId === target.id) {
+					graph.addEdge(target.id, relation.targetAId);
+				}
 			}
 		}
-		for (const relation of currentTarget.relations) {
-			graph.addEdge(currentTarget.id, relation.otherId.toString());
+		const currentTargetRelations = await this.getTargetRelationsOperation.execute(currentTarget.id);
+		for (const relation of currentTargetRelations) {
+			if (relation.targetAId === currentTarget.id) {
+				graph.addEdge(currentTarget.id, relation.targetBId);
+			} else if (relation.targetBId === currentTarget.id) {
+				graph.addEdge(currentTarget.id, relation.targetAId);
+			}
 		}
 		return graph;
 	}

@@ -1,14 +1,28 @@
 import { Inject } from "@nestjs/common";
-import { Prisma } from "@prisma/client";
 import { DatabaseService } from "../../database/database.service";
 import { CreateTargetDto } from "../dto/create-target.dto";
 import { UpdateTargetDto } from "../dto/update-target.dto";
+import { TargetRelation } from "../entities/target-relation.entity";
 import { Target } from "../entities/target.entity";
 import { ITargetRepository } from "./interfaces/target.repository.interface";
 
 export class TargetRepository
 	implements ITargetRepository {
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
+	}
+	getTargetRelations(targetId: string): Promise<TargetRelation[]> {
+		return this.databaseService.targetRelation.findMany({
+			where: {
+				OR: [
+					{
+						targetAId: targetId,
+					},
+					{
+						targetBId: targetId,
+					}
+				]
+			}
+		});
 	}
 	create(data: CreateTargetDto): Promise<Target> {
 		return this.databaseService.target.create({
