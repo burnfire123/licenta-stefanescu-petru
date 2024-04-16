@@ -1,8 +1,9 @@
 import { ConflictException } from "@nestjs/common";
 import Joi from "joi";
+import { ValidateIdOperation } from "../../generics/operations/validation/validate-id.operation";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import { Article } from "../../articles/entities/article.entity";
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
-import { idJoiSchema } from "../../generics/joischemas/id.joischema";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
 import { WithId } from "../../generics/types/with-id.type";
@@ -16,13 +17,17 @@ type TOutput = TrainData;
 export class UpdateTrainDataOperation extends Operation<TInput, TOutput> {
 	constructor(
 		private readonly trainDataRepository: ITrainDataRepository,
-		private readonly trainDataJoiSchema: Joi.ObjectSchema,
+		trainDataJoiSchema: Joi.ObjectSchema,
 		articleRepository: IArticlesRepository,
 	) {
 		super();
 		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
+		this.validateIdOperation = new ValidateIdOperation();
+		this.validateInputOperation = new ValidateInputOperation(trainDataJoiSchema);
 	}
 	private readonly findArticleByIdOperation: FindByIdOperation<Article>;
+	private readonly validateIdOperation: ValidateIdOperation;
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	private paragraphExistsInArticle(
 		paragraph: string,
 		article: Article,
@@ -32,8 +37,8 @@ export class UpdateTrainDataOperation extends Operation<TInput, TOutput> {
 	}
 	async execute(data: WithId<UpdateTrainDataDto>): Promise<TrainData> {
 		await Promise.all([
-			idJoiSchema.validateAsync(data.id),
-			this.trainDataJoiSchema.validateAsync(data, { abortEarly: false }),
+			this.validateIdOperation.execute(data.id),
+			this.validateInputOperation.execute(data),
 		]);
 		const article = await this.findArticleByIdOperation.execute(data.articleId);
 		if (!this.paragraphExistsInArticle(data.paragraph, article)) {

@@ -1,8 +1,9 @@
 import { ConflictException } from "@nestjs/common";
 import Joi from "joi";
+import { ValidateIdOperation } from "../../generics/operations/validation/validate-id.operation";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import { Crawler } from "../../crawlers/entities/crawler.entity";
 import { ICrawlerRepository } from "../../crawlers/repositories/interfaces/crawler.repository.interface";
-import { idJoiSchema } from "../../generics/joischemas/id.joischema";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
 import { WithId } from "../../generics/types/with-id.type";
@@ -16,17 +17,21 @@ type TOutput = Publication;
 export class UpdatePublicationOperation extends Operation<TInput, TOutput> {
 	constructor(
 		private publicationRepository: IPublicationRepository,
-		private publicationJoiSchema: Joi.ObjectSchema,
+		publicationJoiSchema: Joi.ObjectSchema,
 		crawlerRepository: ICrawlerRepository,
 	) {
 		super();
 		this.findCrawlerByIdOperation = new FindByIdOperation(crawlerRepository);
+		this.validateIdOperation = new ValidateIdOperation();
+		this.validateInputOperation = new ValidateInputOperation(publicationJoiSchema);
 	}
 	private readonly findCrawlerByIdOperation: FindByIdOperation<Crawler>;
+	private readonly validateIdOperation: ValidateIdOperation;
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	async execute(data: TInput): Promise<Publication> {
 		await Promise.all([
-			idJoiSchema.validateAsync(data.id, { abortEarly: false }),
-			this.publicationJoiSchema.validateAsync(data, { abortEarly: false })
+			this.validateIdOperation.execute(data.id),
+			this.validateInputOperation.execute(data),
 		]);
 		const crawler = await this.findCrawlerByIdOperation.execute(data.crawlerId);
 		if (!crawler.active) {

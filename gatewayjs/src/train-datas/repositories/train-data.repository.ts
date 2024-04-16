@@ -1,4 +1,4 @@
-import { Inject } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
 import { DatabaseService } from "../../database/database.service";
 import { CreateTrainDataDto } from "../dto/create-train-data.dto";
@@ -6,6 +6,7 @@ import { UpdateTrainDataDto } from "../dto/update-train-data.dto";
 import { TrainData } from "../entities/train-data.entity";
 import { ITrainDataRepository } from "./interfaces/train-data.repository.interface";
 
+@Injectable()
 export class TrainDataRepository
 	implements ITrainDataRepository {
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {

@@ -1,5 +1,6 @@
 import Joi from "joi";
-import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import { ValidateIdOperation } from "../../generics/operations/validation/validate-id.operation";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
 import { WithId } from "../../generics/types/with-id.type";
@@ -16,18 +17,22 @@ export class UpdateTargetRelationOperation extends Operation<TInput, TOutput> {
 	constructor(
 		targetRepository: ITargetRepository,
 		private readonly targetRelationRepository: ITargetRelationRepository,
-		private readonly targetRelationJoiSchema: Joi.ObjectSchema,
+		targetRelationJoiSchema: Joi.ObjectSchema,
 	) {
 		super();
 		this.findTargetRelationByIdOperation = new FindByIdOperation(targetRelationRepository);
 		this.findTargetByIdOperation = new FindByIdOperation(targetRepository);
+		this.validateIdOperation = new ValidateIdOperation();
+		this.validateInputOperation = new ValidateInputOperation(targetRelationJoiSchema);
 	}
 	private readonly findTargetRelationByIdOperation: FindByIdOperation<TargetRelation>;
 	private readonly findTargetByIdOperation: FindByIdOperation<Target>;
+	private readonly validateIdOperation: ValidateIdOperation;
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	async execute(data: TInput): Promise<TOutput> {
 		await Promise.all([
-			idJoiSchema.validateAsync(data.id, { abortEarly: false }),
-			this.targetRelationJoiSchema.validateAsync(data, { abortEarly: false }),
+			this.validateIdOperation.execute(data.id),
+			this.validateInputOperation.execute(data),
 		]);
 		await this.findTargetRelationByIdOperation.execute(data.id);
 		await this.findTargetByIdOperation.execute(data.targetAId);

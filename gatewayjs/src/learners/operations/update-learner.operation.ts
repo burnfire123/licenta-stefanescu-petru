@@ -1,5 +1,7 @@
 import { ConflictException } from "@nestjs/common";
 import Joi from "joi";
+import { ValidateIdOperation } from "../../generics/operations/validation/validate-id.operation";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import { idJoiSchema } from "../../generics/joischemas/id.joischema";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
@@ -12,7 +14,10 @@ import { UpdateLearnerDto } from "../dto/update-learner.dto";
 import { Learner } from "../entities/learner.entity";
 import { ILearnerRepository } from "../repositories/interfaces/learner.repository.interface";
 
-export class UpdateLearnerOperation extends Operation<WithCurrentUser<UpdateLearnerDto>, Learner> {
+type TInput = WithCurrentUser<UpdateLearnerDto>;
+type TOutput = Learner;
+
+export class UpdateLearnerOperation extends Operation<TInput, TOutput> {
 	constructor(
 		private readonly learnerRepository: ILearnerRepository,
 		private readonly learnerJoiSchema: Joi.ObjectSchema,
@@ -24,10 +29,12 @@ export class UpdateLearnerOperation extends Operation<WithCurrentUser<UpdateLear
 	}
 	private readonly findUserByIdOperation: FindByIdOperation<User>;
 	private readonly findLearnerByIdOperation: FindByIdOperation<Learner>;
+	private readonly validateIdOperation: ValidateIdOperation;
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	async execute(data: WithId<WithCurrentUser<UpdateLearnerDto>>): Promise<Learner> {
 		await Promise.all([
-			idJoiSchema.validateAsync(data.id, { abortEarly: false }),
-			this.learnerJoiSchema.validateAsync(data, { abortEarly: false })
+			this.validateIdOperation.execute(data.id),
+			this.validateInputOperation.execute(data),
 		]);
 		await this.findLearnerByIdOperation.execute(data.id);
 		const user = await this.findUserByIdOperation.execute(data.currentUser.id);

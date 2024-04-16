@@ -2,8 +2,9 @@ import FindUserPasswordOperation from "./find-user-password-operation";
 import PasswordUtils from "../helpers/PasswordUtils";
 import { Operation } from "../../generics/operations/operation";
 import { ChangeUserPasswordDto } from "../dto/change-user-password";
-import { changeUserPasswordJoiSchema } from "../dto/change-user-password/joischema";
 import { IUserRepository } from "../repositories/interfaces/user.repository.interface";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
+import Joi from "joi";
 
 type TInput = ChangeUserPasswordDto;
 
@@ -14,12 +15,14 @@ export default class ChangeUserPasswordOperation extends Operation<
 	IOutput
 > {
 	private readonly findUserPasswordOperation: FindUserPasswordOperation;
-	constructor(private readonly userRepository: IUserRepository) {
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
+	constructor(private readonly userRepository: IUserRepository, changeUserPasswordJoiSchema: Joi.ObjectSchema) {
 		super();
 		this.findUserPasswordOperation = new FindUserPasswordOperation(userRepository);
+		this.validateInputOperation = new ValidateInputOperation(changeUserPasswordJoiSchema);
 	}
 	async execute(data: TInput): Promise<IOutput> {
-		await changeUserPasswordJoiSchema.validateAsync(data, { abortEarly: false });
+		await this.validateInputOperation.execute(data);
 		const { userId } = await this.findUserPasswordOperation.execute({
 			username: data.username,
 			password: data.oldPassword,

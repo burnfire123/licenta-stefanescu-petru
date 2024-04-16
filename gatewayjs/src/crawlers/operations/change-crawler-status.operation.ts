@@ -2,8 +2,9 @@ import { Operation } from "../../generics/operations/operation";
 import { ICrawlerRepository } from "../repositories/interfaces/crawler.repository.interface";
 import { NotFoundException } from "@nestjs/common";
 import { Crawler } from "../entities/crawler.entity";
-import { changeCrawlerStatusJoiSchema } from "../dto/change-crawler-status/change-crawler-status.joischema";
 import { ChangeCrawlerStatusDto } from "../dto/change-crawler-status/change-crawler-status.dto";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
+import Joi from "joi";
 
 type TInput = ChangeCrawlerStatusDto;
 
@@ -13,11 +14,13 @@ export default class ChangeCrawlerStatusOperation extends Operation<
 	TInput,
 	IOutput
 > {
-	constructor(private readonly crawlerRepository: ICrawlerRepository) {
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
+	constructor(private readonly crawlerRepository: ICrawlerRepository, changeCrawlerStatusJoiSchema: Joi.ObjectSchema) {
 		super();
+		this.validateInputOperation = new ValidateInputOperation(changeCrawlerStatusJoiSchema);
 	}
 	async execute(data: ChangeCrawlerStatusDto): Promise<IOutput> {
-		await changeCrawlerStatusJoiSchema.validateAsync(data, { abortEarly: false });
+		await this.validateInputOperation.execute(data);
 		const { id, status } = data;
 		const result = await this.crawlerRepository.updateCrawlerStatus(id, status);
 		if (!result) {

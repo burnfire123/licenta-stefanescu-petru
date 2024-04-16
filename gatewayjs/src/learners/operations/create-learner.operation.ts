@@ -1,5 +1,6 @@
 import { ConflictException } from "@nestjs/common";
 import Joi from "joi";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
 import { UserStatusEnum } from "../../users/entities/user-status.entity";
@@ -10,18 +11,23 @@ import { CreateLearnerDto } from "../dto/create-learner.dto";
 import { Learner } from "../entities/learner.entity";
 import { ILearnerRepository } from "../repositories/interfaces/learner.repository.interface";
 
-export class CreateLearnerOperation extends Operation<WithCurrentUser<CreateLearnerDto>, Learner> {
+type TInput = WithCurrentUser<CreateLearnerDto>;
+type TOutput = Learner;
+
+export class CreateLearnerOperation extends Operation<TInput, TOutput> {
 	constructor(
 		private readonly learnerRepository: ILearnerRepository,
-		private readonly learnerJoiSchema: Joi.ObjectSchema,
+		learnerJoiSchema: Joi.ObjectSchema,
 		userRepository: IUserRepository
 	) {
 		super();
 		this.findUserByIdOperation = new FindByIdOperation(userRepository);
+		this.validateInputOperation = new ValidateInputOperation(learnerJoiSchema);
 	}
 	private readonly findUserByIdOperation: FindByIdOperation<User>;
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	async execute(data: WithCurrentUser<CreateLearnerDto>): Promise<Learner> {
-		await this.learnerJoiSchema.validateAsync(data, { abortEarly: false });
+		await this.validateInputOperation.execute(data);
 		const user = await this.findUserByIdOperation.execute(data.currentUser.id);
 		if (user.status === UserStatusEnum.disabled) {
 			throw new ConflictException({

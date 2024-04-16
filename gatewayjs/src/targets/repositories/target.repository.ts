@@ -1,10 +1,11 @@
-import { Inject } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseService } from "../../database/database.service";
 import { CreateTargetDto } from "../dto/create-target.dto";
 import { UpdateTargetDto } from "../dto/update-target.dto";
 import { Target } from "../entities/target.entity";
 import { ITargetRepository } from "./interfaces/target.repository.interface";
 
+@Injectable()
 export class TargetRepository
 	implements ITargetRepository {
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {

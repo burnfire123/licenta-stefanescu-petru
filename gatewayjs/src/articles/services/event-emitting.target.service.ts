@@ -16,6 +16,6 @@ export class EventEmittingArticleService
 		@Inject(ArticlesService) service: ArticlesService,
 		@Inject("learnerEventEmitter") eventEmitter: EventEmitter,
 	) {
-		super(service, eventEmitter, Article.name);
+		super(service, eventEmitter, "Article");
 	}
 }

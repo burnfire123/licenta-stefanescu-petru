@@ -14,6 +14,7 @@ import { IUserRepository } from "../repositories/interfaces/user.repository.inte
 import { UserRepository } from "../repositories/user.repository";
 import { IUserService } from "./user.service.interface";
 import { User } from "../entities/user.entity";
+import { changeUserPasswordJoiSchema } from "../dto/change-user-password/joischema";
 
 @Injectable()
 export class UsersService implements IUserService {
@@ -35,7 +36,7 @@ export class UsersService implements IUserService {
 			userRoleRepository,
 		);
 		this.loginUserOperation = new LoginUserOperation(userRepository);
-		this.changeUserPasswordOperation = new ChangeUserPasswordOperation(userRepository);
+		this.changeUserPasswordOperation = new ChangeUserPasswordOperation(userRepository, changeUserPasswordJoiSchema);
 		this.findUserByTokenOperation = new FindUserByTokenOperation(userRepository);
 	}
 	findUserByToken(token: string): Promise<User> {

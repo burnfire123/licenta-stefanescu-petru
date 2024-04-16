@@ -1,10 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
-import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import CRUDService from "../../generics/services/crud.service";
-import { Permission } from "../../permissions/entities/permission.entity";
 import { IPermissionRepository } from "../../permissions/repositories/interfaces/permission.repository.interface";
 import { PermissionRepository } from "../../permissions/repositories/permission.repository";
-import { Role } from "../../roles/entities/role.entity";
 import { IRoleRepository } from "../../roles/repositories/interfaces/role.repository.interface";
 import { RoleRepository } from "../../roles/repositories/role.repository";
 import { CreateRolePermissionDto } from "../dto/create-role-permission.dto";
@@ -30,8 +27,8 @@ export class RolePermissionService
 		permissionRepository: IPermissionRepository,
 	) {
 		super(rolePermissionRepository, rolePermissionJoiSchema);
-		this.createOperation = new CreateRolePermissionOperation(rolePermissionRepository, roleRepository, permissionRepository);
-		this.updateOperation = new UpdateRolePermissionOperation(rolePermissionRepository, roleRepository, permissionRepository);
+		this.createOperation = new CreateRolePermissionOperation(rolePermissionRepository, roleRepository, permissionRepository, rolePermissionJoiSchema);
+		this.updateOperation = new UpdateRolePermissionOperation(rolePermissionRepository, roleRepository, permissionRepository, rolePermissionJoiSchema);
 	}
 	updateOperation: UpdateRolePermissionOperation;
 

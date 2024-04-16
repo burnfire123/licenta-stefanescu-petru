@@ -1,8 +1,8 @@
 import { ConflictException } from "@nestjs/common";
 import Joi from "joi";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import { Article } from "../../articles/entities/article.entity";
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
-import { CreateOperation } from "../../generics/operations/crud/create.operation";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
 import { CreateTrainDataDto } from "../dto/create-train-data.dto";
@@ -15,13 +15,15 @@ type TOutput = TrainData;
 export class CreateTrainDataOperation extends Operation<TInput, TOutput> {
 	constructor(
 		private readonly trainDataRepository: ITrainDataRepository,
-		private readonly trainDataJoiSchema: Joi.ObjectSchema,
+		trainDataJoiSchema: Joi.ObjectSchema,
 		articleRepository: IArticlesRepository,
 	) {
 		super();
 		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
+		this.validateInputOperation = new ValidateInputOperation(trainDataJoiSchema);
 	}
 	private readonly findArticleByIdOperation: FindByIdOperation<Article>;
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	private paragraphExistsInArticle(
 		paragraph: string,
 		article: Article,
@@ -30,7 +32,7 @@ export class CreateTrainDataOperation extends Operation<TInput, TOutput> {
 		return !!content.find((p) => p === paragraph);
 	}
 	async execute(data: CreateTrainDataDto): Promise<TrainData> {
-		await this.trainDataJoiSchema.validateAsync(data, { abortEarly: false });
+		await this.validateInputOperation.execute(data);
 		const article = await this.findArticleByIdOperation.execute(data.articleId);
 		if (!this.paragraphExistsInArticle(data.paragraph, article)) {
 			throw new ConflictException({

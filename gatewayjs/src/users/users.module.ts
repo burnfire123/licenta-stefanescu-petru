@@ -10,6 +10,6 @@ import { UsersService } from "./services/users.service";
 	controllers: [UsersController],
 	providers: [UsersService, UserRepository],
 	imports: [RolesModule, UserRolesModule, DatabaseModule],
-	exports: [UserRepository],
+	exports: [UserRepository, UsersService],
 })
 export class UsersModule { }

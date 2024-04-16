@@ -1,4 +1,6 @@
-import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import Joi from "joi";
+import { ValidateIdOperation } from "../../generics/operations/validation/validate-id.operation";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
 import { WithId } from "../../generics/types/with-id.type";
@@ -6,7 +8,6 @@ import { Permission } from "../../permissions/entities/permission.entity";
 import { IPermissionRepository } from "../../permissions/repositories/interfaces/permission.repository.interface";
 import { Role } from "../../roles/entities/role.entity";
 import { IRoleRepository } from "../../roles/repositories/interfaces/role.repository.interface";
-import { rolePermissionJoiSchema } from "../dto/role-permission.joischema";
 import { UpdateRolePermissionDto } from "../dto/update-role-permission.dto";
 import { RolePermission } from "../entities/role-permission.entity";
 import { IRolePermissionRepository } from "../repositories/interfaces/role-permission.repository.interface";
@@ -17,19 +18,24 @@ type TOutput = RolePermission;
 export class UpdateRolePermissionOperation extends Operation<TInput, TOutput> {
 	private readonly findRoleByIdOperation: FindByIdOperation<Role>;
 	private readonly findPermissionByIdOperation: FindByIdOperation<Permission>;
+	private readonly validateIdOperation: ValidateIdOperation;
+	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	constructor(
 		private readonly rolePermissionRepository: IRolePermissionRepository,
 		roleRepository: IRoleRepository,
-		permissionRepository: IPermissionRepository
+		permissionRepository: IPermissionRepository,
+		rolePermissionJoiSchema: Joi.ObjectSchema,
 	) {
 		super();
 		this.findRoleByIdOperation = new FindByIdOperation(roleRepository);
 		this.findPermissionByIdOperation = new FindByIdOperation(permissionRepository);
+		this.validateIdOperation = new ValidateIdOperation();
+		this.validateInputOperation = new ValidateInputOperation(rolePermissionJoiSchema);
 	}
 	async execute(data: TInput): Promise<RolePermission> {
 		await Promise.all([
-			idJoiSchema.validateAsync(data.id, { abortEarly: false }),
-			rolePermissionJoiSchema.validateAsync(data, { abortEarly: false }),
+			this.validateIdOperation.execute(data.id),
+			this.validateInputOperation.execute(data),
 		]);
 		const [role, permission] = await Promise.all([
 			this.findRoleByIdOperation.execute(data.roleId),

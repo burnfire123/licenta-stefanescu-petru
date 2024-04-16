@@ -16,7 +16,7 @@ export class CrawlersService extends CRUDService<Crawler, CreateCrawlerDto, Upda
 	private readonly changeCrawlerStatusOperation: ChangeCrawlerStatusOperation;
 	constructor(@Inject(CrawlerRepository) crawlerRepository: ICrawlerRepository) {
 		super(crawlerRepository, crawlerJoiSchema);
-		this.changeCrawlerStatusOperation = new ChangeCrawlerStatusOperation(crawlerRepository);
+		this.changeCrawlerStatusOperation = new ChangeCrawlerStatusOperation(crawlerRepository, crawlerJoiSchema);
 		this.createOperation = new CreateCrawlerOperation(crawlerRepository, crawlerJoiSchema);
 		this.updateOperation = new UpdateCrawlerOperation(crawlerRepository, crawlerJoiSchema);
 	}

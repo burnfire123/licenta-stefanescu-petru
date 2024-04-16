@@ -1,8 +1,11 @@
 import {
 	ConflictException,
+	Inject,
 	Injectable,
 	UnauthorizedException,
 } from "@nestjs/common";
+import { UserRoleRepository } from "../../user-roles/repositories/user-role.repository";
+import { UserRepository } from "../../users/repositories/user.repository";
 import { IUserRoleRepository } from "../../user-roles/repositories/interfaces/user-role.repository.interface";
 import FindUserByTokenOperation from "../../users/operations/find-user-by-token.operation";
 import FindUserRolesPermissionsOperation from "../../users/operations/FindUserRolesPermissionsOperation";
@@ -13,10 +16,12 @@ export class AuthorizationService {
 	private findUserByTokenOperation: FindUserByTokenOperation;
 	private findUserRolesPermissionsOperation: FindUserRolesPermissionsOperation;
 	constructor(
+		@Inject(UserRoleRepository)
 		userRoleRepository: IUserRoleRepository,
-		userModel: IUserRepository,
+		@Inject(UserRepository)
+		userRepository: IUserRepository,
 	) {
-		this.findUserByTokenOperation = new FindUserByTokenOperation(userModel);
+		this.findUserByTokenOperation = new FindUserByTokenOperation(userRepository);
 		this.findUserRolesPermissionsOperation =
 			new FindUserRolesPermissionsOperation(userRoleRepository);
 	}

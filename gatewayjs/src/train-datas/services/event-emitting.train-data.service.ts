@@ -14,6 +14,6 @@ export class EventEmittingTrainDataService extends EventEmittingService<TrainDat
 		@Inject(TrainDataService) trainDataService: ITrainDataService,
 		@Inject("learnerEventEmitter") learnerEventEmitter: EventEmitter
 	) {
-		super(trainDataService, learnerEventEmitter, TrainData.name)
+		super(trainDataService, learnerEventEmitter, "TrainData")
 	}
 }
