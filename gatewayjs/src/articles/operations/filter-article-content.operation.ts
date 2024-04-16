@@ -7,7 +7,7 @@ import { Article } from "../entities/article.entity";
 import { IArticlesRepository } from "../repositories/interfaces/article.repository.interface";
 
 type TInput = {
-	rule: ContentFilter;
+	rule: Omit<ContentFilter, "rejectedContent">;
 	article: Article;
 };
 
@@ -22,7 +22,7 @@ export class FilterArticleContentOperation extends Operation<TInput, TOutput> {
 	}
 	private getArticlesRejectedContent(
 		article: Article,
-		contentFilter: ContentFilter,
+		contentFilter: Omit<ContentFilter, "rejectedContent">,
 	): { remaining: string[]; rejected: string[] } {
 		const remainingContent = [],
 			rejectedContent = [];

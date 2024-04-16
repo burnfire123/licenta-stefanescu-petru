@@ -6,7 +6,7 @@ import { Target } from "../../targets/entities/target.entity";
 import { Operation } from "../../generics/operations/operation";
 import { ITargetRepository } from "../../targets/repositories/interfaces/target.repository.interface";
 import { GetTargetRelationsOperation } from "../../targets/operations/get-target-relations.operation";
-import { ITargetRelationRepository } from "src/src/target-relations/repositories/target-relation.repository.interface";
+import { ITargetRelationRepository } from "../../target-relations/repositories/target-relation.repository.interface";
 
 type IInput = { id: string };
 type IOutput = boolean;

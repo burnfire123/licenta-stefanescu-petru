@@ -5,13 +5,13 @@ import { IContentFilterRepository } from "../repositories/interfaces/content-fil
 export class GetContentFiltersGroupedByMatchActionOperation extends Operation<
 	void,
 	{
-		delete: ContentFilter[];
-		reject: ContentFilter[];
+		delete: Omit<ContentFilter, "rejectedContent">[];
+		reject: Omit<ContentFilter, "rejectedContent">[];
 	}
 > {
 	execute(
 		data: void,
-	): Promise<{ delete: ContentFilter[]; reject: ContentFilter[] }> {
+	): Promise<{ delete: Omit<ContentFilter, "rejectedContent">[]; reject: Omit<ContentFilter, "rejectedContent">[] }> {
 		return this.contentFiltersRepository.getContentFiltersGroupedByMatchAction();
 	}
 	constructor(private contentFiltersRepository: IContentFilterRepository) {

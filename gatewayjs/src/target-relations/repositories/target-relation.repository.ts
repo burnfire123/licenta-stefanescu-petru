@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { $Enums, Prisma } from "@prisma/client";
-import { DatabaseService } from "src/src/database/database.service";
+import { DatabaseService } from "../../database/database.service";
 import { CreateTargetRelationDto } from "../dto/create-target-relation.dto";
 import { UpdateTargetRelationDto } from "../dto/update-target-relation.dto";
 import { TargetRelation } from "../entities/target-relation.entity";

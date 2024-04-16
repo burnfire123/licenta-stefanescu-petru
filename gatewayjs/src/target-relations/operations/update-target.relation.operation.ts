@@ -1,10 +1,10 @@
 import Joi from "joi";
-import { idJoiSchema } from "src/src/generics/joischemas/id.joischema";
-import FindByIdOperation from "src/src/generics/operations/crud/find-by-id.operation";
-import { Operation } from "src/src/generics/operations/operation";
-import { WithId } from "src/src/generics/types/with-id.type";
-import { Target } from "src/src/targets/entities/target.entity";
-import { ITargetRepository } from "src/src/targets/repositories/interfaces/target.repository.interface";
+import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
+import { Operation } from "../../generics/operations/operation";
+import { WithId } from "../../generics/types/with-id.type";
+import { Target } from "../../targets/entities/target.entity";
+import { ITargetRepository } from "../../targets/repositories/interfaces/target.repository.interface";
 import { UpdateTargetRelationDto } from "../dto/update-target-relation.dto";
 import { TargetRelation } from "../entities/target-relation.entity";
 import { ITargetRelationRepository } from "../repositories/target-relation.repository.interface";

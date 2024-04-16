@@ -10,6 +10,7 @@ import { UpdateContentFilterDto } from "../dto/update-content-filter.dto";
 import { ContentFilter } from "../entities/content-filter.entity";
 import ApplyFilterOperation from "../operations/apply-filter.operation";
 import ApplyFiltersOperation from "../operations/apply-filters.operation";
+import { CreateContentFilterOperation } from "../operations/create-content-filter.operation";
 import { ContentFilterRepository } from "../repositories/content-filter.repository";
 import { IContentFilterRepository } from "../repositories/interfaces/content-filter.repository.interface";
 import { IContentFilterService } from "./interfaces/content-filter.interface";
@@ -29,6 +30,7 @@ export class ContentFiltersService extends CRUDService<ContentFilter, CreateCont
 		super(contentFilterRepository, contentFilterJoiSchema);
 		this.applyFilterOperation = new ApplyFilterOperation(articleRepository, contentFilterRepository, rejectedContentRepository);
 		this.applyFiltersOperation = new ApplyFiltersOperation(articleRepository, contentFilterRepository, rejectedContentRepository);
+		this.createOperation = new CreateContentFilterOperation(contentFilterRepository, contentFilterJoiSchema, articleRepository, rejectedContentRepository);
 	}
 	applyFilter(data: { ruleId: string; }): Promise<any> {
 		return this.applyFilterOperation.execute(data);

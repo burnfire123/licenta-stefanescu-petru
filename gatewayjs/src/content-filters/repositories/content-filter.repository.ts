@@ -14,31 +14,41 @@ export class ContentFilterRepository
 		private readonly databaseService: DatabaseService,
 	) {
 	}
-	findById(id: string): Promise<{ id: string; name: string; type: $Enums.ContentFilterType; value: string; matchAction: $Enums.ContentFilterMatchAction; }> {
+	findById(id: string): Promise<ContentFilter> {
 		return this.databaseService.contentFilter.findFirst({
 			where: {
 				id
+			},
+			include: {
+				rejectedContent: true,
 			}
 		});
 	}
-	getAll(): Promise<{ id: string; name: string; type: $Enums.ContentFilterType; value: string; matchAction: $Enums.ContentFilterMatchAction; }[]> {
-		return this.databaseService.contentFilter.findMany();
+	getAll(): Promise<ContentFilter[]> {
+		return this.databaseService.contentFilter.findMany({
+			include: {
+				rejectedContent: true,
+			}
+		});
 	}
 	delete(id: string): Promise<ContentFilter> {
 		return this.databaseService.contentFilter.delete({
 			where: {
 				id
 			},
+			include: {
+				rejectedContent: true,
+			}
 		});
 	}
 	async getContentFiltersGroupedByMatchAction(): Promise<{
-		reject: ContentFilter[];
-		delete: ContentFilter[];
+		reject: Omit<ContentFilter, "rejectedContent">[];
+		delete: Omit<ContentFilter, "rejectedContent">[];
 	}> {
 		const deleteFilters = await this.databaseService.contentFilter.findMany({
 			where: {
 				matchAction: "delete"
-			}
+			},
 		});
 		const rejectFilters = await this.databaseService.contentFilter.findMany({
 			where: {
@@ -58,6 +68,9 @@ export class ContentFilterRepository
 				name: data.name,
 				type: data.type,
 				value: data.value,
+			},
+			include: {
+				rejectedContent: true,
 			}
 		});
 	}
@@ -74,6 +87,9 @@ export class ContentFilterRepository
 				name: data.name,
 				type: data.type,
 				value: data.value,
+			},
+			include: {
+				rejectedContent: true,
 			}
 		});
 	}

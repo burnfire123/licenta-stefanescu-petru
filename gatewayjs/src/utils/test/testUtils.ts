@@ -46,7 +46,7 @@ import { ContentFilterRepository } from "../../content-filters/repositories/cont
 import { ContentFilterType } from "../../content-filters/entities/content-filter-type.entity";
 import { ContentFilterMatchAction } from "../../content-filters/entities/content-filter-match-action.entity";
 import { WithCurrentUser } from "../../users/entities/with-current-user.entity";
-import { DatabaseService } from "src/src/database/database.service";
+import { DatabaseService } from "../../database/database.service";
 
 export async function insertData<TEntity extends Entity, TCreateEntityDto>(
 	repository: ICreateRepository<TCreateEntityDto, TEntity>,
@@ -184,7 +184,7 @@ export async function mockCrawler(
 
 export async function mockArticle(
 	databaseService: DatabaseService,
-	data?: CreateArticleDto,
+	data?: Partial<CreateArticleDto>,
 	publicationData?: CreatePublicationDto,
 	crawlerData?: WithCurrentUser<CreateCrawlerDto>,
 ) {

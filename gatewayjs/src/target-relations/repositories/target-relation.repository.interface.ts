@@ -1,5 +1,5 @@
 import { TargetRelation } from "@prisma/client";
-import { ICRUDRepository } from "src/src/generics/repositories/interfaces/crudrepository.interface";
+import { ICRUDRepository } from "../../generics/repositories/interfaces/crudrepository.interface";
 import { CreateTargetRelationDto } from "../dto/create-target-relation.dto";
 import { UpdateTargetRelationDto } from "../dto/update-target-relation.dto";
 

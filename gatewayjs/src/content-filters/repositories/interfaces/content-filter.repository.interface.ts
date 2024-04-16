@@ -10,7 +10,7 @@ export interface IContentFilterRepository
 		UpdateContentFilterDto
 	> {
 	getContentFiltersGroupedByMatchAction(): Promise<{
-		reject: ContentFilter[];
-		delete: ContentFilter[];
+		reject: Omit<ContentFilter, "rejectedContent">[];
+		delete: Omit<ContentFilter, "rejectedContent">[];
 	}>;
 }
