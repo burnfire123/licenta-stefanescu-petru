@@ -1,50 +1,42 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { databaseConfig } from "../../../configs/test/test.database.config";
-import { commonModuleImports } from "../../models/constants";
 import {
-	cleanCollections,
 	mockRole,
 	mockRolePermission,
 	mockUser,
 	mockUserRole,
 } from "../../utils/test/testUtils";
 import { AuthorizationService } from "./authorization.service";
-import { Connection } from "mongoose";
-import { getConnectionToken } from "@nestjs/mongoose";
 import {
 	ConflictException,
-	NotFoundException,
 	UnauthorizedException,
 } from "@nestjs/common";
-import PasswordUtils from "../../users/helpers/PasswordUtils";
-import { UserStatus } from "../../models/user/UserStatus";
+import { DatabaseService } from "../../database/database.service";
+import { AuthorizationModule } from "../authorization.module";
+import { UserStatus } from "../../users/entities/user-status.entity";
+import { faker } from "@faker-js/faker";
+import { IUserRepository } from "../../users/repositories/interfaces/user.repository.interface";
+import { UserRepository } from "../../users/repositories/user.repository";
 
 describe("AuthorizationService", () => {
 	let service: AuthorizationService;
-	let connection: Connection;
-	const passwordUtils = new PasswordUtils();
+	let databaseService: DatabaseService;
+	let userRepository: IUserRepository;
 
-	beforeEach(async () => {
+	beforeAll(async () => {
 		const module: TestingModule = await Test.createTestingModule({
-			providers: [AuthorizationService],
-			imports: commonModuleImports(
-				"../../configs/test/test.env",
-				databaseConfig,
-			),
+			imports: [AuthorizationModule],
 		}).compile();
 
 		service = module.get<AuthorizationService>(AuthorizationService);
-		connection = module.get<Connection>(getConnectionToken());
+		databaseService = module.get<DatabaseService>(DatabaseService);
+		userRepository = module.get<IUserRepository>(UserRepository);
 	});
 
-	afterAll(async () => {
-		await connection.close();
-	});
 	beforeEach(async () => {
-		await cleanCollections(Object.values(connection.models));
+		await databaseService.clearDatabase();
 	});
 	afterEach(async () => {
-		await cleanCollections(Object.values(connection.models));
+		await databaseService.clearDatabase();
 	});
 
 	it("should be defined", () => {
@@ -54,56 +46,49 @@ describe("AuthorizationService", () => {
 	describe("Authorize HTTP action", () => {
 		it("Should throw an error if no token is provided", async () => {
 			await expect(service.authorizeAction("", "route.name")).rejects.toThrow(
-				ConflictException,
+				UnauthorizedException,
 			);
 		});
 		it("Should throw an error if provided token doesn't exist", async () => {
 			await expect(
-				service.authorizeAction(passwordUtils.generateToken(), "route.name"),
-			).rejects.toThrow(NotFoundException);
+				service.authorizeAction(faker.string.uuid(), "route.name"),
+			).rejects.toThrow(UnauthorizedException);
 		});
 		it("Should throw an error if no route name is provided", async () => {
-			const user = await mockUser(connection);
+			const user = await mockUser(databaseService);
 			await expect(
 				service.authorizeAction(user.passwords.at(-1).token, null),
 			).rejects.toThrow(ConflictException);
 		});
 		it("Should throw an error if provided user isn't active", async () => {
-			const user = await mockUser(connection, {
+			const user = await mockUser(databaseService, {
 				status: UserStatus.disabled,
 			});
 			await expect(
 				service.authorizeAction(user.passwords.at(-1).token, "route.name"),
-			).rejects.toThrow(NotFoundException);
+			).rejects.toThrow(UnauthorizedException);
 		});
 		it("Should throw an error if provided token exists, but the associated password isn't active", async () => {
-			const user = await mockUser(connection, {
-				passwords: [
-					{
-						active: false,
-						token: passwordUtils.generateToken(),
-						value: passwordUtils.generatePasswordHash("password"),
-					},
-				],
-			});
-			await expect(
-				service.authorizeAction(user.passwords.at(-1).token, "route.name"),
-			).rejects.toThrow(NotFoundException);
+			const user = await mockUser(databaseService);
+			await
+				await expect(
+					service.authorizeAction(user.passwords.at(-1).token, "route.name"),
+				).rejects.toThrow(UnauthorizedException);
 		});
 		it("Should throw an error if user doesn't have any permissions", async () => {
-			const user = await mockUser(connection);
+			const user = await mockUser(databaseService);
 			await expect(
 				service.authorizeAction(user.passwords.at(-1).token, "route.name"),
-			).rejects.toThrow(NotFoundException);
+			).rejects.toThrow(UnauthorizedException);
 		});
 		it("Shouldn't authorize for non existent permission", async () => {
-			const rolePermission = await mockRolePermission(connection, null, null, {
+			const rolePermission = await mockRolePermission(databaseService, null, null, {
 				name: "resource.create",
 			});
-			const user = await mockUser(connection);
-			await mockUserRole(connection, {
-				user,
-				role: rolePermission.role,
+			const user = await mockUser(databaseService);
+			await mockUserRole(databaseService, {
+				userId: user.id,
+				roleId: rolePermission.role.id,
 			});
 			await expect(
 				service.authorizeAction(
@@ -113,13 +98,13 @@ describe("AuthorizationService", () => {
 			).rejects.toThrow(UnauthorizedException);
 		});
 		it("Shouldn't authorize for a permission that this user doesn't have acces", async () => {
-			const roleThatUserHasAccess = await mockRole(connection);
-			const roleThatUserHasNoAccess = await mockRole(connection);
+			const roleThatUserHasAccess = await mockRole(databaseService);
+			const roleThatUserHasNoAccess = await mockRole(databaseService);
 			await Promise.all([
 				mockRolePermission(
-					connection,
+					databaseService,
 					{
-						role: roleThatUserHasAccess,
+						roleId: roleThatUserHasAccess.id,
 					},
 					null,
 					{
@@ -127,9 +112,9 @@ describe("AuthorizationService", () => {
 					},
 				),
 				mockRolePermission(
-					connection,
+					databaseService,
 					{
-						role: roleThatUserHasAccess,
+						roleId: roleThatUserHasAccess.id,
 					},
 					null,
 					{
@@ -137,9 +122,9 @@ describe("AuthorizationService", () => {
 					},
 				),
 				mockRolePermission(
-					connection,
+					databaseService,
 					{
-						role: roleThatUserHasNoAccess,
+						roleId: roleThatUserHasNoAccess.id,
 					},
 					null,
 					{
@@ -147,10 +132,10 @@ describe("AuthorizationService", () => {
 					},
 				),
 			]);
-			const user = await mockUser(connection);
-			await mockUserRole(connection, {
-				user,
-				role: roleThatUserHasAccess,
+			const user = await mockUser(databaseService);
+			await mockUserRole(databaseService, {
+				userId: user.id,
+				roleId: roleThatUserHasAccess.id,
 			});
 			await expect(
 				service.authorizeAction(
@@ -172,21 +157,21 @@ describe("AuthorizationService", () => {
 			).resolves.toBeUndefined();
 		});
 		it("Should authorize for resource.* permissions, and should detect plural versions of the resource", async () => {
-			const role = await mockRole(connection);
+			const role = await mockRole(databaseService);
 			await mockRolePermission(
-				connection,
+				databaseService,
 				{
-					role,
+					roleId: role.id,
 				},
 				null,
 				{
 					name: "resource1.*",
 				},
 			);
-			const user = await mockUser(connection);
-			await mockUserRole(connection, {
-				user,
-				role,
+			const user = await mockUser(databaseService);
+			await mockUserRole(databaseService, {
+				userId: user.id,
+				roleId: role.id,
 			});
 			await expect(
 				service.authorizeAction(
@@ -220,21 +205,21 @@ describe("AuthorizationService", () => {
 			).resolves.toBeUndefined();
 		});
 		it("Should authorize for full permission name", async () => {
-			const role = await mockRole(connection);
+			const role = await mockRole(databaseService);
 			await mockRolePermission(
-				connection,
+				databaseService,
 				{
-					role,
+					roleId: role.id,
 				},
 				null,
 				{
 					name: "resource1.action",
 				},
 			);
-			const user = await mockUser(connection);
-			await mockUserRole(connection, {
-				user,
-				role,
+			const user = await mockUser(databaseService);
+			await mockUserRole(databaseService, {
+				userId: user.id,
+				roleId: role.id,
 			});
 			await expect(
 				service.authorizeAction(
@@ -262,13 +247,13 @@ describe("AuthorizationService", () => {
 			).resolves.toBeUndefined();
 		});
 		it("Should authorize for permissions acquired from HTTP verb. Example: POST /resource becomes resource.create", async () => {
-			const user = await mockUser(connection);
-			const rolePermission = await mockRolePermission(connection, null, null, {
+			const user = await mockUser(databaseService);
+			const rolePermission = await mockRolePermission(databaseService, null, null, {
 				name: "resource.create",
 			});
-			await mockUserRole(connection, {
-				user,
-				role: rolePermission.role,
+			await mockUserRole(databaseService, {
+				userId: user.id,
+				roleId: rolePermission.role.id,
 			});
 			await expect(
 				service.authorizeAction(

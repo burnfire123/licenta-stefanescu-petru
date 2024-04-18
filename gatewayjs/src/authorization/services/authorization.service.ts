@@ -77,7 +77,9 @@ export class AuthorizationService {
 			routeName,
 			action,
 		});
-		const user = await this.findUserByTokenOperation.execute(userToken);
+		const user = await this.findUserByTokenOperation.execute(userToken).catch(() => {
+			throw unauthorizedError;
+		});
 		const { permissions } =
 			await this.findUserRolesPermissionsOperation.execute(user.id);
 		if (permissions.size === 0) {

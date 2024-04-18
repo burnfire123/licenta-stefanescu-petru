@@ -135,7 +135,7 @@ export async function mockPermission(
 
 export async function mockRolePermission(
 	databaseService: DatabaseService,
-	data?: CreateRolePermissionDto,
+	data?: Partial<CreateRolePermissionDto>,
 	roleData?: CreateRoleDto,
 	permissionData?: CreatePermissionDto,
 ) {
