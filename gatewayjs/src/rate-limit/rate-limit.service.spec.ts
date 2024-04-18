@@ -1,5 +1,4 @@
 import { faker } from "@faker-js/faker";
-import { getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { RedisClientType, RedisFlushModes } from "@redis/client";
 import { Connection } from "amqplib";
@@ -18,12 +17,6 @@ describe("RateLimitService", () => {
 
 		service = module.get<RateLimitService>(RateLimitService);
 		redis = module.get("redisConnection");
-		connection = module.get<Connection>(getConnectionToken());
-	});
-
-	afterAll(async () => {
-		await redis.quit();
-		await connection.close();
 	});
 
 	beforeEach(async () => {
