@@ -18,6 +18,7 @@ export class PublicationRepository
 			data,
 			include: {
 				articles: true,
+				Crawler: true,
 			}
 		});
 	}
@@ -29,6 +30,7 @@ export class PublicationRepository
 			data,
 			include: {
 				articles: true,
+				Crawler: true,
 			}
 		});
 	}
@@ -39,6 +41,7 @@ export class PublicationRepository
 			},
 			include: {
 				articles: true,
+				Crawler: true,
 			}
 		});
 	}
@@ -46,6 +49,7 @@ export class PublicationRepository
 		return this.databaseService.publication.findMany({
 			include: {
 				articles: true,
+				Crawler: true,
 			}
 		});
 	}
@@ -56,6 +60,7 @@ export class PublicationRepository
 			},
 			include: {
 				articles: true,
+				Crawler: true,
 			}
 		})
 	}

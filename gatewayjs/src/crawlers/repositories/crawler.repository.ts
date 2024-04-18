@@ -16,14 +16,28 @@ export class CrawlerRepository
 		return this.databaseService.crawler.findFirst({
 			where: {
 				id
+			},
+			include: {
+				User: true,
 			}
 		});
 	}
 	getAll(): Promise<Crawler[]> {
-		throw new Error("Method not implemented.");
+		return this.databaseService.crawler.findMany({
+			include: {
+				User: true,
+			}
+		});
 	}
 	delete(id: string): Promise<Crawler> {
-		throw new Error("Method not implemented.");
+		return this.databaseService.crawler.delete({
+			where: {
+				id
+			},
+			include: {
+				User: true,
+			}
+		});
 	}
 	async updateCrawlerStatus(crawlerId: string, status: boolean): Promise<Crawler> {
 		return this.databaseService.crawler.update({
@@ -32,6 +46,9 @@ export class CrawlerRepository
 			},
 			data: {
 				active: status
+			},
+			include: {
+				User: true,
 			}
 		})
 	};
@@ -43,6 +60,9 @@ export class CrawlerRepository
 				configs: data.configs,
 				type: data.type,
 				userId: data.currentUser.id,
+			},
+			include: {
+				User: true,
 			}
 		});
 		return result;
@@ -58,6 +78,9 @@ export class CrawlerRepository
 				type: data.type,
 				userId: data.currentUser.id,
 			},
+			include: {
+				User: true,
+			}
 		});
 		return result;
 	}

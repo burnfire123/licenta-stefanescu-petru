@@ -1,10 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { Crawler } from "../entities/crawler.entity";
 import { CrawlersController } from "./crawlers.controller";
-import { Connection } from "mongoose";
-import { cleanCollections, expectControllerToNotDeleteById, expectControllerToNotDeleteByRandomId, expectControllerToNotFindAnyElements, expectControllerToNotFindById, expectControllerToNotFindRandomId, getAll, mockCrawler, mockPublication, mockUser } from "../../utils/test/testUtils";
+import { expectControllerToNotDeleteById, expectControllerToNotDeleteByRandomId, expectControllerToNotFindAnyElements, expectControllerToNotFindById, expectControllerToNotFindRandomId, getAll, mockCrawler, mockPublication, mockUser } from "../../utils/test/testUtils";
 import { CrawlersModule } from "../crawlers.module";
-import { getConnectionToken } from "@nestjs/mongoose";
 import { ConflictException, NotFoundException } from "@nestjs/common";
 import { UserStatus } from "../../users/entities/user-status.entity";
 import { faker } from "@faker-js/faker";
@@ -13,12 +10,17 @@ import { CrawlerRepository } from "../repositories/crawler.repository";
 import { IPublicationRepository } from "../../publications/repositories/interfaces/publication.repository.interface";
 import { PublicationRepository } from "../../publications/repositories/publication.repository";
 import { Publication } from "../../publications/entities/publication.entity";
+import { ICrawlerController } from "./crawler.controller.interface";
+import { DatabaseService } from "../../database/database.service";
+import { IUserRepository } from "../../users/repositories/interfaces/user.repository.interface";
+import { UserRepository } from "../../users/repositories/user.repository";
 
-describe(Crawler.name, () => {
-	let controller: CrawlersController;
-	let connection: Connection;
+describe(CrawlersController.name, () => {
+	let controller: ICrawlerController;
 	let crawlerRepository: ICrawlerRepository;
 	let publicationRepository: IPublicationRepository;
+	let userRepository: IUserRepository;
+	let databaseService: DatabaseService;
 	const mockEntity = mockCrawler;
 
 	beforeAll(async () => {
@@ -27,18 +29,16 @@ describe(Crawler.name, () => {
 		}).compile();
 
 		controller = module.get<CrawlersController>(CrawlersController);
-		connection = module.get<Connection>(getConnectionToken());
-		crawlerRepository = new CrawlerRepository(connection.models[Crawler.name]);
-		publicationRepository = new PublicationRepository(connection.models[Publication.name]);
-	});
-	afterAll(async () => {
-		await connection.close();
+		databaseService = module.get<DatabaseService>(DatabaseService);
+		crawlerRepository = new CrawlerRepository(databaseService);
+		publicationRepository = new PublicationRepository(databaseService);
+		userRepository = new UserRepository(databaseService);
 	});
 	beforeEach(async () => {
-		await cleanCollections(Object.values(connection.models));
+		await databaseService.clearDatabase();
 	});
 	afterEach(async () => {
-		await cleanCollections(Object.values(connection.models));
+		await databaseService.clearDatabase();
 	});
 	it("should be defined", () => {
 		expect(controller).toBeDefined();
@@ -55,7 +55,9 @@ describe(Crawler.name, () => {
 			).rejects.toThrow(ConflictException);
 		});
 		it("Shouldn't create the crawler if provided currentUser isn't active", async () => {
-			const user = await mockUser(connection);
+			const user = await mockUser(databaseService, {
+				status: UserStatus.disabled
+			});
 			await expect(
 				controller.create({
 					type: "aaa",
@@ -65,7 +67,7 @@ describe(Crawler.name, () => {
 			).rejects.toThrow(ConflictException);
 		});
 		it("Should create the crawler if provided data is correct", async () => {
-			const user = await mockUser(connection);
+			const user = await mockUser(databaseService);
 			const result = await controller.create({
 				type: "aaa",
 				active: false,
@@ -75,7 +77,7 @@ describe(Crawler.name, () => {
 				type: "aaa",
 				active: false,
 			});
-			expect(result.user.id).toEqual(user.id);
+			expect(result.User.id).toEqual(user.id);
 		});
 	});
 	describe("Find one", () => {
@@ -86,11 +88,11 @@ describe(Crawler.name, () => {
 			await expectControllerToNotFindRandomId(controller);
 		});
 		it("Shouldn't find the crawler if provided id is wrong", async () => {
-			await mockEntity(connection);
+			await mockEntity(databaseService);
 			await expectControllerToNotFindRandomId(controller);
 		});
 		it("Should find the crawler if provided id is correct", async () => {
-			const { id } = await mockEntity(connection);
+			const { id } = await mockEntity(databaseService);
 			await expect(controller.findById(id)).resolves.toBeTruthy();
 		});
 	});
@@ -99,7 +101,7 @@ describe(Crawler.name, () => {
 			await expectControllerToNotFindAnyElements(controller);
 		});
 		it("Should find one element if it is inserted", async () => {
-			await mockEntity(connection);
+			await mockEntity(databaseService);
 			const results = await controller.getAll();
 			expect(results).toHaveLength(1);
 		});
@@ -109,7 +111,7 @@ describe(Crawler.name, () => {
 	});
 	describe("Update", () => {
 		it("Should throw an error if provided data is invalid", async () => {
-			const crawler = await mockEntity(connection);
+			const crawler = await mockEntity(databaseService);
 			await expect(
 				controller.update(crawler.id, {
 					type: faker.number.float() as unknown as string,
@@ -119,7 +121,7 @@ describe(Crawler.name, () => {
 			).rejects.toThrow();
 		});
 		it("Should throw an error if provided crawler doesn't exist", async () => {
-			const user = await mockUser(connection);
+			const user = await mockUser(databaseService);
 			await expect(
 				controller.update(faker.string.uuid(), {
 					type: "aaa",
@@ -129,22 +131,20 @@ describe(Crawler.name, () => {
 			).rejects.toThrow(NotFoundException);
 		});
 		it("Should throw an error if currentUser is disabled", async () => {
-			const crawler = await mockEntity(connection, null, {
+			const crawler = await mockEntity(databaseService, null, {
 				status: UserStatus.disabled,
 			});
 			await expect(
 				controller.update(crawler.id, {
-					...crawler,
-					currentUser: crawler.user,
+					currentUser: crawler.User,
 				}),
 			).rejects.toThrow();
 		});
 		it("Should update if provided data is correct", async () => {
-			const crawler = await mockEntity(connection);
+			const crawler = await mockEntity(databaseService);
 			const result = await controller.update(crawler.id, {
-				...crawler,
 				type: crawler.type!,
-				currentUser: crawler.user,
+				currentUser: crawler.User,
 			});
 			expect(typeof result.id).toBe("string");
 		});
@@ -154,11 +154,11 @@ describe(Crawler.name, () => {
 			await expectControllerToNotDeleteByRandomId(controller);
 		});
 		it("Shouldn't find the crawler if provided id is wrong", async () => {
-			await mockEntity(connection);
+			await mockEntity(databaseService);
 			await expectControllerToNotDeleteByRandomId(controller);
 		});
 		it("Should find the crawler if provided id is correct and delete it", async () => {
-			const { id } = await mockEntity(connection);
+			const { id } = await mockEntity(databaseService);
 			const result = await controller.delete(id);
 			expect(typeof result.id).toBe("string");
 			expect(result.id).toEqual(id);
@@ -166,24 +166,24 @@ describe(Crawler.name, () => {
 			await expectControllerToNotDeleteById(controller, id);
 		});
 		it("Should find the crawler if provided id is correct and delete it and delete crawler from its publications and from its user", async () => {
-			const crawler = await mockEntity(connection);
+			const crawler = await mockEntity(databaseService);
 			await Promise.all([
-				mockPublication(connection, {
+				mockPublication(databaseService, {
 					crawlerId: crawler.id,
 					url: faker.internet.url(),
 					name: faker.lorem.word(),
 				}),
-				mockPublication(connection, {
+				mockPublication(databaseService, {
 					crawlerId: crawler.id,
 					url: faker.internet.url(),
 					name: faker.lorem.word(),
 				}),
-				mockPublication(connection, {
+				mockPublication(databaseService, {
 					crawlerId: crawler.id,
 					url: faker.internet.url(),
 					name: faker.lorem.word(),
 				}),
-				mockPublication(connection, {
+				mockPublication(databaseService, {
 					crawlerId: crawler.id,
 					url: faker.internet.url(),
 					name: faker.lorem.word(),
@@ -192,12 +192,12 @@ describe(Crawler.name, () => {
 			let publications = await getAll<Publication>(publicationRepository);
 			expect(
 				publications.some(
-					(p) => p.crawler.id !== crawler.id,
+					(p) => p.Crawler.id !== crawler.id,
 				),
 			).toBe(false);
 			await expect(controller.delete(crawler.id)).resolves.toBeTruthy();
 			publications = await getAll(publicationRepository);
-			expect(publications.some((p) => p.crawler !== null)).toBe(
+			expect(publications.some((p) => p.Crawler !== null)).toBe(
 				false,
 			);
 		});
@@ -210,7 +210,7 @@ describe(Crawler.name, () => {
 				).rejects.toThrow(NotFoundException);
 			});
 			it("Should set active to true for a deactivated crawler", async () => {
-				const crawler = await mockCrawler(connection, {
+				const crawler = await mockCrawler(databaseService, {
 					active: false,
 					type: ""
 				});
@@ -229,7 +229,7 @@ describe(Crawler.name, () => {
 				).rejects.toThrow(NotFoundException);
 			});
 			it("Should set active to false for an activated crawler", async () => {
-				const crawler = await mockCrawler(connection);
+				const crawler = await mockCrawler(databaseService);
 				await expect(
 					controller.deactivateCrawler(crawler.id),
 				).resolves.toMatchObject({

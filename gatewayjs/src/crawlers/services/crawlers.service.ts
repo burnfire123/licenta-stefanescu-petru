@@ -1,5 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import CRUDService from "../../generics/services/crud.service";
+import { changeCrawlerStatusJoiSchema } from "../dto/change-crawler-status/change-crawler-status.joischema";
 import { crawlerJoiSchema } from "../dto/crawler.joischema";
 import { CreateCrawlerDto } from "../dto/create-crawler.dto";
 import { UpdateCrawlerDto } from "../dto/update-crawler.dto";
@@ -16,7 +17,7 @@ export class CrawlersService extends CRUDService<Crawler, CreateCrawlerDto, Upda
 	private readonly changeCrawlerStatusOperation: ChangeCrawlerStatusOperation;
 	constructor(@Inject(CrawlerRepository) crawlerRepository: ICrawlerRepository) {
 		super(crawlerRepository, crawlerJoiSchema);
-		this.changeCrawlerStatusOperation = new ChangeCrawlerStatusOperation(crawlerRepository, crawlerJoiSchema);
+		this.changeCrawlerStatusOperation = new ChangeCrawlerStatusOperation(crawlerRepository, changeCrawlerStatusJoiSchema);
 		this.createOperation = new CreateCrawlerOperation(crawlerRepository, crawlerJoiSchema);
 		this.updateOperation = new UpdateCrawlerOperation(crawlerRepository, crawlerJoiSchema);
 	}

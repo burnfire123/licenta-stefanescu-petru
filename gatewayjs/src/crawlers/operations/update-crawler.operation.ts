@@ -28,10 +28,10 @@ export class UpdateCrawlerOperation extends Operation<TInput, TOutput> {
 		await Promise.all([this.validateIdOperation.execute(data.id), this.validateInputOperation.execute(data)]);
 		await this.findCrawlerByIdOperation.execute(data.id);
 		const user = data.currentUser;
-		if (user.status !== UserStatus.active) {
+		if (user?.status !== UserStatus.active) {
 			throw new ConflictException({
 				error: "User is disabled.",
-				userId: user.id,
+				userId: user?.id,
 			});
 		}
 		return this.crawlerRepository.update(data.id, data);
