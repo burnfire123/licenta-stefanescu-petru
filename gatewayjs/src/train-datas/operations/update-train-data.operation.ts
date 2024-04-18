@@ -24,10 +24,12 @@ export class UpdateTrainDataOperation extends Operation<TInput, TOutput> {
 		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
 		this.validateIdOperation = new ValidateIdOperation();
 		this.validateInputOperation = new ValidateInputOperation(trainDataJoiSchema);
+		this.findByIdOperation = new FindByIdOperation(trainDataRepository);
 	}
 	private readonly findArticleByIdOperation: FindByIdOperation<Article>;
 	private readonly validateIdOperation: ValidateIdOperation;
 	private readonly validateInputOperation: ValidateInputOperation<TInput>;
+	private readonly findByIdOperation: FindByIdOperation<TrainData>;
 	private paragraphExistsInArticle(
 		paragraph: string,
 		article: Article,
@@ -40,6 +42,7 @@ export class UpdateTrainDataOperation extends Operation<TInput, TOutput> {
 			this.validateIdOperation.execute(data.id),
 			this.validateInputOperation.execute(data),
 		]);
+		await this.findByIdOperation.execute(data.id);
 		const article = await this.findArticleByIdOperation.execute(data.articleId);
 		if (!this.paragraphExistsInArticle(data.paragraph, article)) {
 			throw new ConflictException({

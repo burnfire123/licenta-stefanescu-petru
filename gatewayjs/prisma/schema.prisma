@@ -152,7 +152,7 @@ enum ContentFilterMatchAction {
 
 model TrainData {
   id            String   @id @default(uuid())
-  sourceArticle Article? @relation(fields: [articleId], references: [id])
+  sourceArticle Article? @relation(fields: [articleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   paragraph     String
   labels        Json
   articleId     String?

@@ -18,6 +18,7 @@ export class ArticlesRepository
 			include: {
 				rejectedContent: true,
 				Publication: true,
+				trainingData: true,
 			}
 		});
 	}
@@ -26,6 +27,7 @@ export class ArticlesRepository
 			include: {
 				rejectedContent: true,
 				Publication: true,
+				trainingData: true,
 			}
 		});
 	}
@@ -37,6 +39,7 @@ export class ArticlesRepository
 			include: {
 				rejectedContent: true,
 				Publication: true,
+				trainingData: true,
 			}
 		});
 	}
@@ -52,6 +55,7 @@ export class ArticlesRepository
 			include: {
 				rejectedContent: true,
 				Publication: true,
+				trainingData: true,
 			}
 		});
 		return result;
@@ -71,6 +75,7 @@ export class ArticlesRepository
 			include: {
 				rejectedContent: true,
 				Publication: true,
+				trainingData: true,
 			}
 		});
 		return result;

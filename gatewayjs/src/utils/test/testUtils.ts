@@ -207,13 +207,14 @@ export async function mockTrainData(
 	data?: CreateTrainDataDto,
 ) {
 	const paragraph = faker.lorem.paragraph();
+	const publication = await mockPublication(databaseService);
 	const sourceArticle =
 		data?.articleId ||
 		(await mockArticle(databaseService, {
 			content: [paragraph],
 			name: faker.lorem.words(),
 			url: faker.internet.url(),
-			publicationId: faker.string.uuid()
+			publicationId: publication.id,
 		})).id;
 	return insertData<TrainData, CreateTrainDataDto>(new TrainDataRepository(databaseService), {
 		paragraph,

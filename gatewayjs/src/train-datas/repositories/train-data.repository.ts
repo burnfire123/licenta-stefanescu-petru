@@ -1,5 +1,4 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Prisma } from "@prisma/client";
 import { DatabaseService } from "../../database/database.service";
 import { CreateTrainDataDto } from "../dto/create-train-data.dto";
 import { UpdateTrainDataDto } from "../dto/update-train-data.dto";
@@ -14,7 +13,10 @@ export class TrainDataRepository
 	}
 	create(data: CreateTrainDataDto): Promise<TrainData> {
 		return this.databaseService.trainData.create({
-			data
+			data,
+			include: {
+				sourceArticle: true,
+			}
 		});
 	}
 	update(id: string, data: UpdateTrainDataDto): Promise<TrainData> {
@@ -22,24 +24,37 @@ export class TrainDataRepository
 			where: {
 				id
 			},
-			data
+			data,
+			include: {
+				sourceArticle: true,
+			}
 		});
 	}
 	findById(id: string): Promise<TrainData> {
 		return this.databaseService.trainData.findFirst({
 			where: {
 				id
+			},
+			include: {
+				sourceArticle: true,
 			}
 		});
 	}
 	getAll(): Promise<TrainData[]> {
-		return this.databaseService.trainData.findMany();
+		return this.databaseService.trainData.findMany({
+			include: {
+				sourceArticle: true,
+			}
+		});
 	}
 	delete(id: string): Promise<TrainData> {
 		return this.databaseService.trainData.delete(
 			{
 				where: {
 					id
+				},
+				include: {
+					sourceArticle: true,
 				}
 			}
 		);
