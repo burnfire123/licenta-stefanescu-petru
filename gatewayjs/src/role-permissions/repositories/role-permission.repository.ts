@@ -16,16 +16,29 @@ export class RolePermissionRepository
 		return this.databaseService.rolePermission.findFirst({
 			where: {
 				id
+			},
+			include: {
+				permission: true,
+				role: true,
 			}
 		});
 	}
 	getAll(): Promise<RolePermission[]> {
-		return this.databaseService.rolePermission.findMany();
+		return this.databaseService.rolePermission.findMany({
+			include: {
+				role: true,
+				permission: true,
+			}
+		});
 	}
 	delete(id: string): Promise<RolePermission> {
 		return this.databaseService.rolePermission.delete({
 			where: {
 				id
+			},
+			include: {
+				role: true,
+				permission: true,
 			}
 		});
 	}
@@ -36,6 +49,10 @@ export class RolePermissionRepository
 				permissionId: data.permissionId,
 				roleId: data.roleId,
 			},
+			include: {
+				role: true,
+				permission: true,
+			}
 		});
 		return result;
 	}
@@ -52,6 +69,10 @@ export class RolePermissionRepository
 				permissionId: data.permissionId,
 				roleId: data.roleId,
 			},
+			include: {
+				role: true,
+				permission: true,
+			}
 		});
 		return result;
 	}

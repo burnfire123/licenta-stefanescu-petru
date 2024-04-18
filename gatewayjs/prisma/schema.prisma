@@ -109,8 +109,8 @@ model Role {
 model RolePermission {
   id           String     @id @default(uuid())
   active       Boolean    @default(true)
-  permission   Permission @relation(fields: [permissionId], references: [id])
-  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
   permissionId String
   roleId       String
 }
