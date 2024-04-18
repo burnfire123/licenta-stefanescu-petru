@@ -1,3 +1,3 @@
-import { User as PrismaUser } from "@prisma/client";
+import { Learner, User as PrismaUser, UserPassword } from "@prisma/client";
 
-export type User = PrismaUser;
+export type User = PrismaUser & { learners: Learner[], passwords: UserPassword[] };

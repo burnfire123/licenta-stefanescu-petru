@@ -14,16 +14,26 @@ export class LearnerRepository
 		return this.databaseService.learner.findFirst({
 			where: {
 				id
+			},
+			include: {
+				user: true,
 			}
 		});
 	}
 	getAll(): Promise<Learner[]> {
-		return this.databaseService.learner.findMany();
+		return this.databaseService.learner.findMany({
+			include: {
+				user: true,
+			}
+		});
 	}
 	delete(id: string): Promise<Learner> {
 		return this.databaseService.learner.delete({
 			where: {
 				id
+			},
+			include: {
+				user: true,
 			}
 		});
 	}
@@ -34,6 +44,9 @@ export class LearnerRepository
 				configs: data.configs,
 				status: data.status,
 				userId: data.currentUser.id,
+			},
+			include: {
+				user: true,
 			}
 		});
 		return result;
@@ -48,6 +61,9 @@ export class LearnerRepository
 				configs: data.configs,
 				status: data.status,
 				userId: data.currentUser.id,
+			},
+			include: {
+				user: true,
 			}
 		});
 		return result;

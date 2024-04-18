@@ -1,4 +1,4 @@
-import { User } from "./user.entity";
+import { User } from "@prisma/client";
 
 export type WithCurrentUser<T> = Omit<T, "userId"> & {
 	currentUser: User;

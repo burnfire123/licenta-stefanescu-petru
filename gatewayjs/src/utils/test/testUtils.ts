@@ -89,8 +89,8 @@ export async function mockPublication(
 
 export async function mockLearner(
 	databaseService: DatabaseService,
-	data?: CreateLearnerDto,
-	userData?: RegisterUserDto,
+	data?: Partial<CreateLearnerDto>,
+	userData?: Partial<RegisterUserDto>,
 ) {
 	const userId = data?.userId || (await mockUser(databaseService, userData)).id;
 	const user = await findOneById(new UserRepository(databaseService), userId);
@@ -154,7 +154,7 @@ export async function mockRolePermission(
 
 export async function mockUserRole(
 	databaseService: DatabaseService,
-	data?: CreateUserRoleDto,
+	data?: Partial<CreateUserRoleDto>,
 	roleData?: CreateRoleDto,
 ) {
 	const role = data?.roleId || (await mockRole(databaseService, roleData)).id;

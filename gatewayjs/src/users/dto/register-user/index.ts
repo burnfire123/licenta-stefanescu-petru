@@ -1,4 +1,4 @@
-import { UserStatus } from "../../entities/user-status.entity";
+import { UserStatusType } from "../../entities/user-status.entity";
 
 export class RegisterUserDto {
 	firstName: string;
@@ -6,5 +6,5 @@ export class RegisterUserDto {
 	username: string;
 	password: string;
 	roleId: string;
-	status?: typeof UserStatus;
+	status?: UserStatusType;
 }

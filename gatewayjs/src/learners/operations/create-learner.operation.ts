@@ -28,7 +28,7 @@ export class CreateLearnerOperation extends Operation<TInput, TOutput> {
 	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	async execute(data: WithCurrentUser<CreateLearnerDto>): Promise<Learner> {
 		await this.validateInputOperation.execute(data);
-		const user = await this.findUserByIdOperation.execute(data.currentUser.id);
+		const user = await this.findUserByIdOperation.execute(data.currentUser?.id);
 		if (user.status === UserStatusEnum.disabled) {
 			throw new ConflictException({
 				error: "User is disabled",

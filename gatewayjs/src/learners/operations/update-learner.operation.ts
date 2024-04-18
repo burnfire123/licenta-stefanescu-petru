@@ -20,12 +20,14 @@ type TOutput = Learner;
 export class UpdateLearnerOperation extends Operation<TInput, TOutput> {
 	constructor(
 		private readonly learnerRepository: ILearnerRepository,
-		private readonly learnerJoiSchema: Joi.ObjectSchema,
+		learnerJoiSchema: Joi.ObjectSchema,
 		userRepository: IUserRepository
 	) {
 		super();
 		this.findUserByIdOperation = new FindByIdOperation(userRepository);
 		this.findLearnerByIdOperation = new FindByIdOperation(learnerRepository);
+		this.validateIdOperation = new ValidateIdOperation();
+		this.validateInputOperation = new ValidateInputOperation(learnerJoiSchema);
 	}
 	private readonly findUserByIdOperation: FindByIdOperation<User>;
 	private readonly findLearnerByIdOperation: FindByIdOperation<Learner>;
@@ -37,7 +39,7 @@ export class UpdateLearnerOperation extends Operation<TInput, TOutput> {
 			this.validateInputOperation.execute(data),
 		]);
 		await this.findLearnerByIdOperation.execute(data.id);
-		const user = await this.findUserByIdOperation.execute(data.currentUser.id);
+		const user = await this.findUserByIdOperation.execute(data.currentUser?.id);
 		if (user.status === UserStatus.disabled) {
 			throw new ConflictException({
 				error: "User is disabled",

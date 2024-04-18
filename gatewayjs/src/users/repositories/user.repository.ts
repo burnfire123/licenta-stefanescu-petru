@@ -2,7 +2,7 @@ import { RegisterUserDto } from "../dto/register-user";
 import { IUserRepository } from "./interfaces/user.repository.interface";
 import { UserStatus } from "../entities/user-status.entity";
 import PasswordUtils from "../helpers/PasswordUtils";
-import { Inject, Injectable, NotFoundException } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { UserPassword } from "../entities/user-password.entity";
 import { DatabaseService } from "../../database/database.service";
 import { User } from "../entities/user.entity";
@@ -19,6 +19,10 @@ export class UserRepository implements IUserRepository {
 						token,
 					}
 				}
+			},
+			include: {
+				learners: true,
+				passwords: true,
 			}
 		});
 		return result;
@@ -75,6 +79,10 @@ export class UserRepository implements IUserRepository {
 			where: {
 				username
 			},
+			include: {
+				learners: true,
+				passwords: true,
+			}
 		});
 		return result;
 	}
@@ -83,20 +91,29 @@ export class UserRepository implements IUserRepository {
 			where: {
 				id
 			},
+			include: {
+				learners: true,
+				passwords: true,
+			}
 		});
 		return result;
 	}
 	async create(data: RegisterUserDto): Promise<User> {
-		const { firstName, lastName, username, password } = data;
+		const { firstName, lastName, username, password, status } = data;
 		const result = await this.databaseService.user.create({
 			data: {
 				firstName,
 				lastName,
 				username,
+				status
 			},
+			include: {
+				learners: true,
+				passwords: true,
+			}
 		});
 		await this.addNewPasswordToUserAndReturnToken(result.id, password);
-		return result;
+		return this.findById(result.id);
 	}
 
 }
