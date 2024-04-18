@@ -92,8 +92,8 @@ model Article {
 model UserRole {
   id     String  @id @default(uuid())
   active Boolean @default(true)
-  role   Role    @relation(fields: [roleId], references: [id])
-  user   User    @relation(fields: [userId], references: [id])
+  role   Role    @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   roleId String
   userId String
 }
