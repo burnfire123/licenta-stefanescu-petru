@@ -26,6 +26,9 @@ export class RejectedContentService implements IRejectedContentService {
 		articleRepository: IArticlesRepository,
 	) {
 		this.revertRejectedContentOperation = new RevertRejectedContentOperation(rejectedContentRepository, articleRepository);
+		this.findRejectedContentByIdOperation = new FindByIdOperation(rejectedContentRepository);
+		this.getAllRejectedContentOperation = new GetAllOperation(rejectedContentRepository);
+		this.deleteRejectedContentOperation = new DeleteOperation(rejectedContentRepository);
 	}
 	findById(id: string): Promise<RejectedContent> {
 		return this.findRejectedContentByIdOperation.execute(id);

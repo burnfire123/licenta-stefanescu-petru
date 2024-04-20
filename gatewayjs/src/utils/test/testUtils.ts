@@ -242,7 +242,7 @@ export async function mockTarget(databaseService, data?: CreateTargetDto) {
 
 export async function mockRejectedContent(
 	databaseService: DatabaseService,
-	data?: CreateRejectedContentDto,
+	data?: Partial<CreateRejectedContentDto>,
 	articleData?: CreateArticleDto,
 	rejectionRuleData?: CreateContentFilterDto,
 ) {

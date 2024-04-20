@@ -125,10 +125,10 @@ model Permission {
 model RejectedContent {
   id              String        @id @default(uuid())
   content         String
-  article         Article       @relation(fields: [articleId], references: [id])
+  article         Article?      @relation(fields: [articleId], references: [id], onDelete: SetNull)
   rejectionRule   ContentFilter @relation(fields: [contentFilterId], references: [id])
   contentFilterId String
-  articleId       String
+  articleId       String?
 }
 
 model ContentFilter {
