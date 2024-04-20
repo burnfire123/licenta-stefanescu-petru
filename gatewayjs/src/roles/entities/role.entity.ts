@@ -1,3 +1,5 @@
-import { Role as PrismaRole } from "@prisma/client";
+import { Role as PrismaRole, RolePermission } from "@prisma/client";
 
-export type Role = PrismaRole;
+export type Role = PrismaRole & {
+	permissionAssignments: RolePermission[];
+};

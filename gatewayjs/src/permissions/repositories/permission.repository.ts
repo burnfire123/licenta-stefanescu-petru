@@ -17,6 +17,9 @@ export class PermissionRepository
 			data: {
 				name: data.name,
 				active: data.active,
+			},
+			include: {
+				RolePermission: true,
 			}
 		});
 	}
@@ -28,6 +31,9 @@ export class PermissionRepository
 			data: {
 				name: data.name,
 				active: data.active,
+			},
+			include: {
+				RolePermission: true,
 			}
 		});
 	}
@@ -35,16 +41,26 @@ export class PermissionRepository
 		return this.databaseService.permission.findFirst({
 			where: {
 				id
+			},
+			include: {
+				RolePermission: true,
 			}
 		});
 	}
 	getAll(): Promise<Permission[]> {
-		return this.databaseService.permission.findMany();
+		return this.databaseService.permission.findMany({
+			include: {
+				RolePermission: true,
+			}
+		});
 	}
 	delete(id: string): Promise<Permission> {
 		return this.databaseService.permission.delete({
 			where: {
 				id
+			},
+			include: {
+				RolePermission: true,
 			}
 		});
 	}

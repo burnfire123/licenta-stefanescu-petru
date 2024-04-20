@@ -20,6 +20,7 @@ export class UpdateRolePermissionOperation extends Operation<TInput, TOutput> {
 	private readonly findPermissionByIdOperation: FindByIdOperation<Permission>;
 	private readonly validateIdOperation: ValidateIdOperation;
 	private readonly validateInputOperation: ValidateInputOperation<TInput>;
+	private readonly findByIdOperation: FindByIdOperation<RolePermission>;
 	constructor(
 		private readonly rolePermissionRepository: IRolePermissionRepository,
 		roleRepository: IRoleRepository,
@@ -31,13 +32,15 @@ export class UpdateRolePermissionOperation extends Operation<TInput, TOutput> {
 		this.findPermissionByIdOperation = new FindByIdOperation(permissionRepository);
 		this.validateIdOperation = new ValidateIdOperation();
 		this.validateInputOperation = new ValidateInputOperation(rolePermissionJoiSchema);
+		this.findByIdOperation = new FindByIdOperation(rolePermissionRepository);
 	}
 	async execute(data: TInput): Promise<RolePermission> {
 		await Promise.all([
 			this.validateIdOperation.execute(data.id),
 			this.validateInputOperation.execute(data),
 		]);
-		const [role, permission] = await Promise.all([
+		const [rolePermission, role, permission] = await Promise.all([
+			this.findByIdOperation.execute(data.id),
 			this.findRoleByIdOperation.execute(data.roleId),
 			this.findPermissionByIdOperation.execute(data.permissionId),
 		]);

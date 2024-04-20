@@ -7,8 +7,6 @@ import { CreateCrawlerDto } from "../dto/create-crawler.dto";
 import { Crawler } from "../entities/crawler.entity";
 import { ICrawlerRepository } from "../repositories/interfaces/crawler.repository.interface";
 import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
-import FindByIdOperation from "src/src/generics/operations/crud/find-by-id.operation";
-import { User } from "src/src/users/entities/user.entity";
 
 type TInput = WithCurrentUser<CreateCrawlerDto>;
 type TOutput = Crawler;

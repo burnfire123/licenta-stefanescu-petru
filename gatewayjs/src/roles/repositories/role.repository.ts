@@ -15,6 +15,9 @@ export class RoleRepository
 			data: {
 				active: data.active,
 				name: data.name,
+			},
+			include: {
+				permissionAssignments: true,
 			}
 		});
 	}
@@ -26,6 +29,9 @@ export class RoleRepository
 			data: {
 				active: data.active,
 				name: data.name,
+			},
+			include: {
+				permissionAssignments: true,
 			}
 		});
 	}
@@ -33,16 +39,26 @@ export class RoleRepository
 		return this.databaseService.role.findFirst({
 			where: {
 				id
+			},
+			include: {
+				permissionAssignments: true,
 			}
 		});
 	}
 	getAll(): Promise<Role[]> {
-		return this.databaseService.role.findMany();
+		return this.databaseService.role.findMany({
+			include: {
+				permissionAssignments: true,
+			}
+		});
 	}
 	delete(id: string): Promise<Role> {
 		return this.databaseService.role.delete({
 			where: {
 				id
+			},
+			include: {
+				permissionAssignments: true,
 			}
 		});
 	}
