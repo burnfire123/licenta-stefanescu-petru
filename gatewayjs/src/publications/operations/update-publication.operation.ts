@@ -24,8 +24,10 @@ export class UpdatePublicationOperation extends Operation<TInput, TOutput> {
 		this.findCrawlerByIdOperation = new FindByIdOperation(crawlerRepository);
 		this.validateIdOperation = new ValidateIdOperation();
 		this.validateInputOperation = new ValidateInputOperation(publicationJoiSchema);
+		this.findByIdOperation = new FindByIdOperation(publicationRepository);
 	}
 	private readonly findCrawlerByIdOperation: FindByIdOperation<Crawler>;
+	private readonly findByIdOperation: FindByIdOperation<Publication>;
 	private readonly validateIdOperation: ValidateIdOperation;
 	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	async execute(data: TInput): Promise<Publication> {
@@ -33,6 +35,7 @@ export class UpdatePublicationOperation extends Operation<TInput, TOutput> {
 			this.validateIdOperation.execute(data.id),
 			this.validateInputOperation.execute(data),
 		]);
+		await this.findByIdOperation.execute(data.id);
 		const crawler = await this.findCrawlerByIdOperation.execute(data.crawlerId);
 		if (!crawler.active) {
 			throw new ConflictException({

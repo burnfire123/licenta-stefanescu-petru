@@ -19,6 +19,7 @@ export class CrawlerRepository
 			},
 			include: {
 				User: true,
+				publications: true,
 			}
 		});
 	}
@@ -26,6 +27,7 @@ export class CrawlerRepository
 		return this.databaseService.crawler.findMany({
 			include: {
 				User: true,
+				publications: true,
 			}
 		});
 	}
@@ -36,6 +38,7 @@ export class CrawlerRepository
 			},
 			include: {
 				User: true,
+				publications: true,
 			}
 		});
 	}
@@ -49,6 +52,7 @@ export class CrawlerRepository
 			},
 			include: {
 				User: true,
+				publications: true,
 			}
 		})
 	};
@@ -63,6 +67,7 @@ export class CrawlerRepository
 			},
 			include: {
 				User: true,
+				publications: true,
 			}
 		});
 		return result;
@@ -80,6 +85,7 @@ export class CrawlerRepository
 			},
 			include: {
 				User: true,
+				publications: true,
 			}
 		});
 		return result;

@@ -75,7 +75,7 @@ export async function findOneById<TEntity extends Entity>(
 
 export async function mockPublication(
 	databaseService: DatabaseService,
-	data?: CreatePublicationDto,
+	data?: Partial<CreatePublicationDto>,
 	crawlerData?: WithCurrentUser<CreateCrawlerDto>,
 ) {
 	const crawler = data?.crawlerId || (await mockCrawler(databaseService, crawlerData)).id;
@@ -169,7 +169,7 @@ export async function mockUserRole(
 
 export async function mockCrawler(
 	databaseService: DatabaseService,
-	data?: CreateCrawlerDto,
+	data?: Partial<CreateCrawlerDto>,
 	userData?: Partial<RegisterUserDto>,
 ) {
 	const user = await mockUser(databaseService, userData);
