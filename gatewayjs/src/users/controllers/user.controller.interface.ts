@@ -7,5 +7,5 @@ export interface IUserController {
 	register(data: RegisterUserDto): Promise<Omit<User, "passwords"> & { token: string }>;
 	login(data: LoginUserDto): Promise<{ token: string }>;
 	changePassword(data: ChangeUserPasswordDto): Promise<{ token: string }>;
-	getCurrentUser(token: string): Promise<User>;
+	getCurrentUser(token: string): Promise<Omit<User, "passwords">>;
 }

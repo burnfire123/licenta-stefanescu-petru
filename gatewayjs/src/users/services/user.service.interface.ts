@@ -7,5 +7,5 @@ export interface IUserService {
 	register(data: RegisterUserDto): Promise<Omit<User, "passwords"> & { token: string }>;
 	login(data: LoginUserDto): Promise<{ token: string }>;
 	changePassword(data: ChangeUserPasswordDto): Promise<{ token: string }>;
-	findUserByToken(token: string): Promise<User>;
+	findUserByToken(token: string): Promise<Omit<User, "passwords">>;
 }

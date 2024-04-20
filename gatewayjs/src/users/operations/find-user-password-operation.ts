@@ -24,6 +24,9 @@ export default class FindUserPasswordOperation extends Operation<
 		if (!dbPassword) {
 			throw loginError;
 		}
+		if (!dbPassword.active) {
+			throw loginError;
+		}
 		if (!bcrypt.compareSync(password, dbPassword.value)) {
 			throw loginError;
 		}

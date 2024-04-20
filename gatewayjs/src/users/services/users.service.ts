@@ -39,8 +39,17 @@ export class UsersService implements IUserService {
 		this.changeUserPasswordOperation = new ChangeUserPasswordOperation(userRepository, changeUserPasswordJoiSchema);
 		this.findUserByTokenOperation = new FindUserByTokenOperation(userRepository);
 	}
-	findUserByToken(token: string): Promise<User> {
-		return this.findUserByTokenOperation.execute(token);
+	async findUserByToken(token: string): Promise<Omit<User, "passwords">> {
+		const result = await this.findUserByTokenOperation.execute(token);
+		return {
+			firstName: result.firstName,
+			id: result.id,
+			lastName: result.lastName,
+			learners: result.learners,
+			roleAssignments: result.roleAssignments,
+			status: result.status,
+			username: result.username,
+		};
 	}
 	register(data: RegisterUserDto): Promise<Omit<User, "passwords"> & { token: string }> {
 		return this.registerUserOperation.execute(data);

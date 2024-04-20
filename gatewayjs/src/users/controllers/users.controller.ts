@@ -25,7 +25,7 @@ export class UsersController implements IUserController {
 		return this.usersService.changePassword(data);
 	}
 	@Get("currentUser")
-	async getCurrentUser(@Headers("Authorization") token: string): Promise<User> {
+	async getCurrentUser(@Headers("Authorization") token: string): Promise<Omit<User, "passwords">> {
 		return this.usersService.findUserByToken(token.substring("Bearer ".length));
 	}
 }

@@ -23,6 +23,7 @@ export class UserRepository implements IUserRepository {
 			include: {
 				learners: true,
 				passwords: true,
+				roleAssignments: true,
 			}
 		});
 		return result;
@@ -44,7 +45,7 @@ export class UserRepository implements IUserRepository {
 				active: true,
 			}
 		});
-		return {
+		return result && {
 			id: result.id,
 			active: result.active,
 			token: result.token,
@@ -82,6 +83,7 @@ export class UserRepository implements IUserRepository {
 			include: {
 				learners: true,
 				passwords: true,
+				roleAssignments: true,
 			}
 		});
 		return result;
@@ -94,6 +96,7 @@ export class UserRepository implements IUserRepository {
 			include: {
 				learners: true,
 				passwords: true,
+				roleAssignments: true,
 			}
 		});
 		return result;
@@ -110,6 +113,7 @@ export class UserRepository implements IUserRepository {
 			include: {
 				learners: true,
 				passwords: true,
+				roleAssignments: true,
 			}
 		});
 		await this.addNewPasswordToUserAndReturnToken(result.id, password);

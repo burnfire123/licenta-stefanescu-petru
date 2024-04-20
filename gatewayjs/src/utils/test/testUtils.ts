@@ -114,7 +114,7 @@ export async function mockUser(databaseService: DatabaseService, data?: Partial<
 	});
 }
 
-export async function mockRole(databaseService: DatabaseService, data?: CreateRoleDto) {
+export async function mockRole(databaseService: DatabaseService, data?: Partial<CreateRoleDto>) {
 	return insertData<Role, CreateRoleDto>(new RoleRepository(databaseService), {
 		active: true,
 		name: "Role name",

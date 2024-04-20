@@ -29,6 +29,7 @@ export default class ChangeUserPasswordOperation extends Operation<
 		});
 		PasswordUtils.validatePasswordString(data.oldPassword);
 		PasswordUtils.validatePasswordString(data.newPassword);
+		await this.userRepository.deactivateAllUserPasswords(userId);
 		const token = await this.userRepository.addNewPasswordToUserAndReturnToken(userId, data.newPassword);
 		return { token };
 	}

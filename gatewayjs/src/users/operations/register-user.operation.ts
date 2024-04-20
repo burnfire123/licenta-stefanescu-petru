@@ -56,6 +56,15 @@ export default class RegisterUserOperation extends Operation<IInput, IOutput> {
 			active: true,
 		});
 		const dbUser = await this.findUserByIdOperation.execute(createdUserId);
-		return { ...dbUser, token };
+		return {
+			firstName: dbUser.firstName,
+			token,
+			lastName: dbUser.lastName,
+			id: dbUser.id,
+			learners: dbUser.learners,
+			roleAssignments: dbUser.roleAssignments,
+			status: dbUser.status,
+			username: dbUser.username,
+		};
 	}
 }
