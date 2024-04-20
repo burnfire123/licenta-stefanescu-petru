@@ -1,5 +1,5 @@
 import { Controller } from "@nestjs/common";
-import { UserRolesService } from "./services/user-roles.service";
+import { UserRolesService } from "../services/user-roles.service";
 
 @Controller("user-roles")
 export class UserRolesController {

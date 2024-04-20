@@ -12,7 +12,7 @@ import { RejectedContentsModule } from "../rejected-contents/rejected-contents.m
 	imports: [
 		DatabaseModule,
 		forwardRef(() => ArticlesModule),
-		RejectedContentsModule
+		forwardRef(() => RejectedContentsModule)
 	],
 	exports: [
 		ContentFilterRepository,

@@ -1,4 +1,5 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { UserRolesModule } from "../user-roles.module";
 import { UserRolesService } from "./user-roles.service";
 
 describe("UserRolesService", () => {
@@ -6,7 +7,7 @@ describe("UserRolesService", () => {
 
 	beforeEach(async () => {
 		const module: TestingModule = await Test.createTestingModule({
-			providers: [UserRolesService],
+			imports: [UserRolesModule],
 		}).compile();
 
 		service = module.get<UserRolesService>(UserRolesService);

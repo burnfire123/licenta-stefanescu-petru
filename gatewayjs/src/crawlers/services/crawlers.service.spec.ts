@@ -1,4 +1,5 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { CrawlersModule } from "../crawlers.module";
 import { CrawlersService } from "./crawlers.service";
 
 describe("CrawlersService", () => {
@@ -6,7 +7,7 @@ describe("CrawlersService", () => {
 
 	beforeEach(async () => {
 		const module: TestingModule = await Test.createTestingModule({
-			providers: [CrawlersService],
+			imports: [CrawlersModule],
 		}).compile();
 
 		service = module.get<CrawlersService>(CrawlersService);

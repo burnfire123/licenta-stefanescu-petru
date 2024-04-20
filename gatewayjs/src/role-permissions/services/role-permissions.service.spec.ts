@@ -1,15 +1,16 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { RolePermissionsService } from "./role-permissions.service";
+import { RolePermissionsModule } from "../role-permissions.module";
+import { RolePermissionService } from "./role-permission.service";
 
-describe("RolePermissionsService", () => {
-	let service: RolePermissionsService;
+describe("RolePermissionService", () => {
+	let service: RolePermissionService;
 
 	beforeEach(async () => {
 		const module: TestingModule = await Test.createTestingModule({
-			providers: [RolePermissionsService],
+			imports: [RolePermissionsModule],
 		}).compile();
 
-		service = module.get<RolePermissionsService>(RolePermissionsService);
+		service = module.get<RolePermissionService>(RolePermissionService);
 	});
 
 	it("should be defined", () => {

@@ -1,14 +1,13 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { UserRolesController } from "./user-roles.controller";
-import { UserRolesService } from "./user-roles.service";
+import { UserRolesModule } from "../user-roles.module";
 
 describe("UserRolesController", () => {
 	let controller: UserRolesController;
 
 	beforeEach(async () => {
 		const module: TestingModule = await Test.createTestingModule({
-			controllers: [UserRolesController],
-			providers: [UserRolesService],
+			imports: [UserRolesModule],
 		}).compile();
 
 		controller = module.get<UserRolesController>(UserRolesController);

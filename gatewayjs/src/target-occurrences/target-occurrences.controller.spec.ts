@@ -1,14 +1,13 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { TargetOccurrencesController } from "./target-occurrences.controller";
-import { TargetOccurrencesService } from "./target-occurrences.service";
+import { TargetOccurrencesModule } from "./target-occurrences.module";
 
 describe("TargetOccurrencesController", () => {
 	let controller: TargetOccurrencesController;
 
 	beforeEach(async () => {
 		const module: TestingModule = await Test.createTestingModule({
-			controllers: [TargetOccurrencesController],
-			providers: [TargetOccurrencesService],
+			imports: [TargetOccurrencesModule],
 		}).compile();
 
 		controller = module.get<TargetOccurrencesController>(

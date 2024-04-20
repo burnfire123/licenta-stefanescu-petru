@@ -1,10 +1,11 @@
-import { Inject } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseService } from "../../database/database.service";
 import { CreateRolePermissionDto } from "../dto/create-role-permission.dto";
 import { UpdateRolePermissionDto } from "../dto/update-role-permission.dto";
 import { RolePermission } from "../entities/role-permission.entity";
 import { IRolePermissionRepository } from "./interfaces/role-permission.repository.interface";
 
+@Injectable()
 export class RolePermissionRepository
 	implements IRolePermissionRepository {
 	constructor(

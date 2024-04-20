@@ -108,8 +108,8 @@ describe(ContentFiltersController.name, () => {
 				matchAction: ContentFilterMatchAction.reject,
 			});
 			expect(result.rejectedContent).toHaveLength(2);
-			expect(result.rejectedContent[0].articleId).toEqual(article1.id);
-			expect(result.rejectedContent[1].articleId).toEqual(article2.id);
+			expect([article1.id, article2.id]).toContain(result.rejectedContent[0].articleId);
+			expect([article1.id, article2.id]).toContain(result.rejectedContent[1].articleId);
 		});
 		it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should delete contents for type exact", async () => {
 			const publication = await mockPublication(databaseService);

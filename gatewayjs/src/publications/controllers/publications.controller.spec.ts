@@ -1,14 +1,13 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { PublicationsController } from "./publications.controller";
-import { PublicationsService } from "./publications.service";
+import { PublicationsModule } from "../publications.module";
 
 describe("PublicationsController", () => {
 	let controller: PublicationsController;
 
 	beforeEach(async () => {
 		const module: TestingModule = await Test.createTestingModule({
-			controllers: [PublicationsController],
-			providers: [PublicationsService],
+			imports: [PublicationsModule],
 		}).compile();
 
 		controller = module.get<PublicationsController>(PublicationsController);
