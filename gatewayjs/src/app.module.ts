@@ -18,7 +18,7 @@ import { AuthorizationModule } from "./authorization/authorization.module";
 import { TargetOccurrencesModule } from "./target-occurrences/target-occurrences.module";
 import { UserRolesModule } from "./user-roles/user-roles.module";
 import { ConfigurationModule } from "./configuration/configuration.module";
-import { EventEmittersModule } from "./event-emitters/event-emitters.module";
+import { EventsModule } from "./events/events.module";
 import { DatabaseModule } from './database/database.module';
 import { TargetRelationsModule } from './target-relations/target-relations.module';
 
@@ -43,7 +43,7 @@ import { TargetRelationsModule } from './target-relations/target-relations.modul
 		TargetOccurrencesModule,
 		UserRolesModule,
 		ConfigurationModule,
-		EventEmittersModule,
+		EventsModule,
 		DatabaseModule,
 		TargetRelationsModule,
 	],

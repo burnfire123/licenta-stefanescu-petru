@@ -1,9 +1,9 @@
 import { Module } from "@nestjs/common";
 import { DatabaseModule } from "../database/database.module";
-import { EventEmittersModule } from "../event-emitters/event-emitters.module";
+import { EventsModule } from "../events/events.module";
 import { TargetsController } from "./controllers/targets.controller";
 import { TargetRepository } from "./repositories/target.repository";
-import { EventEmittingTargetService } from "./services/event-emitting.target.service";
+import { EventEmittingTargetService } from "./services/eventful.target.service";
 import { TargetService } from "./services/targets.service";
 
 @Module({
@@ -11,7 +11,7 @@ import { TargetService } from "./services/targets.service";
 	providers: [TargetService, TargetRepository, EventEmittingTargetService],
 	imports: [
 		DatabaseModule,
-		EventEmittersModule
+		EventsModule
 	],
 })
 export class TargetsModule { }

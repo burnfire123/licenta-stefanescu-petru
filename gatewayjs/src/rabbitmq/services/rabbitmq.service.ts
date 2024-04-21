@@ -1,39 +1,27 @@
-import { Inject, Injectable, OnModuleDestroy } from "@nestjs/common";
-import { CreateArticleDto } from "../../articles/dto/create-article.dto";
-import { Article } from "../../articles/entities/article.entity";
-import { ICreateService } from "../../generics/services/interfaces/createservice.interface";
-import { IRabbitMQInterface } from "./interfaces/rabbitmq.service.interface";
+import { Inject, Injectable, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
 import { Channel, Connection } from "amqplib";
+import { EVENT_NAMES } from "../../events/event-names";
+import { QUEUE_NAMES } from "../queues";
 
 @Injectable()
-export class RabbitmqService implements IRabbitMQInterface, OnModuleDestroy {
-	constructor(@Inject("rmqChannel") private rabbitmqChannel: Channel, @Inject("rmqConnection") private readonly rabbitMqConnection: Connection) { }
+export class RabbitmqService implements OnModuleDestroy, OnModuleInit {
+	constructor(
+		@Inject("rmqChannel") private rabbitmqChannel: Channel,
+		@Inject("rmqConnection") private readonly rabbitMqConnection: Connection,
+		@Inject(EventEmitter2) private readonly eventEmitter: EventEmitter2,
+	) { }
+	onModuleInit() {
+		this.rabbitmqChannel.consume(QUEUE_NAMES.ARTICLES, (message) => {
+			try {
+				this.eventEmitter.emit(EVENT_NAMES.RABBITMQ.CREATE_ARTICLE, JSON.parse(message.content.toString()));
+			} catch (err) {
+				console.error("Couldn't handle this RMQ message", err);
+			}
+			this.rabbitmqChannel.ack(message);
+		});
+	}
 	async onModuleDestroy() {
 		await this.rabbitMqConnection.close();
-	}
-	registerArticleService(
-		articleService: ICreateService<Article, CreateArticleDto>,
-	): void {
-		this.rabbitmqChannel.consume(
-			"articles",
-			async (msg) => {
-				const decodedMessage = JSON.parse(msg.content.toString());
-				try {
-					await articleService.create(decodedMessage);
-					console.log(
-						`Added article from RMQ. Additional data: ${JSON.stringify({
-							decodedMessage,
-						})}`,
-					);
-					this.rabbitmqChannel.ack(msg);
-				} catch (err) {
-					console.error("RMQ Error:", err);
-					this.rabbitmqChannel.reject(msg, false);
-				}
-			},
-			{
-				noAck: false,
-			},
-		);
 	}
 }

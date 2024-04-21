@@ -7,10 +7,11 @@ import { RejectedContentsModule } from "../rejected-contents/rejected-contents.m
 import { ArticlesController } from "./controllers/articles.controller";
 import { ArticlesRepository } from "./repositories/article.repository";
 import { ArticlesService } from "./services/articles.service";
+import { EventfulArticleService } from "./services/eventful.article.service";
 
 @Module({
 	controllers: [ArticlesController],
-	providers: [ArticlesService, ArticlesRepository],
+	providers: [ArticlesService, ArticlesRepository, EventfulArticleService],
 	imports: [
 		DatabaseModule,
 		PublicationsModule,
@@ -20,6 +21,8 @@ import { ArticlesService } from "./services/articles.service";
 	],
 	exports: [
 		ArticlesRepository,
+		ArticlesService,
+		EventfulArticleService
 	]
 })
 export class ArticlesModule { }

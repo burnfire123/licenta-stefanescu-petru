@@ -4,12 +4,12 @@ import EventEmitter from "events";
 import { Socket } from "socket.io";
 import { ArticlesService } from "../../articles/services/articles.service";
 import { IArticleService } from "../../articles/services/interfaces/article.interface";
-import { EventEmittingTargetService } from "../../targets/services/event-emitting.target.service";
+import { EventEmittingTargetService } from "../../targets/services/eventful.target.service";
 import { ITargetService } from "../../targets/services/target.service.interface";
-import { EventEmittingTrainDataService } from "../../train-datas/services/event-emitting.train-data.service";
+import { EventfulTrainDataService } from "../../train-datas/services/eventful.train-data.service";
 import { ITrainDataService } from "../../train-datas/services/train-data.service.interface";
 import { LearnerStatus } from "../entities/learner-status.entity";
-import { EventEmittingLearnerService } from "../services/event-emitting.learner.service";
+import { EventfulLearnerService } from "../services/eventful.learner.service";
 import { ILearnerService } from "../services/interfaces/learner.service.interface";
 import { ILearnerGateway } from "./interfaces/learner.gateway.interface";
 
@@ -23,11 +23,11 @@ export class LearnerGateway implements ILearnerGateway {
 		}
 	> = new Map();
 	constructor(
-		@Inject(EventEmittingLearnerService)
+		@Inject(EventfulLearnerService)
 		private learnerService: ILearnerService,
 		@Inject(EventEmittingTargetService)
 		private targetService: ITargetService,
-		@Inject(EventEmittingTrainDataService)
+		@Inject(EventfulTrainDataService)
 		private trainDataService: ITrainDataService,
 		@Inject(ArticlesService)
 		private articleService: IArticleService,
