@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { UnauthorizedException } from "@nestjs/common";
+import { INestApplication, UnauthorizedException } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { DatabaseService } from "../../database/database.service";
 import { IUserRepository } from "../../users/repositories/interfaces/user.repository.interface";
@@ -12,6 +12,7 @@ import { LearnerService } from "./learner.service";
 describe("LearnersService", () => {
 	let service: ILearnerService;
 	let databaseService: DatabaseService;
+	let app: INestApplication;
 	let userRepository: IUserRepository;
 
 	beforeAll(async () => {
@@ -22,6 +23,12 @@ describe("LearnersService", () => {
 		service = module.get<ILearnerService>(LearnerService);
 		databaseService = module.get<DatabaseService>(DatabaseService);
 		userRepository = module.get<IUserRepository>(UserRepository);
+		app = module.createNestApplication();
+	});
+
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 
 	beforeEach(async () => {

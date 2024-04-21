@@ -8,7 +8,7 @@ import { faker } from "@faker-js/faker";
 import { Article } from "../../articles/entities/article.entity";
 import { ArticlesRepository } from "../../articles/repositories/article.repository";
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
-import { NotFoundException } from "@nestjs/common";
+import { INestApplication, NotFoundException } from "@nestjs/common";
 import { IContentFilterRepository } from "../repositories/interfaces/content-filter.repository.interface";
 import { ContentFilterRepository } from "../repositories/content-filter.repository";
 import { IRejectedContentRepository } from "../../rejected-contents/repositories/interfaces/rejected-content.repository.interface";
@@ -21,6 +21,7 @@ describe(ContentFiltersController.name, () => {
 	let databaseService: DatabaseService;
 	let articleRepository: IArticlesRepository;
 	let contentFilterRepository: IContentFilterRepository;
+	let app: INestApplication;
 	let rejectedContentRepository: IRejectedContentRepository;
 	const mockEntity = mockContentFilter;
 
@@ -34,6 +35,11 @@ describe(ContentFiltersController.name, () => {
 		articleRepository = module.get<IArticlesRepository>(ArticlesRepository);
 		contentFilterRepository = module.get<IContentFilterRepository>(ContentFilterRepository);
 		rejectedContentRepository = module.get<IRejectedContentRepository>(RejectedContentRepository);
+		app = module.createNestApplication();
+	});
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 	beforeEach(async () => {
 		await databaseService.clearDatabase();

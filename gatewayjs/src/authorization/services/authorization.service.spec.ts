@@ -8,6 +8,7 @@ import {
 import { AuthorizationService } from "./authorization.service";
 import {
 	ConflictException,
+	INestApplication,
 	UnauthorizedException,
 } from "@nestjs/common";
 import { DatabaseService } from "../../database/database.service";
@@ -20,6 +21,7 @@ import { UserRepository } from "../../users/repositories/user.repository";
 describe("AuthorizationService", () => {
 	let service: AuthorizationService;
 	let databaseService: DatabaseService;
+	let app: INestApplication;
 	let userRepository: IUserRepository;
 
 	beforeAll(async () => {
@@ -30,6 +32,12 @@ describe("AuthorizationService", () => {
 		service = module.get<AuthorizationService>(AuthorizationService);
 		databaseService = module.get<DatabaseService>(DatabaseService);
 		userRepository = module.get<IUserRepository>(UserRepository);
+		app = module.createNestApplication();
+	});
+
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 
 	beforeEach(async () => {

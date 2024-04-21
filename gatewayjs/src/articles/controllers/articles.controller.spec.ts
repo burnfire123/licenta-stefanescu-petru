@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { ConflictException, NotFoundException } from "@nestjs/common";
+import { ConflictException, INestApplication, NotFoundException } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import {
 	expectControllerToNotFindRandomId,
@@ -30,6 +30,7 @@ describe(ArticlesController.name, () => {
 	let databaseService: DatabaseService;
 	let articleRepository: IArticlesRepository;
 	let publicationRepository: IPublicationRepository;
+	let app: INestApplication;
 	const mockEntity = mockArticle;
 
 	beforeAll(async () => {
@@ -41,6 +42,11 @@ describe(ArticlesController.name, () => {
 		databaseService = module.get<DatabaseService>(DatabaseService);
 		articleRepository = module.get<IArticlesRepository>(ArticlesRepository);
 		publicationRepository = module.get<IPublicationRepository>(PublicationRepository);
+		app = module.createNestApplication();
+	});
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 	beforeEach(async () => {
 		await databaseService.clearDatabase();

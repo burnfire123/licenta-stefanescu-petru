@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { ConflictException, NotFoundException } from "@nestjs/common";
+import { ConflictException, INestApplication, NotFoundException } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import _ from "lodash";
 import { DatabaseService } from "../../database/database.service";
@@ -17,6 +17,7 @@ describe(LearnerController.name, () => {
 	let controller: LearnerController;
 	let databaseService: DatabaseService;
 	let learnerRepository: ILearnerRepository;
+	let app: INestApplication;
 	let userRepository: IUserRepository;
 	const mockEntity = mockLearner;
 
@@ -29,6 +30,11 @@ describe(LearnerController.name, () => {
 		databaseService = module.get<DatabaseService>(DatabaseService);
 		learnerRepository = module.get<ILearnerRepository>(LearnerRepository);
 		userRepository = module.get<IUserRepository>(UserRepository);
+		app = module.createNestApplication();
+	});
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 	beforeEach(async () => {
 		await databaseService.clearDatabase();

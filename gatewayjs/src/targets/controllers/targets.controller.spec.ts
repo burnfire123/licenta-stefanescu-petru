@@ -3,7 +3,7 @@ import { TargetsController } from "./targets.controller";
 import { TargetsModule } from "../targets.module";
 import { DatabaseService } from "../../database/database.service";
 import { faker } from "@faker-js/faker";
-import { NotFoundException } from "@nestjs/common";
+import { INestApplication, NotFoundException } from "@nestjs/common";
 import { expectControllerToNotDeleteById, expectControllerToNotDeleteByRandomId, expectControllerToNotFindAnyElements, expectControllerToNotFindById, expectControllerToNotFindRandomId, getAll, mockTarget } from "../../utils/test/testUtils";
 import { ITargetRepository } from "../repositories/interfaces/target.repository.interface";
 import { TargetRepository } from "../repositories/target.repository";
@@ -12,6 +12,7 @@ describe("TargetsController", () => {
 	let controller: TargetsController;
 	let databaseService: DatabaseService;
 	let targetRepository: ITargetRepository;
+	let app: INestApplication;
 	const mockEntity = mockTarget;
 
 	beforeAll(async () => {
@@ -22,6 +23,12 @@ describe("TargetsController", () => {
 		controller = module.get<TargetsController>(TargetsController);
 		databaseService = module.get<DatabaseService>(DatabaseService);
 		targetRepository = module.get<ITargetRepository>(TargetRepository);
+		app = module.createNestApplication();
+	});
+
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 
 	beforeEach(async () => {

@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { NotFoundException } from "@nestjs/common";
+import { INestApplication, NotFoundException } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { DatabaseService } from "../../database/database.service";
 import { Permission } from "../../permissions/entities/permission.entity";
@@ -19,6 +19,7 @@ describe("RolePermissionsController", () => {
 	let databaseService: DatabaseService;
 	let rolePermissionRepository: IRolePermissionRepository;
 	let roleRepository: IRoleRepository;
+	let app: INestApplication;
 	let permissionRepository: IPermissionRepository;
 	const mockEntity = mockRolePermission;
 
@@ -34,6 +35,12 @@ describe("RolePermissionsController", () => {
 		rolePermissionRepository = module.get<IRolePermissionRepository>(RolePermissionRepository);
 		roleRepository = module.get<IRoleRepository>(RoleRepository);
 		permissionRepository = module.get<IPermissionRepository>(PermissionRepository);
+		app = module.createNestApplication();
+	});
+
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 
 	beforeEach(async () => {

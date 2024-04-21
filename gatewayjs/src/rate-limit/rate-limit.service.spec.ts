@@ -1,14 +1,14 @@
 import { faker } from "@faker-js/faker";
+import { INestApplication } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { RedisClientType, RedisFlushModes } from "@redis/client";
-import { Connection } from "amqplib";
 import { RateLimitModule } from "./rate-limit.module";
 import { RateLimitService } from "./rate-limit.service";
 
 describe("RateLimitService", () => {
 	let service: RateLimitService;
 	let redis: RedisClientType;
-	let connection: Connection;
+	let app: INestApplication;
 
 	beforeAll(async () => {
 		const module: TestingModule = await Test.createTestingModule({
@@ -17,6 +17,11 @@ describe("RateLimitService", () => {
 
 		service = module.get<RateLimitService>(RateLimitService);
 		redis = module.get("redisConnection");
+		app = module.createNestApplication();
+	});
+
+	afterAll(async () => {
+		await app.close();
 	});
 
 	beforeEach(async () => {

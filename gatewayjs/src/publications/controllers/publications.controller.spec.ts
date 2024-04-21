@@ -3,7 +3,7 @@ import { PublicationsController } from "./publications.controller";
 import { PublicationsModule } from "../publications.module";
 import { DatabaseService } from "../../database/database.service";
 import { faker } from "@faker-js/faker";
-import { ConflictException, NotFoundException } from "@nestjs/common";
+import { ConflictException, INestApplication, NotFoundException } from "@nestjs/common";
 import { expectControllerToNotDeleteById, expectControllerToNotDeleteByRandomId, expectControllerToNotFindAnyElements, expectControllerToNotFindById, expectControllerToNotFindRandomId, findOneById, getAll, mockCrawler, mockPublication } from "../../utils/test/testUtils";
 import { Crawler } from "../../crawlers/entities/crawler.entity";
 import { ICrawlerRepository } from "../../crawlers/repositories/interfaces/crawler.repository.interface";
@@ -15,6 +15,7 @@ describe("PublicationsController", () => {
 	let controller: PublicationsController;
 	let databaseService: DatabaseService;
 	let crawlerRepository: ICrawlerRepository;
+	let app: INestApplication;
 	let publicationRepository: IPublicationRepository;
 	const mockEntity = mockPublication;
 
@@ -27,6 +28,12 @@ describe("PublicationsController", () => {
 		databaseService = module.get<DatabaseService>(DatabaseService);
 		crawlerRepository = module.get<ICrawlerRepository>(CrawlerRepository);
 		publicationRepository = module.get<IPublicationRepository>(PublicationRepository);
+		app = module.createNestApplication();
+	});
+
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 
 	beforeEach(async () => {

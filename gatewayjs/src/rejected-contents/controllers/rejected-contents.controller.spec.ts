@@ -4,7 +4,7 @@ import { RejectedContentsModule } from "../rejected-contents.module";
 import { DatabaseService } from "../../database/database.service";
 import { expectControllerToNotDeleteById, expectControllerToNotDeleteByRandomId, expectControllerToNotFindAnyElements, expectControllerToNotFindById, expectControllerToNotFindRandomId, findOneById, getAll, mockArticle, mockRejectedContent } from "../../utils/test/testUtils";
 import { Article } from "../../articles/entities/article.entity";
-import { NotFoundException } from "@nestjs/common";
+import { INestApplication, NotFoundException } from "@nestjs/common";
 import { faker } from "@faker-js/faker";
 import { ContentFilter } from "../../content-filters/entities/content-filter.entity";
 import { IContentFilterRepository } from "../../content-filters/repositories/interfaces/content-filter.repository.interface";
@@ -19,6 +19,7 @@ describe("RejectedContentsController", () => {
 	let databaseService: DatabaseService;
 	let contentFilterRepository: IContentFilterRepository;
 	let articleRepository: IArticlesRepository;
+	let app: INestApplication;
 	let rejectedContentRepository: IRejectedContentRepository;
 	const mockEntity = mockRejectedContent;
 
@@ -34,6 +35,12 @@ describe("RejectedContentsController", () => {
 		articleRepository = module.get<IArticlesRepository>(ArticlesRepository);
 		contentFilterRepository = module.get<IContentFilterRepository>(ContentFilterRepository);
 		rejectedContentRepository = module.get<IRejectedContentRepository>(RejectedContentRepository);
+		app = module.createNestApplication();
+	});
+
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 
 	beforeEach(async () => {

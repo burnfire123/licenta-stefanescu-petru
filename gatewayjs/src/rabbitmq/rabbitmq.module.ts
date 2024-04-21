@@ -1,9 +1,11 @@
 import { Module } from "@nestjs/common";
 import { RabbitmqService } from "./services/rabbitmq.service";
-import { rmqProvider } from "./rmqprovider";
+import { rmqChannelProvider, rmqConnectionProvider } from "./rmqprovider";
+import { ConfigurationModule } from "../configuration/configuration.module";
 
 @Module({
-	providers: [RabbitmqService, rmqProvider],
+	imports: [ConfigurationModule],
+	providers: [RabbitmqService, rmqChannelProvider, rmqConnectionProvider],
 	exports: [RabbitmqService],
 })
-export class RabbitmqModule {}
+export class RabbitmqModule { }

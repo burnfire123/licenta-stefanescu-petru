@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { ConflictException, NotFoundException } from "@nestjs/common";
+import { ConflictException, INestApplication, NotFoundException } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Article } from "../../articles/entities/article.entity";
 import { ArticlesRepository } from "../../articles/repositories/article.repository";
@@ -17,6 +17,7 @@ describe("TrainDatasController", () => {
 	let databaseService: DatabaseService;
 	let articleRepository: IArticlesRepository;
 	let trainDataRepository: ITrainDataRepository;
+	let app: INestApplication;
 	const mockEntity = mockTrainData;
 
 	beforeAll(async () => {
@@ -28,6 +29,12 @@ describe("TrainDatasController", () => {
 		databaseService = module.get<DatabaseService>(DatabaseService);
 		articleRepository = module.get<IArticlesRepository>(ArticlesRepository);
 		trainDataRepository = module.get<ITrainDataRepository>(TrainDataRepository);
+		app = module.createNestApplication();
+	});
+
+	afterAll(async () => {
+		await databaseService.$disconnect();
+		await app.close();
 	});
 
 	beforeEach(async () => {

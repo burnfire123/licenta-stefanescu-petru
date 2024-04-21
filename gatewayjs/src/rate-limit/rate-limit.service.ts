@@ -1,8 +1,12 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Inject, Injectable, OnModuleDestroy } from "@nestjs/common";
+import { createClient } from "@redis/client";
 
 @Injectable()
-export class RateLimitService {
-	constructor(@Inject("redisConnection") private redisConnection: any) {}
+export class RateLimitService implements OnModuleDestroy {
+	constructor(@Inject("redisConnection") private redisConnection: ReturnType<typeof createClient>) { }
+	async onModuleDestroy() {
+		await this.redisConnection.disconnect();
+	}
 	private async saveRequestAttempt(
 		ip: string,
 		data: { requestsMade: number },
