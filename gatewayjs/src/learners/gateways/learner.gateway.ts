@@ -110,9 +110,10 @@ export class LearnerGateway implements ILearnerGateway {
 	}
 
 	async updateLearnerStatus(learnerId: string, status: LearnerStatus) {
+		const learner = await this.learnerService.findById(learnerId);
 		return this.learnerService.update(learnerId, {
 			status,
-			currentUser: undefined,
+			currentUser: learner.user,
 		});
 	}
 
