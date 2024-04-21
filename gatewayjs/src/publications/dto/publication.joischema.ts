@@ -7,4 +7,5 @@ export const publicationJoiSchema = Joi.object({
 	description: Joi.string().min(1).optional(),
 	url: Joi.string().uri().required(),
 	crawlerId: idJoiSchema,
+	currentUser: Joi.object(),
 });

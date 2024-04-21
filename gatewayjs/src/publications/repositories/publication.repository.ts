@@ -15,7 +15,12 @@ export class PublicationRepository
 	}
 	create(data: CreatePublicationDto): Promise<Publication> {
 		return this.databaseService.publication.create({
-			data,
+			data: {
+				name: data.name,
+				url: data.url,
+				crawlerId: data.crawlerId,
+				description: data.description,
+			},
 			include: {
 				articles: true,
 				Crawler: true,
