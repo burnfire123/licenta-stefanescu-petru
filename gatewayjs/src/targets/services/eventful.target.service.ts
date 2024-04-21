@@ -8,7 +8,7 @@ import { ITargetService } from "./target.service.interface";
 import { TargetService } from "./targets.service";
 
 @Injectable()
-export class EventEmittingTargetService
+export class EventfulTargetService
 	implements ITargetService {
 	constructor(
 		@Inject(TargetService) private readonly service: ITargetService,

@@ -4,9 +4,11 @@ import { SubscribeMessage, WebSocketGateway } from "@nestjs/websockets";
 import EventEmitter from "events";
 import { Socket } from "socket.io";
 import { EVENT_NAMES } from "src/src/events/event-names";
+import { IUserRepository } from "src/src/users/repositories/interfaces/user.repository.interface";
+import { UserRepository } from "src/src/users/repositories/user.repository";
 import { ArticlesService } from "../../articles/services/articles.service";
 import { IArticleService } from "../../articles/services/interfaces/article.interface";
-import { EventEmittingTargetService } from "../../targets/services/eventful.target.service";
+import { EventfulTargetService } from "../../targets/services/eventful.target.service";
 import { ITargetService } from "../../targets/services/target.service.interface";
 import { EventfulTrainDataService } from "../../train-datas/services/eventful.train-data.service";
 import { ITrainDataService } from "../../train-datas/services/train-data.service.interface";
@@ -27,12 +29,15 @@ export class LearnerGateway implements ILearnerGateway {
 	constructor(
 		@Inject(EventfulLearnerService)
 		private learnerService: ILearnerService,
-		@Inject(EventEmittingTargetService)
+		@Inject(EventfulTargetService)
 		private targetService: ITargetService,
 		@Inject(EventfulTrainDataService)
 		private trainDataService: ITrainDataService,
+		@Inject(UserRepository)
+		private readonly userRepository: IUserRepository,
 		@Inject(ArticlesService)
 		private articleService: IArticleService,
+
 		@Inject(EventEmitter2) eventEmitter: EventEmitter2,
 	) {
 		for (const event of [
@@ -50,12 +55,17 @@ export class LearnerGateway implements ILearnerGateway {
 	async onModuleInit() {
 		const learners = await this.learnerService.getAll();
 		await Promise.all(
-			learners.map((l) =>
-				this.learnerService.update(l.id, {
-					status: "offline",
-					currentUser: undefined,
-				}),
-			),
+			learners.map(async (l) => {
+				try {
+					const user = await this.userRepository.findById(l.userId);
+					await this.learnerService.update(l.id, {
+						status: "offline",
+						currentUser: user,
+					});
+				} catch {
+
+				}
+			}),
 		);
 	}
 	async onModuleDestroy() {

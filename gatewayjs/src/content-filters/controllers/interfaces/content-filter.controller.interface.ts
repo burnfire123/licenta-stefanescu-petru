@@ -1,4 +1,5 @@
 import { ICRUDController } from "../../../generics/controllers/crud.controller.interface";
+import { ApplyFilterDto } from "../../dto/apply-filter/apply-filter.dto";
 import { CreateContentFilterDto } from "../../dto/create-content-filter.dto";
 import { UpdateContentFilterDto } from "../../dto/update-content-filter.dto";
 import { ContentFilter } from "../../entities/content-filter.entity";
