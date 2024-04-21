@@ -5,11 +5,13 @@ import { ContentFiltersController } from "./controllers/content-filters.controll
 import { ContentFilterRepository } from "./repositories/content-filter.repository";
 import { ArticlesModule } from "../articles/articles.module";
 import { RejectedContentsModule } from "../rejected-contents/rejected-contents.module";
+import { EventsModule } from "../events/events.module";
 
 @Module({
 	controllers: [ContentFiltersController],
 	providers: [ContentFiltersService, ContentFilterRepository],
 	imports: [
+		forwardRef(() => EventsModule),
 		DatabaseModule,
 		forwardRef(() => ArticlesModule),
 		forwardRef(() => RejectedContentsModule)

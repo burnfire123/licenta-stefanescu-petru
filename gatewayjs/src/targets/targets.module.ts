@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common";
+import { forwardRef, Module } from "@nestjs/common";
 import { DatabaseModule } from "../database/database.module";
 import { EventsModule } from "../events/events.module";
 import { TargetsController } from "./controllers/targets.controller";
@@ -11,7 +11,7 @@ import { TargetService } from "./services/targets.service";
 	providers: [TargetService, TargetRepository, EventEmittingTargetService],
 	imports: [
 		DatabaseModule,
-		EventsModule
+		forwardRef(() => EventsModule),
 	],
 })
 export class TargetsModule { }
