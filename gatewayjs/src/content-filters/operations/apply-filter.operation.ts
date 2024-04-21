@@ -8,6 +8,7 @@ import GetAllOperation from "../../generics/operations/crud/get-all.operation";
 import { ContentFilter } from "../entities/content-filter.entity";
 import { IContentFilterRepository } from "../repositories/interfaces/content-filter.repository.interface";
 import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
+import { ApplyFilterDto } from "../dto/apply-filter/apply-filter.dto";
 import Joi from "joi";
 
 type TInput = ApplyFilterDto;

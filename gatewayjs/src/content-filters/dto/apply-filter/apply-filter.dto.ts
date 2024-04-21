@@ -1,3 +1,3 @@
-class ApplyFilterDto {
+export class ApplyFilterDto {
 	ruleId: string;
 }
