@@ -123,38 +123,26 @@ export class SeedService implements ISeedService {
 		return this.crawlerRepository.create({
 			type: "recursive",
 			currentUser: user,
-			configs: [
-				{
-					name: "url_blacklist",
-					value: [
-						"comentarii",
-						"comments",
-						"politica-cookie",
-						"politica-confidentialitate",
-						"termeni-conditii",
-						"#tab",
-					],
-				},
-				{
-					name: "delay_time_ms",
-					value: 1000,
-				},
-			],
+			configs: {
+				"url_blacklist": [
+					"comentarii",
+					"comments",
+					"politica-cookie",
+					"politica-confidentialitate",
+					"termeni-conditii",
+					"#tab",
+				],
+				delay_time_ms: 1000,
+			},
 		});
 	}
 	private async seedLearner(user: Omit<User, "passwords">) {
 		return this.learnerRepository.create({
 			currentUser: user,
-			configs: [
-				{
-					name: "accepted_labels",
-					value: ["happy", "sad"],
-				},
-				{
-					name: "min_train_data_amount",
-					value: 1,
-				},
-			],
+			configs: {
+				"accepted_labels": ["happy", "sad"],
+				"min_train_data_amount": 1,
+			},
 		});
 	}
 	private async clearDatabase() {
