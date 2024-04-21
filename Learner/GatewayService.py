@@ -26,7 +26,7 @@ class GatewayService:
         learner_db_data = gateway_request.json()
         configs = learner_db_data["configs"]
         self.__validate_learner_configs(configs)
-        result = {c["name"]: c["value"] for c in configs}
+        result = configs
         return result
 
     async def __send_message(self, *, type: str = "message", message: dict):
@@ -41,7 +41,7 @@ class GatewayService:
     def __validate_learner_configs(self, configs):
         config_names = set()
         for config in configs:
-            config_names.add(config["name"])
+            config_names.add(config)
         required_configs = ["accepted_labels", "min_train_data_amount"]
         for rc in required_configs:
             if rc not in config_names:
