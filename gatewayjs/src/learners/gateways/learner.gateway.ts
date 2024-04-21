@@ -1,7 +1,9 @@
 import { ConflictException, Inject } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
 import { SubscribeMessage, WebSocketGateway } from "@nestjs/websockets";
 import EventEmitter from "events";
 import { Socket } from "socket.io";
+import { EVENT_NAMES } from "src/src/events/event-names";
 import { ArticlesService } from "../../articles/services/articles.service";
 import { IArticleService } from "../../articles/services/interfaces/article.interface";
 import { EventEmittingTargetService } from "../../targets/services/eventful.target.service";
@@ -31,17 +33,19 @@ export class LearnerGateway implements ILearnerGateway {
 		private trainDataService: ITrainDataService,
 		@Inject(ArticlesService)
 		private articleService: IArticleService,
-		@Inject("learnerEventEmitter") learnerEventEmitter: EventEmitter,
+		@Inject(EventEmitter2) eventEmitter: EventEmitter2,
 	) {
-		learnerEventEmitter.on("create", (data) =>
-			this.broadcastEventToClients("entityCreated", data),
-		);
-		learnerEventEmitter.on("update", (data) =>
-			this.broadcastEventToClients("entityUpdated", data),
-		);
-		learnerEventEmitter.on("delete", (data) =>
-			this.broadcastEventToClients("entityDeleted", data),
-		);
+		for (const event of [
+			EVENT_NAMES.LEARNER.CREATE,
+			EVENT_NAMES.LEARNER.UPDATE,
+			EVENT_NAMES.LEARNER.DELETE,
+			EVENT_NAMES.TRAIN_DATA.CREATE,
+			EVENT_NAMES.TRAIN_DATA.UPDATE,
+			EVENT_NAMES.TRAIN_DATA.DELETE,
+
+		]) {
+			eventEmitter.on(event, data => this.broadcastEventToClients(event, data));
+		}
 	}
 	async onModuleInit() {
 		const learners = await this.learnerService.getAll();
