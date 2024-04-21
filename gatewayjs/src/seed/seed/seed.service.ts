@@ -17,9 +17,13 @@ import { IUserRepository } from '../../users/repositories/interfaces/user.reposi
 import { UserRepository } from '../../users/repositories/user.repository';
 import { ISeedService } from './seed.service.interface';
 import { User } from '../../users/entities/user.entity';
+import RegisterUserOperation from '../../users/operations/register-user.operation';
+import { UserRoleRepository } from '../../user-roles/repositories/user-role.repository';
+import { IUserRoleRepository } from '../../user-roles/repositories/interfaces/user-role.repository.interface';
 
 @Injectable()
 export class SeedService implements ISeedService {
+	private readonly registerUserOperation: RegisterUserOperation;
 	constructor(
 		@Inject(PermissionRepository) private readonly permissionRepository: IPermissionRepository,
 		@Inject(RoleRepository) private readonly roleRepository: IRoleRepository,
@@ -27,9 +31,10 @@ export class SeedService implements ISeedService {
 		@Inject(UserRepository) private readonly userRepository: IUserRepository,
 		@Inject(CrawlerRepository) private readonly crawlerRepository: ICrawlerRepository,
 		@Inject(LearnerRepository) private readonly learnerRepository: ILearnerRepository,
-		@Inject(DatabaseService) private readonly databaseService: IDatabaseService
+		@Inject(DatabaseService) private readonly databaseService: IDatabaseService,
+		@Inject(UserRoleRepository) private readonly userRoleRepository: IUserRoleRepository,
 	) {
-
+		this.registerUserOperation = new RegisterUserOperation(userRepository, roleRepository, userRoleRepository);
 	}
 
 	private async seedAuthorization() {
@@ -95,14 +100,14 @@ export class SeedService implements ISeedService {
 		return permissionIds;
 	}
 	private async seedUser(roles: Map<string, Role>) {
-		const normalUser = await this.userRepository.create({
+		const normalUser = await this.registerUserOperation.execute({
 			firstName: "First Name",
 			lastName: "Last Name",
 			username: "normaluser",
 			password: "PasswordForNormal123!",
 			roleId: roles.get("normal").id,
 		});
-		const adminUser = await this.userRepository.create({
+		const adminUser = await this.registerUserOperation.execute({
 			firstName: "First Name",
 			lastName: "Last Name Admin",
 			username: "adminuser",
@@ -114,7 +119,7 @@ export class SeedService implements ISeedService {
 			adminUser,
 		};
 	}
-	private async seedCrawler(user: User) {
+	private async seedCrawler(user: Omit<User, "passwords">) {
 		return this.crawlerRepository.create({
 			type: "recursive",
 			currentUser: user,
@@ -137,7 +142,7 @@ export class SeedService implements ISeedService {
 			],
 		});
 	}
-	private async seedLearner(user: User) {
+	private async seedLearner(user: Omit<User, "passwords">) {
 		return this.learnerRepository.create({
 			currentUser: user,
 			configs: [

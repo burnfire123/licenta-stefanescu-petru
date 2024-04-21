@@ -5,6 +5,7 @@ import { LearnersModule } from '../learners/learners.module';
 import { PermissionsModule } from '../permissions/permissions.module';
 import { RolePermissionsModule } from '../role-permissions/role-permissions.module';
 import { RolesModule } from '../roles/roles.module';
+import { UserRolesModule } from '../user-roles/user-roles.module';
 import { UsersModule } from '../users/users.module';
 import { SeedService } from './seed/seed.service';
 
@@ -17,7 +18,8 @@ import { SeedService } from './seed/seed.service';
     UsersModule,
     RolePermissionsModule,
     LearnersModule,
-    DatabaseModule
+    DatabaseModule,
+    UserRolesModule,
   ]
 })
 export class SeedModule { }
