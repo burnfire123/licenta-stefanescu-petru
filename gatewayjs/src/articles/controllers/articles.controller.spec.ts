@@ -64,7 +64,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.create({
 					name: "Article",
-					content: [],
+					content: "",
 					url: "http://url.com",
 					publicationId: publication.id,
 				}),
@@ -74,7 +74,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.create({
 					name: "Article",
-					content: ["Sentence 1"],
+					content: faker.lorem.paragraph(),
 					url: "http://url.com",
 					publicationId: faker.string.uuid(),
 				}),
@@ -90,7 +90,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.create({
 					name: "Article",
-					content: faker.lorem.words().split(" "),
+					content: faker.lorem.paragraph(),
 					url: faker.internet.url(),
 					publicationId: publication.id,
 				}),
@@ -102,7 +102,7 @@ describe(ArticlesController.name, () => {
 				controller.create({
 					publicationId: publication.id,
 					name: faker.lorem.word(),
-					content: faker.lorem.words().split(" "),
+					content: faker.lorem.paragraph(),
 					url: "",
 				}),
 			).rejects.toThrow();
@@ -112,7 +112,7 @@ describe(ArticlesController.name, () => {
 			const result = await controller.create({
 				publicationId: publication.id,
 				name: "Article",
-				content: faker.lorem.words().split(" "),
+				content: faker.lorem.paragraph(),
 				url: "http://www.url.com/",
 			});
 			expect(typeof result.id).toEqual("string");
@@ -130,11 +130,7 @@ describe(ArticlesController.name, () => {
 			const result = await controller.create({
 				publicationId: publication.id,
 				name: faker.lorem.word(),
-				content: [
-					faker.lorem.paragraph(),
-					"Content that will be removed",
-					faker.lorem.paragraph(),
-				],
+				content: `${faker.lorem.sentence()} Content that will be removed. ${faker.lorem.sentence()}`,
 				url: faker.internet.url(),
 			});
 			expect(result.content).toHaveLength(2);
@@ -149,11 +145,7 @@ describe(ArticlesController.name, () => {
 			const result = await controller.create({
 				publicationId: publication.id,
 				name: "Article",
-				content: [
-					"Content that will remain",
-					"Content that will be removed",
-					"Content that should remain",
-				],
+				content: `Content that will remain. Content that will be removed. Content that should remain.`,
 				url: "http://url.com",
 			});
 			expect(result.content).toHaveLength(2);
@@ -203,7 +195,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(article.id, {
 					name: faker.lorem.paragraph(),
-					content: [],
+					content: "",
 					url: faker.internet.url(),
 					publicationId: article.Publication.id,
 				}),
@@ -214,7 +206,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(article.id, {
 					name: faker.lorem.paragraph(),
-					content: [faker.lorem.paragraph()],
+					content: faker.lorem.paragraph(),
 					url: faker.internet.url(),
 					publicationId: faker.string.uuid(),
 				}),
@@ -230,7 +222,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(article.id, {
 					name: faker.lorem.word(),
-					content: [],
+					content: "",
 					url: faker.internet.url(),
 					publicationId: article.Publication.id,
 				}),
@@ -241,7 +233,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(article.id, {
 					name: null,
-					content: [faker.lorem.paragraph()],
+					content: faker.lorem.paragraph(),
 					url: faker.internet.url(),
 					publicationId: article.Publication.id,
 				}),
@@ -252,7 +244,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(faker.string.uuid(), {
 					name: "Article",
-					content: ["Sentence 1"],
+					content: faker.lorem.sentence(),
 					url: "http://url.com",
 					publicationId: publication.id,
 				}),
@@ -264,7 +256,7 @@ describe(ArticlesController.name, () => {
 				controller.update(article.id, {
 					name: "New publication",
 					url: "http://url.com",
-					content: ["Sentence 1"],
+					content: faker.lorem.sentence(),
 					publicationId: article.Publication.id,
 				}),
 			).resolves.toBeTruthy();
@@ -279,11 +271,7 @@ describe(ArticlesController.name, () => {
 			const result = await controller.update(article.id, {
 				publicationId: article.Publication.id,
 				name: "Article",
-				content: [
-					faker.lorem.paragraph(),
-					"Content that will be removed",
-					faker.lorem.paragraph(),
-				],
+				content: `${faker.lorem.sentence()} Content that will be removed. ${faker.lorem.sentence()}`,
 				url: faker.internet.url(),
 			});
 			expect(result.content).toHaveLength(2);
@@ -298,11 +286,7 @@ describe(ArticlesController.name, () => {
 			const result = await controller.update(article.id, {
 				publicationId: article.Publication.id,
 				name: "Article",
-				content: [
-					faker.lorem.paragraph(),
-					"Content that will be removed",
-					faker.lorem.paragraph()
-				],
+				content: `${faker.lorem.sentence()} Content that will be removed. ${faker.lorem.sentence()}`,
 				url: faker.internet.url(),
 			});
 			expect(result.content).toHaveLength(2);

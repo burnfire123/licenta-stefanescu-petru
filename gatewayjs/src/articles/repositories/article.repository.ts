@@ -2,7 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseService } from "../../database/database.service";
 import { CreateArticleDto } from "../dto/create-article.dto";
 import { UpdateArticleDto } from "../dto/update-article.dto";
-import { Article } from "../entities/article.entity";
+import { Article, splitArticleContent } from "../entities/article.entity";
 import { IArticlesRepository } from "./interfaces/article.repository.interface";
 
 @Injectable()
@@ -46,7 +46,7 @@ export class ArticlesRepository
 	async create(data: CreateArticleDto): Promise<Article> {
 		const result = await this.databaseService.article.create({
 			data: {
-				content: data.content,
+				content: splitArticleContent(data.content),
 				description: data.description,
 				name: data.name,
 				publicationId: data.publicationId,
@@ -66,7 +66,7 @@ export class ArticlesRepository
 				id
 			},
 			data: {
-				content: data.content,
+				content: splitArticleContent(data.content),
 				description: data.description,
 				name: data.name,
 				publicationId: data.publicationId,

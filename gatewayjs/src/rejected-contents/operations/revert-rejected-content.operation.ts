@@ -1,4 +1,4 @@
-import { Article } from "../../articles/entities/article.entity";
+import { Article, joinArticleContent } from "../../articles/entities/article.entity";
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
 import { Operation } from "../../generics/operations/operation";
 import DeleteOperation from "../../generics/operations/crud/delete.operation";
@@ -32,7 +32,10 @@ export default class RevertRejectedContentOperation extends Operation<
 		);
 		article.content.push(rejectedContent.content);
 
-		await this.articleRepository.update(article.id, article);
+		await this.articleRepository.update(article.id, {
+			...article,
+			content: joinArticleContent(article.content),
+		});
 		return this.deleteRejectedContentOperation.execute(id);
 	}
 }
