@@ -195,7 +195,7 @@ export async function mockArticle(
 	)).id;
 	return insertData<Article, CreateArticleDto>(new ArticlesRepository(databaseService), {
 		name: "Article",
-		content: ["Sentence that comes from an article"],
+		content: faker.lorem.sentence(),
 		url: "http://www.url.com",
 		publicationId: publication,
 		...data,
@@ -211,7 +211,7 @@ export async function mockTrainData(
 	const sourceArticle =
 		data?.articleId ||
 		(await mockArticle(databaseService, {
-			content: [paragraph],
+			content: paragraph,
 			name: faker.lorem.words(),
 			url: faker.internet.url(),
 			publicationId: publication.id,

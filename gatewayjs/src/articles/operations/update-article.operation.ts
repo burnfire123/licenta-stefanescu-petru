@@ -15,7 +15,7 @@ import { IArticlesRepository } from "../repositories/interfaces/article.reposito
 import { FilterArticleContentOperation } from "./filter-article-content.operation";
 
 type TInput = UpdateArticleDto & { id: string };
-type TOutput = Article;
+type TOutput = Omit<Article, "content"> & { content: string, sentencesCount: number };
 
 export class ArticleUpdateOperation extends Operation<TInput, TOutput> {
 	private validateOperation: ValidateInputOperation<UpdateArticleDto>;
@@ -23,7 +23,7 @@ export class ArticleUpdateOperation extends Operation<TInput, TOutput> {
 	private findCrawlerByIdOperation: FindByIdOperation<Crawler>;
 	private getContentFiltersByMatchActionOperation: GetContentFiltersGroupedByMatchActionOperation;
 	private filterArticleContentOperation: FilterArticleContentOperation;
-	private findArticleByIdOperation: FindByIdOperation<Article>;
+	private findArticleByIdOperation: FindByIdOperation<Omit<Article, "content"> & { content: string, sentencesCount: number }>;
 	constructor(
 		private readonly articleRepository: IArticlesRepository,
 		articleJoiSchema: Joi.ObjectSchema,
@@ -48,7 +48,7 @@ export class ArticleUpdateOperation extends Operation<TInput, TOutput> {
 		);
 		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
 	}
-	async execute(data: TInput): Promise<Article> {
+	async execute(data: TInput): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
 		await this.validateOperation.execute(data);
 		await this.findArticleByIdOperation.execute(data.id);
 		const publication = await this.findPublicationByIdOperation.execute(

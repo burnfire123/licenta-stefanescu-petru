@@ -17,7 +17,7 @@ import { FilterArticleContentOperation } from "./filter-article-content.operatio
 
 export class ArticleCreateOperation extends Operation<
 	CreateArticleDto,
-	Article
+	Omit<Article, "content"> & { content: string, sentencesCount: number }
 > {
 	private validateOperation: ValidateInputOperation<CreateArticleDto>;
 	private findPublicationByIdOperation: FindByIdOperation<Publication>;
@@ -47,7 +47,7 @@ export class ArticleCreateOperation extends Operation<
 			rejectedContentRepository,
 		);
 	}
-	async execute(data: CreateArticleDto): Promise<Article> {
+	async execute(data: CreateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
 		await this.validateOperation.execute(data);
 		const publication = await this.findPublicationByIdOperation.execute(
 			data.publicationId,

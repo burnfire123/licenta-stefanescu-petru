@@ -19,7 +19,7 @@ export default class ApplyFilterOperation extends Operation<TInput, void> {
 	private getAllArticlesOperation: GetAllOperation<Article>;
 	private validateInputOperation: ValidateInputOperation<TInput>;
 	constructor(
-		articleRepository: IArticlesRepository,
+		private readonly articleRepository: IArticlesRepository,
 		contentFilterRepository: IContentFilterRepository,
 		rejectedContentRepository: IRejectedContentRepository,
 		applyFilterJoiSchema: Joi.ObjectSchema
@@ -27,7 +27,6 @@ export default class ApplyFilterOperation extends Operation<TInput, void> {
 		super();
 		this.findContentFilterByIdOperation = new FindByIdOperation(contentFilterRepository);
 		this.filterArticleContentOperation = new FilterArticleContentOperation(articleRepository, rejectedContentRepository);
-		this.getAllArticlesOperation = new GetAllOperation(articleRepository);
 		this.validateInputOperation = new ValidateInputOperation(applyFilterJoiSchema);
 	}
 
@@ -36,7 +35,7 @@ export default class ApplyFilterOperation extends Operation<TInput, void> {
 		const { ruleId } = data;
 		const rule: ContentFilter =
 			await this.findContentFilterByIdOperation.execute(ruleId);
-		const articles = await this.getAllArticlesOperation.execute();
+		const articles = await this.articleRepository.getArticlesWithSeparatedContent();
 		for (const article of articles) {
 			await this.filterArticleContentOperation.execute({ rule, article });
 		}

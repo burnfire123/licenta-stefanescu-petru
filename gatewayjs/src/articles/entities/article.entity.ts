@@ -5,3 +5,11 @@ export type Article = PrismaArticle & {
 	Publication: Publication,
 	trainingData: TrainData[],
 };
+
+export function splitArticleContent(content: string) {
+	return content.split(". ");
+}
+
+export function joinArticleContent(contents: string[]) {
+	return contents.join(". ");
+}

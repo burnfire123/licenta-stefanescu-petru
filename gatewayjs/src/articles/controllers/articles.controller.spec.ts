@@ -64,7 +64,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.create({
 					name: "Article",
-					content: [],
+					content: "",
 					url: "http://url.com",
 					publicationId: publication.id,
 				}),
@@ -74,7 +74,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.create({
 					name: "Article",
-					content: ["Sentence 1"],
+					content: faker.lorem.paragraph(),
 					url: "http://url.com",
 					publicationId: faker.string.uuid(),
 				}),
@@ -90,7 +90,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.create({
 					name: "Article",
-					content: faker.lorem.words().split(" "),
+					content: faker.lorem.paragraph(),
 					url: faker.internet.url(),
 					publicationId: publication.id,
 				}),
@@ -102,7 +102,7 @@ describe(ArticlesController.name, () => {
 				controller.create({
 					publicationId: publication.id,
 					name: faker.lorem.word(),
-					content: faker.lorem.words().split(" "),
+					content: faker.lorem.paragraph(),
 					url: "",
 				}),
 			).rejects.toThrow();
@@ -112,7 +112,7 @@ describe(ArticlesController.name, () => {
 			const result = await controller.create({
 				publicationId: publication.id,
 				name: "Article",
-				content: faker.lorem.words().split(" "),
+				content: faker.lorem.paragraph(),
 				url: "http://www.url.com/",
 			});
 			expect(typeof result.id).toEqual("string");
@@ -130,14 +130,10 @@ describe(ArticlesController.name, () => {
 			const result = await controller.create({
 				publicationId: publication.id,
 				name: faker.lorem.word(),
-				content: [
-					faker.lorem.paragraph(),
-					"Content that will be removed",
-					faker.lorem.paragraph(),
-				],
+				content: `${faker.lorem.sentence()} Content that will be removed. ${faker.lorem.sentence()}`,
 				url: faker.internet.url(),
 			});
-			expect(result.content).toHaveLength(2);
+			expect(result.sentencesCount).toEqual(2);
 		});
 		it("Should create the article if all data is valid, it should add a reference to publication, and it should apply content filter rules on its content for reject action", async () => {
 			await mockContentFilter(databaseService, {
@@ -149,14 +145,10 @@ describe(ArticlesController.name, () => {
 			const result = await controller.create({
 				publicationId: publication.id,
 				name: "Article",
-				content: [
-					"Content that will remain",
-					"Content that will be removed",
-					"Content that should remain",
-				],
+				content: `Content that will remain. Content that will be removed. Content that should remain.`,
 				url: "http://url.com",
 			});
-			expect(result.content).toHaveLength(2);
+			expect(result.sentencesCount).toEqual(2);
 			expect(result.rejectedContent).toHaveLength(1);
 			expect(result.Publication.id).toBe(publication.id);
 			const newPublication = await findOneById<Publication>(
@@ -181,6 +173,8 @@ describe(ArticlesController.name, () => {
 			const { id } = await mockEntity(databaseService);
 			const result = await controller.findById(id);
 			expect(typeof result.id).toBe("string");
+			expect(typeof result.content).toBe("string");
+			expect(typeof result.sentencesCount).toBe("number");
 			expect(result.id).toEqual(id);
 		});
 	});
@@ -191,6 +185,9 @@ describe(ArticlesController.name, () => {
 		it("Should find one element if it is inserted", async () => {
 			await mockEntity(databaseService);
 			const results = await controller.getAll();
+			const element = results[0];
+			expect(typeof element.content).toBe("string");
+			expect(typeof (element as any).sentencesCount).toBe("number");
 			expect(results).toHaveLength(1);
 		});
 		it("Should not find an element if it is deleted", async () => {
@@ -203,7 +200,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(article.id, {
 					name: faker.lorem.paragraph(),
-					content: [],
+					content: "",
 					url: faker.internet.url(),
 					publicationId: article.Publication.id,
 				}),
@@ -214,7 +211,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(article.id, {
 					name: faker.lorem.paragraph(),
-					content: [faker.lorem.paragraph()],
+					content: faker.lorem.paragraph(),
 					url: faker.internet.url(),
 					publicationId: faker.string.uuid(),
 				}),
@@ -230,7 +227,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(article.id, {
 					name: faker.lorem.word(),
-					content: [],
+					content: "",
 					url: faker.internet.url(),
 					publicationId: article.Publication.id,
 				}),
@@ -241,7 +238,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(article.id, {
 					name: null,
-					content: [faker.lorem.paragraph()],
+					content: faker.lorem.paragraph(),
 					url: faker.internet.url(),
 					publicationId: article.Publication.id,
 				}),
@@ -252,7 +249,7 @@ describe(ArticlesController.name, () => {
 			await expect(
 				controller.update(faker.string.uuid(), {
 					name: "Article",
-					content: ["Sentence 1"],
+					content: faker.lorem.sentence(),
 					url: "http://url.com",
 					publicationId: publication.id,
 				}),
@@ -264,7 +261,7 @@ describe(ArticlesController.name, () => {
 				controller.update(article.id, {
 					name: "New publication",
 					url: "http://url.com",
-					content: ["Sentence 1"],
+					content: faker.lorem.sentence(),
 					publicationId: article.Publication.id,
 				}),
 			).resolves.toBeTruthy();
@@ -279,14 +276,10 @@ describe(ArticlesController.name, () => {
 			const result = await controller.update(article.id, {
 				publicationId: article.Publication.id,
 				name: "Article",
-				content: [
-					faker.lorem.paragraph(),
-					"Content that will be removed",
-					faker.lorem.paragraph(),
-				],
+				content: `${faker.lorem.sentence()} Content that will be removed. ${faker.lorem.sentence()}`,
 				url: faker.internet.url(),
 			});
-			expect(result.content).toHaveLength(2);
+			expect(result.sentencesCount).toEqual(2);
 		});
 		it("Should update the article if all data is valid, and it should apply content filter rules on its content for reject action", async () => {
 			await mockContentFilter(databaseService, {
@@ -298,14 +291,10 @@ describe(ArticlesController.name, () => {
 			const result = await controller.update(article.id, {
 				publicationId: article.Publication.id,
 				name: "Article",
-				content: [
-					faker.lorem.paragraph(),
-					"Content that will be removed",
-					faker.lorem.paragraph()
-				],
+				content: `${faker.lorem.sentence()} Content that will be removed. ${faker.lorem.sentence()}`,
 				url: faker.internet.url(),
 			});
-			expect(result.content).toHaveLength(2);
+			expect(result.sentencesCount).toEqual(2);
 			expect(result.rejectedContent).toHaveLength(1);
 		});
 	});
@@ -323,7 +312,7 @@ describe(ArticlesController.name, () => {
 			expect(typeof result.id).toBe("string");
 			expect(result.id).toEqual(id);
 			expect(
-				await getAll<Article>(articleRepository),
+				await getAll<Omit<Article, "content"> & { content: string, sentencesCount: number }>(articleRepository),
 			).toHaveLength(0);
 			await expectControllerToNotDeleteById(controller, id);
 		});

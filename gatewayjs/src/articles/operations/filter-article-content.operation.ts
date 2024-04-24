@@ -3,7 +3,7 @@ import { ContentFilterType } from "../../content-filters/entities/content-filter
 import { ContentFilter } from "../../content-filters/entities/content-filter.entity";
 import { Operation } from "../../generics/operations/operation";
 import { IRejectedContentRepository } from "../../rejected-contents/repositories/interfaces/rejected-content.repository.interface";
-import { Article } from "../entities/article.entity";
+import { Article, joinArticleContent } from "../entities/article.entity";
 import { IArticlesRepository } from "../repositories/interfaces/article.repository.interface";
 
 type TInput = {
@@ -49,7 +49,7 @@ export class FilterArticleContentOperation extends Operation<TInput, TOutput> {
 			rule,
 		);
 		const updatedArticle = await this.articleRepository.update(article.id, {
-			content: remaining,
+			content: joinArticleContent(remaining),
 		});
 		if (rule.matchAction === ContentFilterMatchAction.reject) {
 			await Promise.all(

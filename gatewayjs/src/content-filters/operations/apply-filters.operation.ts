@@ -12,13 +12,12 @@ export default class ApplyFiltersOperation extends Operation<void, void> {
 	private getAllArticlesOperation: GetAllOperation<Article>;
 	private filterArticleContentOperation: FilterArticleContentOperation;
 	constructor(
-		articleRepository: IArticlesRepository,
+		private readonly articleRepository: IArticlesRepository,
 		contentFilterRepository: IContentFilterRepository,
 		rejectedContentRepository: IRejectedContentRepository
 	) {
 		super();
 		this.getContentFiltersGroupedByMatchActionOperation = new GetContentFiltersGroupedByMatchActionOperation(contentFilterRepository);
-		this.getAllArticlesOperation = new GetAllOperation(articleRepository);
 		this.filterArticleContentOperation = new FilterArticleContentOperation(articleRepository, rejectedContentRepository);
 	}
 
@@ -26,7 +25,7 @@ export default class ApplyFiltersOperation extends Operation<void, void> {
 		const { delete: deleteRules, reject: rejectRules } =
 			await this.getContentFiltersGroupedByMatchActionOperation.execute();
 		const articles: Article[] =
-			await this.getAllArticlesOperation.execute();
+			await this.articleRepository.getArticlesWithSeparatedContent();
 		for (const rule of deleteRules) {
 			for (const article of articles) {
 				await this.filterArticleContentOperation.execute({
@@ -35,7 +34,7 @@ export default class ApplyFiltersOperation extends Operation<void, void> {
 				});
 			}
 		}
-		const newArticles: Article[] = await this.getAllArticlesOperation.execute();
+		const newArticles: Article[] = await this.articleRepository.getArticlesWithSeparatedContent();
 		for (const rule of rejectRules) {
 			for (const article of newArticles) {
 				await this.filterArticleContentOperation.execute({
