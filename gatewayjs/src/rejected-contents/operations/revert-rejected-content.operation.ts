@@ -19,15 +19,13 @@ export default class RevertRejectedContentOperation extends Operation<
 	) {
 		super();
 		this.findRejectedContentByIdOperation = new FindByIdOperation(rejectedContentRepository);
-		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
 		this.deleteRejectedContentOperation = new DeleteOperation(rejectedContentRepository);
 	}
 	private readonly findRejectedContentByIdOperation: FindByIdOperation<RejectedContent>;
-	private readonly findArticleByIdOperation: FindByIdOperation<Article>;
 	private readonly deleteRejectedContentOperation: DeleteOperation<RejectedContent>;
 	async execute(id: string): Promise<RejectedContent> {
 		const rejectedContent = await this.findRejectedContentByIdOperation.execute(id);
-		const article = await this.findArticleByIdOperation.execute(
+		const article = await this.articleRepository.getArticleWithSeparatedContentById(
 			rejectedContent.articleId,
 		);
 		article.content.push(rejectedContent.content);

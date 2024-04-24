@@ -18,10 +18,14 @@ import { ArticlesRepository } from "../repositories/article.repository";
 import { IArticlesRepository } from "../repositories/interfaces/article.repository.interface";
 import { IArticleService } from "./interfaces/article.interface";
 import { articleJoiSchema } from "../dto/article.joischema";
+import { Operation } from "../../generics/operations/operation";
+import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
+import GetAllOperation from "../../generics/operations/crud/get-all.operation";
+import { WithId } from "../../generics/types/with-id.type";
+import DeleteOperation from "../../generics/operations/crud/delete.operation";
 
 @Injectable()
 export class ArticlesService
-	extends CRUDService<Article, CreateArticleDto, UpdateArticleDto>
 	implements IArticleService {
 	constructor(
 		@Inject(ArticlesRepository) articleRepository: IArticlesRepository,
@@ -33,7 +37,6 @@ export class ArticlesService
 		@Inject(RejectedContentRepository)
 		rejectedContentRepository: IRejectedContentRepository,
 	) {
-		super(articleRepository, articleJoiSchema);
 		this.createOperation = new ArticleCreateOperation(
 			articleRepository,
 			articleJoiSchema,
@@ -50,5 +53,28 @@ export class ArticlesService
 			contentFilterRepository,
 			rejectedContentRepository,
 		);
+		this.findByIdOperation = new FindByIdOperation(articleRepository);
+		this.getAllOperation = new GetAllOperation(articleRepository);
+		this.deleteOperation = new DeleteOperation(articleRepository);
+	}
+	private readonly createOperation: Operation<CreateArticleDto, Omit<Article, "content"> & { content: string, sentencesCount: number }>;
+	private readonly updateOperation: Operation<WithId<UpdateArticleDto>, Omit<Article, "content"> & { content: string, sentencesCount: number }>
+	private readonly findByIdOperation: FindByIdOperation<Omit<Article, "content"> & { content: string, sentencesCount: number }>;
+	private readonly getAllOperation: GetAllOperation<Omit<Article, "content"> & { content: string, sentencesCount: number }>;
+	private readonly deleteOperation: DeleteOperation<Omit<Article, "content"> & { content: string, sentencesCount: number }>;
+	create(data: CreateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+		return this.createOperation.execute(data);
+	}
+	update(id: string, data: UpdateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+		return this.updateOperation.execute({ ...data, id });
+	}
+	getAll(): Promise<(Omit<Article, "content"> & { content: string, sentencesCount: number })[]> {
+		return this.getAllOperation.execute();
+	}
+	findById(id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+		return this.findByIdOperation.execute(id);
+	}
+	delete(id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+		return this.deleteOperation.execute(id);
 	}
 }

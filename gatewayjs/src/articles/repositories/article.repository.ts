@@ -2,7 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseService } from "../../database/database.service";
 import { CreateArticleDto } from "../dto/create-article.dto";
 import { UpdateArticleDto } from "../dto/update-article.dto";
-import { Article, splitArticleContent } from "../entities/article.entity";
+import { Article, joinArticleContent, splitArticleContent } from "../entities/article.entity";
 import { IArticlesRepository } from "./interfaces/article.repository.interface";
 
 @Injectable()
@@ -10,7 +10,7 @@ export class ArticlesRepository
 	implements IArticlesRepository {
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
 	}
-	findById(id: string): Promise<Article> {
+	getArticleWithSeparatedContentById(id: string): Promise<Article> {
 		return this.databaseService.article.findFirst({
 			where: {
 				id
@@ -22,7 +22,7 @@ export class ArticlesRepository
 			}
 		});
 	}
-	getAll(): Promise<Article[]> {
+	getArticlesWithSeparatedContent(): Promise<Article[]> {
 		return this.databaseService.article.findMany({
 			include: {
 				rejectedContent: true,
@@ -31,8 +31,8 @@ export class ArticlesRepository
 			}
 		});
 	}
-	delete(id: string): Promise<Article> {
-		return this.databaseService.article.delete({
+	async findById(id: string): Promise<Omit<Article, "content"> & { content: string; sentencesCount: number; }> {
+		const result = await this.databaseService.article.findFirst({
 			where: {
 				id
 			},
@@ -42,6 +42,66 @@ export class ArticlesRepository
 				trainingData: true,
 			}
 		});
+		if (!result) {
+			return null;
+		}
+		return {
+			id,
+			content: joinArticleContent(result.content),
+			sentencesCount: result.content.length,
+			description: result.description,
+			name: result.name,
+			Publication: result.Publication,
+			publicationId: result.publicationId,
+			rejectedContent: result.rejectedContent,
+			trainingData: result.trainingData,
+			url: result.url,
+		}
+	}
+	async getAll(): Promise<(Omit<Article, "content"> & { content: string, sentencesCount: number })[]> {
+		const result = await this.databaseService.article.findMany({
+			include: {
+				rejectedContent: true,
+				Publication: true,
+				trainingData: true,
+			}
+		});
+		return result.map(article => ({
+			id: article.id,
+			content: joinArticleContent(article.content),
+			sentencesCount: article.content.length,
+			description: article.description,
+			name: article.name,
+			Publication: article.Publication,
+			publicationId: article.publicationId,
+			rejectedContent: article.rejectedContent,
+			trainingData: article.trainingData,
+			url: article.url,
+		}));
+	}
+	async delete(id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+		const result = await this.databaseService.article.delete({
+			where: {
+				id
+			},
+			include: {
+				rejectedContent: true,
+				Publication: true,
+				trainingData: true,
+			}
+		});
+		return {
+			id: result.id,
+			content: joinArticleContent(result.content),
+			sentencesCount: result.content.length,
+			description: result.description,
+			name: result.name,
+			Publication: result.Publication,
+			publicationId: result.publicationId,
+			rejectedContent: result.rejectedContent,
+			trainingData: result.trainingData,
+			url: result.url,
+		};
 	}
 	async create(data: CreateArticleDto): Promise<Article> {
 		const result = await this.databaseService.article.create({
