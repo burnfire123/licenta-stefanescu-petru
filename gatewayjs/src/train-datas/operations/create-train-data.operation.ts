@@ -3,11 +3,11 @@ import Joi from "joi";
 import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import { Article } from "../../articles/entities/article.entity";
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
-import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
 import { CreateTrainDataDto } from "../dto/create-train-data.dto";
 import { TrainData } from "../entities/train-data.entity";
 import { ITrainDataRepository } from "../repositories/interfaces/train-data.repository.interface";
+import { GetArticleWithSeparatedContentByIdOperation } from "../../articles/operations/get-article-with-separated-content-by-id.operation";
 
 type TInput = CreateTrainDataDto;
 type TOutput = TrainData;
@@ -19,11 +19,11 @@ export class CreateTrainDataOperation extends Operation<TInput, TOutput> {
 		articleRepository: IArticlesRepository,
 	) {
 		super();
-		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
 		this.validateInputOperation = new ValidateInputOperation(trainDataJoiSchema);
+		this.findArticleByIdOperation = new GetArticleWithSeparatedContentByIdOperation(articleRepository);
 	}
-	private readonly findArticleByIdOperation: FindByIdOperation<Article>;
 	private readonly validateInputOperation: ValidateInputOperation<TInput>;
+	private readonly findArticleByIdOperation: GetArticleWithSeparatedContentByIdOperation;
 	private paragraphExistsInArticle(
 		paragraph: string,
 		article: Article,

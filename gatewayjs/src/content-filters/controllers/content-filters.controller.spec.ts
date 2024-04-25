@@ -5,7 +5,7 @@ import { ContentFiltersModule } from "../content-filters.module";
 import { ContentFilterType } from "../entities/content-filter-type.entity";
 import { ContentFilterMatchAction } from "../entities/content-filter-match-action.entity";
 import { faker } from "@faker-js/faker";
-import { Article } from "../../articles/entities/article.entity";
+import { Article, joinArticleContent } from "../../articles/entities/article.entity";
 import { ArticlesRepository } from "../../articles/repositories/article.repository";
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
 import { INestApplication, NotFoundException } from "@nestjs/common";
@@ -74,12 +74,12 @@ describe(ContentFiltersController.name, () => {
 		});
 		it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should add rejected contents for type exact", async () => {
 			const article1 = await mockArticle(databaseService, {
-				content: ["Content to stay", "Content to remove"],
+				content: joinArticleContent(["Content to stay", "Content to remove"]),
 				name: faker.lorem.word(),
 				url: faker.internet.url(),
 			});
 			const article2 = await mockArticle(databaseService, {
-				content: ["Content to remove", "One content to stay"],
+				content: joinArticleContent(["Content to remove", "One content to stay"]),
 				name: faker.lorem.word(),
 				url: faker.internet.url(),
 			});
@@ -96,13 +96,13 @@ describe(ContentFiltersController.name, () => {
 		it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should add rejected contents for type regex", async () => {
 			const publication = await mockPublication(databaseService);
 			const article1 = await mockArticle(databaseService, {
-				content: ["Content to stay", "Content to remove 123"],
+				content: joinArticleContent(["Content to stay", "Content to remove 123"]),
 				name: "",
 				url: "",
 				publicationId: publication.id,
 			});
 			const article2 = await mockArticle(databaseService, {
-				content: ["Content to 4444 remove", "One content to stay"],
+				content: joinArticleContent(["Content to 4444 remove", "One content to stay"]),
 				name: "",
 				url: "",
 				publicationId: publication.id,
@@ -120,13 +120,13 @@ describe(ContentFiltersController.name, () => {
 		it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should delete contents for type exact", async () => {
 			const publication = await mockPublication(databaseService);
 			const article1 = await mockArticle(databaseService, {
-				content: ["Content to stay", "Content to remove"],
+				content: joinArticleContent(["Content to stay", "Content to remove"]),
 				name: "",
 				url: "",
 				publicationId: publication.id,
 			});
 			const article2 = await mockArticle(databaseService, {
-				content: ["Content to remove", "One content to stay"],
+				content: joinArticleContent(["Content to remove", "One content to stay"]),
 				name: "",
 				url: "",
 				publicationId: publication.id,
@@ -138,29 +138,29 @@ describe(ContentFiltersController.name, () => {
 				matchAction: ContentFilterMatchAction.delete,
 			});
 			expect(result.rejectedContent).toHaveLength(0);
-			const newArticle1 = await findOneById<Article>(
+			const newArticle1 = await findOneById(
 				articleRepository,
 				article1.id,
 			);
-			const newArticle2 = await findOneById<Article>(
+			const newArticle2 = await findOneById(
 				articleRepository,
 				article2.id,
 			);
-			expect(newArticle1.content).toHaveLength(1);
+			expect(newArticle1.sentencesCount).toEqual(1);
 			expect(newArticle1.rejectedContent).toHaveLength(0);
-			expect(newArticle2.content).toHaveLength(1);
+			expect(newArticle2.sentencesCount).toEqual(1);
 			expect(newArticle2.rejectedContent).toHaveLength(0);
 		});
 		it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should delete contents for type regex", async () => {
 			const publication = await mockPublication(databaseService);
 			const article1 = await mockArticle(databaseService, {
-				content: ["Content to stay", "A!123 content to remove"],
+				content: ["Content to stay", "A!123 content to remove"].join(". "),
 				name: "",
 				url: "",
 				publicationId: publication.id,
 			});
 			const article2 = await mockArticle(databaseService, {
-				content: ["@!4444 content to remove", "One content to stay"],
+				content: ["@!4444 content to remove", "One content to stay"].join(". "),
 				name: "",
 				url: "",
 				publicationId: publication.id,
@@ -172,17 +172,17 @@ describe(ContentFiltersController.name, () => {
 				matchAction: ContentFilterMatchAction.delete,
 			});
 			expect(result.rejectedContent).toHaveLength(0);
-			const newArticle1 = await findOneById<Article>(
+			const newArticle1 = await findOneById(
 				articleRepository,
 				article1.id,
 			);
-			const newArticle2 = await findOneById<Article>(
+			const newArticle2 = await findOneById(
 				articleRepository,
 				article2.id,
 			);
-			expect(newArticle1.content).toHaveLength(1);
+			expect(newArticle1.sentencesCount).toEqual(1);
 			expect(newArticle1.rejectedContent).toHaveLength(0);
-			expect(newArticle2.content).toHaveLength(1);
+			expect(newArticle2.sentencesCount).toEqual(1);
 			expect(newArticle2.rejectedContent).toHaveLength(0);
 		});
 	});
@@ -263,13 +263,13 @@ describe(ContentFiltersController.name, () => {
 			const publication = await mockPublication(databaseService);
 			await Promise.all([
 				mockArticle(databaseService, {
-					content: ["Content 1", "content 2", "Content to remove"],
+					content: ["Content 1", "content 2", "Content to remove"].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
 				}),
 				mockArticle(databaseService, {
-					content: ["Content 3", "Content to remove", "Content to remove"],
+					content: ["Content 3", "Content to remove", "Content to remove"].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
@@ -278,18 +278,18 @@ describe(ContentFiltersController.name, () => {
 					content: [
 						"Content to remove",
 						"Sentence that represents an article content",
-					],
+					].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
 				}),
 			]);
 			await controller.applyFilter({ ruleId: contentFilter.id });
-			const articles = await getAll<Article>(
+			const articles = await getAll(
 				articleRepository,
 			);
 			expect(
-				articles.find((a) => a.content.find((c) => c === "Content to remove")),
+				articles.find((a) => a.content.includes("Content to remove")),
 			).toBeUndefined();
 			expect(
 				articles.find((a) => a.rejectedContent.length !== 0),
@@ -304,13 +304,13 @@ describe(ContentFiltersController.name, () => {
 			const publication = await mockPublication(databaseService);
 			await Promise.all([
 				mockArticle(databaseService, {
-					content: ["Content 1", "content 2", "Content to remove"],
+					content: ["Content 1", "content 2", "Content to remove"].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
 				}),
 				mockArticle(databaseService, {
-					content: ["Content 3", "Content to remove", "Content to remove"],
+					content: ["Content 3", "Content to remove", "Content to remove"].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
@@ -319,18 +319,18 @@ describe(ContentFiltersController.name, () => {
 					content: [
 						"Content to remove",
 						"Sentence that represents an article content",
-					],
+					].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
 				}),
 			]);
 			await controller.applyFilter({ ruleId: contentFilter.id });
-			const articles = await getAll<Article>(
+			const articles = await getAll(
 				articleRepository,
 			);
 			expect(
-				articles.find((a) => a.content.find((c) => /^Content to/.test(c))),
+				articles.find((a) => a.content.startsWith("Content to")),
 			).toBeUndefined();
 			expect(
 				articles.find((a) => a.rejectedContent.length !== 0),
@@ -345,13 +345,13 @@ describe(ContentFiltersController.name, () => {
 			const publication = await mockPublication(databaseService);
 			await Promise.all([
 				mockArticle(databaseService, {
-					content: ["Content 1", "content 2", "Content to remove"],
+					content: ["Content 1", "content 2", "Content to remove"].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id
 				}),
 				mockArticle(databaseService, {
-					content: ["Content 3", "Content to remove", "Content to remove"],
+					content: ["Content 3", "Content to remove", "Content to remove"].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id
@@ -360,18 +360,18 @@ describe(ContentFiltersController.name, () => {
 					content: [
 						"Content to remove",
 						"Sentence that represents an article content",
-					],
+					].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
 				}),
 			]);
 			await controller.applyFilter({ ruleId: contentFilter.id });
-			const articles = await getAll<Article>(
+			const articles = await getAll(
 				articleRepository,
 			);
 			expect(
-				articles.find((a) => a.content.find((c) => c === "Content to remove")),
+				articles.find((a) => a.content.includes("Content to remove")),
 			).toBeUndefined();
 			expect(
 				articles.find((a) => a.rejectedContent.length === 0),
@@ -386,13 +386,13 @@ describe(ContentFiltersController.name, () => {
 			const publication = await mockPublication(databaseService);
 			await Promise.all([
 				mockArticle(databaseService, {
-					content: ["Content 1", "content 2", "Content to remove"],
+					content: ["Content 1", "content 2", "Content to remove"].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
 				}),
 				mockArticle(databaseService, {
-					content: ["Content 3", "Content to remove", "Content to remove"],
+					content: ["Content 3", "Content to remove", "Content to remove"].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
@@ -401,18 +401,18 @@ describe(ContentFiltersController.name, () => {
 					content: [
 						"Content to remove",
 						"Sentence that represents an article content",
-					],
+					].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
 				}),
 			]);
 			await controller.applyFilter({ ruleId: contentFilter.id });
-			const articles = await getAll<Article>(
+			const articles = await getAll(
 				articleRepository,
 			);
 			expect(
-				articles.find((a) => a.content.find((c) => /^Content to/.test(c))),
+				articles.find((a) => a.content.startsWith("Content to")),
 			).toBeUndefined();
 			expect(
 				articles.find((a) => a.rejectedContent.length === 0),
@@ -424,13 +424,13 @@ describe(ContentFiltersController.name, () => {
 			const publication = await mockPublication(databaseService);
 			await Promise.all([
 				mockArticle(databaseService, {
-					content: ["Content that should be rejected"],
+					content: "Content that should be rejected",
 					name: "",
 					url: "",
 					publicationId: publication.id,
 				}),
 				mockArticle(databaseService, {
-					content: ["Content that shouldn't be rejected"],
+					content: "Content that shouldn't be rejected",
 					name: "",
 					url: "",
 					publicationId: publication.id,
@@ -439,7 +439,7 @@ describe(ContentFiltersController.name, () => {
 					content: [
 						"Exact match content",
 						"Exact match content that should be deleted",
-					],
+					].join(". "),
 					name: "",
 					url: "",
 					publicationId: publication.id,
@@ -464,12 +464,12 @@ describe(ContentFiltersController.name, () => {
 				}),
 			]);
 			await controller.applyFilters();
-			const articles = await getAll<Article>(
+			const articles = await getAll(
 				articleRepository,
 			);
 			expect(
 				articles.some((a) =>
-					a.content.find((c) => c === "Content that shouldn't be rejected"),
+					a.content.includes("Content that shouldn't be rejected"),
 				),
 			).toBe(true);
 			await expect(

@@ -107,7 +107,7 @@ describe("RejectedContentsController", () => {
 			).resolves.toMatchObject({
 				id: rejectedContent.id,
 			});
-			const newArticle = await findOneById<Article>(
+			const newArticle = await findOneById(
 				articleRepository,
 				rejectedContent.articleId,
 			);
@@ -144,13 +144,13 @@ describe("RejectedContentsController", () => {
 			await expect(
 				controller.revertRejectedContent(rejectedContent.id),
 			).resolves.toBeTruthy();
-			const newArticle = await findOneById<Article>(
+			const newArticle = await findOneById(
 				articleRepository,
 				rejectedContent.articleId,
 			);
 			expect(newArticle.rejectedContent).toHaveLength(0);
-			expect(newArticle.content).toHaveLength(2);
-			expect(newArticle.content.some((c) => c === content)).toBe(true);
+			expect(newArticle.sentencesCount).toEqual(2);
+			expect(newArticle.content.includes(content)).toBe(true);
 			const newContentFilter = await findOneById<ContentFilter>(
 				contentFilterRepository,
 				rejectedContent.contentFilterId,

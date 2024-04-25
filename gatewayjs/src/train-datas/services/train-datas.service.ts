@@ -1,5 +1,4 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Article } from "../../articles/entities/article.entity";
 import { ArticlesRepository } from "../../articles/repositories/article.repository";
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
 import CRUDService from "../../generics/services/crud.service";
