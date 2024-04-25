@@ -73,7 +73,7 @@ export class RecursiveCrawler {
         this._sendPayload({
           title,
           url: urlToVisit,
-          content: paragraphs
+          content: paragraphs.join(". ")
         });
         Logger.log(`Visited ${urlToVisit}`);
         navigationStack.push(...filteredLinks);
