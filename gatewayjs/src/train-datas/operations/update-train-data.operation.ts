@@ -10,6 +10,7 @@ import { WithId } from "../../generics/types/with-id.type";
 import { UpdateTrainDataDto } from "../dto/update-train-data.dto";
 import { TrainData } from "../entities/train-data.entity";
 import { ITrainDataRepository } from "../repositories/interfaces/train-data.repository.interface";
+import { GetArticleWithSeparatedContentByIdOperation } from "../../articles/operations/get-article-with-separated-content-by-id.operation";
 
 type TInput = WithId<UpdateTrainDataDto>;
 type TOutput = TrainData;
@@ -21,15 +22,15 @@ export class UpdateTrainDataOperation extends Operation<TInput, TOutput> {
 		articleRepository: IArticlesRepository,
 	) {
 		super();
-		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
 		this.validateIdOperation = new ValidateIdOperation();
 		this.validateInputOperation = new ValidateInputOperation(trainDataJoiSchema);
 		this.findByIdOperation = new FindByIdOperation(trainDataRepository);
+		this.findArticleByIdOperation = new GetArticleWithSeparatedContentByIdOperation(articleRepository);
 	}
-	private readonly findArticleByIdOperation: FindByIdOperation<Article>;
 	private readonly validateIdOperation: ValidateIdOperation;
 	private readonly validateInputOperation: ValidateInputOperation<TInput>;
 	private readonly findByIdOperation: FindByIdOperation<TrainData>;
+	private readonly findArticleByIdOperation: GetArticleWithSeparatedContentByIdOperation;
 	private paragraphExistsInArticle(
 		paragraph: string,
 		article: Article,

@@ -1,7 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { ConflictException, INestApplication, NotFoundException } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
-import { Article } from "../../articles/entities/article.entity";
+import { splitArticleContent } from "../../articles/entities/article.entity";
 import { ArticlesRepository } from "../../articles/repositories/article.repository";
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
 import { DatabaseService } from "../../database/database.service";
@@ -87,33 +87,33 @@ describe("TrainDatasController", () => {
 		it("Should create the train data if provided data is correct", async () => {
 			const paragraph = faker.lorem.paragraph();
 			const article = await mockArticle(databaseService, {
-				content: [paragraph],
+				content: paragraph,
 			});
 			await expect(
 				controller.create({
 					articleId: article.id,
-					paragraph,
+					paragraph: splitArticleContent(paragraph)[0],
 					labels: {
 						happy: 1
 					},
 				}),
 			).resolves.toMatchObject({
-				paragraph,
+				paragraph: splitArticleContent(paragraph)[0],
 			});
 		});
 		it("Should create the train data and update article's references", async () => {
 			const paragraph = faker.lorem.paragraph();
 			const article = await mockArticle(databaseService, {
-				content: [paragraph],
+				content: paragraph,
 			});
 			await controller.create({
 				articleId: article.id,
-				paragraph,
+				paragraph: splitArticleContent(paragraph)[0],
 				labels: {
 					happy: 1
 				},
 			});
-			const newArticle = await findOneById<Article>(
+			const newArticle = await findOneById(
 				articleRepository,
 				article.id,
 			);
@@ -230,7 +230,7 @@ describe("TrainDatasController", () => {
 		it("Should find the train data if provided id is correct, delete it, and delete reference from article", async () => {
 			const trainData = await mockTrainData(databaseService);
 			await expect(controller.delete(trainData.id)).resolves.toBeTruthy();
-			const newArticle = await findOneById<Article>(
+			const newArticle = await findOneById(
 				articleRepository,
 				trainData.sourceArticle.id,
 			);
