@@ -13,4 +13,5 @@ export interface IContentFilterRepository
 		reject: Omit<ContentFilter, "rejectedContent">[];
 		delete: Omit<ContentFilter, "rejectedContent">[];
 	}>;
+	increaseUsageCounter(ruleId: string, value: number): Promise<void>;
 }
