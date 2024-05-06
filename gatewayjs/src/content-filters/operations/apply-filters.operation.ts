@@ -18,7 +18,7 @@ export default class ApplyFiltersOperation extends Operation<void, void> {
 	) {
 		super();
 		this.getContentFiltersGroupedByMatchActionOperation = new GetContentFiltersGroupedByMatchActionOperation(contentFilterRepository);
-		this.filterArticleContentOperation = new FilterArticleContentOperation(articleRepository, rejectedContentRepository);
+		this.filterArticleContentOperation = new FilterArticleContentOperation(articleRepository, rejectedContentRepository, contentFilterRepository);
 	}
 
 	async execute(): Promise<void> {

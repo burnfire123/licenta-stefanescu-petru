@@ -26,7 +26,7 @@ export default class ApplyFilterOperation extends Operation<TInput, void> {
 	) {
 		super();
 		this.findContentFilterByIdOperation = new FindByIdOperation(contentFilterRepository);
-		this.filterArticleContentOperation = new FilterArticleContentOperation(articleRepository, rejectedContentRepository);
+		this.filterArticleContentOperation = new FilterArticleContentOperation(articleRepository, rejectedContentRepository, contentFilterRepository);
 		this.validateInputOperation = new ValidateInputOperation(applyFilterJoiSchema);
 	}
 

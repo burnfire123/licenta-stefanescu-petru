@@ -45,6 +45,7 @@ export class ArticleCreateOperation extends Operation<
 		this.filterArticleContentOperation = new FilterArticleContentOperation(
 			articleRepository,
 			rejectedContentRepository,
+			contentFilterRepository
 		);
 	}
 	async execute(data: CreateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {

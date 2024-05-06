@@ -45,6 +45,7 @@ export class ArticleUpdateOperation extends Operation<TInput, TOutput> {
 		this.filterArticleContentOperation = new FilterArticleContentOperation(
 			articleRepository,
 			rejectedContentRepository,
+			contentFilterRepository
 		);
 		this.findArticleByIdOperation = new FindByIdOperation(articleRepository);
 	}
