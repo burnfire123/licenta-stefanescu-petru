@@ -24,12 +24,15 @@ import { PublicationRepository } from "../../publications/repositories/publicati
 import { DatabaseService } from "../../database/database.service";
 import { IArticlesRepository } from "../repositories/interfaces/article.repository.interface";
 import { IPublicationRepository } from "../../publications/repositories/interfaces/publication.repository.interface";
+import { IContentFilterRepository } from "../../content-filters/repositories/interfaces/content-filter.repository.interface";
+import { ContentFilterRepository } from "../../content-filters/repositories/content-filter.repository";
 
 describe(ArticlesController.name, () => {
 	let controller: ArticlesController;
 	let databaseService: DatabaseService;
 	let articleRepository: IArticlesRepository;
 	let publicationRepository: IPublicationRepository;
+	let contentFilterRepository: IContentFilterRepository;
 	let app: INestApplication;
 	const mockEntity = mockArticle;
 
@@ -42,6 +45,7 @@ describe(ArticlesController.name, () => {
 		databaseService = module.get<DatabaseService>(DatabaseService);
 		articleRepository = module.get<IArticlesRepository>(ArticlesRepository);
 		publicationRepository = module.get<IPublicationRepository>(PublicationRepository);
+		contentFilterRepository = module.get<IContentFilterRepository>(ContentFilterRepository);
 		app = module.createNestApplication();
 	});
 	afterAll(async () => {
@@ -121,7 +125,7 @@ describe(ArticlesController.name, () => {
 			expect(all.length).toEqual(1);
 		});
 		it("Should create the article if all data is valid, and it should apply content filter rules on its content for delete action", async () => {
-			await mockContentFilter(databaseService, {
+			const contentFilter = await mockContentFilter(databaseService, {
 				value: "Content that will be removed",
 				type: ContentFilterType.exact,
 				matchAction: ContentFilterMatchAction.delete
@@ -134,6 +138,8 @@ describe(ArticlesController.name, () => {
 				url: faker.internet.url(),
 			});
 			expect(result.sentencesCount).toEqual(2);
+			const newContentFilter = await findOneById(contentFilterRepository, contentFilter.id);
+			expect(newContentFilter.usageCounter).toEqual(1);
 		});
 		it("Should create the article if all data is valid, it should add a reference to publication, and it should apply content filter rules on its content for reject action", async () => {
 			await mockContentFilter(databaseService, {

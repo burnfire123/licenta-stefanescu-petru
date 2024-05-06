@@ -138,6 +138,7 @@ model ContentFilter {
   value           String
   matchAction     ContentFilterMatchAction
   rejectedContent RejectedContent[]
+  usageCounter    Int                      @default(0)
 }
 
 enum ContentFilterType {

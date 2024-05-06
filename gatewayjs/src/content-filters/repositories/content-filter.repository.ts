@@ -14,6 +14,12 @@ export class ContentFilterRepository
 		private readonly databaseService: DatabaseService,
 	) {
 	}
+	async increaseUsageCounter(ruleId: string, value: number): Promise<void> {
+		const rule = await this.findById(ruleId);
+		await this.update(ruleId, {
+			usageCounter: rule.usageCounter + value,
+		});
+	}
 	findById(id: string): Promise<ContentFilter> {
 		return this.databaseService.contentFilter.findFirst({
 			where: {
@@ -87,6 +93,7 @@ export class ContentFilterRepository
 				name: data.name,
 				type: data.type,
 				value: data.value,
+				usageCounter: data.usageCounter,
 			},
 			include: {
 				rejectedContent: true,

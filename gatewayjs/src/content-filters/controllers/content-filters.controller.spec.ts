@@ -63,14 +63,16 @@ describe(ContentFiltersController.name, () => {
 			).rejects.toThrow();
 		});
 		it("Should create the content filter if provided data is correct", async () => {
-			await expect(
-				controller.create({
-					name: "filter",
-					type: ContentFilterType.exact,
-					value: "content",
-					matchAction: ContentFilterMatchAction.delete,
-				}),
-			).resolves.toBeTruthy();
+			const result = await controller.create({
+				name: "filter",
+				type: ContentFilterType.exact,
+				value: "content",
+				matchAction: ContentFilterMatchAction.delete,
+			});
+			expect(
+				result
+			).toBeTruthy();
+			expect(result.usageCounter).toEqual(0);
 		});
 		it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should add rejected contents for type exact", async () => {
 			const article1 = await mockArticle(databaseService, {
@@ -90,6 +92,7 @@ describe(ContentFiltersController.name, () => {
 				matchAction: ContentFilterMatchAction.reject,
 			});
 			expect(result.rejectedContent).toHaveLength(2);
+			expect(result.usageCounter).toEqual(2);
 			expect(result.rejectedContent[0].articleId).toEqual(article1.id);
 			expect(result.rejectedContent[1].articleId).toEqual(article2.id);
 		});
@@ -114,6 +117,7 @@ describe(ContentFiltersController.name, () => {
 				matchAction: ContentFilterMatchAction.reject,
 			});
 			expect(result.rejectedContent).toHaveLength(2);
+			expect(result.usageCounter).toEqual(2);
 			expect([article1.id, article2.id]).toContain(result.rejectedContent[0].articleId);
 			expect([article1.id, article2.id]).toContain(result.rejectedContent[1].articleId);
 		});
@@ -146,6 +150,7 @@ describe(ContentFiltersController.name, () => {
 				articleRepository,
 				article2.id,
 			);
+			expect(result.usageCounter).toEqual(2);
 			expect(newArticle1.sentencesCount).toEqual(1);
 			expect(newArticle1.rejectedContent).toHaveLength(0);
 			expect(newArticle2.sentencesCount).toEqual(1);
@@ -180,6 +185,7 @@ describe(ContentFiltersController.name, () => {
 				articleRepository,
 				article2.id,
 			);
+			expect(result.usageCounter).toEqual(2);
 			expect(newArticle1.sentencesCount).toEqual(1);
 			expect(newArticle1.rejectedContent).toHaveLength(0);
 			expect(newArticle2.sentencesCount).toEqual(1);
@@ -288,6 +294,8 @@ describe(ContentFiltersController.name, () => {
 			const articles = await getAll(
 				articleRepository,
 			);
+			const newContentFilter = await findOneById(contentFilterRepository, contentFilter.id);
+			expect(newContentFilter.usageCounter).toEqual(4);
 			expect(
 				articles.find((a) => a.content.includes("Content to remove")),
 			).toBeUndefined();
@@ -329,6 +337,8 @@ describe(ContentFiltersController.name, () => {
 			const articles = await getAll(
 				articleRepository,
 			);
+			const newContentFilter = await findOneById(contentFilterRepository, contentFilter.id);
+			expect(newContentFilter.usageCounter).toEqual(4);
 			expect(
 				articles.find((a) => a.content.startsWith("Content to")),
 			).toBeUndefined();
@@ -370,6 +380,8 @@ describe(ContentFiltersController.name, () => {
 			const articles = await getAll(
 				articleRepository,
 			);
+			const newContentFilter = await findOneById(contentFilterRepository, contentFilter.id);
+			expect(newContentFilter.usageCounter).toEqual(4);
 			expect(
 				articles.find((a) => a.content.includes("Content to remove")),
 			).toBeUndefined();
@@ -411,6 +423,8 @@ describe(ContentFiltersController.name, () => {
 			const articles = await getAll(
 				articleRepository,
 			);
+			const newContentFilter = await findOneById(contentFilterRepository, contentFilter.id);
+			expect(newContentFilter.usageCounter).toEqual(4);
 			expect(
 				articles.find((a) => a.content.startsWith("Content to")),
 			).toBeUndefined();

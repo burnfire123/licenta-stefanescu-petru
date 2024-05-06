@@ -1,3 +1,4 @@
+import { IContentFilterRepository } from "../../content-filters/repositories/interfaces/content-filter.repository.interface";
 import { ContentFilterMatchAction } from "../../content-filters/entities/content-filter-match-action.entity";
 import { ContentFilterType } from "../../content-filters/entities/content-filter-type.entity";
 import { ContentFilter } from "../../content-filters/entities/content-filter.entity";
@@ -17,15 +18,17 @@ export class FilterArticleContentOperation extends Operation<TInput, TOutput> {
 	constructor(
 		private articleRepository: IArticlesRepository,
 		private rejectedContentRepository: IRejectedContentRepository,
+		private contentFilterRepository: IContentFilterRepository,
 	) {
 		super();
 	}
 	private getArticlesRejectedContent(
 		article: Article,
 		contentFilter: Omit<ContentFilter, "rejectedContent">,
-	): { remaining: string[]; rejected: string[] } {
+	): { remaining: string[]; rejected: string[]; usageCounter: number } {
 		const remainingContent = [],
 			rejectedContent = [];
+		let usageCounter = 0;
 		const { type, value } = contentFilter;
 		for (const paragraph of article.content) {
 			if (
@@ -33,6 +36,7 @@ export class FilterArticleContentOperation extends Operation<TInput, TOutput> {
 				(type === ContentFilterType.regex && new RegExp(value).test(paragraph))
 			) {
 				rejectedContent.push(paragraph);
+				usageCounter++;
 			} else {
 				remainingContent.push(paragraph);
 			}
@@ -40,11 +44,12 @@ export class FilterArticleContentOperation extends Operation<TInput, TOutput> {
 		return {
 			remaining: remainingContent,
 			rejected: rejectedContent,
+			usageCounter
 		};
 	}
 	async execute(data: TInput): Promise<TOutput> {
 		const { article, rule } = data;
-		const { remaining, rejected } = this.getArticlesRejectedContent(
+		const { remaining, rejected, usageCounter } = this.getArticlesRejectedContent(
 			article,
 			rule,
 		);
@@ -62,5 +67,6 @@ export class FilterArticleContentOperation extends Operation<TInput, TOutput> {
 				),
 			);
 		}
+		await this.contentFilterRepository.increaseUsageCounter(rule.id, usageCounter);
 	}
 }
