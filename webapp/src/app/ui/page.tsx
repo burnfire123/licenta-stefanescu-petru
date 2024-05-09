@@ -1,3 +1,4 @@
+import Button from "@/components/Button";
 import Spinner from "@/components/Spinner";
 
 export default function UiPage() {
@@ -10,8 +11,17 @@ export default function UiPage() {
 				<p className="text-section">This is a section</p>
 				<p className="text-content">This is a content</p>
 			</div>
-			<div className="border border-black p-2">
+			<div className="border border-black p-2 flex flex-row flex-wrap items-start gap-4">
 				<Spinner />
+				<Button>
+					<p className="text-content">Button label</p>
+				</Button>
+				<Button className="bg-green-300 hover:bg-green-400">
+					<p className="text-content">Yes</p>
+				</Button>
+				<Button className="bg-red-300 hover:bg-red-400">
+					<p className="text-content">No</p>
+				</Button>
 			</div>
 		</div>
 	</div>;
