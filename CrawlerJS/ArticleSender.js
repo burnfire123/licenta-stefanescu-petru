@@ -10,6 +10,6 @@ export class ArticleSender {
     async sendArticle() {
         Logger.log("Sending article");
         const payload = this._payloadQueue.pop();
-        return this._gatewayService.sendArticle({...payload, publicationId: this._publication._id});
+        return this._gatewayService.sendArticle({ ...payload, publicationId: this._publication.id });
     }
 }
