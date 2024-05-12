@@ -2,13 +2,15 @@ import classNames from "classnames";
 import { ButtonHTMLAttributes, PropsWithChildren } from "react";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & PropsWithChildren<{
-
+	animateHover?: boolean;
 }>;
 
 export default function Button(props: ButtonProps) {
-	const { children, className, ...buttonProps } = props;
-	return <button {...buttonProps} className={classNames("border border-black rounded-[32px] min-w-28 bg-gray-100 drop-shadow-md hover:bg-gray-200", className)}>
-		<div className="flex flex-1 w-full h-full p-[18px] items-center justify-center hover:animate-makeABitBigger">
+	const { children, className, animateHover, ...buttonProps } = props;
+	return <button {...buttonProps} className={classNames("border border-black rounded-[16px] min-w-40 min-h-11 drop-shadow-md", className)}>
+		<div className={classNames("flex flex-1 w-full h-full items-center justify-center", {
+			"hover:animate-makeABitBigger": animateHover,
+		})}>
 			{children}
 		</div>
 	</button>
