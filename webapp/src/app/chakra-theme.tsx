@@ -4,13 +4,13 @@ import { PropsWithChildren } from "react";
 
 const theme = extendTheme({
 	colors: {
-		green: {
-			1: "#78EB65",
-			2: "#45C331"
+		appGreen: {
+			100: "#78EB65",
+			200: "#45C331"
 		},
-		red: {
-			1: "#EB6565",
-			2: "#C33131"
+		appRed: {
+			100: "#EB6565",
+			200: "#C33131"
 		},
 		placeholder: "#555",
 	},
@@ -23,16 +23,16 @@ const theme = extendTheme({
 			},
 			variants: {
 				default: {
-					bg: "green.1",
+					bg: "appGreen.100",
 					_hover: {
-						bg: "green.2"
+						bg: "appGreen.200"
 					},
 					boxShadow: "md",
 				},
 				red: {
-					bg: "red.1",
+					bg: "appRed.100",
 					_hover: {
-						bg: "red.2"
+						bg: "appRed.200"
 					},
 					boxShadow: "md",
 				},
@@ -46,7 +46,7 @@ const theme = extendTheme({
 				default: {
 					field: {
 						boxShadow: "md",
-						bg: "green.1",
+						bg: "appGreen.100",
 						_placeholder: {
 							color: "placeholder"
 						}
@@ -62,11 +62,23 @@ const theme = extendTheme({
 				default: {
 					field: {
 						boxShadow: "md",
-						bg: "green.1",
+						bg: "appGreen.100",
 						_placeholder: {
 							color: "placeholder"
 						}
 					},
+				}
+			}
+		},
+		Switch: {
+			baseStyle: {
+				track: {
+					bg: "appGreen.100",
+				},
+				_checked: {
+					track: {
+						bg: "appRed.100"
+					}
 				}
 			}
 		}
