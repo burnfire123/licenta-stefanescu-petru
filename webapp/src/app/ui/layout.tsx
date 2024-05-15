@@ -1,6 +1,7 @@
 "use client";
 import AppBar from "../sections/AppBar";
 
+
 export default function UiLayout({
 	children,
   }: Readonly<{
