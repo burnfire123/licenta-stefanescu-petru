@@ -81,6 +81,25 @@ const theme = extendTheme({
 					}
 				}
 			}
+		},
+		Text: {
+			variants: {
+				heading: {
+					fontSize: "36px",
+				},
+				subheading: {
+					fontSize: "28px",
+				},
+				section: {
+					fontSize: "22px",
+				},
+				subsection: {
+					fontSize: "18px",
+				},
+				content: {
+					fontSize: "14px",
+				},
+			}
 		}
 	},
 	fonts: {

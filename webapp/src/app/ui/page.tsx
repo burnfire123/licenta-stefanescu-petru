@@ -1,6 +1,6 @@
 "use client";
 import { AddIcon, DeleteIcon, EditIcon, SearchIcon } from "@chakra-ui/icons";
-import { Button, Grid, Input, Select, Switch, useToast } from "@chakra-ui/react";
+import { Button, Flex, Grid, Input, Select, Switch, Text, useToast } from "@chakra-ui/react";
 
 export default function UiPage() {
 	const toast = useToast();
@@ -16,12 +16,22 @@ export default function UiPage() {
 			description: "This is a success message",
 			isClosable: true,
 			position: "top",
-		})}>Open success toast</Button>
+		})}>Open toast</Button>
 		<Input placeholder="Placeholder" />
 		<Select placeholder="Pick one option">
 			<option>Test1</option>
 			<option>Test2</option>
 		</Select>
-		<Switch/>
+		<Switch />
+		<Flex
+			flexDir="column"
+			gridColumn={"span 2"}
+		>
+			<Text variant="heading"> This is a heading</Text>
+			<Text variant="subheading"> This is a subheading</Text>
+			<Text variant="section"> This is a section</Text>
+			<Text variant="subsection"> This is a subsection</Text>
+			<Text variant="content"> This is a content</Text>
+		</Flex>
 	</Grid>;
 }
