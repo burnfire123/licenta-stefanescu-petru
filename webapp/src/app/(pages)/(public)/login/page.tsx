@@ -58,8 +58,7 @@ export default function LoginPage() {
   return (
     <Center paddingY={"50px"}>
       <Flex
-        border={"1px solid black"}
-        boxShadow={"xl"}
+        boxShadow={"2xl"}
         rounded="8px"
         minW={"50%"}
         justifyContent={"center"}
