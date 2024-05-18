@@ -1,5 +1,5 @@
 "use client";
-import { AuthProvider, useAuth } from "@/app/providers/AuthProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 import {
   Button,
   Center,
@@ -10,7 +10,8 @@ import {
   Spinner,
 } from "@chakra-ui/react";
 import Joi from "joi";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const loginJoiSchema = Joi.object({
   username: Joi.string().required(),
@@ -26,6 +27,7 @@ export default function LoginPage() {
   >({});
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const authData = useAuth();
+  const router = useRouter();
   async function handleLogin(event: any) {
     event.preventDefault();
     setIsLoading(true);
@@ -48,6 +50,11 @@ export default function LoginPage() {
       }
     }
   }
+  useEffect(() => {
+    if (authData!.username) {
+      router.push("/dashboard");
+    }
+  }, [authData]);
   return (
     <Center paddingY={"50px"}>
       <Flex
