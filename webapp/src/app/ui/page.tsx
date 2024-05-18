@@ -21,15 +21,29 @@ export default function UiPage() {
       templateColumns={"1fr 1fr 1fr 1fr 1fr"}
       alignItems={"center"}
     >
-      <Button>Button label</Button>
       <Button>
-        <Spinner />
+        <Text>Button label</Text>
       </Button>
-      <Button variant={"red"}>Cancel</Button>
-      <Button leftIcon={<AddIcon />}>Create</Button>
-      <Button leftIcon={<EditIcon />}>Update</Button>
-      <Button leftIcon={<DeleteIcon />}>Delete</Button>
-      <Button leftIcon={<SearchIcon />}>Search</Button>
+      <Button>
+        <Text>
+          <Spinner />
+        </Text>
+      </Button>
+      <Button variant={"red"}>
+        <Text>Cancel</Text>
+      </Button>
+      <Button leftIcon={<AddIcon color="white" />}>
+        <Text>Create</Text>
+      </Button>
+      <Button leftIcon={<EditIcon color="white" />}>
+        <Text>Update</Text>
+      </Button>
+      <Button leftIcon={<DeleteIcon color="white" />}>
+        <Text>Delete</Text>
+      </Button>
+      <Button leftIcon={<SearchIcon color="white" />}>
+        <Text>Search</Text>
+      </Button>
       <Button
         onClick={() =>
           toast({
@@ -40,15 +54,19 @@ export default function UiPage() {
           })
         }
       >
-        Open toast
+        <Text>Open toast</Text>
       </Button>
       <Input placeholder="Placeholder" />
       <Select placeholder="Pick one option">
-        <option>Test1</option>
-        <option>Test2</option>
+        <option>
+          <Text>Option 1</Text>
+        </option>
+        <option>
+          <Text>Option 2</Text>
+        </option>
       </Select>
       <Switch />
-      <Flex flexDir="column" gridColumn={"span 2"}>
+      <Flex flexDir="column" gridColumn={"span 2"} bg="green.500">
         <Text variant="heading"> This is a heading</Text>
         <Text variant="subheading"> This is a subheading</Text>
         <Text variant="section"> This is a section</Text>

@@ -23,7 +23,7 @@ export default function AppBar(props: AppBarProps) {
     <Box>
       <Grid
         templateColumns={"auto auto"}
-        bg="appGreen.100"
+        bg="green.600"
         justifyItems="end"
         paddingY="16px"
         paddingX="16px"
@@ -33,11 +33,20 @@ export default function AppBar(props: AppBarProps) {
       >
         <Text variant="heading">CTP Virtual</Text>
         <Menu>
-          <MenuButton as={Button} rightIcon={<ChevronDownIcon />}>
+          <MenuButton
+            boxShadow="md"
+            bg="blue.500"
+            color="white"
+            as={Button}
+            width={"150px"}
+            rightIcon={<ChevronDownIcon />}
+          >
             {username}
           </MenuButton>
           <MenuList>
-            <MenuItem onClick={handleLogout}>Logout</MenuItem>
+            <MenuItem _hover={{ bg: "red.100" }} onClick={handleLogout}>
+              Logout
+            </MenuItem>
           </MenuList>
         </Menu>
       </Grid>
