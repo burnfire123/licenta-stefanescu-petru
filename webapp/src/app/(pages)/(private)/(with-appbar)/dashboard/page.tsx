@@ -1,8 +1,25 @@
+"use client";
 import { StatisticsCard } from "@/app/sections/StatisticsCard";
+import DashboardService from "@/services/DashboardService";
 import { Card, Grid, Text } from "@chakra-ui/react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function DashboardPage() {
+  const [statistics, setStatistics] = useState<{
+    publicationsCount: number;
+    articlesCount: number;
+    contentFiltersCount: number;
+    crawlersCount: number;
+    trainingDataCount: number;
+    learnersCount: number;
+  }>();
+  useEffect(() => {
+    async function fetchData() {
+      setStatistics(await DashboardService.getDashboardStatistics());
+    }
+    fetchData();
+  }, []);
   return (
     <Grid
       templateColumns={"1fr 1fr"}
@@ -24,18 +41,22 @@ export default function DashboardPage() {
           gap="16px"
         >
           <StatisticsCard
-            amount={42}
+            amount={statistics?.publicationsCount}
             description={"Publications"}
             url="/publications"
           />
           <StatisticsCard
-            amount={42}
+            amount={statistics?.articlesCount}
             description={"Articles"}
             url="/articles"
           />
-          <StatisticsCard amount={42} description={"Filters"} url="/filters" />
           <StatisticsCard
-            amount={42}
+            amount={statistics?.contentFiltersCount}
+            description={"Filters"}
+            url="/filters"
+          />
+          <StatisticsCard
+            amount={statistics?.crawlersCount}
             description={"Crawlers"}
             url="/crawlers"
           />
@@ -55,12 +76,12 @@ export default function DashboardPage() {
           gap="16px"
         >
           <StatisticsCard
-            amount={42}
+            amount={statistics?.trainingDataCount}
             description={"Training data"}
             url="/trainingData"
           />
           <StatisticsCard
-            amount={42}
+            amount={statistics?.learnersCount}
             description={"Learners"}
             url="/learners"
           />
