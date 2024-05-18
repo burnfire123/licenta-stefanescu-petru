@@ -20,11 +20,11 @@ export function StatisticsCard(props: StatisticsCardProps) {
     const intervalId = setInterval(() => {
       let step = 1;
       if (amount >= 1000) {
-        step = 1000;
+        step = 200;
       } else if (amount >= 100) {
-        step = 100;
+        step = 20;
       } else if (amount >= 10) {
-        step = 10;
+        step = 5;
       }
       currentAmount += step;
       setShownAmount(currentAmount);
@@ -32,7 +32,7 @@ export function StatisticsCard(props: StatisticsCardProps) {
         setShownAmount(amount);
         clearInterval(intervalId);
       }
-    }, 100);
+    }, 50);
   }, [amount]);
   return (
     <Link href={url}>
