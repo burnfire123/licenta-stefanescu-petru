@@ -5,15 +5,24 @@ import {
   Flex,
   Grid,
   Input,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
   Select,
   Spinner,
   Switch,
   Text,
+  useDisclosure,
   useToast,
 } from "@chakra-ui/react";
 
 export default function UiPage() {
   const toast = useToast();
+  const dialogDisclosure = useDisclosure();
   return (
     <Grid
       padding={"16px"}
@@ -56,6 +65,34 @@ export default function UiPage() {
       >
         <Text>Open toast</Text>
       </Button>
+      <Button onClick={() => dialogDisclosure.onOpen()}>
+        <Text>Open dialog</Text>
+      </Button>
+      <Modal
+        isOpen={dialogDisclosure.isOpen}
+        onClose={dialogDisclosure.onClose}
+      >
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>
+            <Text variant="subheading" color="black">
+              Dialog title
+            </Text>
+          </ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <Text color="black">Here goes the dialog's body</Text>
+          </ModalBody>
+          <ModalFooter justifyContent={"space-between"}>
+            <Button bg="red.500" _hover={{ bg: "red.600" }}>
+              <Text>No</Text>
+            </Button>
+            <Button bg="green.500" _hover={{ bg: "green.600" }}>
+              <Text>Yes</Text>
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
       <Input placeholder="Placeholder" />
       <Select placeholder="Pick one option">
         <option>

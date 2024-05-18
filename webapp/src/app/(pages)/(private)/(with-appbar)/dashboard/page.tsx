@@ -1,4 +1,4 @@
-import { StatisticsCard } from "@/app/components/StatisticsCard";
+import { StatisticsCard } from "@/app/sections/StatisticsCard";
 import { Card, Grid, Text } from "@chakra-ui/react";
 import Link from "next/link";
 
