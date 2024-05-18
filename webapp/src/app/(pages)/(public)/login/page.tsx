@@ -1,4 +1,5 @@
 "use client";
+import { AuthProvider, useAuth } from "@/app/providers/AuthProvider";
 import {
   Button,
   Center,
@@ -9,7 +10,6 @@ import {
   Spinner,
 } from "@chakra-ui/react";
 import Joi from "joi";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const loginJoiSchema = Joi.object({
@@ -25,7 +25,7 @@ export default function LoginPage() {
     }>
   >({});
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const router = useRouter();
+  const authData = useAuth();
   async function handleLogin(event: any) {
     event.preventDefault();
     setIsLoading(true);
@@ -36,14 +36,16 @@ export default function LoginPage() {
     const validationResult = loginJoiSchema.validate(loginData, {
       abortEarly: false,
     });
-    setErrors({
-      username: validationResult.error?.details[0].message,
-      password: validationResult.error?.details[1].message,
-    });
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    setIsLoading(false);
-    if (!validationResult.error) {
-      router.push("/dashboard");
+    if (validationResult.error) {
+      setErrors({
+        username: validationResult.error?.details[0].message,
+        password: validationResult.error?.details[1].message,
+      });
+    } else {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      if (!validationResult.error) {
+        authData!.login(loginData.username, loginData.password);
+      }
     }
   }
   return (
