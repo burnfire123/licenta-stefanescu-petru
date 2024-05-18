@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type StatisticsCardProps = {
-  amount: number;
+  amount?: number;
   description: string;
   url: string;
 };
@@ -13,15 +13,27 @@ export function StatisticsCard(props: StatisticsCardProps) {
   const { amount, description, url } = props;
   const [shownAmount, setShownAmount] = useState<number>(0);
   useEffect(() => {
+    if (!amount) {
+      return;
+    }
     let currentAmount = 0;
     const intervalId = setInterval(() => {
-      currentAmount++;
+      let step = 1;
+      if (amount >= 1000) {
+        step = 1000;
+      } else if (amount >= 100) {
+        step = 100;
+      } else if (amount >= 10) {
+        step = 10;
+      }
+      currentAmount += step;
       setShownAmount(currentAmount);
       if (currentAmount >= amount) {
+        setShownAmount(amount);
         clearInterval(intervalId);
       }
-    }, 30 / amount);
-  }, []);
+    }, 100);
+  }, [amount]);
   return (
     <Link href={url}>
       <Card alignItems={"center"} boxShadow={"lg"} paddingY="8px" gap="8px">
@@ -36,7 +48,13 @@ export function StatisticsCard(props: StatisticsCardProps) {
           justifyContent={"center"}
           alignItems={"center"}
         >
-          <Text variant="subheading">{shownAmount}</Text>
+          <Text variant="subheading">
+            {amount || amount === 0
+              ? Intl.NumberFormat("en", { notation: "compact" }).format(
+                  shownAmount
+                )
+              : "--"}
+          </Text>
         </Flex>
       </Card>
     </Link>
