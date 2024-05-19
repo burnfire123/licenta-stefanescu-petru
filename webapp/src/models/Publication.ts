@@ -1,5 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { Article, mockArticle } from "./Article";
+import { Crawler } from "./Crawler";
 
 export type Publication = {
 	id: string;
@@ -8,9 +9,10 @@ export type Publication = {
 	url: string;
 	imageUrl?: string;
 	articles: Article[];
+	crawler: Crawler;
 }
 
-export function mockPublication(): Publication {
+export function mockPublication(crawler: Crawler): Publication {
 	const publication: Publication = {
 		id: faker.string.uuid(),
 		name: faker.lorem.word(),
@@ -18,7 +20,8 @@ export function mockPublication(): Publication {
 		url: faker.internet.url(),
 		imageUrl: faker.image.avatar(),
 		articles: [],
+		crawler,
 	};
-	publication.articles = Array<Publication | undefined>(10).fill(undefined).map(() => mockArticle(publication));
+	publication.articles = Array<Publication | undefined>(50).fill(undefined).map(() => mockArticle(publication));
 	return publication;
 }

@@ -1,3 +1,4 @@
+import { articles, crawlers, publications } from "@/mock/mocks";
 import { faker } from "@faker-js/faker";
 
 interface IDashboardService {
@@ -14,18 +15,12 @@ interface IDashboardService {
 class DashboardService implements IDashboardService {
 	async getDashboardStatistics(): Promise<{ publicationsCount: number; articlesCount: number; contentFiltersCount: number; crawlersCount: number; trainingDataCount: number; learnersCount: number; }> {
 		return {
-			publicationsCount: faker.number.int({
-				max: 100,
-			}),
-			articlesCount: faker.number.int({
-				max: 1000,
-			}),
+			publicationsCount: publications.length,
+			articlesCount: articles.length,
 			contentFiltersCount: faker.number.int({
 				max: 10,
 			}),
-			crawlersCount: faker.number.int({
-				max: 10,
-			}),
+			crawlersCount: crawlers.length,
 			trainingDataCount: faker.number.int({
 				max: 10000,
 			}),
