@@ -1,30 +1,25 @@
 "use client";
-import { Publication } from "@/models/Publication";
-import PublicationService from "@/services/PublicationService";
+import { usePublication } from "@/app/providers/PublicationProvider";
 import { AddIcon } from "@chakra-ui/icons";
 import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export default function PublicationsPage() {
-  const [publications, setPublications] = useState<Publication[]>();
+  const publicationContext = usePublication();
   useEffect(() => {
-    async function fetchData() {
-      const all = await PublicationService.getAll();
-      setPublications(all);
-    }
-    fetchData();
+    publicationContext?.getAll();
   }, []);
   return (
-    <Stack paddingX="32px" paddingY="32px">
+    <Stack>
       <Flex paddingY="16px" alignItems={"center"}>
         <Button leftIcon={<AddIcon color="white" />}>
           <Text>Create</Text>
         </Button>
       </Flex>
       <Stack gap="16px">
-        {publications ? (
-          publications.map((publication) => (
+        {publicationContext?.list ? (
+          publicationContext.list.map((publication) => (
             <Link href={`/publication/${publication.id}`}>
               <Grid
                 h="100px"
