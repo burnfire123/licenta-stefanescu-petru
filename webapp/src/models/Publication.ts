@@ -22,6 +22,6 @@ export function mockPublication(crawler: Crawler): Publication {
 		articles: [],
 		crawler,
 	};
-	publication.articles = Array<Publication | undefined>(50).fill(undefined).map(() => mockArticle(publication));
+	publication.articles = Array<Publication | undefined>(15).fill(undefined).map(() => mockArticle(publication));
 	return publication;
 }

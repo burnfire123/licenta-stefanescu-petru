@@ -1,5 +1,5 @@
 import { publications } from "@/mock/mocks";
-import { mockPublication, Publication } from "@/models/Publication";
+import { Publication } from "@/models/Publication";
 
 interface IPublicationService {
 	getAll(): Promise<Publication[]>;

@@ -18,6 +18,6 @@ export function mockCrawler(): Crawler {
 		configs: Object.fromEntries(Array(5).fill(undefined).map(() => [faker.lorem.word(), faker.lorem.word()])),
 		publications: [],
 	};
-	crawler.publications = Array(20).fill(undefined).map(() => mockPublication(crawler));
+	crawler.publications = Array(5).fill(undefined).map(() => mockPublication(crawler));
 	return crawler;
 }
