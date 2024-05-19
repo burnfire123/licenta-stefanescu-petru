@@ -1,5 +1,6 @@
-import { Crawler, mockCrawler } from "@/models/Crawler";
+import { mockUser, User } from "@/models/User";
 
-export const crawlers = Array<Crawler | undefined>(10).fill(undefined).map(() => mockCrawler());
+export const users = Array<User | undefined>(5).fill(undefined).map(() => mockUser());
+export const crawlers = users.map(u => u.crawlers).flat();
 export const publications = crawlers.map(c => c.publications).flat();
 export const articles = publications.map(p => p.articles).flat();
