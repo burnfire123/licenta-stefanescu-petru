@@ -6,6 +6,9 @@ const theme = extendTheme({
   colors: {
     placeholder: "#DDD",
   },
+  shadows: {
+    "strong-green": "0 5px 10px rgba(50, 150, 50, 0.5)",
+  },
   components: {
     Button: {
       defaultProps: {

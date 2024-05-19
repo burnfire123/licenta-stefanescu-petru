@@ -41,14 +41,15 @@ export function StatisticsCard(props: StatisticsCardProps) {
           {description}
         </Text>
         <Flex
-          bg="green.500"
-          rounded="50%"
           w="64px"
           h="64px"
           justifyContent={"center"}
           alignItems={"center"}
+          boxShadow={"strong-green"}
+          bg="transparent"
+          rounded="8px"
         >
-          <Text variant="subheading">
+          <Text variant="subheading" color="black">
             {amount || amount === 0
               ? Intl.NumberFormat("en", { notation: "compact" }).format(
                   shownAmount
