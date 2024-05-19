@@ -25,33 +25,29 @@ export default function PublicationsPage() {
       <Stack gap="16px">
         {publications ? (
           publications.map((publication) => (
-            <Grid
-              h="100px"
-              alignItems={"center"}
-              boxShadow={"lg"}
-              templateColumns={"150px 1fr"}
-              paddingX="16px"
-            >
-              <GridItem>
-                <img
-                  src={publication.imageUrl || ""}
-                  alt={"Publication image"}
-                  width={64}
-                  height={64}
-                />
-              </GridItem>
-              <GridItem>
-                <Link href={`/publication/${publication.id}`}>
-                  <Text
-                    color="black"
-                    variant="section"
-                    decoration={"underline"}
-                  >
+            <Link href={`/publication/${publication.id}`}>
+              <Grid
+                h="100px"
+                alignItems={"center"}
+                boxShadow={"lg"}
+                templateColumns={"150px 1fr"}
+                paddingX="16px"
+              >
+                <GridItem>
+                  <img
+                    src={publication.imageUrl || ""}
+                    alt={"Publication image"}
+                    width={64}
+                    height={64}
+                  />
+                </GridItem>
+                <GridItem>
+                  <Text color="black" variant="section">
                     {publication.name}
                   </Text>
-                </Link>
-              </GridItem>
-            </Grid>
+                </GridItem>
+              </Grid>
+            </Link>
           ))
         ) : (
           <Text color="black" w="full" textAlign={"center"}>
