@@ -8,6 +8,7 @@ import {
   FormErrorMessage,
   Input,
   Spinner,
+  Text,
 } from "@chakra-ui/react";
 import Joi from "joi";
 import { useEffect, useState } from "react";
@@ -77,7 +78,9 @@ export default function LoginPage() {
               <FormErrorMessage>{errors.password}</FormErrorMessage>
             </FormControl>
             <FormControl justifyContent={"center"} display={"flex"}>
-              <Button type="submit">{isLoading ? <Spinner /> : "Login"}</Button>
+              <Button type="submit">
+                {isLoading ? <Spinner /> : <Text>Login</Text>}
+              </Button>
             </FormControl>
           </Flex>
         </form>
