@@ -1,6 +1,17 @@
 "use client";
 import { usePublication } from "@/app/providers/PublicationProvider";
-import { Flex, Image, Stack, Text } from "@chakra-ui/react";
+import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
+import {
+  Button,
+  Flex,
+  Grid,
+  GridItem,
+  Image,
+  List,
+  ListItem,
+  Stack,
+  Text,
+} from "@chakra-ui/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
@@ -12,31 +23,85 @@ export default function PublicationPage() {
     publicationContext?.findById(params.id);
   }, []);
   return (
-    <Stack gap="16px">
-      <Flex gap="32px" alignItems={"center"}>
-        <Image
-          src={publicationContext?.current?.imageUrl}
-          alt="Publication image"
-          width="200px"
-          height="200px"
-          boxShadow={"xl"}
-        />
-        <Stack gap="32px">
-          <Text color="black" variant="heading">
-            {publicationContext?.current?.name}
-          </Text>
-          <Link href={publicationContext?.current?.url! || ""}>
-            <Text color="blue.700" variant="section">
-              {publicationContext?.current?.url!}
+    <Grid templateColumns={"1fr 1fr"} h="70vh">
+      <Stack gap="16px">
+        <Flex gap="32px" alignItems={"center"}>
+          <Image
+            src={publicationContext?.current?.imageUrl}
+            alt="Publication image"
+            width="150px"
+            height="150px"
+            boxShadow={"xl"}
+          />
+          <Stack gap="32px">
+            <Text color="black" variant="heading">
+              {publicationContext?.current?.name}
             </Text>
-          </Link>
-        </Stack>
-      </Flex>
-      <Flex w="full">
+            <Link href={publicationContext?.current?.url! || ""}>
+              <Text color="blue.700" variant="section">
+                {publicationContext?.current?.url!}
+              </Text>
+            </Link>
+          </Stack>
+        </Flex>
         <Text variant="content" color="black">
           {publicationContext?.current?.description}
         </Text>
-      </Flex>
-    </Stack>
+        <Grid templateColumns={"1fr 1fr 1fr 1fr 1fr"} gap="8px">
+          <Button leftIcon={<EditIcon color="white" />}>
+            <Text>Update</Text>
+          </Button>
+          <Button leftIcon={<DeleteIcon color="white" />}>
+            <Text>Delete</Text>
+          </Button>
+        </Grid>
+        <List>
+          <ListItem>
+            <Text color="black" variant="subsection">
+              Articles: {publicationContext?.current?.articles.length}
+            </Text>
+          </ListItem>
+          <ListItem>
+            <Flex gap="8px">
+              <Text color="black" variant="subsection">
+                Found by:
+              </Text>
+              <Link
+                href={`/crawler/${publicationContext?.current?.crawler.id}`}
+              >
+                <Text
+                  color="blue.700"
+                  variant="subsection"
+                  decoration="underline"
+                >
+                  Crawler #{publicationContext?.current?.crawler.id}
+                </Text>
+              </Link>
+            </Flex>
+          </ListItem>
+        </List>
+      </Stack>
+      <Grid
+        templateColumns={"1fr"}
+        overflowY="scroll"
+        h="100%"
+        alignItems={"center"}
+        border="1px solid black"
+      >
+        {publicationContext?.current?.articles.map((article) => (
+          <Link href={`/articles/${article.id}`}>
+            <GridItem
+              border="1px solid white"
+              h="50px"
+              bg="green.500"
+              paddingX="8px"
+              paddingY="8px"
+            >
+              <Text variant="content">{article.name}</Text>
+            </GridItem>
+          </Link>
+        ))}
+      </Grid>
+    </Grid>
   );
 }
