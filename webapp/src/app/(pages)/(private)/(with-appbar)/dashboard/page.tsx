@@ -21,12 +21,7 @@ export default function DashboardPage() {
     fetchData();
   }, []);
   return (
-    <Grid
-      templateColumns={"1fr 1fr"}
-      paddingX="32px"
-      paddingY="32px"
-      gap="16px"
-    >
+    <Grid templateColumns={"1fr 1fr"} gap="16px">
       <Card boxShadow={"xl"} alignItems={"center"} display={"flex"}>
         <Link href={"/content"}>
           <Text variant="section" color="black" decoration={"underline"}>
