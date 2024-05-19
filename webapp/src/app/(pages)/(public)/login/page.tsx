@@ -44,6 +44,7 @@ export default function LoginPage() {
         username: validationResult.error?.details[0].message,
         password: validationResult.error?.details[1].message,
       });
+      setIsLoading(false);
     } else {
       await new Promise((resolve) => setTimeout(resolve, 500));
       if (!validationResult.error) {
@@ -78,8 +79,8 @@ export default function LoginPage() {
               <FormErrorMessage>{errors.password}</FormErrorMessage>
             </FormControl>
             <FormControl justifyContent={"center"} display={"flex"}>
-              <Button type="submit">
-                {isLoading ? <Spinner /> : <Text>Login</Text>}
+              <Button type="submit" isDisabled={isLoading}>
+                {isLoading ? <Spinner color="white" /> : <Text>Login</Text>}
               </Button>
             </FormControl>
           </Flex>
