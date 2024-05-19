@@ -89,7 +89,7 @@ export default function PublicationPage() {
         border="1px solid black"
       >
         {publicationContext?.current?.articles.map((article) => (
-          <Link href={`/articles/${article.id}`}>
+          <Link href={`/article/${article.id}`}>
             <GridItem
               border="1px solid white"
               h="50px"
