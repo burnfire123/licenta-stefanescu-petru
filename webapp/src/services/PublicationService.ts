@@ -1,3 +1,4 @@
+import { publications } from "@/mock/mocks";
 import { mockPublication, Publication } from "@/models/Publication";
 
 interface IPublicationService {
@@ -5,11 +6,8 @@ interface IPublicationService {
 }
 
 class PublicationService implements IPublicationService {
-	private readonly mocks: Publication[] = [];
+	private readonly mocks: Publication[] = publications;
 	constructor() {
-		for (let i = 0; i < 100; i++) {
-			this.mocks.push(mockPublication());
-		}
 	}
 	async getAll(): Promise<Publication[]> {
 		return this.mocks;

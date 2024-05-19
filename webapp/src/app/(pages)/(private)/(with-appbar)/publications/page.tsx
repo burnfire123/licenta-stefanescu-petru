@@ -3,7 +3,6 @@ import { Publication } from "@/models/Publication";
 import PublicationService from "@/services/PublicationService";
 import { AddIcon } from "@chakra-ui/icons";
 import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
