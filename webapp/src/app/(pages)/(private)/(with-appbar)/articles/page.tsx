@@ -1,14 +1,14 @@
 "use client";
-import { usePublication } from "@/app/providers/PublicationProvider";
+import { useArticle } from "@/app/providers/ArticleProvider";
 import { AddIcon } from "@chakra-ui/icons";
 import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect } from "react";
 
 export default function ArticlesPage() {
-  const publicationContext = usePublication();
+  const articleContext = useArticle();
   useEffect(() => {
-    publicationContext?.getAll();
+    articleContext?.getAll();
   }, []);
   return (
     <Stack>
@@ -18,9 +18,9 @@ export default function ArticlesPage() {
         </Button>
       </Flex>
       <Stack gap="16px">
-        {publicationContext?.list ? (
-          publicationContext.list.map((publication) => (
-            <Link href={`/publication/${publication.id}`}>
+        {articleContext?.list ? (
+          articleContext.list.map((article) => (
+            <Link href={`/article/${article.id}`}>
               <Grid
                 h="100px"
                 alignItems={"center"}
@@ -30,7 +30,7 @@ export default function ArticlesPage() {
               >
                 <GridItem>
                   <img
-                    src={publication.imageUrl || ""}
+                    src={article.publication.imageUrl || ""}
                     alt={"Publication image"}
                     width={64}
                     height={64}
@@ -38,7 +38,7 @@ export default function ArticlesPage() {
                 </GridItem>
                 <GridItem>
                   <Text color="black" variant="section">
-                    {publication.name}
+                    {article.name}
                   </Text>
                 </GridItem>
               </Grid>
