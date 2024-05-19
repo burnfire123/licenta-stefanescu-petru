@@ -19,6 +19,7 @@ import {
   useDisclosure,
   useToast,
 } from "@chakra-ui/react";
+import { StatusComponent } from "../sections/StatusComponent";
 
 export default function UiPage() {
   const toast = useToast();
@@ -103,6 +104,8 @@ export default function UiPage() {
         </option>
       </Select>
       <Switch />
+      <StatusComponent />
+      <StatusComponent active={true} />
       <Flex flexDir="column" gridColumn={"span 2"} bg="green.500">
         <Text variant="heading"> This is a heading</Text>
         <Text variant="subheading"> This is a subheading</Text>
