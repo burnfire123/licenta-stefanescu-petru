@@ -1,0 +1,47 @@
+"use client";
+import { useCrawler } from "@/app/providers/CrawlerProvider";
+import { AddIcon } from "@chakra-ui/icons";
+import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
+import Link from "next/link";
+import { useEffect } from "react";
+
+export default function CrawlersPage() {
+  const crawlerContext = useCrawler();
+  useEffect(() => {
+    crawlerContext?.getAll();
+  }, []);
+  return (
+    <Stack>
+      <Flex paddingY="16px" alignItems={"center"}>
+        <Button leftIcon={<AddIcon color="white" />}>
+          <Text>Create</Text>
+        </Button>
+      </Flex>
+      <Stack gap="16px">
+        {crawlerContext?.list ? (
+          crawlerContext.list.map((crawler) => (
+            <Link href={`/crawler/${crawler.id}`}>
+              <Grid
+                h="100px"
+                alignItems={"center"}
+                boxShadow={"lg"}
+                templateColumns={"1fr"}
+                paddingX="16px"
+              >
+                <GridItem>
+                  <Text color="black" variant="section">
+                    {crawler.id}
+                  </Text>
+                </GridItem>
+              </Grid>
+            </Link>
+          ))
+        ) : (
+          <Text color="black" w="full" textAlign={"center"}>
+            No results.
+          </Text>
+        )}
+      </Stack>
+    </Stack>
+  );
+}

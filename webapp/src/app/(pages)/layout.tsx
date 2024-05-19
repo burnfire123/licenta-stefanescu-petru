@@ -1,5 +1,6 @@
 import { ArticleProvider } from "../providers/ArticleProvider";
 import { AuthProvider } from "../providers/AuthProvider";
+import { CrawlerProvider } from "../providers/CrawlerProvider";
 import { PublicationProvider } from "../providers/PublicationProvider";
 
 export default function PageLayout({
@@ -9,9 +10,11 @@ export default function PageLayout({
 }>) {
   return (
     <AuthProvider>
-      <PublicationProvider>
-        <ArticleProvider>{children}</ArticleProvider>
-      </PublicationProvider>
+      <CrawlerProvider>
+        <PublicationProvider>
+          <ArticleProvider>{children}</ArticleProvider>
+        </PublicationProvider>
+      </CrawlerProvider>
     </AuthProvider>
   );
 }
