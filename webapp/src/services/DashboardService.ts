@@ -1,4 +1,4 @@
-import { articles, crawlers, publications } from "@/mock/mocks";
+import { articles, contentFilters, crawlers, publications } from "@/mock/mocks";
 import { faker } from "@faker-js/faker";
 
 interface IDashboardService {
@@ -17,9 +17,7 @@ class DashboardService implements IDashboardService {
 		return {
 			publicationsCount: publications.length,
 			articlesCount: articles.length,
-			contentFiltersCount: faker.number.int({
-				max: 10,
-			}),
+			contentFiltersCount: contentFilters.length,
 			crawlersCount: crawlers.length,
 			trainingDataCount: faker.number.int({
 				max: 10000,

@@ -1,0 +1,10 @@
+import { ContentFilter } from "@/models/ContentFilter";
+import { createContext } from "react";
+
+export type ContentFilterContextType = {
+	current?: ContentFilter;
+	list?: ContentFilter[];
+	getAll(): Promise<void>;
+	findById(id: string): Promise<void>;
+};
+export const ContentFilterContext = createContext<ContentFilterContextType | undefined>(undefined);
