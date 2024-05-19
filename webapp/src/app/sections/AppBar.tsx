@@ -10,6 +10,7 @@ import {
   MenuList,
   Text,
 } from "@chakra-ui/react";
+import Link from "next/link";
 import { PropsWithChildren } from "react";
 
 type AppBarProps = PropsWithChildren<{
@@ -31,7 +32,9 @@ export default function AppBar(props: AppBarProps) {
         roundedBottom="16px"
         boxShadow={"lg"}
       >
-        <Text variant="heading">CTP Virtual</Text>
+        <Link href={"/dashboard"}>
+          <Text variant="heading">CTP Virtual</Text>
+        </Link>
         <Menu>
           <MenuButton
             boxShadow="md"
