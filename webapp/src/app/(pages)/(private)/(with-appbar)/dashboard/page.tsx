@@ -1,7 +1,7 @@
 "use client";
 import { StatisticsCard } from "@/app/sections/StatisticsCard";
 import DashboardService from "@/services/DashboardService";
-import { Card, Grid, Text } from "@chakra-ui/react";
+import { Box, Card, Grid, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -14,6 +14,7 @@ export default function DashboardPage() {
     trainingDataCount: number;
     learnersCount: number;
   }>();
+  const availablesPages = ["content", "training"];
   useEffect(() => {
     async function fetchData() {
       setStatistics(await DashboardService.getDashboardStatistics());
@@ -23,6 +24,16 @@ export default function DashboardPage() {
   return (
     <Grid templateColumns={"1fr 1fr"} gap="16px">
       <Card boxShadow={"xl"} alignItems={"center"} display={"flex"}>
+        {!availablesPages.find((page) => page === "content") && (
+          <Box
+            position={"absolute"}
+            w="full"
+            h="full"
+            bg="overlay"
+            zIndex={50}
+            rounded="8px"
+          ></Box>
+        )}
         <Link href={"/content"}>
           <Text variant="section" color="black" decoration={"underline"}>
             Content
@@ -58,6 +69,16 @@ export default function DashboardPage() {
         </Grid>
       </Card>
       <Card boxShadow={"xl"} alignItems={"center"} display={"flex"}>
+        {!availablesPages.find((page) => page === "training") && (
+          <Box
+            position={"absolute"}
+            w="full"
+            h="full"
+            bg="overlay"
+            zIndex={50}
+            rounded="8px"
+          ></Box>
+        )}
         <Link href={"/training"}>
           <Text variant="section" color="black" decoration={"underline"}>
             Training

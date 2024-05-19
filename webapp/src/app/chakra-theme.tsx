@@ -5,6 +5,7 @@ import { PropsWithChildren } from "react";
 const theme = extendTheme({
   colors: {
     placeholder: "#DDD",
+    overlay: "rgba(128, 128, 128, 0.5)",
   },
   shadows: {
     "strong-green": "0 5px 10px rgba(50, 150, 50, 0.5)",
