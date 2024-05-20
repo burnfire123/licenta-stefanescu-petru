@@ -6,6 +6,7 @@ import { PublicationContext } from "../state/PublicationContext";
 import { Publication } from "@/models/Publication";
 import PublicationService from "@/services/PublicationService";
 import { useToast } from "@chakra-ui/react";
+import { CreatePublicationDto } from "@/dtos/CreatePublicationDto";
 
 export function PublicationProvider({
   children,
@@ -48,12 +49,33 @@ export function PublicationProvider({
     router.push("/publications");
   }
 
+  async function create(data: CreatePublicationDto) {
+    const result = await PublicationService.create(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Publication has been created",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/publication/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Publication couldn't be created",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
     delete: deleteFn,
+    create,
   };
 
   return (

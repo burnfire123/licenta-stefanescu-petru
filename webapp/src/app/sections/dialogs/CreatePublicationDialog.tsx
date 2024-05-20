@@ -1,4 +1,6 @@
 "use client";
+import { useCrawler } from "@/app/providers/CrawlerProvider";
+import { usePublication } from "@/app/providers/PublicationProvider";
 import { joiSchema } from "@/dtos/CreatePublicationDto";
 import {
   Modal,
@@ -15,9 +17,11 @@ import {
   Input,
   FormErrorMessage,
   Stack,
+  Select,
+  Spinner,
 } from "@chakra-ui/react";
 import { joiResolver } from "@hookform/resolvers/joi";
-import Joi from "joi";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 type DialogProps = {
@@ -33,7 +37,11 @@ export default function PublicationDialog(props: DialogProps) {
   } = useForm({
     resolver: joiResolver(joiSchema),
   });
-  async function onSubmit(e) {}
+  const crawlerContext = useCrawler();
+  const publicationContext = usePublication();
+  useEffect(() => {
+    crawlerContext?.getAll();
+  }, []);
   return (
     <Modal isOpen={disclosure.isOpen} onClose={disclosure.onClose}>
       <ModalOverlay />
@@ -47,6 +55,13 @@ export default function PublicationDialog(props: DialogProps) {
         <form
           onSubmit={handleSubmit(async function (data, e) {
             e?.preventDefault();
+            await publicationContext?.create({
+              crawlerId: data.crawlerId,
+              name: data.title,
+              url: data.url,
+              description: data.description,
+              imageUrl: data.imageUrl,
+            });
           })}
         >
           <Stack gap="16px" alignItems={"stretch"}>
@@ -71,6 +86,20 @@ export default function PublicationDialog(props: DialogProps) {
                   <Input placeholder="URL" {...register("url")} />
                   <FormErrorMessage>
                     {errors.url?.message?.toString()}
+                  </FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={!!errors.crawlerId}>
+                  <Select {...register("crawlerId")}>
+                    {crawlerContext?.list ? (
+                      crawlerContext?.list.map((crawler) => (
+                        <option value={crawler.id}>{crawler.id}</option>
+                      ))
+                    ) : (
+                      <Spinner />
+                    )}
+                  </Select>
+                  <FormErrorMessage>
+                    {errors.crawlerId?.message?.toString()}
                   </FormErrorMessage>
                 </FormControl>
                 <FormControl isInvalid={!!errors.imageUrl}>

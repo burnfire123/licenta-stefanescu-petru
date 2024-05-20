@@ -5,10 +5,12 @@ export const joiSchema = Joi.object({
 	description: Joi.string().optional().allow(''),
 	url: Joi.string().uri().required(),
 	imageUrl: Joi.string().uri().optional().allow(''),
+	crawlerId: Joi.string().uuid(),
 });
 export type CreatePublicationDto = {
-	title: string;
+	name: string;
 	description?: string;
 	url: string;
 	imageUrl?: string;
+	crawlerId: string;
 }
