@@ -1,19 +1,34 @@
 "use client";
 import { usePublication } from "@/app/providers/PublicationProvider";
+import CreatePublicationDialog from "@/app/sections/dialogs/CreatePublicationDialog";
+import { joiSchema } from "@/dtos/CreatePublicationDto";
 import { AddIcon } from "@chakra-ui/icons";
-import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
+import {
+  Button,
+  Flex,
+  Grid,
+  GridItem,
+  Stack,
+  Text,
+  useDisclosure,
+} from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect } from "react";
 
 export default function PublicationsPage() {
   const publicationContext = usePublication();
+  const createPublicationDisclosure = useDisclosure();
   useEffect(() => {
     publicationContext?.getAll();
   }, []);
   return (
     <Stack>
+      <CreatePublicationDialog disclosure={createPublicationDisclosure} />
       <Flex paddingY="16px" alignItems={"center"}>
-        <Button leftIcon={<AddIcon color="white" />}>
+        <Button
+          leftIcon={<AddIcon color="white" />}
+          onClick={() => createPublicationDisclosure.onOpen()}
+        >
           <Text>Create</Text>
         </Button>
       </Flex>
