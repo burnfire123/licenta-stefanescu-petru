@@ -79,7 +79,7 @@ export default function DashboardPage() {
             rounded="8px"
           ></Box>
         )}
-        <Link href={"/training"}>
+        <Link href={"/learners"}>
           <Text variant="section" color="black" decoration={"underline"}>
             Training
           </Text>
