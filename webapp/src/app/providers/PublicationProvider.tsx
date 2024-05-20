@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { PublicationContext } from "../state/PublicationContext";
 import { Publication } from "@/models/Publication";
 import PublicationService from "@/services/PublicationService";
+import { useToast } from "@chakra-ui/react";
 
 export function PublicationProvider({
   children,
@@ -12,6 +13,7 @@ export function PublicationProvider({
   const [current, setCurrent] = useState<Publication>();
   const [list, setList] = useState<Publication[]>();
   const router = useRouter();
+  const toast = useToast();
 
   async function getAll() {
     const all = await PublicationService.getAll();
@@ -26,11 +28,32 @@ export function PublicationProvider({
     }
   }
 
+  async function deleteFn(id: string) {
+    const result = await PublicationService.delete(id);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Publication has been deleted",
+        isClosable: true,
+        position: "top",
+      });
+    } else {
+      toast({
+        title: "Error",
+        description: "Publication couldn't be deleted",
+        isClosable: true,
+        position: "top",
+      });
+    }
+    router.push("/publications");
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
+    delete: deleteFn,
   };
 
   return (

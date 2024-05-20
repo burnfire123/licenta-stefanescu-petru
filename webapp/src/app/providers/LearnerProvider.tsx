@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Learner } from "@/models/Learner";
 import LearnerService from "@/services/LearnerService";
 import { LearnerContext } from "../state/LearnerContext";
+import { useToast } from "@chakra-ui/react";
 
 export function LearnerProvider({
   children,
@@ -12,6 +13,7 @@ export function LearnerProvider({
   const [current, setCurrent] = useState<Learner>();
   const [list, setList] = useState<Learner[]>();
   const router = useRouter();
+  const toast = useToast();
 
   async function getAll() {
     const all = await LearnerService.getAll();
@@ -26,11 +28,32 @@ export function LearnerProvider({
     }
   }
 
+  async function deleteFn(id: string) {
+    const result = await LearnerService.delete(id);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Learner has been deleted",
+        isClosable: true,
+        position: "top",
+      });
+    } else {
+      toast({
+        title: "Error",
+        description: "Learner couldn't be deleted",
+        isClosable: true,
+        position: "top",
+      });
+    }
+    router.push("/learners");
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
+    delete: deleteFn,
   };
 
   return (

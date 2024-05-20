@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ContentFilter } from "@/models/ContentFilter";
 import ContentFilterService from "@/services/ContentFilterService";
 import { ContentFilterContext } from "../state/ContentFilterContext";
+import { useToast } from "@chakra-ui/react";
 
 export function ContentFilterProvider({
   children,
@@ -12,6 +13,7 @@ export function ContentFilterProvider({
   const [current, setCurrent] = useState<ContentFilter>();
   const [list, setList] = useState<ContentFilter[]>();
   const router = useRouter();
+  const toast = useToast();
 
   async function getAll() {
     const all = await ContentFilterService.getAll();
@@ -26,11 +28,32 @@ export function ContentFilterProvider({
     }
   }
 
+  async function deleteFn(id: string) {
+    const result = await ContentFilterService.delete(id);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Content filter has been deleted",
+        isClosable: true,
+        position: "top",
+      });
+    } else {
+      toast({
+        title: "Error",
+        description: "Content filter couldn't be deleted",
+        isClosable: true,
+        position: "top",
+      });
+    }
+    router.push("/filters");
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
+    delete: deleteFn,
   };
 
   return (
