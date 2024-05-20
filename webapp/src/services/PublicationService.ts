@@ -21,7 +21,6 @@ class PublicationService implements IPublicationService {
 		const result = this.mocks.at(index);
 		this.mocks.map(elem => {
 			if (elem.id === data.id) {
-				console.log(elem, data);
 				return {
 					...elem,
 					...data,
