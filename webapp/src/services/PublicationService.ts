@@ -1,4 +1,5 @@
 import { CreatePublicationDto } from "@/dtos/CreatePublicationDto";
+import { UpdatePublicationDto } from "@/dtos/UpdatePublicationDto";
 import { crawlers, publications } from "@/mock/mocks";
 import { Publication } from "@/models/Publication";
 import { faker } from "@faker-js/faker";
@@ -8,9 +9,28 @@ interface IPublicationService {
 	findById(id: string): Promise<Publication | undefined>;
 	delete(id: string): Promise<Publication | undefined>;
 	create(data: CreatePublicationDto): Promise<Publication | undefined>;
+	update(data: UpdatePublicationDto): Promise<Publication | undefined>;
 }
 
 class PublicationService implements IPublicationService {
+	async update(data: UpdatePublicationDto): Promise<Publication | undefined> {
+		const index = this.mocks.findIndex(elem => elem.id === data.id);
+		if (index === -1) {
+			return;
+		}
+		const result = this.mocks.at(index);
+		this.mocks.map(elem => {
+			if (elem.id === data.id) {
+				console.log(elem, data);
+				return {
+					...elem,
+					...data,
+				};
+			}
+			return elem;
+		});
+		return result;
+	}
 	async create(data: CreatePublicationDto): Promise<Publication | undefined> {
 		const publication: Publication = {
 			...data,

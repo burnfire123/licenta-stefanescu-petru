@@ -1,5 +1,6 @@
 "use client";
 import { usePublication } from "@/app/providers/PublicationProvider";
+import UpdatePublicationDialog from "@/app/sections/dialogs/UpdatePublicationDialog";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
   Button,
@@ -11,6 +12,7 @@ import {
   ListItem,
   Stack,
   Text,
+  useDisclosure,
 } from "@chakra-ui/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -19,12 +21,14 @@ import { useEffect } from "react";
 export default function PublicationPage() {
   const publicationContext = usePublication();
   const params = useParams<{ id: string }>();
+  const updatePublicationDisclosure = useDisclosure();
   useEffect(() => {
     publicationContext?.findById(params.id);
   }, []);
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">
       <Stack gap="16px">
+        <UpdatePublicationDialog disclosure={updatePublicationDisclosure} />
         <Flex gap="32px" alignItems={"center"}>
           <Image
             src={publicationContext?.current?.imageUrl}
@@ -48,7 +52,10 @@ export default function PublicationPage() {
           {publicationContext?.current?.description}
         </Text>
         <Grid templateColumns={"1fr 1fr 1fr 1fr 1fr"} gap="8px">
-          <Button leftIcon={<EditIcon color="white" />}>
+          <Button
+            leftIcon={<EditIcon color="white" />}
+            onClick={() => updatePublicationDisclosure.onOpen()}
+          >
             <Text>Update</Text>
           </Button>
           <Button

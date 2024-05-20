@@ -28,7 +28,7 @@ type DialogProps = {
   disclosure: ReturnType<typeof useDisclosure>;
 };
 
-export default function PublicationDialog(props: DialogProps) {
+export default function CreatePublicationDialog(props: DialogProps) {
   const { disclosure } = props;
   const {
     register,

@@ -7,6 +7,7 @@ import { Publication } from "@/models/Publication";
 import PublicationService from "@/services/PublicationService";
 import { useToast } from "@chakra-ui/react";
 import { CreatePublicationDto } from "@/dtos/CreatePublicationDto";
+import { UpdatePublicationDto } from "@/dtos/UpdatePublicationDto";
 
 export function PublicationProvider({
   children,
@@ -69,6 +70,26 @@ export function PublicationProvider({
     }
   }
 
+  async function update(data: UpdatePublicationDto) {
+    const result = await PublicationService.update(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Publication has been updated",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/publication/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Publication couldn't be updated",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
   const providedValue = {
     current,
     list,
@@ -76,6 +97,7 @@ export function PublicationProvider({
     findById,
     delete: deleteFn,
     create,
+    update,
   };
 
   return (
