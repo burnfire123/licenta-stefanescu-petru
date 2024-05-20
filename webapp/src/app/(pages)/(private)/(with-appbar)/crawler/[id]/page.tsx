@@ -1,7 +1,6 @@
 "use client";
-import { useArticle } from "@/app/providers/ArticleProvider";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
-import { StatusComponent } from "@/app/sections/StatusComponent";
+import { CrawlerStatusComponent } from "@/app/sections/CrawlerStatusComponent";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
   Button,
@@ -77,7 +76,9 @@ export default function CrawlerPage() {
               <Text color="black" variant="subsection">
                 Status:
               </Text>
-              <StatusComponent active={crawlerContext?.current?.active} />
+              <CrawlerStatusComponent
+                active={crawlerContext?.current?.active}
+              />
             </Flex>
           </ListItem>
           <Stack paddingTop="16px">

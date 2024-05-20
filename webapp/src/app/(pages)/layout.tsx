@@ -2,9 +2,9 @@ import { ArticleProvider } from "../providers/ArticleProvider";
 import { AuthProvider } from "../providers/AuthProvider";
 import { ContentFilterProvider } from "../providers/ContentFilterProvider";
 import { CrawlerProvider } from "../providers/CrawlerProvider";
+import { LearnerProvider } from "../providers/LearnerProvider";
 import { PublicationProvider } from "../providers/PublicationProvider";
 import { TrainingDataProvider } from "../providers/TrainingDataProvider";
-import { TrainingDataContext } from "../state/TrainingDataContext";
 
 export default function PageLayout({
   children,
@@ -15,11 +15,13 @@ export default function PageLayout({
     <AuthProvider>
       <ContentFilterProvider>
         <TrainingDataProvider>
-          <CrawlerProvider>
-            <PublicationProvider>
-              <ArticleProvider>{children}</ArticleProvider>
-            </PublicationProvider>
-          </CrawlerProvider>
+          <LearnerProvider>
+            <CrawlerProvider>
+              <PublicationProvider>
+                <ArticleProvider>{children}</ArticleProvider>
+              </PublicationProvider>
+            </CrawlerProvider>
+          </LearnerProvider>
         </TrainingDataProvider>
       </ContentFilterProvider>
     </AuthProvider>

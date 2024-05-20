@@ -1,7 +1,7 @@
 "use client";
 import { useContentFilter } from "@/app/providers/ContentFilterProvider";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
-import { StatusComponent } from "@/app/sections/StatusComponent";
+import { CrawlerStatusComponent } from "@/app/sections/StatusComponent";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
   Button,

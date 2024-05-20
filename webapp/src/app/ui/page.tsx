@@ -14,12 +14,14 @@ import {
   ModalOverlay,
   Select,
   Spinner,
+  Stack,
   Switch,
   Text,
   useDisclosure,
   useToast,
 } from "@chakra-ui/react";
-import { StatusComponent } from "../sections/StatusComponent";
+import { CrawlerStatusComponent } from "../sections/CrawlerStatusComponent";
+import { LearnerStatusComponent } from "../sections/LearnerStatusComponent";
 
 export default function UiPage() {
   const toast = useToast();
@@ -104,8 +106,16 @@ export default function UiPage() {
         </option>
       </Select>
       <Switch />
-      <StatusComponent />
-      <StatusComponent active={true} />
+      <Stack>
+        <CrawlerStatusComponent />
+        <CrawlerStatusComponent active={true} />
+      </Stack>
+      <Stack>
+        <LearnerStatusComponent status={"offline"} />
+        <LearnerStatusComponent status={"idle"} />
+        <LearnerStatusComponent status={"waiting_train_data"} />
+        <LearnerStatusComponent status={"training"} />
+      </Stack>
       <Flex flexDir="column" gridColumn={"span 2"} bg="green.500">
         <Text variant="heading"> This is a heading</Text>
         <Text variant="subheading"> This is a subheading</Text>
