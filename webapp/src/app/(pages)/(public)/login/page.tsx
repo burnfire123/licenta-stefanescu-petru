@@ -10,48 +10,23 @@ import {
   Spinner,
   Text,
 } from "@chakra-ui/react";
-import Joi from "joi";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-
-const loginJoiSchema = Joi.object({
-  username: Joi.string().required(),
-  password: Joi.string().required(),
-});
+import { useForm } from "react-hook-form";
+import { joiResolver } from "@hookform/resolvers/joi";
+import { joiSchema } from "@/dtos/LoginDto";
 
 export default function LoginPage() {
-  const [errors, setErrors] = useState<
-    Partial<{
-      username: string;
-      password: string;
-    }>
-  >({});
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const authData = useAuth();
   const router = useRouter();
-  async function handleLogin(event: any) {
-    event.preventDefault();
-    setIsLoading(true);
-    const loginData = {
-      username: event.target.username.value,
-      password: event.target.password.value,
-    };
-    const validationResult = loginJoiSchema.validate(loginData, {
-      abortEarly: false,
-    });
-    if (validationResult.error) {
-      setErrors({
-        username: validationResult.error?.details[0].message,
-        password: validationResult.error?.details[1].message,
-      });
-      setIsLoading(false);
-    } else {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      if (!validationResult.error) {
-        authData!.login(loginData.username, loginData.password);
-      }
-    }
-  }
+  const {
+    register,
+    formState: { errors },
+    handleSubmit,
+  } = useForm({
+    resolver: joiResolver(joiSchema),
+  });
   useEffect(() => {
     if (authData!.username) {
       router.push("/dashboard");
@@ -68,15 +43,34 @@ export default function LoginPage() {
         paddingX="148px"
         direction="column"
       >
-        <form onSubmit={handleLogin}>
+        <form
+          onSubmit={handleSubmit(async function (values, e) {
+            e?.preventDefault();
+            setIsLoading(true);
+            const loginData = {
+              username: values.username as string,
+              password: values.password as string,
+            };
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            await authData!.login(loginData.username, loginData.password);
+          })}
+        >
           <Flex direction={"column"} gap="16px" justifyContent={"center"}>
             <FormControl isInvalid={!!errors.username}>
-              <Input placeholder="Username" name="username" />
-              <FormErrorMessage>{errors.username}</FormErrorMessage>
+              <Input placeholder="Username" {...register("username")} />
+              <FormErrorMessage>
+                {errors.username?.message?.toString()}
+              </FormErrorMessage>
             </FormControl>
             <FormControl isInvalid={!!errors.password}>
-              <Input placeholder="Password" type="password" name="password" />
-              <FormErrorMessage>{errors.password}</FormErrorMessage>
+              <Input
+                placeholder="Password"
+                type="password"
+                {...register("password")}
+              />
+              <FormErrorMessage>
+                {errors.password?.message?.toString()}
+              </FormErrorMessage>
             </FormControl>
             <FormControl justifyContent={"center"} display={"flex"}>
               <Button type="submit" isDisabled={isLoading}>
