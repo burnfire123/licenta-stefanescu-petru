@@ -1,0 +1,52 @@
+"use client";
+import { useTrainingData } from "@/app/providers/TrainingDataProvider";
+import { AddIcon } from "@chakra-ui/icons";
+import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
+import Link from "next/link";
+import { useEffect } from "react";
+
+export default function TrainingDataListPage() {
+  const trainingDataContext = useTrainingData();
+  useEffect(() => {
+    trainingDataContext?.getAll();
+  }, []);
+  return (
+    <Stack>
+      <Flex paddingY="16px" alignItems={"center"}>
+        <Button leftIcon={<AddIcon color="white" />}>
+          <Text>Create</Text>
+        </Button>
+      </Flex>
+      <Stack gap="16px">
+        {trainingDataContext?.list ? (
+          trainingDataContext.list.map((trainingData) => (
+            <Link href={`/trainingData/${trainingData.id}`}>
+              <Grid
+                h="100px"
+                alignItems={"center"}
+                boxShadow={"lg"}
+                templateColumns={"1fr 1fr"}
+                paddingX="16px"
+              >
+                <GridItem>
+                  <Text color="black" variant="section">
+                    {trainingData.paragraph}
+                  </Text>
+                </GridItem>
+                <GridItem>
+                  <Text color="black" variant="section">
+                    {Object.keys(trainingData.labels).length} labels
+                  </Text>
+                </GridItem>
+              </Grid>
+            </Link>
+          ))
+        ) : (
+          <Text color="black" w="full" textAlign={"center"}>
+            No results.
+          </Text>
+        )}
+      </Stack>
+    </Stack>
+  );
+}

@@ -3,6 +3,8 @@ import { AuthProvider } from "../providers/AuthProvider";
 import { ContentFilterProvider } from "../providers/ContentFilterProvider";
 import { CrawlerProvider } from "../providers/CrawlerProvider";
 import { PublicationProvider } from "../providers/PublicationProvider";
+import { TrainingDataProvider } from "../providers/TrainingDataProvider";
+import { TrainingDataContext } from "../state/TrainingDataContext";
 
 export default function PageLayout({
   children,
@@ -12,11 +14,13 @@ export default function PageLayout({
   return (
     <AuthProvider>
       <ContentFilterProvider>
-        <CrawlerProvider>
-          <PublicationProvider>
-            <ArticleProvider>{children}</ArticleProvider>
-          </PublicationProvider>
-        </CrawlerProvider>
+        <TrainingDataProvider>
+          <CrawlerProvider>
+            <PublicationProvider>
+              <ArticleProvider>{children}</ArticleProvider>
+            </PublicationProvider>
+          </CrawlerProvider>
+        </TrainingDataProvider>
       </ContentFilterProvider>
     </AuthProvider>
   );
