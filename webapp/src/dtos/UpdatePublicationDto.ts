@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { idJoiSchema } from "./idJoiSchema";
 
 export const joiSchema = Joi.object({
 	id: Joi.string().uuid().required(),
@@ -6,7 +7,7 @@ export const joiSchema = Joi.object({
 	description: Joi.string().optional().allow(''),
 	url: Joi.string().uri().required(),
 	imageUrl: Joi.string().uri().optional().allow(''),
-	crawlerId: Joi.string().uuid(),
+	crawlerId: idJoiSchema.required(),
 });
 export type UpdatePublicationDto = {
 	id: string;
