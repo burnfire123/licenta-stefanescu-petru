@@ -6,5 +6,6 @@ export type ContentFilterContextType = {
 	list?: ContentFilter[];
 	getAll(): Promise<void>;
 	findById(id: string): Promise<void>;
+	delete(id: string): Promise<void>;
 };
 export const ContentFilterContext = createContext<ContentFilterContextType | undefined>(undefined);

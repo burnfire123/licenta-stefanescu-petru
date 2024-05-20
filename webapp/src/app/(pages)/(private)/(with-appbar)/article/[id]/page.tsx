@@ -51,7 +51,10 @@ export default function ArticlePage() {
           <Button leftIcon={<EditIcon color="white" />}>
             <Text>Update</Text>
           </Button>
-          <Button leftIcon={<DeleteIcon color="white" />}>
+          <Button
+            leftIcon={<DeleteIcon color="white" />}
+            onClick={() => articleContext?.delete(articleContext.current?.id!)}
+          >
             <Text>Delete</Text>
           </Button>
         </Grid>

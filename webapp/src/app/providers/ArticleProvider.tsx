@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Article } from "@/models/Article";
 import ArticleService from "@/services/ArticleService";
 import { ArticleContext } from "../state/ArticleContext";
+import { useToast } from "@chakra-ui/react";
 
 export function ArticleProvider({
   children,
@@ -12,6 +13,7 @@ export function ArticleProvider({
   const [current, setCurrent] = useState<Article>();
   const [list, setList] = useState<Article[]>();
   const router = useRouter();
+  const toast = useToast();
 
   async function getAll() {
     const all = await ArticleService.getAll();
@@ -26,11 +28,32 @@ export function ArticleProvider({
     }
   }
 
+  async function deleteFn(id: string) {
+    const result = await ArticleService.delete(id);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Article has been deleted",
+        isClosable: true,
+        position: "top",
+      });
+    } else {
+      toast({
+        title: "Error",
+        description: "Article couldn't be deleted",
+        isClosable: true,
+        position: "top",
+      });
+    }
+    router.push("/articles");
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
+    delete: deleteFn,
   };
 
   return (

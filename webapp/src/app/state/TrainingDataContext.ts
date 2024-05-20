@@ -6,5 +6,6 @@ export type TrainingDataContextType = {
 	list?: TrainingData[];
 	getAll(): Promise<void>;
 	findById(id: string): Promise<void>;
+	delete(id: string): Promise<void>;
 };
 export const TrainingDataContext = createContext<TrainingDataContextType | undefined>(undefined);

@@ -6,5 +6,6 @@ export type CrawlerContextType = {
 	list?: Crawler[];
 	getAll(): Promise<void>;
 	findById(id: string): Promise<void>;
+	delete(id: string): Promise<void>;
 };
 export const CrawlerContext = createContext<CrawlerContextType | undefined>(undefined);

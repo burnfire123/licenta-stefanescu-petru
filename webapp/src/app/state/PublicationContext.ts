@@ -6,5 +6,6 @@ export type PublicationContextType = {
 	list?: Publication[];
 	getAll(): Promise<void>;
 	findById(id: string): Promise<void>;
+	delete(id: string): Promise<void>;
 };
 export const PublicationContext = createContext<PublicationContextType | undefined>(undefined);
