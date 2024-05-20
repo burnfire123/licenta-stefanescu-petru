@@ -1,7 +1,5 @@
 "use client";
 import { useContentFilter } from "@/app/providers/ContentFilterProvider";
-import { useCrawler } from "@/app/providers/CrawlerProvider";
-import { CrawlerStatusComponent } from "@/app/sections/StatusComponent";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
   Button,
@@ -40,7 +38,12 @@ export default function ContentFilterPage() {
           <Button leftIcon={<EditIcon color="white" />}>
             <Text>Update</Text>
           </Button>
-          <Button leftIcon={<DeleteIcon color="white" />}>
+          <Button
+            leftIcon={<DeleteIcon color="white" />}
+            onClick={() =>
+              contentFilterContext?.delete(contentFilterContext.current?.id!)
+            }
+          >
             <Text>Delete</Text>
           </Button>
         </Grid>

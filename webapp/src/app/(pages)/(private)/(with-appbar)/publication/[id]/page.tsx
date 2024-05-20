@@ -51,7 +51,12 @@ export default function PublicationPage() {
           <Button leftIcon={<EditIcon color="white" />}>
             <Text>Update</Text>
           </Button>
-          <Button leftIcon={<DeleteIcon color="white" />}>
+          <Button
+            leftIcon={<DeleteIcon color="white" />}
+            onClick={() =>
+              publicationContext?.delete(publicationContext.current?.id!)
+            }
+          >
             <Text>Delete</Text>
           </Button>
         </Grid>

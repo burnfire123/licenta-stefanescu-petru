@@ -6,8 +6,6 @@ import {
   Button,
   Flex,
   Grid,
-  GridItem,
-  Image,
   List,
   ListItem,
   Stack,
@@ -38,7 +36,10 @@ export default function LearnerPage() {
           <Button leftIcon={<EditIcon color="white" />}>
             <Text>Update</Text>
           </Button>
-          <Button leftIcon={<DeleteIcon color="white" />}>
+          <Button
+            leftIcon={<DeleteIcon color="white" />}
+            onClick={() => learnerContext?.delete(learnerContext.current?.id!)}
+          >
             <Text>Delete</Text>
           </Button>
         </Grid>
