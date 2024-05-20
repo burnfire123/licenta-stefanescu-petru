@@ -38,7 +38,10 @@ export default function CrawlerPage() {
           <Button leftIcon={<EditIcon color="white" />}>
             <Text>Update</Text>
           </Button>
-          <Button leftIcon={<DeleteIcon color="white" />}>
+          <Button
+            leftIcon={<DeleteIcon color="white" />}
+            onClick={() => crawlerContext?.delete(crawlerContext.current?.id!)}
+          >
             <Text>Delete</Text>
           </Button>
         </Grid>
