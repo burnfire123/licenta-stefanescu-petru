@@ -10,6 +10,7 @@ export const joiSchema = Joi.object({
 	publicationId: idJoiSchema.required(),
 });
 export type UpdateArticleDto = {
+	id: string;
 	name: string;
 	description?: string;
 	url: string;
