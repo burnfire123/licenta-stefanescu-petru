@@ -39,6 +39,7 @@ export default function UpdatePublicationDialog(props: DialogProps) {
   } = useForm({
     resolver: joiResolver(joiSchema),
     values: {
+      id: publicationContext?.current?.id!,
       title: publicationContext?.current?.name!,
       crawlerId: publicationContext?.current?.crawler.id!,
       url: publicationContext?.current?.url!,
@@ -62,7 +63,8 @@ export default function UpdatePublicationDialog(props: DialogProps) {
         <form
           onSubmit={handleSubmit(async function (data, e) {
             e?.preventDefault();
-            await publicationContext?.create({
+            await publicationContext?.update({
+              id: data.id,
               crawlerId: data.crawlerId,
               name: data.title,
               url: data.url,
