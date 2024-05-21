@@ -6,6 +6,8 @@ import { TrainingData } from "@/models/TrainingData";
 import TrainingDataService from "@/services/TrainingDataService";
 import { TrainingDataContext } from "../state/TrainingDataContext";
 import { useToast } from "@chakra-ui/react";
+import { CreateTrainingDataDto } from "@/dtos/CreateTrainingDataDto";
+import { UpdateTrainingDataDto } from "@/dtos/UpdateTrainingDataDto";
 
 export function TrainingDataProvider({
   children,
@@ -48,12 +50,54 @@ export function TrainingDataProvider({
     router.push("/trainingData");
   }
 
+  async function create(data: CreateTrainingDataDto) {
+    const result = await TrainingDataService.create(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Training data has been created",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/trainingData/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Training data couldn't be created",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
+  async function update(data: UpdateTrainingDataDto) {
+    const result = await TrainingDataService.update(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Training data has been updated",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/trainingData/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Training data couldn't be updated",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
     delete: deleteFn,
+    create,
+    update,
   };
 
   return (

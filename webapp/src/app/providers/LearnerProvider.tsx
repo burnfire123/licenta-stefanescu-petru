@@ -6,6 +6,8 @@ import { Learner } from "@/models/Learner";
 import LearnerService from "@/services/LearnerService";
 import { LearnerContext } from "../state/LearnerContext";
 import { useToast } from "@chakra-ui/react";
+import { CreateLearnerDto } from "@/dtos/CreateLearnerDto";
+import { UpdateLearnerDto } from "@/dtos/UpdateLearnerDto";
 
 export function LearnerProvider({
   children,
@@ -48,12 +50,54 @@ export function LearnerProvider({
     router.push("/learners");
   }
 
+  async function create(data: CreateLearnerDto) {
+    const result = await LearnerService.create(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Learner has been created",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/learner/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Learner couldn't be created",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
+  async function update(data: UpdateLearnerDto) {
+    const result = await LearnerService.update(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Learner has been updated",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/learner/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Learner couldn't be updated",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
     delete: deleteFn,
+    create,
+    update,
   };
 
   return (

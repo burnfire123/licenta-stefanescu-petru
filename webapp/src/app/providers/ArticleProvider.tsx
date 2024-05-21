@@ -6,6 +6,8 @@ import { Article } from "@/models/Article";
 import ArticleService from "@/services/ArticleService";
 import { ArticleContext } from "../state/ArticleContext";
 import { useToast } from "@chakra-ui/react";
+import { CreateArticleDto } from "@/dtos/CreateArticleDto";
+import { UpdateArticleDto } from "@/dtos/UpdateArticleDto";
 
 export function ArticleProvider({
   children,
@@ -48,12 +50,54 @@ export function ArticleProvider({
     router.push("/articles");
   }
 
+  async function create(data: CreateArticleDto) {
+    const result = await ArticleService.create(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Article has been created",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/article/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Article couldn't be created",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
+  async function update(data: UpdateArticleDto) {
+    const result = await ArticleService.update(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Article has been updated",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/article/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Article couldn't be updated",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
     delete: deleteFn,
+    create,
+    update,
   };
 
   return (

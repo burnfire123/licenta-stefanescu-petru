@@ -6,6 +6,8 @@ import { ContentFilter } from "@/models/ContentFilter";
 import ContentFilterService from "@/services/ContentFilterService";
 import { ContentFilterContext } from "../state/ContentFilterContext";
 import { useToast } from "@chakra-ui/react";
+import { CreateContentFilterDto } from "@/dtos/CreateContentFilterDto";
+import { UpdateContentFilterDto } from "@/dtos/UpdateContentFilterDto";
 
 export function ContentFilterProvider({
   children,
@@ -48,12 +50,54 @@ export function ContentFilterProvider({
     router.push("/filters");
   }
 
+  async function create(data: CreateContentFilterDto) {
+    const result = await ContentFilterService.create(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Content filter has been created",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/filter/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Content filter couldn't be created",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
+  async function update(data: UpdateContentFilterDto) {
+    const result = await ContentFilterService.update(data);
+    if (result) {
+      toast({
+        title: "Success",
+        description: "Content filter has been updated",
+        isClosable: true,
+        position: "top",
+      });
+      router.push(`/filter/${result.id}`);
+    } else {
+      toast({
+        title: "Error",
+        description: "Content filter couldn't be updated",
+        isClosable: true,
+        position: "top",
+      });
+    }
+  }
+
   const providedValue = {
     current,
     list,
     getAll,
     findById,
     delete: deleteFn,
+    create,
+    update,
   };
 
   return (
