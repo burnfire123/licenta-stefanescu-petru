@@ -1,14 +1,45 @@
+import { CreateContentFilterDto } from "@/dtos/CreateContentFilterDto";
+import { UpdateContentFilterDto } from "@/dtos/UpdateContentFilterDto";
 import { contentFilters } from "@/mock/mocks";
 import { ContentFilter } from "@/models/ContentFilter";
+import { faker } from "@faker-js/faker";
 
 interface IContentFilterService {
 	getAll(): Promise<ContentFilter[]>;
 	findById(id: string): Promise<ContentFilter | undefined>;
 	delete(id: string): Promise<ContentFilter | undefined>;
+	create(data: CreateContentFilterDto): Promise<ContentFilter | undefined>;
+	update(data: UpdateContentFilterDto): Promise<ContentFilter | undefined>;
 }
 
 class ContentFilterService implements IContentFilterService {
 	private readonly mocks: ContentFilter[] = contentFilters;
+	async update(data: UpdateContentFilterDto): Promise<ContentFilter | undefined> {
+		const index = this.mocks.findIndex(elem => elem.id === data.id);
+		if (index === -1) {
+			return;
+		}
+		const result = this.mocks.at(index);
+		this.mocks.map(elem => {
+			if (elem.id === data.id) {
+				return {
+					...elem,
+					...data,
+				};
+			}
+			return elem;
+		});
+		return result;
+	}
+	async create(data: CreateContentFilterDto): Promise<ContentFilter | undefined> {
+		const contentFilter: ContentFilter = {
+			...data,
+			id: faker.string.uuid(),
+			usageCounter: 0,
+		};
+		this.mocks.push(contentFilter);
+		return contentFilter;
+	}
 	async delete(id: string): Promise<ContentFilter | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === id);
 		if (index === -1) {

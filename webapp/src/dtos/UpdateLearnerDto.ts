@@ -5,7 +5,6 @@ import { LearnerStatus } from "@/models/Learner";
 export const joiSchema = Joi.object({
 	id: idJoiSchema,
 	active: Joi.bool().optional(),
-	currentUser: Joi.any(),
 	status: Joi.string()
 		.optional()
 		.valid(
@@ -27,7 +26,6 @@ export const joiSchema = Joi.object({
 export type UpdateLearnerDto = {
 	id: string;
 	active?: boolean;
-	userId: string;
 	status?: LearnerStatus;
 	configs?: object;
 }

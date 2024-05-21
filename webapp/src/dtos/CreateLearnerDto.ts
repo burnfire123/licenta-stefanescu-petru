@@ -3,7 +3,6 @@ import Joi from "joi";
 
 export const joiSchema = Joi.object({
 	active: Joi.bool().optional(),
-	currentUser: Joi.any(),
 	status: Joi.string()
 		.optional()
 		.valid(
@@ -24,7 +23,6 @@ export const joiSchema = Joi.object({
 });
 export type CreateLearnerDto = {
 	active?: boolean;
-	userId: string;
 	status?: LearnerStatus;
 	configs?: object;
 }
