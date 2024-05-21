@@ -51,6 +51,21 @@ const theme = extendTheme({
         },
       },
     },
+    Textarea: {
+      defaultProps: {
+        variant: "default",
+      },
+      variants: {
+        default: {
+          boxShadow: "md",
+          bg: "blue.500",
+          color: "white",
+          _placeholder: {
+            color: "placeholder",
+          },
+        },
+      },
+    },
     Select: {
       defaultProps: {
         variant: "default",

@@ -17,6 +17,7 @@ import {
   Stack,
   Switch,
   Text,
+  Textarea,
   useDisclosure,
   useToast,
 } from "@chakra-ui/react";
@@ -97,6 +98,7 @@ export default function UiPage() {
         </ModalContent>
       </Modal>
       <Input placeholder="Placeholder" />
+      <Textarea placeholder="Placeholder" />
       <Select placeholder="Pick one option">
         <option>
           <Text>Option 1</Text>
