@@ -1,3 +1,5 @@
+import { CreateTrainingDataDto } from "@/dtos/CreateTrainingDataDto";
+import { UpdateTrainingDataDto } from "@/dtos/UpdateTrainingDataDto";
 import { TrainingData } from "@/models/TrainingData";
 import { createContext } from "react";
 
@@ -7,5 +9,7 @@ export type TrainingDataContextType = {
 	getAll(): Promise<void>;
 	findById(id: string): Promise<void>;
 	delete(id: string): Promise<void>;
+	create(data: CreateTrainingDataDto): Promise<void>;
+	update(data: UpdateTrainingDataDto): Promise<void>;
 };
 export const TrainingDataContext = createContext<TrainingDataContextType | undefined>(undefined);

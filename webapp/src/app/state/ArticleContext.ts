@@ -1,3 +1,5 @@
+import { CreateArticleDto } from "@/dtos/CreateArticleDto";
+import { UpdateArticleDto } from "@/dtos/UpdateArticleDto";
 import { Article } from "@/models/Article";
 import { createContext } from "react";
 
@@ -7,5 +9,7 @@ export type ArticleContextType = {
 	getAll(): Promise<void>;
 	findById(id: string): Promise<void>;
 	delete(id: string): Promise<void>;
+	create(data: CreateArticleDto): Promise<void>;
+	update(data: UpdateArticleDto): Promise<void>;
 };
 export const ArticleContext = createContext<ArticleContextType | undefined>(undefined);
