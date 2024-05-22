@@ -3,8 +3,8 @@ import { idJoiSchema } from "./idJoiSchema";
 
 export const joiSchema = Joi.object({
 	id: Joi.string().uuid().required(),
-	name: Joi.string().required().min(1),
-	description: Joi.string().optional(),
+	title: Joi.string().required().min(1),
+	description: Joi.string().optional().allow(''),
 	url: Joi.string().uri().required(),
 	content: Joi.string().min(1).required(),
 	publicationId: idJoiSchema.required(),
