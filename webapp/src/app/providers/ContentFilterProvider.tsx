@@ -79,7 +79,7 @@ export function ContentFilterProvider({
         isClosable: true,
         position: "top",
       });
-      router.push(`/filter/${result.id}`);
+      await findById(data.id);
     } else {
       toast({
         title: "Error",

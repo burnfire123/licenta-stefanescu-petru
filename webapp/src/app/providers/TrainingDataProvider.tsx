@@ -79,7 +79,7 @@ export function TrainingDataProvider({
         isClosable: true,
         position: "top",
       });
-      router.push(`/trainingData/${result.id}`);
+      await findById(data.id);
     } else {
       toast({
         title: "Error",

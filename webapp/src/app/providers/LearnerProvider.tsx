@@ -79,7 +79,7 @@ export function LearnerProvider({
         isClosable: true,
         position: "top",
       });
-      router.push(`/learner/${result.id}`);
+      await findById(data.id);
     } else {
       toast({
         title: "Error",

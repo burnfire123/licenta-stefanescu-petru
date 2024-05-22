@@ -79,7 +79,7 @@ export function ArticleProvider({
         isClosable: true,
         position: "top",
       });
-      router.push(`/article/${result.id}`);
+      await findById(data.id);
     } else {
       toast({
         title: "Error",

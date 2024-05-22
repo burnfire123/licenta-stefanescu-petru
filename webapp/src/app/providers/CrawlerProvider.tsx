@@ -79,7 +79,7 @@ export function CrawlerProvider({
         isClosable: true,
         position: "top",
       });
-      router.push(`/crawler/${result.id}`);
+      await findById(data.id);
     } else {
       toast({
         title: "Error",

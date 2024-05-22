@@ -79,7 +79,7 @@ export function PublicationProvider({
         isClosable: true,
         position: "top",
       });
-      router.push(`/publication/${result.id}`);
+      await findById(data.id);
     } else {
       toast({
         title: "Error",

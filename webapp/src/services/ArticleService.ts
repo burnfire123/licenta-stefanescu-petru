@@ -20,15 +20,16 @@ class ArticleService implements IArticleService {
 			return;
 		}
 		const result = this.mocks.at(index);
-		this.mocks.map(elem => {
+		for (let i = 0; i < this.mocks.length; i++) {
+			const elem = this.mocks[i];
 			if (elem.id === data.id) {
-				return {
+				this.mocks[i] = {
 					...elem,
 					...data,
+					content: data.content.split(". "),
 				};
 			}
-			return elem;
-		});
+		}
 		return result;
 	}
 	async create(data: CreateArticleDto): Promise<Article | undefined> {
