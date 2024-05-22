@@ -1,19 +1,33 @@
 "use client";
 import { useContentFilter } from "@/app/providers/ContentFilterProvider";
+import CreateContentFilterDialog from "@/app/sections/dialogs/CreateContentFilterDialog";
 import { AddIcon } from "@chakra-ui/icons";
-import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
+import {
+  Button,
+  Flex,
+  Grid,
+  GridItem,
+  Stack,
+  Text,
+  useDisclosure,
+} from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect } from "react";
 
 export default function ContentFiltersPage() {
   const contentFilterContext = useContentFilter();
+  const createContentFilterDisclosure = useDisclosure();
   useEffect(() => {
     contentFilterContext?.getAll();
   }, []);
   return (
     <Stack>
+      <CreateContentFilterDialog disclosure={createContentFilterDisclosure} />
       <Flex paddingY="16px" alignItems={"center"}>
-        <Button leftIcon={<AddIcon color="white" />}>
+        <Button
+          leftIcon={<AddIcon color="white" />}
+          onClick={() => createContentFilterDisclosure.onOpen()}
+        >
           <Text>Create</Text>
         </Button>
       </Flex>

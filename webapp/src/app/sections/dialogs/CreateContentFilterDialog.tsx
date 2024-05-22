@@ -1,0 +1,107 @@
+"use client";
+import { useContentFilter } from "@/app/providers/ContentFilterProvider";
+import { joiSchema } from "@/dtos/CreateContentFilterDto";
+import {
+  Modal,
+  ModalContent,
+  ModalHeader,
+  ModalOverlay,
+  useDisclosure,
+  Text,
+  ModalCloseButton,
+  ModalBody,
+  ModalFooter,
+  Button,
+  FormControl,
+  Input,
+  FormErrorMessage,
+  Stack,
+  Select,
+} from "@chakra-ui/react";
+import { joiResolver } from "@hookform/resolvers/joi";
+import { useForm } from "react-hook-form";
+
+type DialogProps = {
+  disclosure: ReturnType<typeof useDisclosure>;
+};
+
+export default function CreateContentFilterDialog(props: DialogProps) {
+  const { disclosure } = props;
+  const {
+    register,
+    formState: { errors },
+    handleSubmit,
+  } = useForm({
+    resolver: joiResolver(joiSchema),
+  });
+  const contentFilterContext = useContentFilter();
+  return (
+    <Modal isOpen={disclosure.isOpen} onClose={disclosure.onClose}>
+      <ModalOverlay />
+      <ModalContent>
+        <ModalHeader>
+          <Text variant="subheading" color="black">
+            Create content filter
+          </Text>
+        </ModalHeader>
+        <ModalCloseButton />
+        <form
+          onSubmit={handleSubmit(async function (data, e) {
+            e?.preventDefault();
+            await contentFilterContext?.create({
+              matchAction: data.matchAction,
+              type: data.type,
+              value: data.value,
+              name: data.name,
+            });
+          })}
+        >
+          <Stack gap="16px" alignItems={"stretch"}>
+            <ModalBody>
+              <Stack gap="8px">
+                <FormControl isInvalid={!!errors.name}>
+                  <Input placeholder="Name" {...register("name")} />
+                  <FormErrorMessage>
+                    {errors.name?.message?.toString()}
+                  </FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={!!errors.type}>
+                  <Select placeholder="Type" {...register("type")}>
+                    <option value="exact">Exact</option>
+                    <option value="regex">Regex</option>
+                  </Select>
+                  <FormErrorMessage>
+                    {errors.type?.message?.toString()}
+                  </FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={!!errors.matchAction}>
+                  <Select
+                    placeholder="What to do on content match?"
+                    {...register("matchAction")}
+                  >
+                    <option value="delete">Delete</option>
+                    <option value="reject">Reject</option>
+                  </Select>
+                  <FormErrorMessage>
+                    {errors.matchAction?.message?.toString()}
+                  </FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={!!errors.value}>
+                  <Input placeholder="Value" {...register("value")} />
+                  <FormErrorMessage>
+                    {errors.value?.message?.toString()}
+                  </FormErrorMessage>
+                </FormControl>
+              </Stack>
+            </ModalBody>
+            <ModalFooter justifyContent={"space-between"}>
+              <Button bg="green.500" _hover={{ bg: "green.600" }} type="submit">
+                <Text>Create</Text>
+              </Button>
+            </ModalFooter>
+          </Stack>
+        </form>
+      </ModalContent>
+    </Modal>
+  );
+}
