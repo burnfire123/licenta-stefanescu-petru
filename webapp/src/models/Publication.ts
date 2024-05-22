@@ -15,7 +15,7 @@ export type Publication = {
 export function mockPublication(crawler: Crawler): Publication {
 	const publication: Publication = {
 		id: faker.string.uuid(),
-		name: faker.lorem.word(),
+		name: faker.company.name(),
 		description: faker.lorem.paragraph(),
 		url: faker.internet.url(),
 		imageUrl: faker.image.avatar(),
