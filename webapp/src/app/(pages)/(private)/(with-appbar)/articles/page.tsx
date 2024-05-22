@@ -1,19 +1,33 @@
 "use client";
 import { useArticle } from "@/app/providers/ArticleProvider";
+import CreateArticleDialog from "@/app/sections/dialogs/CreateArticleDialog";
 import { AddIcon } from "@chakra-ui/icons";
-import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
+import {
+  Button,
+  Flex,
+  Grid,
+  GridItem,
+  Stack,
+  Text,
+  useDisclosure,
+} from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect } from "react";
 
 export default function ArticlesPage() {
   const articleContext = useArticle();
+  const createArticleDisclosure = useDisclosure();
   useEffect(() => {
     articleContext?.getAll();
   }, []);
   return (
     <Stack>
+      <CreateArticleDialog disclosure={createArticleDisclosure} />
       <Flex paddingY="16px" alignItems={"center"}>
-        <Button leftIcon={<AddIcon color="white" />}>
+        <Button
+          leftIcon={<AddIcon color="white" />}
+          onClick={() => createArticleDisclosure.onOpen()}
+        >
           <Text>Create</Text>
         </Button>
       </Flex>

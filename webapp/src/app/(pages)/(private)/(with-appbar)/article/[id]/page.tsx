@@ -1,5 +1,6 @@
 "use client";
 import { useArticle } from "@/app/providers/ArticleProvider";
+import UpdateArticleDialog from "@/app/sections/dialogs/UpdateArticleDialog";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
   Button,
@@ -11,6 +12,7 @@ import {
   ListItem,
   Stack,
   Text,
+  useDisclosure,
 } from "@chakra-ui/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -19,12 +21,14 @@ import { useEffect } from "react";
 export default function ArticlePage() {
   const articleContext = useArticle();
   const params = useParams<{ id: string }>();
+  const updateArticleDisclosure = useDisclosure();
   useEffect(() => {
     articleContext?.findById(params.id);
   }, []);
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">
       <Stack gap="16px">
+        <UpdateArticleDialog disclosure={updateArticleDisclosure} />
         <Flex gap="32px" alignItems={"center"}>
           <Image
             src={articleContext?.current?.publication.imageUrl}
@@ -48,7 +52,10 @@ export default function ArticlePage() {
           {articleContext?.current?.description}
         </Text>
         <Grid templateColumns={"1fr 1fr 1fr 1fr 1fr"} gap="8px">
-          <Button leftIcon={<EditIcon color="white" />}>
+          <Button
+            leftIcon={<EditIcon color="white" />}
+            onClick={() => updateArticleDisclosure.onOpen()}
+          >
             <Text>Update</Text>
           </Button>
           <Button

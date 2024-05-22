@@ -1,7 +1,7 @@
 "use client";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
 import { usePublication } from "@/app/providers/PublicationProvider";
-import { joiSchema } from "@/dtos/CreatePublicationDto";
+import { joiSchema } from "@/dtos/UpdatePublicationDto";
 import {
   Modal,
   ModalContent,
