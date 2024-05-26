@@ -14,12 +14,8 @@ export const learnerJoiSchema = Joi.object({
 			"training",
 			"finding_targets",
 		),
-	configs: Joi.array()
-		.items(
-			Joi.object({
-				name: Joi.string().required().min(1),
-				value: Joi.any().required(),
-			}),
-		)
-		.optional(),
+	configs: Joi.object().pattern(
+		Joi.string().required(),
+		Joi.any().required(),
+	),
 });

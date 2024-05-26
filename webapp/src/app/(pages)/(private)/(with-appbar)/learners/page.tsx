@@ -2,19 +2,31 @@
 import { useLearner } from "@/app/providers/LearnerProvider";
 import { LearnerStatusComponent } from "@/app/sections/LearnerStatusComponent";
 import { AddIcon } from "@chakra-ui/icons";
-import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
+import {
+  Button,
+  Flex,
+  Grid,
+  GridItem,
+  Stack,
+  Text,
+  useDisclosure,
+} from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect } from "react";
 
 export default function LearnersPage() {
   const learnersContext = useLearner();
+  const createLearnerDisclosure = useDisclosure();
   useEffect(() => {
     learnersContext?.getAll();
   }, []);
   return (
     <Stack>
       <Flex paddingY="16px" alignItems={"center"}>
-        <Button leftIcon={<AddIcon color="white" />}>
+        <Button
+          leftIcon={<AddIcon color="white" />}
+          onClick={() => createLearnerDisclosure.onOpen()}
+        >
           <Text>Create</Text>
         </Button>
       </Flex>

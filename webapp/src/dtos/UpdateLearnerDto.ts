@@ -1,31 +1,16 @@
 import Joi from "joi";
 import { idJoiSchema } from "./idJoiSchema";
-import { LearnerStatus } from "@/models/Learner";
 
 export const joiSchema = Joi.object({
 	id: idJoiSchema,
 	active: Joi.bool().optional(),
-	status: Joi.string()
-		.optional()
-		.valid(
-			"offline",
-			"idle",
-			"waiting_train_data",
-			"training",
-			"finding_targets",
-		),
-	configs: Joi.array()
-		.items(
-			Joi.object({
-				name: Joi.string().required().min(1),
-				value: Joi.any().required(),
-			}),
-		)
-		.optional(),
+	configs: Joi.object().pattern(
+		Joi.string().required(),
+		Joi.any().required(),
+	),
 });
 export type UpdateLearnerDto = {
 	id: string;
 	active?: boolean;
-	status?: LearnerStatus;
 	configs?: object;
 }

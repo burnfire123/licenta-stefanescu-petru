@@ -1,5 +1,7 @@
 "use client";
 import { useLearner } from "@/app/providers/LearnerProvider";
+import { CrawlerStatusComponent } from "@/app/sections/CrawlerStatusComponent";
+import UpdateLearnerDialog from "@/app/sections/dialogs/UpdateLearnerDialog";
 import { LearnerStatusComponent } from "@/app/sections/LearnerStatusComponent";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
@@ -10,6 +12,7 @@ import {
   ListItem,
   Stack,
   Text,
+  useDisclosure,
 } from "@chakra-ui/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -17,6 +20,7 @@ import { useEffect } from "react";
 
 export default function LearnerPage() {
   const learnerContext = useLearner();
+  const updateLearnerDisclosure = useDisclosure();
   const params = useParams<{ id: string }>();
   useEffect(() => {
     learnerContext?.findById(params.id);
@@ -27,13 +31,17 @@ export default function LearnerPage() {
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">
       <Stack gap="16px">
+        <UpdateLearnerDialog disclosure={updateLearnerDisclosure} />
         <Flex gap="32px" alignItems={"center"}>
           <Text color="black" variant="heading">
             Learner {learnerContext?.current?.id}
           </Text>
         </Flex>
         <Grid templateColumns={"1fr 1fr 1fr 1fr 1fr"} gap="8px">
-          <Button leftIcon={<EditIcon color="white" />}>
+          <Button
+            leftIcon={<EditIcon color="white" />}
+            onClick={() => updateLearnerDisclosure.onOpen()}
+          >
             <Text>Update</Text>
           </Button>
           <Button
@@ -61,6 +69,9 @@ export default function LearnerPage() {
                 </Text>
               </Flex>
             </Link>
+          </ListItem>
+          <ListItem>
+            <CrawlerStatusComponent active={learnerContext?.current?.active} />
           </ListItem>
           <ListItem>
             <Flex gap="8px">
