@@ -1,6 +1,7 @@
 "use client";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
 import { CrawlerStatusComponent } from "@/app/sections/CrawlerStatusComponent";
+import UpdateCrawlerDialog from "@/app/sections/dialogs/UpdateCrawlerDialog";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
   Button,
@@ -12,6 +13,7 @@ import {
   ListItem,
   Stack,
   Text,
+  useDisclosure,
 } from "@chakra-ui/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -20,6 +22,7 @@ import { useEffect } from "react";
 export default function CrawlerPage() {
   const crawlerContext = useCrawler();
   const params = useParams<{ id: string }>();
+  const updateCrawlerDisclosure = useDisclosure();
   useEffect(() => {
     crawlerContext?.findById(params.id);
   }, []);
@@ -29,13 +32,17 @@ export default function CrawlerPage() {
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">
       <Stack gap="16px">
+        <UpdateCrawlerDialog disclosure={updateCrawlerDisclosure} />
         <Flex gap="32px" alignItems={"center"}>
           <Text color="black" variant="heading">
             Crawler {crawlerContext?.current?.id}
           </Text>
         </Flex>
         <Grid templateColumns={"1fr 1fr 1fr 1fr 1fr"} gap="8px">
-          <Button leftIcon={<EditIcon color="white" />}>
+          <Button
+            leftIcon={<EditIcon color="white" />}
+            onClick={() => updateCrawlerDisclosure.onOpen()}
+          >
             <Text>Update</Text>
           </Button>
           <Button

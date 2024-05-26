@@ -1,19 +1,33 @@
 "use client";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
+import CreateCrawlerDialog from "@/app/sections/dialogs/CreateCrawlerDialog";
 import { AddIcon } from "@chakra-ui/icons";
-import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
+import {
+  Button,
+  Flex,
+  Grid,
+  GridItem,
+  Stack,
+  Text,
+  useDisclosure,
+} from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect } from "react";
 
 export default function CrawlersPage() {
   const crawlerContext = useCrawler();
+  const createCrawlerDisclosure = useDisclosure();
   useEffect(() => {
     crawlerContext?.getAll();
   }, []);
   return (
     <Stack>
+      <CreateCrawlerDialog disclosure={createCrawlerDisclosure} />
       <Flex paddingY="16px" alignItems={"center"}>
-        <Button leftIcon={<AddIcon color="white" />}>
+        <Button
+          leftIcon={<AddIcon color="white" />}
+          onClick={() => createCrawlerDisclosure.onOpen()}
+        >
           <Text>Create</Text>
         </Button>
       </Flex>
