@@ -34,8 +34,8 @@ export default function PublicationsPage() {
       </Flex>
       <Stack gap="16px">
         {publicationContext?.list ? (
-          publicationContext.list.map((publication) => (
-            <Link href={`/publication/${publication.id}`}>
+          publicationContext.list.map((publication, idx) => (
+            <Link href={`/publication/${publication.id}`} key={idx}>
               <Grid
                 h="100px"
                 alignItems={"center"}

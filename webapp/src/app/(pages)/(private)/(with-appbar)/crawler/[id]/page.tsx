@@ -97,7 +97,7 @@ export default function CrawlerPage() {
             </Text>
             {Object.entries(crawlerContext?.current?.configs!).map(
               ([key, value]) => (
-                <Text color="black" variant="content">
+                <Text color="black" variant="content" key={key}>
                   {key}: {value}
                 </Text>
               )
@@ -112,8 +112,8 @@ export default function CrawlerPage() {
         alignItems={"center"}
         border="1px solid black"
       >
-        {crawlerContext?.current?.publications.map((publication) => (
-          <Link href={`/publication/${publication.id}`}>
+        {crawlerContext?.current?.publications.map((publication, idx) => (
+          <Link href={`/publication/${publication.id}`} key={idx}>
             <GridItem
               border="1px solid white"
               min-h="50px"

@@ -92,8 +92,8 @@ export default function CreateArticleDialog(props: DialogProps) {
                 <FormControl isInvalid={!!errors.publicationId}>
                   <Select {...register("publicationId")}>
                     {publicationContext?.list ? (
-                      publicationContext?.list.map((publication) => (
-                        <option value={publication.id}>
+                      publicationContext?.list.map((publication, idx) => (
+                        <option value={publication.id} key={idx}>
                           {publication.name}
                         </option>
                       ))

@@ -33,8 +33,8 @@ export default function TrainingDataListPage() {
       </Flex>
       <Stack gap="16px">
         {trainingDataContext?.list ? (
-          trainingDataContext.list.map((trainingData) => (
-            <Link href={`/trainingData/${trainingData.id}`}>
+          trainingDataContext.list.map((trainingData, idx) => (
+            <Link href={`/trainingData/${trainingData.id}`} key={idx}>
               <Grid
                 h="100px"
                 alignItems={"center"}

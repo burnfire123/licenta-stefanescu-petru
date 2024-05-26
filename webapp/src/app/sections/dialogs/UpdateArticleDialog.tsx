@@ -101,11 +101,13 @@ export default function UpdateArticleDialog(props: DialogProps) {
                 <FormControl isInvalid={!!errors.publicationId}>
                   <Select {...register("publicationId")}>
                     {publicationContext?.list ? (
-                      publicationContext?.list.map((publication) => (
-                        <option value={publication.id}>
-                          {publication.name}
-                        </option>
-                      ))
+                      publicationContext?.list.map(
+                        (publication, idx: number) => (
+                          <option value={publication.id} key={idx}>
+                            {publication.name}
+                          </option>
+                        )
+                      )
                     ) : (
                       <Spinner />
                     )}

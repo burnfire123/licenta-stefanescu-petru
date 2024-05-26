@@ -33,8 +33,8 @@ export default function ArticlesPage() {
       </Flex>
       <Stack gap="16px">
         {articleContext?.list ? (
-          articleContext.list.map((article) => (
-            <Link href={`/article/${article.id}`}>
+          articleContext.list.map((article, idx) => (
+            <Link href={`/article/${article.id}`} key={idx}>
               <Grid
                 h="100px"
                 alignItems={"center"}

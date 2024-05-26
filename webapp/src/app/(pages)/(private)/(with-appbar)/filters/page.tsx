@@ -33,8 +33,8 @@ export default function ContentFiltersPage() {
       </Flex>
       <Stack gap="16px">
         {contentFilterContext?.list ? (
-          contentFilterContext.list.map((contentFilter) => (
-            <Link href={`/filter/${contentFilter.id}`}>
+          contentFilterContext.list.map((contentFilter, idx) => (
+            <Link href={`/filter/${contentFilter.id}`} key={idx}>
               <Grid
                 h="100px"
                 alignItems={"center"}

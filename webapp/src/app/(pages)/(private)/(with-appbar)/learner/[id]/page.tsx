@@ -89,7 +89,7 @@ export default function LearnerPage() {
             </Text>
             {Object.entries(learnerContext?.current?.configs!).map(
               ([key, value]) => (
-                <Text color="black" variant="content">
+                <Text color="black" variant="content" key={key}>
                   {key}: {value}
                 </Text>
               )

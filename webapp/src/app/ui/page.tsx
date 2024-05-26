@@ -85,7 +85,7 @@ export default function UiPage() {
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
-            <Text color="black">Here goes the dialog's body</Text>
+            <Text color="black">Here goes the dialog&#39;s body</Text>
           </ModalBody>
           <ModalFooter justifyContent={"space-between"}>
             <Button bg="red.500" _hover={{ bg: "red.600" }}>

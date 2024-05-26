@@ -6,8 +6,6 @@ import {
   Button,
   Flex,
   Grid,
-  GridItem,
-  Image,
   List,
   ListItem,
   Stack,

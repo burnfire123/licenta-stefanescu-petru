@@ -32,8 +32,8 @@ export default function LearnersPage() {
       </Flex>
       <Stack gap="16px">
         {learnersContext?.list ? (
-          learnersContext.list.map((learner) => (
-            <Link href={`/learner/${learner.id}`}>
+          learnersContext.list.map((learner, idx) => (
+            <Link href={`/learner/${learner.id}`} key={idx}>
               <Grid
                 h="100px"
                 alignItems={"center"}

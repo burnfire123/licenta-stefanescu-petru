@@ -33,8 +33,8 @@ export default function CrawlersPage() {
       </Flex>
       <Stack gap="16px">
         {crawlerContext?.list ? (
-          crawlerContext.list.map((crawler) => (
-            <Link href={`/crawler/${crawler.id}`}>
+          crawlerContext.list.map((crawler, idx) => (
+            <Link href={`/crawler/${crawler.id}`} key={idx}>
               <Grid
                 h="100px"
                 alignItems={"center"}

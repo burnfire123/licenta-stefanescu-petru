@@ -98,13 +98,14 @@ export default function ArticlePage() {
         alignItems={"center"}
         border="1px solid black"
       >
-        {articleContext?.current?.content.map((content) => (
+        {articleContext?.current?.content.map((content, idx) => (
           <GridItem
             border="1px solid white"
             h="50px"
             bg="green.500"
             paddingX="8px"
             paddingY="8px"
+            key={idx}
           >
             <Text variant="content">{content}</Text>
           </GridItem>

@@ -100,8 +100,8 @@ export default function PublicationPage() {
         alignItems={"center"}
         border="1px solid black"
       >
-        {publicationContext?.current?.articles.map((article) => (
-          <Link href={`/article/${article.id}`}>
+        {publicationContext?.current?.articles.map((article, idx) => (
+          <Link href={`/article/${article.id}`} key={idx}>
             <GridItem
               border="1px solid white"
               h="50px"

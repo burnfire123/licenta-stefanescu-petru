@@ -36,7 +36,7 @@ class LearnerService implements ILearnerService {
 			...data,
 			id: faker.string.uuid(),
 			active: data.active ?? true,
-			status: data.status ?? 'offline',
+			status: 'offline',
 			configs: data.configs ?? {},
 			user: faker.helpers.arrayElement(users),
 		};

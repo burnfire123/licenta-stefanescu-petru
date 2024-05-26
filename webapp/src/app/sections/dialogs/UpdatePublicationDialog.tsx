@@ -100,8 +100,10 @@ export default function UpdatePublicationDialog(props: DialogProps) {
                 <FormControl isInvalid={!!errors.crawlerId}>
                   <Select {...register("crawlerId")}>
                     {crawlerContext?.list ? (
-                      crawlerContext?.list.map((crawler) => (
-                        <option value={crawler.id}>{crawler.id}</option>
+                      crawlerContext?.list.map((crawler, idx) => (
+                        <option value={crawler.id} key={idx}>
+                          {crawler.id}
+                        </option>
                       ))
                     ) : (
                       <Spinner />
