@@ -22,6 +22,7 @@ export function AuthProvider({
       localStorage.setItem("username", username);
       localStorage.setItem("token", token);
       router.push("/dashboard");
+      notificationContext?.showSuccess(`Welcome back, ${username}!`);
     } catch (err: any) {
       if (err instanceof Error) {
         notificationContext?.showError(

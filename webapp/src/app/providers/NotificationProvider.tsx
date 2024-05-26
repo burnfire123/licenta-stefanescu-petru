@@ -16,14 +16,14 @@ export function NotificationProvider({
     toast({
       title: "Success!",
       description: message,
-      colorScheme: "green",
+      status: "success",
     });
   }
   function showError(message: string) {
     toast({
       title: "Error!",
       description: message,
-      colorScheme: "red",
+      status: "error",
     });
   }
   const providedValue = {
