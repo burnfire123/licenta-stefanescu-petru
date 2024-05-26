@@ -93,8 +93,8 @@ describe(ContentFiltersController.name, () => {
 			});
 			expect(result.rejectedContent).toHaveLength(2);
 			expect(result.usageCounter).toEqual(2);
-			expect(result.rejectedContent[0].articleId).toEqual(article1.id);
-			expect(result.rejectedContent[1].articleId).toEqual(article2.id);
+			expect(result.rejectedContent.find(rc => rc.articleId === article1.id)).not.toBeFalsy();
+			expect(result.rejectedContent.find(rc => rc.articleId === article2.id)).not.toBeFalsy();
 		});
 		it("Should create the content filter if provided data is correct and if there are articles that match the filter, it should add rejected contents for type regex", async () => {
 			const publication = await mockPublication(databaseService);
