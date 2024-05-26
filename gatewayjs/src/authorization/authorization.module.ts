@@ -20,11 +20,11 @@ export class AuthorizationModule implements NestModule {
 			.apply(AuthorizationMiddleware)
 			.exclude(
 				{
-					path: "/user/register",
+					path: "/users/register",
 					method: RequestMethod.ALL,
 				},
 				{
-					path: "/user/login",
+					path: "/users/login",
 					method: RequestMethod.ALL,
 				},
 			)
