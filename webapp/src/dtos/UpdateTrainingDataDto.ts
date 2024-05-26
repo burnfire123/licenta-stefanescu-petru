@@ -5,7 +5,7 @@ export const joiSchema = Joi.object({
 	id: idJoiSchema,
 	articleId: idJoiSchema.required(),
 	paragraph: Joi.string().min(1).required(),
-	labels: Joi.object().pattern(/^/, Joi.number()).min(1).required(),
+	labels: Joi.string().required(),
 });
 export type UpdateTrainingDataDto = {
 	id: string;

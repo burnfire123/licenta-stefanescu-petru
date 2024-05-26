@@ -1,5 +1,6 @@
 "use client";
 import { useTrainingData } from "@/app/providers/TrainingDataProvider";
+import UpdateTrainingDataDialog from "@/app/sections/dialogs/UpdateTrainingDataDialog";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
   Button,
@@ -11,6 +12,7 @@ import {
   ListItem,
   Stack,
   Text,
+  useDisclosure,
 } from "@chakra-ui/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -18,6 +20,7 @@ import { useEffect } from "react";
 
 export default function TrainingDataPage() {
   const trainingDataContext = useTrainingData();
+  const updateTrainingDataDisclosure = useDisclosure();
   const params = useParams<{ id: string }>();
   useEffect(() => {
     trainingDataContext?.findById(params.id);
@@ -28,13 +31,17 @@ export default function TrainingDataPage() {
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">
       <Stack gap="16px">
+        <UpdateTrainingDataDialog disclosure={updateTrainingDataDisclosure} />
         <Flex gap="32px" alignItems={"center"}>
           <Text color="black" variant="heading">
             {trainingDataContext?.current?.paragraph}
           </Text>
         </Flex>
         <Grid templateColumns={"1fr 1fr 1fr 1fr 1fr"} gap="8px">
-          <Button leftIcon={<EditIcon color="white" />}>
+          <Button
+            leftIcon={<EditIcon color="white" />}
+            onClick={() => updateTrainingDataDisclosure.onOpen()}
+          >
             <Text>Update</Text>
           </Button>
           <Button

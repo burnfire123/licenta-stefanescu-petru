@@ -1,19 +1,33 @@
 "use client";
 import { useTrainingData } from "@/app/providers/TrainingDataProvider";
+import CreateTrainingDataDialog from "@/app/sections/dialogs/CreateTrainingDataDialog";
 import { AddIcon } from "@chakra-ui/icons";
-import { Button, Flex, Grid, GridItem, Stack, Text } from "@chakra-ui/react";
+import {
+  Button,
+  Flex,
+  Grid,
+  GridItem,
+  Stack,
+  Text,
+  useDisclosure,
+} from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect } from "react";
 
 export default function TrainingDataListPage() {
   const trainingDataContext = useTrainingData();
+  const createTrainingDataDisclosure = useDisclosure();
   useEffect(() => {
     trainingDataContext?.getAll();
   }, []);
   return (
     <Stack>
+      <CreateTrainingDataDialog disclosure={createTrainingDataDisclosure} />
       <Flex paddingY="16px" alignItems={"center"}>
-        <Button leftIcon={<AddIcon color="white" />}>
+        <Button
+          leftIcon={<AddIcon color="white" />}
+          onClick={() => createTrainingDataDisclosure.onOpen()}
+        >
           <Text>Create</Text>
         </Button>
       </Flex>

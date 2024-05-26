@@ -1,0 +1,119 @@
+"use client";
+import { useArticle } from "@/app/providers/ArticleProvider";
+import { useTrainingData } from "@/app/providers/TrainingDataProvider";
+import { joiSchema } from "@/dtos/CreateTrainingDataDto";
+import {
+  Modal,
+  ModalContent,
+  ModalHeader,
+  ModalOverlay,
+  useDisclosure,
+  Text,
+  ModalCloseButton,
+  ModalBody,
+  ModalFooter,
+  Button,
+  FormControl,
+  Input,
+  FormErrorMessage,
+  Stack,
+  Select,
+  Switch,
+} from "@chakra-ui/react";
+import { joiResolver } from "@hookform/resolvers/joi";
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+
+type DialogProps = {
+  disclosure: ReturnType<typeof useDisclosure>;
+};
+
+type FormValuesType = {
+  articleId: string;
+  paragraph: string;
+  labels: string;
+};
+
+export default function CreateTrainingDataDialog(props: DialogProps) {
+  const { disclosure } = props;
+  const {
+    register,
+    formState: { errors },
+    handleSubmit,
+  } = useForm<FormValuesType>({
+    resolver: joiResolver(joiSchema),
+  });
+  const trainingDataContext = useTrainingData();
+  const articleContext = useArticle();
+  useEffect(() => {
+    articleContext?.getAll();
+  }, []);
+  return (
+    <Modal isOpen={disclosure.isOpen} onClose={disclosure.onClose}>
+      <ModalOverlay />
+      <ModalContent>
+        <ModalHeader>
+          <Text variant="subheading" color="black">
+            Create training data
+          </Text>
+        </ModalHeader>
+        <ModalCloseButton />
+        <form
+          onSubmit={handleSubmit(async function (data, e) {
+            e?.preventDefault();
+            await trainingDataContext?.create({
+              articleId: data.articleId,
+              labels: Object.fromEntries(
+                data.labels
+                  .replace(" ", "")
+                  .split(",")
+                  .map((label) => label.split(":"))
+              ),
+              paragraph: data.paragraph,
+            });
+          })}
+        >
+          <Stack gap="16px" alignItems={"stretch"}>
+            <ModalBody>
+              <Stack gap="8px">
+                <FormControl isInvalid={!!errors.articleId}>
+                  <Select>
+                    {articleContext?.list?.map((article) => (
+                      <option value={article.id}>
+                        [{article.publication.name}] {article.name}
+                      </option>
+                    ))}
+                  </Select>
+                  <Input placeholder="articleId" {...register("articleId")} />
+                  <FormErrorMessage>
+                    {errors.articleId?.message?.toString()}
+                  </FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={!!errors.paragraph}>
+                  <Input placeholder="Paragraph" {...register("paragraph")} />
+                  <FormErrorMessage>
+                    {errors.paragraph?.message?.toString()}
+                  </FormErrorMessage>
+                </FormControl>
+                <FormControl isInvalid={!!errors.labels}>
+                  <Input
+                    placeholder="happy:1, sad:0, suspicious:-0.1"
+                    {...register("labels")}
+                  />
+                  <FormErrorMessage>
+                    {errors.labels?.message?.toString()}
+                  </FormErrorMessage>
+                </FormControl>
+              </Stack>
+            </ModalBody>
+            <ModalFooter justifyContent={"space-between"}>
+              <Button bg="green.500" _hover={{ bg: "green.600" }} type="submit">
+                <Text>Create</Text>
+              </Button>
+            </ModalFooter>
+          </Stack>
+        </form>
+      </ModalContent>
+    </Modal>
+  );
+}
