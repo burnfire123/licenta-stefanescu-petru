@@ -17,7 +17,8 @@ export function AuthProvider({
   async function login(username: string, password: string): Promise<void> {
     setIsLoading(true);
     try {
-      const token = await AuthService.login(username, password);
+      const { token } = await AuthService.login(username, password);
+      console.log(token);
       setUsername(username);
       localStorage.setItem("username", username);
       localStorage.setItem("token", token);
