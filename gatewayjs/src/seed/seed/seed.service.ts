@@ -70,6 +70,7 @@ export class SeedService implements ISeedService {
 			"user.register",
 			"apply.filter",
 			"apply.filters",
+			"dashboard.*",
 		];
 		const permissionIds = new Map<string, Permission>();
 		for (const entity of [
