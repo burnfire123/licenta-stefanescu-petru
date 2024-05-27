@@ -1,4 +1,4 @@
-import { Controller, Inject } from '@nestjs/common';
+import { Controller, Inject, Post } from '@nestjs/common';
 import { IDashboardController } from './dashboard.controller.interface';
 import { DashboardStatistics } from '../dto/dashboard-stats.dto';
 import { DashboardService } from '../services/dashboard.service';
@@ -12,6 +12,7 @@ export class DashboardController implements IDashboardController {
 	) {
 
 	}
+	@Post()
 	getStatistics(): Promise<DashboardStatistics> {
 		return this.dashboardService.getStatistics();
 	}
