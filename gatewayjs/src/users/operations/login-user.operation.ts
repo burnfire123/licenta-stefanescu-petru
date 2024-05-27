@@ -1,4 +1,4 @@
-import { ValidateInputOperation } from "src/src/generics/operations/validation/validate-input.operation";
+import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import { Operation } from "../../generics/operations/operation";
 import { LoginUserDto } from "../dto/login-user";
 import { IUserRepository } from "../repositories/interfaces/user.repository.interface";

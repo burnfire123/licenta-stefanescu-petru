@@ -10,6 +10,9 @@ export class LearnerRepository
 	implements ILearnerRepository {
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
 	}
+	countAll(): Promise<number> {
+		return this.databaseService.learner.count();
+	}
 	findById(id: string): Promise<Learner> {
 		return this.databaseService.learner.findFirst({
 			where: {

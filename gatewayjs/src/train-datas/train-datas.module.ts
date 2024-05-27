@@ -13,6 +13,6 @@ import { TrainDataService } from "./services/train-datas.service";
 		DatabaseModule,
 		ArticlesModule,
 	],
-	exports: [EventfulTrainDataService]
+	exports: [EventfulTrainDataService, TrainDataRepository]
 })
 export class TrainDatasModule { }

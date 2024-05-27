@@ -10,6 +10,9 @@ export class ArticlesRepository
 	implements IArticlesRepository {
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
 	}
+	countAll(): Promise<number> {
+		return this.databaseService.article.count();
+	}
 	getArticleWithSeparatedContentById(id: string): Promise<Article> {
 		return this.databaseService.article.findFirst({
 			where: {

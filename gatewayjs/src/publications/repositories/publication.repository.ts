@@ -13,6 +13,9 @@ export class PublicationRepository
 		private readonly databaseService: DatabaseService
 	) {
 	}
+	countAll(): Promise<number> {
+		return this.databaseService.publication.count();
+	}
 	create(data: CreatePublicationDto): Promise<Publication> {
 		return this.databaseService.publication.create({
 			data: {
