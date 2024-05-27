@@ -1,26 +1,16 @@
 "use client";
+import { useDashboard } from "@/app/providers/DashboardProvider";
 import { StatisticsCard } from "@/app/sections/StatisticsCard";
-import DashboardService from "@/services/DashboardService";
 import { Box, Card, Grid, Text } from "@chakra-ui/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export default function DashboardPage() {
-  const [statistics, setStatistics] = useState<{
-    publicationsCount: number;
-    articlesCount: number;
-    contentFiltersCount: number;
-    crawlersCount: number;
-    trainingDataCount: number;
-    learnersCount: number;
-  }>();
   const availablesPages = ["content", "training"];
+  const dashboardContext = useDashboard();
   useEffect(() => {
-    async function fetchData() {
-      setStatistics(await DashboardService.getDashboardStatistics());
-    }
-    fetchData();
-  }, []);
+    dashboardContext?.getStatistics();
+  }, [dashboardContext]);
   return (
     <Grid templateColumns={"1fr 1fr"} gap="16px">
       <Card boxShadow={"xl"} alignItems={"center"} display={"flex"}>
@@ -47,22 +37,22 @@ export default function DashboardPage() {
           gap="16px"
         >
           <StatisticsCard
-            amount={statistics?.publicationsCount}
+            amount={dashboardContext?.statistics?.counts.publications}
             description={"Publications"}
             url="/publications"
           />
           <StatisticsCard
-            amount={statistics?.articlesCount}
+            amount={dashboardContext?.statistics?.counts.articles}
             description={"Articles"}
             url="/articles"
           />
           <StatisticsCard
-            amount={statistics?.contentFiltersCount}
+            amount={dashboardContext?.statistics?.counts.contentFilters}
             description={"Filters"}
             url="/filters"
           />
           <StatisticsCard
-            amount={statistics?.crawlersCount}
+            amount={dashboardContext?.statistics?.counts.crawlers}
             description={"Crawlers"}
             url="/crawlers"
           />
@@ -92,12 +82,12 @@ export default function DashboardPage() {
           gap="16px"
         >
           <StatisticsCard
-            amount={statistics?.trainingDataCount}
+            amount={dashboardContext?.statistics?.counts.trainingData}
             description={"Training data"}
             url="/trainingData"
           />
           <StatisticsCard
-            amount={statistics?.learnersCount}
+            amount={dashboardContext?.statistics?.counts.learners}
             description={"Learners"}
             url="/learners"
           />
