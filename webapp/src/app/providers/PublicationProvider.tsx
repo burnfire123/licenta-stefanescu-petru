@@ -9,27 +9,46 @@ import { useToast } from "@chakra-ui/react";
 import { CreatePublicationDto } from "@/dtos/CreatePublicationDto";
 import { UpdatePublicationDto } from "@/dtos/UpdatePublicationDto";
 import { useAuth } from "./AuthProvider";
+import { useNotification } from "./NotificationProvider";
 
 export function PublicationProvider({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const [current, setCurrent] = useState<Publication>();
   const [list, setList] = useState<Publication[]>();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
   const toast = useToast();
+  const notificationContext = useNotification();
   const authContext = useAuth();
 
   async function getAll() {
-    const all = await PublicationService.getAll(authContext.token!);
-    setList(all);
+    setIsLoading(true);
+    try {
+      const all = await PublicationService.getAll(authContext.token!);
+      setList(all);
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
+    }
+    setIsLoading(false);
   }
 
   async function findById(id: string) {
-    const result = await PublicationService.findById(id);
-    setCurrent(result);
-    if (!result) {
-      router.push("/notfound");
+    setIsLoading(true);
+    try {
+      const result = await PublicationService.findById(id, authContext.token!);
+      setCurrent(result);
+      if (!result) {
+        router.push("/notfound");
+      }
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
+    setIsLoading(false);
   }
 
   async function deleteFn(id: string) {
@@ -100,6 +119,7 @@ export function PublicationProvider({
     delete: deleteFn,
     create,
     update,
+    isLoading,
   };
 
   return (

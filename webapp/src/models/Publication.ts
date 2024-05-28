@@ -9,7 +9,7 @@ export type Publication = {
 	url: string;
 	imageUrl?: string;
 	articles: Article[];
-	crawler: Crawler;
+	Crawler?: Crawler;
 }
 
 export function mockPublication(crawler: Crawler): Publication {
@@ -20,7 +20,7 @@ export function mockPublication(crawler: Crawler): Publication {
 		url: faker.internet.url(),
 		imageUrl: faker.image.avatar(),
 		articles: [],
-		crawler,
+		Crawler: crawler,
 	};
 	publication.articles = Array<Publication | undefined>(15).fill(undefined).map(() => mockArticle(publication));
 	return publication;

@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
 import { usePublication } from "@/app/providers/PublicationProvider";
 import { joiSchema } from "@/dtos/UpdatePublicationDto";
@@ -32,6 +33,7 @@ export default function UpdatePublicationDialog(props: DialogProps) {
   const { disclosure } = props;
   const crawlerContext = useCrawler();
   const publicationContext = usePublication();
+  const authContext = useAuth();
   const {
     register,
     formState: { errors },
@@ -41,15 +43,21 @@ export default function UpdatePublicationDialog(props: DialogProps) {
     values: {
       id: publicationContext?.current?.id!,
       title: publicationContext?.current?.name!,
-      crawlerId: publicationContext?.current?.crawler.id!,
+      crawlerId: publicationContext?.current?.Crawler?.id!,
       url: publicationContext?.current?.url!,
       description: publicationContext?.current?.description,
       imageUrl: publicationContext?.current?.imageUrl,
     },
   });
   useEffect(() => {
-    crawlerContext?.getAll();
-  }, []);
+    if (!authContext.token) {
+      return;
+    }
+    async function fetchData() {
+      await crawlerContext?.getAll();
+    }
+    fetchData();
+  }, [authContext.token]);
   return (
     <Modal isOpen={disclosure.isOpen} onClose={disclosure.onClose}>
       <ModalOverlay />

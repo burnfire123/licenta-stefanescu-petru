@@ -9,6 +9,7 @@ import {
   Flex,
   Grid,
   GridItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -29,6 +30,9 @@ export default function PublicationsPage() {
     }
     fetchData();
   }, [authContext.token]);
+  if (!publicationContext || publicationContext.isLoading) {
+    return <Spinner color="black" />;
+  }
   return (
     <Stack>
       <CreatePublicationDialog disclosure={createPublicationDisclosure} />

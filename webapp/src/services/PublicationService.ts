@@ -6,7 +6,7 @@ import { gateway } from "./Gateway";
 
 interface IPublicationService {
 	getAll(token: string): Promise<Publication[]>;
-	findById(id: string): Promise<Publication | undefined>;
+	findById(id: string, token: string): Promise<Publication | undefined>;
 	delete(id: string): Promise<Publication | undefined>;
 	create(data: CreatePublicationDto, token: string): Promise<Publication | undefined>;
 	update(data: UpdatePublicationDto): Promise<Publication | undefined>;
@@ -45,8 +45,9 @@ class PublicationService implements IPublicationService {
 		return result;
 	}
 	private readonly mocks: Publication[] = publications;
-	async findById(id: string): Promise<Publication | undefined> {
-		return this.mocks.find(p => p.id === id);
+	async findById(id: string, token: string): Promise<Publication | undefined> {
+		const result: Publication = await this.gateway.get(`/publication/${id}`, undefined, token);
+		return result;
 	}
 	async getAll(token: string): Promise<Publication[]> {
 		const result: Publication[] = await this.gateway.get("/publication", undefined, token);

@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { usePublication } from "@/app/providers/PublicationProvider";
 import UpdatePublicationDialog from "@/app/sections/dialogs/UpdatePublicationDialog";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
@@ -10,6 +11,7 @@ import {
   Image,
   List,
   ListItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -22,9 +24,19 @@ export default function PublicationPage() {
   const publicationContext = usePublication();
   const params = useParams<{ id: string }>();
   const updatePublicationDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
-    publicationContext?.findById(params.id);
-  }, []);
+    if (!authContext.token) {
+      return;
+    }
+    async function fetchData() {
+      await publicationContext?.findById(params.id);
+    }
+    fetchData();
+  }, [authContext.token]);
+  if (!publicationContext?.current) {
+    return <Spinner color="black" />;
+  }
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">
       <Stack gap="16px">
@@ -78,17 +90,19 @@ export default function PublicationPage() {
               <Text color="black" variant="subsection">
                 Found by:
               </Text>
-              <Link
-                href={`/crawler/${publicationContext?.current?.crawler.id}`}
-              >
-                <Text
-                  color="blue.700"
-                  variant="subsection"
-                  decoration="underline"
+              {publicationContext?.current?.Crawler && (
+                <Link
+                  href={`/crawler/${publicationContext?.current?.Crawler.id}`}
                 >
-                  Crawler #{publicationContext?.current?.crawler.id}
-                </Text>
-              </Link>
+                  <Text
+                    color="blue.700"
+                    variant="subsection"
+                    decoration="underline"
+                  >
+                    Crawler #{publicationContext?.current?.Crawler.id}
+                  </Text>
+                </Link>
+              )}
             </Flex>
           </ListItem>
         </List>

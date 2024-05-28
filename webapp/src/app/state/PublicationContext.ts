@@ -11,5 +11,6 @@ export type PublicationContextType = {
 	delete(id: string): Promise<void>;
 	create(data: CreatePublicationDto): Promise<void>;
 	update(data: UpdatePublicationDto): Promise<void>;
+	isLoading: boolean;
 };
 export const PublicationContext = createContext<PublicationContextType | undefined>(undefined);
