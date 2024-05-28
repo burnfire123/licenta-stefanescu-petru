@@ -71,6 +71,7 @@ model Publication {
   name        String
   description String?
   url         String
+  imageUrl    String?
   articles    Article[]
   Crawler     Crawler?  @relation(fields: [crawlerId], references: [id])
   crawlerId   String?

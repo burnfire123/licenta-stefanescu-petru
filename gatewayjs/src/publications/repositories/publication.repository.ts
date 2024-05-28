@@ -23,6 +23,7 @@ export class PublicationRepository
 				url: data.url,
 				crawlerId: data.crawlerId,
 				description: data.description,
+				imageUrl: data.imageUrl,
 			},
 			include: {
 				articles: true,
