@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useDashboard } from "@/app/providers/DashboardProvider";
 import { StatisticsCard } from "@/app/sections/StatisticsCard";
 import { Box, Card, Grid, Text } from "@chakra-ui/react";
@@ -8,9 +9,16 @@ import { useEffect } from "react";
 export default function DashboardPage() {
   const availablesPages = ["content", "training"];
   const dashboardContext = useDashboard();
+  const authContext = useAuth();
   useEffect(() => {
-    dashboardContext?.getStatistics();
-  }, [dashboardContext]);
+    if (!authContext.token) {
+      return;
+    }
+    async function fetchData() {
+      await dashboardContext?.getStatistics();
+    }
+    fetchData();
+  }, [authContext.token]);
   return (
     <Grid templateColumns={"1fr 1fr"} gap="16px">
       <Card boxShadow={"xl"} alignItems={"center"} display={"flex"}>

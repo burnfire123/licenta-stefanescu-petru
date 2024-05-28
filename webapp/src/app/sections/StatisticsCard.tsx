@@ -33,6 +33,7 @@ export function StatisticsCard(props: StatisticsCardProps) {
         clearInterval(intervalId);
       }
     }, 50);
+    return () => clearInterval(intervalId);
   }, [amount]);
   return (
     <Link href={url}>

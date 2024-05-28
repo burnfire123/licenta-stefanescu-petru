@@ -13,14 +13,12 @@ export function DashboardProvider({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [statistics, setStatistics] = useState<DashboardStatistics>();
   const notificationContext = useNotification();
-  const authContext = useAuth();
+  const { token } = useAuth();
 
   async function getStatistics() {
     setIsLoading(true);
     try {
-      const result = await DashboardService.getDashboardStatistics(
-        authContext?.token!
-      );
+      const result = await DashboardService.getDashboardStatistics(token!);
       setStatistics(result);
     } catch (err) {
       if (err instanceof Error) {

@@ -30,7 +30,7 @@ export default function LoginPage() {
     if (authContext!.username) {
       router.push("/dashboard");
     }
-  }, [authContext]);
+  }, []);
   return (
     <Center paddingY={"50px"}>
       <Flex

@@ -9,8 +9,8 @@ import { useNotification } from "./NotificationProvider";
 export function AuthProvider({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [username, setUsername] = useState<string>();
-  const [token, setToken] = useState<string>();
+  const [username, setUsername] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
   const notificationContext = useNotification();
@@ -18,8 +18,8 @@ export function AuthProvider({
     setIsLoading(true);
     try {
       const { token } = await AuthService.login(username, password);
-      console.log(token);
       setUsername(username);
+      setToken(token);
       localStorage.setItem("username", username);
       localStorage.setItem("token", token);
       router.push("/dashboard");
@@ -35,7 +35,8 @@ export function AuthProvider({
   }
   async function logout(): Promise<void> {
     setIsLoading(true);
-    setUsername("");
+    setUsername(null);
+    setToken(null);
     localStorage.setItem("username", "");
     localStorage.setItem("token", "");
     router.push("/login");
@@ -54,7 +55,7 @@ export function AuthProvider({
     const token = localStorage.getItem("token");
     if (username) {
       setUsername(username);
-      setToken(token!);
+      setToken(token);
     }
   }, []);
 
