@@ -1,5 +1,3 @@
-import { articles, contentFilters, crawlers, publications, trainingData } from "@/mock/mocks";
-import { faker } from "@faker-js/faker";
 import { gateway } from "./Gateway";
 import { DashboardStatistics } from "@/dtos/DashboardStatistics";
 

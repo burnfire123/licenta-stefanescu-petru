@@ -8,6 +8,7 @@ import PublicationService from "@/services/PublicationService";
 import { useToast } from "@chakra-ui/react";
 import { CreatePublicationDto } from "@/dtos/CreatePublicationDto";
 import { UpdatePublicationDto } from "@/dtos/UpdatePublicationDto";
+import { useAuth } from "./AuthProvider";
 
 export function PublicationProvider({
   children,
@@ -16,9 +17,10 @@ export function PublicationProvider({
   const [list, setList] = useState<Publication[]>();
   const router = useRouter();
   const toast = useToast();
+  const authContext = useAuth();
 
   async function getAll() {
-    const all = await PublicationService.getAll();
+    const all = await PublicationService.getAll(authContext.token!);
     setList(all);
   }
 

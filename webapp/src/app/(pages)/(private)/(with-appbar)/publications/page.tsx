@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { usePublication } from "@/app/providers/PublicationProvider";
 import CreatePublicationDialog from "@/app/sections/dialogs/CreatePublicationDialog";
 import { joiSchema } from "@/dtos/CreatePublicationDto";
@@ -18,9 +19,16 @@ import { useEffect } from "react";
 export default function PublicationsPage() {
   const publicationContext = usePublication();
   const createPublicationDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
-    publicationContext?.getAll();
-  }, []);
+    if (!authContext.token) {
+      return;
+    }
+    async function fetchData() {
+      await publicationContext?.getAll();
+    }
+    fetchData();
+  }, [authContext.token]);
   return (
     <Stack>
       <CreatePublicationDialog disclosure={createPublicationDisclosure} />

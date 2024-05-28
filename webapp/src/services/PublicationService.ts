@@ -1,18 +1,19 @@
 import { CreatePublicationDto } from "@/dtos/CreatePublicationDto";
 import { UpdatePublicationDto } from "@/dtos/UpdatePublicationDto";
-import { crawlers, publications } from "@/mock/mocks";
+import { publications } from "@/mock/mocks";
 import { Publication } from "@/models/Publication";
-import { faker } from "@faker-js/faker";
+import { gateway } from "./Gateway";
 
 interface IPublicationService {
-	getAll(): Promise<Publication[]>;
+	getAll(token: string): Promise<Publication[]>;
 	findById(id: string): Promise<Publication | undefined>;
 	delete(id: string): Promise<Publication | undefined>;
-	create(data: CreatePublicationDto): Promise<Publication | undefined>;
+	create(data: CreatePublicationDto, token: string): Promise<Publication | undefined>;
 	update(data: UpdatePublicationDto): Promise<Publication | undefined>;
 }
 
 class PublicationService implements IPublicationService {
+	private readonly gateway = gateway;
 	async update(data: UpdatePublicationDto): Promise<Publication | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === data.id);
 		if (index === -1) {
@@ -30,15 +31,9 @@ class PublicationService implements IPublicationService {
 		}
 		return result;
 	}
-	async create(data: CreatePublicationDto): Promise<Publication | undefined> {
-		const publication: Publication = {
-			...data,
-			id: faker.string.uuid(),
-			articles: [],
-			crawler: crawlers.find(c => c.id === data.crawlerId)!,
-		};
-		this.mocks.push(publication);
-		return publication;
+	async create(data: CreatePublicationDto, token: string): Promise<Publication | undefined> {
+		const result: Publication = await this.gateway.post("/publication", data, token);
+		return result;
 	}
 	async delete(id: string): Promise<Publication | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === id);
@@ -53,8 +48,9 @@ class PublicationService implements IPublicationService {
 	async findById(id: string): Promise<Publication | undefined> {
 		return this.mocks.find(p => p.id === id);
 	}
-	async getAll(): Promise<Publication[]> {
-		return this.mocks;
+	async getAll(token: string): Promise<Publication[]> {
+		const result: Publication[] = await this.gateway.get("/publication", undefined, token);
+		return result;
 	}
 
 }
