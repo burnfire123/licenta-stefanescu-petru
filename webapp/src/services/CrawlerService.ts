@@ -3,17 +3,18 @@ import { UpdateCrawlerDto } from "@/dtos/UpdateCrawlerDto";
 import { crawlers, users } from "@/mock/mocks";
 import { Crawler } from "@/models/Crawler";
 import { faker } from "@faker-js/faker";
+import { gateway } from "./Gateway";
 
 interface ICrawlerService {
-	getAll(): Promise<Crawler[]>;
-	findById(id: string): Promise<Crawler | undefined>;
+	getAll(token: string): Promise<Crawler[]>;
+	findById(id: string, token: string): Promise<Crawler | undefined>;
 	delete(id: string): Promise<Crawler | undefined>;
-	create(data: CreateCrawlerDto): Promise<Crawler | undefined>;
+	create(data: CreateCrawlerDto, token: string): Promise<Crawler | undefined>;
 	update(data: UpdateCrawlerDto): Promise<Crawler | undefined>;
 }
 
 class CrawlerService implements ICrawlerService {
-	private readonly mocks: Crawler[] = crawlers;
+	private readonly gateway = gateway;
 	async update(data: UpdateCrawlerDto): Promise<Crawler | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === data.id);
 		if (index === -1) {
@@ -31,17 +32,9 @@ class CrawlerService implements ICrawlerService {
 		}
 		return result;
 	}
-	async create(data: CreateCrawlerDto): Promise<Crawler | undefined> {
-		const crawler: Crawler = {
-			...data,
-			id: faker.string.uuid(),
-			publications: [],
-			active: data.active ?? true,
-			configs: data.configs ?? {},
-			user: faker.helpers.arrayElement(users),
-		};
-		this.mocks.push(crawler);
-		return crawler;
+	async create(data: CreateCrawlerDto, token: string): Promise<Crawler | undefined> {
+		const result: Crawler = await this.gateway.post("/crawler", data, token);
+		return result;
 	}
 	async delete(id: string): Promise<Crawler | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === id);
@@ -52,11 +45,13 @@ class CrawlerService implements ICrawlerService {
 		this.mocks.splice(index, 1);
 		return result;
 	}
-	async findById(id: string): Promise<Crawler | undefined> {
-		return this.mocks.find(p => p.id === id);
+	async findById(id: string, token: string): Promise<Crawler | undefined> {
+		const result: Crawler = await this.gateway.get(`/crawler/${id}`, undefined, token);
+		return result;
 	}
-	async getAll(): Promise<Crawler[]> {
-		return this.mocks;
+	async getAll(token: string): Promise<Crawler[]> {
+		const result: Crawler[] = await this.gateway.get("/crawler", undefined, token);
+		return result;
 	}
 
 }

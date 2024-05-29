@@ -3,17 +3,18 @@ import { UpdateTrainingDataDto } from "@/dtos/UpdateTrainingDataDto";
 import { articles, trainingData } from "@/mock/mocks";
 import { TrainingData } from "@/models/TrainingData";
 import { faker } from "@faker-js/faker";
+import { gateway } from "./Gateway";
 
 interface ITrainingDataService {
-	getAll(): Promise<TrainingData[]>;
-	findById(id: string): Promise<TrainingData | undefined>;
+	getAll(token: string): Promise<TrainingData[]>;
+	findById(id: string, token: string): Promise<TrainingData | undefined>;
 	delete(id: string): Promise<TrainingData | undefined>;
-	create(data: CreateTrainingDataDto): Promise<TrainingData | undefined>;
+	create(data: CreateTrainingDataDto, token: string): Promise<TrainingData | undefined>;
 	update(data: UpdateTrainingDataDto): Promise<TrainingData | undefined>;
 }
 
 class TrainingDataService implements ITrainingDataService {
-	private readonly mocks: TrainingData[] = trainingData;
+	private readonly gateway = gateway;
 	async update(data: UpdateTrainingDataDto): Promise<TrainingData | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === data.id);
 		if (index === -1) {
@@ -31,15 +32,9 @@ class TrainingDataService implements ITrainingDataService {
 		}
 		return result;
 	}
-	async create(data: CreateTrainingDataDto): Promise<TrainingData | undefined> {
-		const sourceArticle = faker.helpers.arrayElement(articles);
-		const trainingData: TrainingData = {
-			...data,
-			id: faker.string.uuid(),
-			sourceArticle,
-		};
-		this.mocks.push(trainingData);
-		return trainingData;
+	async create(data: CreateTrainingDataDto, token: string): Promise<TrainingData | undefined> {
+		const result: TrainingData = await this.gateway.post("/trainData", data, token);
+		return result;
 	}
 	async delete(id: string): Promise<TrainingData | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === id);
@@ -50,11 +45,13 @@ class TrainingDataService implements ITrainingDataService {
 		this.mocks.splice(index, 1);
 		return result;
 	}
-	async findById(id: string): Promise<TrainingData | undefined> {
-		return this.mocks.find(p => p.id === id);
+	async findById(id: string, token: string): Promise<TrainingData | undefined> {
+		const result: TrainingData = await this.gateway.get(`/trainData/${id}`, undefined, token);
+		return result;
 	}
-	async getAll(): Promise<TrainingData[]> {
-		return this.mocks;
+	async getAll(token: string): Promise<TrainingData[]> {
+		const result: TrainingData[] = await this.gateway.get("/trainData", undefined, token);
+		return result;
 	}
 
 }

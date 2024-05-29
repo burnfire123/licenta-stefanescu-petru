@@ -3,17 +3,18 @@ import { UpdateLearnerDto } from "@/dtos/UpdateLearnerDto";
 import { learners, users } from "@/mock/mocks";
 import { Learner } from "@/models/Learner";
 import { faker } from "@faker-js/faker";
+import { gateway } from "./Gateway";
 
 interface ILearnerService {
-	getAll(): Promise<Learner[]>;
-	findById(id: string): Promise<Learner | undefined>;
+	getAll(token: string): Promise<Learner[]>;
+	findById(id: string, token: string): Promise<Learner | undefined>;
 	delete(id: string): Promise<Learner | undefined>;
-	create(data: CreateLearnerDto): Promise<Learner | undefined>;
+	create(data: CreateLearnerDto, token: string): Promise<Learner | undefined>;
 	update(data: UpdateLearnerDto): Promise<Learner | undefined>;
 }
 
 class LearnerService implements ILearnerService {
-	private readonly mocks: Learner[] = learners;
+	private readonly gateway = gateway;
 	async update(data: UpdateLearnerDto): Promise<Learner | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === data.id);
 		if (index === -1) {
@@ -31,17 +32,9 @@ class LearnerService implements ILearnerService {
 		}
 		return result;
 	}
-	async create(data: CreateLearnerDto): Promise<Learner | undefined> {
-		const learner: Learner = {
-			...data,
-			id: faker.string.uuid(),
-			active: data.active ?? true,
-			status: 'offline',
-			configs: data.configs ?? {},
-			user: faker.helpers.arrayElement(users),
-		};
-		this.mocks.push(learner);
-		return learner;
+	async create(data: CreateLearnerDto, token: string): Promise<Learner | undefined> {
+		const result: Learner = await this.gateway.post("/learner", data, token);
+		return result;
 	}
 	async delete(id: string): Promise<Learner | undefined> {
 		const index = this.mocks.findIndex(elem => elem.id === id);
@@ -52,11 +45,13 @@ class LearnerService implements ILearnerService {
 		this.mocks.splice(index, 1);
 		return result;
 	}
-	async findById(id: string): Promise<Learner | undefined> {
-		return this.mocks.find(p => p.id === id);
+	async findById(id: string, token: string): Promise<Learner | undefined> {
+		const result: Learner = await this.gateway.get(`/learner/${id}`, undefined, token);
+		return result;
 	}
-	async getAll(): Promise<Learner[]> {
-		return this.mocks;
+	async getAll(token: string): Promise<Learner[]> {
+		const result: Learner[] = await this.gateway.get("/learner", undefined, token);
+		return result;
 	}
 
 }
