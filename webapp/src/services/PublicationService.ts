@@ -9,26 +9,13 @@ interface IPublicationService {
 	findById(id: string, token: string): Promise<Publication | undefined>;
 	delete(id: string): Promise<Publication | undefined>;
 	create(data: CreatePublicationDto, token: string): Promise<Publication | undefined>;
-	update(data: UpdatePublicationDto): Promise<Publication | undefined>;
+	update(data: UpdatePublicationDto, token: string): Promise<Publication | undefined>;
 }
 
 class PublicationService implements IPublicationService {
 	private readonly gateway = gateway;
-	async update(data: UpdatePublicationDto): Promise<Publication | undefined> {
-		const index = this.mocks.findIndex(elem => elem.id === data.id);
-		if (index === -1) {
-			return;
-		}
-		const result = this.mocks.at(index);
-		for (let i = 0; i < this.mocks.length; i++) {
-			const elem = this.mocks[i];
-			if (elem.id === data.id) {
-				this.mocks[i] = {
-					...elem,
-					...data,
-				};
-			}
-		}
+	async update(data: UpdatePublicationDto, token: string): Promise<Publication | undefined> {
+		const result: Publication = await this.gateway.put(`/publication/${data.id}`, data, token);
 		return result;
 	}
 	async create(data: CreatePublicationDto, token: string): Promise<Publication | undefined> {

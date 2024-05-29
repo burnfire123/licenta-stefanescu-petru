@@ -10,26 +10,13 @@ interface ILearnerService {
 	findById(id: string, token: string): Promise<Learner | undefined>;
 	delete(id: string): Promise<Learner | undefined>;
 	create(data: CreateLearnerDto, token: string): Promise<Learner | undefined>;
-	update(data: UpdateLearnerDto): Promise<Learner | undefined>;
+	update(data: UpdateLearnerDto, token: string): Promise<Learner | undefined>;
 }
 
 class LearnerService implements ILearnerService {
 	private readonly gateway = gateway;
-	async update(data: UpdateLearnerDto): Promise<Learner | undefined> {
-		const index = this.mocks.findIndex(elem => elem.id === data.id);
-		if (index === -1) {
-			return;
-		}
-		const result = this.mocks.at(index);
-		for (let i = 0; i < this.mocks.length; i++) {
-			const elem = this.mocks[i];
-			if (elem.id === data.id) {
-				this.mocks[i] = {
-					...elem,
-					...data,
-				};
-			}
-		}
+	async update(data: UpdateLearnerDto, token: string): Promise<Learner | undefined> {
+		const result: Learner = await this.gateway.put(`/learner/${data.id}`, data, token);
 		return result;
 	}
 	async create(data: CreateLearnerDto, token: string): Promise<Learner | undefined> {

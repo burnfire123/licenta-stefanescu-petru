@@ -10,26 +10,13 @@ interface ITrainingDataService {
 	findById(id: string, token: string): Promise<TrainingData | undefined>;
 	delete(id: string): Promise<TrainingData | undefined>;
 	create(data: CreateTrainingDataDto, token: string): Promise<TrainingData | undefined>;
-	update(data: UpdateTrainingDataDto): Promise<TrainingData | undefined>;
+	update(data: UpdateTrainingDataDto, token: string): Promise<TrainingData | undefined>;
 }
 
 class TrainingDataService implements ITrainingDataService {
 	private readonly gateway = gateway;
-	async update(data: UpdateTrainingDataDto): Promise<TrainingData | undefined> {
-		const index = this.mocks.findIndex(elem => elem.id === data.id);
-		if (index === -1) {
-			return;
-		}
-		const result = this.mocks.at(index);
-		for (let i = 0; i < this.mocks.length; i++) {
-			const elem = this.mocks[i];
-			if (elem.id === data.id) {
-				this.mocks[i] = {
-					...elem,
-					...data,
-				};
-			}
-		}
+	async update(data: UpdateTrainingDataDto, token: string): Promise<TrainingData | undefined> {
+		const result: TrainingData = await this.gateway.put(`/trainData/${data.id}`, data, token);
 		return result;
 	}
 	async create(data: CreateTrainingDataDto, token: string): Promise<TrainingData | undefined> {

@@ -35,6 +35,16 @@ class Gateway {
 		return this.handleResponse(response);
 	}
 
+	async put<TBody, TReturn>(path: string, data: TBody, token?: string): Promise<TReturn> {
+		const body = JSON.stringify(data);
+		const response = await fetch(this.getUrl(path), {
+			method: "PUT",
+			headers: this.getHeaders({ token }),
+			body,
+		});
+		return this.handleResponse(response);
+	}
+
 	async get<TReturn, TBody = void>(path: string, data: TBody, token?: string): Promise<TReturn> {
 		const body = JSON.stringify(data);
 		const response = await fetch(this.getUrl(path), {

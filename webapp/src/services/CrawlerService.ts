@@ -10,26 +10,13 @@ interface ICrawlerService {
 	findById(id: string, token: string): Promise<Crawler | undefined>;
 	delete(id: string): Promise<Crawler | undefined>;
 	create(data: CreateCrawlerDto, token: string): Promise<Crawler | undefined>;
-	update(data: UpdateCrawlerDto): Promise<Crawler | undefined>;
+	update(data: UpdateCrawlerDto, token: string): Promise<Crawler | undefined>;
 }
 
 class CrawlerService implements ICrawlerService {
 	private readonly gateway = gateway;
-	async update(data: UpdateCrawlerDto): Promise<Crawler | undefined> {
-		const index = this.mocks.findIndex(elem => elem.id === data.id);
-		if (index === -1) {
-			return;
-		}
-		const result = this.mocks.at(index);
-		for (let i = 0; i < this.mocks.length; i++) {
-			const elem = this.mocks[i];
-			if (elem.id === data.id) {
-				this.mocks[i] = {
-					...elem,
-					...data,
-				};
-			}
-		}
+	async update(data: UpdateCrawlerDto, token: string): Promise<Crawler | undefined> {
+		const result: Crawler = await this.gateway.put(`/crawler/${data.id}`, data, token);
 		return result;
 	}
 	async create(data: CreateCrawlerDto, token: string): Promise<Crawler | undefined> {

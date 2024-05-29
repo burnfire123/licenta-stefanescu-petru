@@ -9,26 +9,13 @@ interface IContentFilterService {
 	findById(id: string, token: string): Promise<ContentFilter | undefined>;
 	delete(id: string): Promise<ContentFilter | undefined>;
 	create(data: CreateContentFilterDto, token: string): Promise<ContentFilter | undefined>;
-	update(data: UpdateContentFilterDto): Promise<ContentFilter | undefined>;
+	update(data: UpdateContentFilterDto, token: string): Promise<ContentFilter | undefined>;
 }
 
 class ContentFilterService implements IContentFilterService {
 	private readonly gateway = gateway;
-	async update(data: UpdateContentFilterDto): Promise<ContentFilter | undefined> {
-		const index = this.mocks.findIndex(elem => elem.id === data.id);
-		if (index === -1) {
-			return;
-		}
-		const result = this.mocks.at(index);
-		for (let i = 0; i < this.mocks.length; i++) {
-			const elem = this.mocks[i];
-			if (elem.id === data.id) {
-				this.mocks[i] = {
-					...elem,
-					...data,
-				};
-			}
-		}
+	async update(data: UpdateContentFilterDto, token: string): Promise<ContentFilter | undefined> {
+		const result: ContentFilter = await this.gateway.put(`/content-filter/${data.id}`, data, token);
 		return result;
 	}
 	async create(data: CreateContentFilterDto, token: string): Promise<ContentFilter | undefined> {
