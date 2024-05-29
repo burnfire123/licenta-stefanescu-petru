@@ -8,7 +8,7 @@ import { gateway } from "./Gateway";
 interface ILearnerService {
 	getAll(token: string): Promise<Learner[]>;
 	findById(id: string, token: string): Promise<Learner | undefined>;
-	delete(id: string): Promise<Learner | undefined>;
+	delete(id: string, token: string): Promise<Learner | undefined>;
 	create(data: CreateLearnerDto, token: string): Promise<Learner | undefined>;
 	update(data: UpdateLearnerDto, token: string): Promise<Learner | undefined>;
 }
@@ -23,13 +23,8 @@ class LearnerService implements ILearnerService {
 		const result: Learner = await this.gateway.post("/learner", data, token);
 		return result;
 	}
-	async delete(id: string): Promise<Learner | undefined> {
-		const index = this.mocks.findIndex(elem => elem.id === id);
-		if (index === -1) {
-			return;
-		}
-		const result = this.mocks.at(index);
-		this.mocks.splice(index, 1);
+	async delete(id: string, token: string): Promise<Learner | undefined> {
+		const result: Learner = await this.gateway.delete(`/learner/${id}`, undefined, token);
 		return result;
 	}
 	async findById(id: string, token: string): Promise<Learner | undefined> {

@@ -8,7 +8,7 @@ import { gateway } from "./Gateway";
 interface ITrainingDataService {
 	getAll(token: string): Promise<TrainingData[]>;
 	findById(id: string, token: string): Promise<TrainingData | undefined>;
-	delete(id: string): Promise<TrainingData | undefined>;
+	delete(id: string, token: string): Promise<TrainingData | undefined>;
 	create(data: CreateTrainingDataDto, token: string): Promise<TrainingData | undefined>;
 	update(data: UpdateTrainingDataDto, token: string): Promise<TrainingData | undefined>;
 }
@@ -23,13 +23,8 @@ class TrainingDataService implements ITrainingDataService {
 		const result: TrainingData = await this.gateway.post("/trainData", data, token);
 		return result;
 	}
-	async delete(id: string): Promise<TrainingData | undefined> {
-		const index = this.mocks.findIndex(elem => elem.id === id);
-		if (index === -1) {
-			return;
-		}
-		const result = this.mocks.at(index);
-		this.mocks.splice(index, 1);
+	async delete(id: string, token: string): Promise<TrainingData | undefined> {
+		const result: TrainingData = await this.gateway.delete(`/trainData/${id}`, undefined, token);
 		return result;
 	}
 	async findById(id: string, token: string): Promise<TrainingData | undefined> {
