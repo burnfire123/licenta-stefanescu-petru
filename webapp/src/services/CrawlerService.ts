@@ -1,8 +1,6 @@
 import { CreateCrawlerDto } from "@/dtos/CreateCrawlerDto";
 import { UpdateCrawlerDto } from "@/dtos/UpdateCrawlerDto";
-import { crawlers, users } from "@/mock/mocks";
 import { Crawler } from "@/models/Crawler";
-import { faker } from "@faker-js/faker";
 import { gateway } from "./Gateway";
 
 interface ICrawlerService {

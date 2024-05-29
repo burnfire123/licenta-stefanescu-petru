@@ -1,8 +1,6 @@
 import { CreateLearnerDto } from "@/dtos/CreateLearnerDto";
 import { UpdateLearnerDto } from "@/dtos/UpdateLearnerDto";
-import { learners, users } from "@/mock/mocks";
 import { Learner } from "@/models/Learner";
-import { faker } from "@faker-js/faker";
 import { gateway } from "./Gateway";
 
 interface ILearnerService {

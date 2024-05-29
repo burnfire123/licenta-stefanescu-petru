@@ -1,8 +1,6 @@
 import { CreateTrainingDataDto } from "@/dtos/CreateTrainingDataDto";
 import { UpdateTrainingDataDto } from "@/dtos/UpdateTrainingDataDto";
-import { articles, trainingData } from "@/mock/mocks";
 import { TrainingData } from "@/models/TrainingData";
-import { faker } from "@faker-js/faker";
 import { gateway } from "./Gateway";
 
 interface ITrainingDataService {

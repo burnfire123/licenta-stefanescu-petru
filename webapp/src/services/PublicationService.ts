@@ -1,6 +1,5 @@
 import { CreatePublicationDto } from "@/dtos/CreatePublicationDto";
 import { UpdatePublicationDto } from "@/dtos/UpdatePublicationDto";
-import { publications } from "@/mock/mocks";
 import { Publication } from "@/models/Publication";
 import { gateway } from "./Gateway";
 
