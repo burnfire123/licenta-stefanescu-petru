@@ -8,6 +8,7 @@ import { ContentFilterContext } from "../state/ContentFilterContext";
 import { useToast } from "@chakra-ui/react";
 import { CreateContentFilterDto } from "@/dtos/CreateContentFilterDto";
 import { UpdateContentFilterDto } from "@/dtos/UpdateContentFilterDto";
+import { useAuth } from "./AuthProvider";
 
 export function ContentFilterProvider({
   children,
@@ -16,14 +17,15 @@ export function ContentFilterProvider({
   const [list, setList] = useState<ContentFilter[]>();
   const router = useRouter();
   const toast = useToast();
+  const authContext = useAuth();
 
   async function getAll() {
-    const all = await ContentFilterService.getAll();
+    const all = await ContentFilterService.getAll(authContext.token!);
     setList(all);
   }
 
   async function findById(id: string) {
-    const result = await ContentFilterService.findById(id);
+    const result = await ContentFilterService.findById(id, authContext.token!);
     setCurrent(result);
     if (!result) {
       router.push("/notfound");
@@ -31,7 +33,7 @@ export function ContentFilterProvider({
   }
 
   async function deleteFn(id: string) {
-    const result = await ContentFilterService.delete(id);
+    const result = await ContentFilterService.delete(id, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -51,7 +53,7 @@ export function ContentFilterProvider({
   }
 
   async function create(data: CreateContentFilterDto) {
-    const result = await ContentFilterService.create(data);
+    const result = await ContentFilterService.create(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -71,7 +73,7 @@ export function ContentFilterProvider({
   }
 
   async function update(data: UpdateContentFilterDto) {
-    const result = await ContentFilterService.update(data);
+    const result = await ContentFilterService.update(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",

@@ -52,7 +52,7 @@ export function PublicationProvider({
   }
 
   async function deleteFn(id: string) {
-    const result = await PublicationService.delete(id);
+    const result = await PublicationService.delete(id, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -72,7 +72,7 @@ export function PublicationProvider({
   }
 
   async function create(data: CreatePublicationDto) {
-    const result = await PublicationService.create(data);
+    const result = await PublicationService.create(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -92,7 +92,7 @@ export function PublicationProvider({
   }
 
   async function update(data: UpdatePublicationDto) {
-    const result = await PublicationService.update(data);
+    const result = await PublicationService.update(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",

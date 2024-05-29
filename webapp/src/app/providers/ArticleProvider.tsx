@@ -8,6 +8,7 @@ import { ArticleContext } from "../state/ArticleContext";
 import { useToast } from "@chakra-ui/react";
 import { CreateArticleDto } from "@/dtos/CreateArticleDto";
 import { UpdateArticleDto } from "@/dtos/UpdateArticleDto";
+import { useAuth } from "./AuthProvider";
 
 export function ArticleProvider({
   children,
@@ -16,14 +17,15 @@ export function ArticleProvider({
   const [list, setList] = useState<Article[]>();
   const router = useRouter();
   const toast = useToast();
+  const authContext = useAuth();
 
   async function getAll() {
-    const all = await ArticleService.getAll();
+    const all = await ArticleService.getAll(authContext.token!);
     setList(all);
   }
 
   async function findById(id: string) {
-    const result = await ArticleService.findById(id);
+    const result = await ArticleService.findById(id, authContext.token!);
     setCurrent(result);
     if (!result) {
       router.push("/notfound");
@@ -31,7 +33,7 @@ export function ArticleProvider({
   }
 
   async function deleteFn(id: string) {
-    const result = await ArticleService.delete(id);
+    const result = await ArticleService.delete(id, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -51,7 +53,7 @@ export function ArticleProvider({
   }
 
   async function create(data: CreateArticleDto) {
-    const result = await ArticleService.create(data);
+    const result = await ArticleService.create(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -71,7 +73,7 @@ export function ArticleProvider({
   }
 
   async function update(data: UpdateArticleDto) {
-    const result = await ArticleService.update(data);
+    const result = await ArticleService.update(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",

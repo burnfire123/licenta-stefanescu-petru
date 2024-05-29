@@ -8,6 +8,7 @@ import { LearnerContext } from "../state/LearnerContext";
 import { useToast } from "@chakra-ui/react";
 import { CreateLearnerDto } from "@/dtos/CreateLearnerDto";
 import { UpdateLearnerDto } from "@/dtos/UpdateLearnerDto";
+import { useAuth } from "./AuthProvider";
 
 export function LearnerProvider({
   children,
@@ -16,14 +17,15 @@ export function LearnerProvider({
   const [list, setList] = useState<Learner[]>();
   const router = useRouter();
   const toast = useToast();
+  const authContext = useAuth();
 
   async function getAll() {
-    const all = await LearnerService.getAll();
+    const all = await LearnerService.getAll(authContext.token!);
     setList(all);
   }
 
   async function findById(id: string) {
-    const result = await LearnerService.findById(id);
+    const result = await LearnerService.findById(id, authContext.token!);
     setCurrent(result);
     if (!result) {
       router.push("/notfound");
@@ -31,7 +33,7 @@ export function LearnerProvider({
   }
 
   async function deleteFn(id: string) {
-    const result = await LearnerService.delete(id);
+    const result = await LearnerService.delete(id, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -51,7 +53,7 @@ export function LearnerProvider({
   }
 
   async function create(data: CreateLearnerDto) {
-    const result = await LearnerService.create(data);
+    const result = await LearnerService.create(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -71,7 +73,7 @@ export function LearnerProvider({
   }
 
   async function update(data: UpdateLearnerDto) {
-    const result = await LearnerService.update(data);
+    const result = await LearnerService.update(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",

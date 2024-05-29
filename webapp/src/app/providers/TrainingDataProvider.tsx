@@ -8,6 +8,7 @@ import { TrainingDataContext } from "../state/TrainingDataContext";
 import { useToast } from "@chakra-ui/react";
 import { CreateTrainingDataDto } from "@/dtos/CreateTrainingDataDto";
 import { UpdateTrainingDataDto } from "@/dtos/UpdateTrainingDataDto";
+import { useAuth } from "./AuthProvider";
 
 export function TrainingDataProvider({
   children,
@@ -16,14 +17,15 @@ export function TrainingDataProvider({
   const [list, setList] = useState<TrainingData[]>();
   const router = useRouter();
   const toast = useToast();
+  const authContext = useAuth();
 
   async function getAll() {
-    const all = await TrainingDataService.getAll();
+    const all = await TrainingDataService.getAll(authContext.token!);
     setList(all);
   }
 
   async function findById(id: string) {
-    const result = await TrainingDataService.findById(id);
+    const result = await TrainingDataService.findById(id, authContext.token!);
     setCurrent(result);
     if (!result) {
       router.push("/notfound");
@@ -31,7 +33,7 @@ export function TrainingDataProvider({
   }
 
   async function deleteFn(id: string) {
-    const result = await TrainingDataService.delete(id);
+    const result = await TrainingDataService.delete(id, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -51,7 +53,7 @@ export function TrainingDataProvider({
   }
 
   async function create(data: CreateTrainingDataDto) {
-    const result = await TrainingDataService.create(data);
+    const result = await TrainingDataService.create(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -71,7 +73,7 @@ export function TrainingDataProvider({
   }
 
   async function update(data: UpdateTrainingDataDto) {
-    const result = await TrainingDataService.update(data);
+    const result = await TrainingDataService.update(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",

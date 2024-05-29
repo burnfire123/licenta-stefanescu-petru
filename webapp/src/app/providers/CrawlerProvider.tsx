@@ -8,6 +8,7 @@ import { Crawler } from "@/models/Crawler";
 import { useToast } from "@chakra-ui/react";
 import { CreateCrawlerDto } from "@/dtos/CreateCrawlerDto";
 import { UpdateCrawlerDto } from "@/dtos/UpdateCrawlerDto";
+import { useAuth } from "./AuthProvider";
 
 export function CrawlerProvider({
   children,
@@ -16,14 +17,15 @@ export function CrawlerProvider({
   const [list, setList] = useState<Crawler[]>();
   const router = useRouter();
   const toast = useToast();
+  const authContext = useAuth();
 
   async function getAll() {
-    const all = await CrawlerService.getAll();
+    const all = await CrawlerService.getAll(authContext.token!);
     setList(all);
   }
 
   async function findById(id: string) {
-    const result = await CrawlerService.findById(id);
+    const result = await CrawlerService.findById(id, authContext.token!);
     setCurrent(result);
     if (!result) {
       router.push("/notfound");
@@ -31,7 +33,7 @@ export function CrawlerProvider({
   }
 
   async function deleteFn(id: string) {
-    const result = await CrawlerService.delete(id);
+    const result = await CrawlerService.delete(id, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -51,7 +53,7 @@ export function CrawlerProvider({
   }
 
   async function create(data: CreateCrawlerDto) {
-    const result = await CrawlerService.create(data);
+    const result = await CrawlerService.create(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",
@@ -71,7 +73,7 @@ export function CrawlerProvider({
   }
 
   async function update(data: UpdateCrawlerDto) {
-    const result = await CrawlerService.update(data);
+    const result = await CrawlerService.update(data, authContext.token!);
     if (result) {
       toast({
         title: "Success",
