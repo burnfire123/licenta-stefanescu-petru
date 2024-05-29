@@ -1,5 +1,6 @@
 "use client";
 import { useArticle } from "@/app/providers/ArticleProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useTrainingData } from "@/app/providers/TrainingDataProvider";
 import { joiSchema } from "@/dtos/CreateTrainingDataDto";
 import {
@@ -45,9 +46,13 @@ export default function CreateTrainingDataDialog(props: DialogProps) {
   });
   const trainingDataContext = useTrainingData();
   const articleContext = useArticle();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     articleContext?.getAll();
-  }, []);
+  }, [authContext.token]);
   return (
     <Modal isOpen={disclosure.isOpen} onClose={disclosure.onClose}>
       <ModalOverlay />

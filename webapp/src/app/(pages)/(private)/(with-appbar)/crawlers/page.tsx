@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
 import CreateCrawlerDialog from "@/app/sections/dialogs/CreateCrawlerDialog";
 import { AddIcon } from "@chakra-ui/icons";
@@ -17,9 +18,13 @@ import { useEffect } from "react";
 export default function CrawlersPage() {
   const crawlerContext = useCrawler();
   const createCrawlerDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     crawlerContext?.getAll();
-  }, []);
+  }, [authContext.token]);
   return (
     <Stack>
       <CreateCrawlerDialog disclosure={createCrawlerDisclosure} />

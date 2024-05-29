@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { usePublication } from "@/app/providers/PublicationProvider";
 import { SearchIcon } from "@chakra-ui/icons";
 import {
@@ -15,12 +16,16 @@ import { useEffect } from "react";
 
 export default function ContentPage() {
   const publicationContext = usePublication();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     async function fetchData() {
       await publicationContext?.getAll();
     }
     fetchData();
-  }, []);
+  }, [authContext.token]);
   return (
     <Grid templateColumns={"1fr 1fr"} gap="64px">
       <GridItem>

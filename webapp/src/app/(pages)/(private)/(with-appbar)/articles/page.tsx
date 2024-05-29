@@ -1,5 +1,6 @@
 "use client";
 import { useArticle } from "@/app/providers/ArticleProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 import CreateArticleDialog from "@/app/sections/dialogs/CreateArticleDialog";
 import { AddIcon } from "@chakra-ui/icons";
 import {
@@ -17,9 +18,13 @@ import { useEffect } from "react";
 export default function ArticlesPage() {
   const articleContext = useArticle();
   const createArticleDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     articleContext?.getAll();
-  }, []);
+  }, [authContext.token]);
   return (
     <Stack>
       <CreateArticleDialog disclosure={createArticleDisclosure} />

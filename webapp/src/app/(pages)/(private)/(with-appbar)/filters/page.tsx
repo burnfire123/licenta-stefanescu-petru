@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useContentFilter } from "@/app/providers/ContentFilterProvider";
 import CreateContentFilterDialog from "@/app/sections/dialogs/CreateContentFilterDialog";
 import { AddIcon } from "@chakra-ui/icons";
@@ -17,9 +18,13 @@ import { useEffect } from "react";
 export default function ContentFiltersPage() {
   const contentFilterContext = useContentFilter();
   const createContentFilterDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     contentFilterContext?.getAll();
-  }, []);
+  }, [authContext.token]);
   return (
     <Stack>
       <CreateContentFilterDialog disclosure={createContentFilterDisclosure} />

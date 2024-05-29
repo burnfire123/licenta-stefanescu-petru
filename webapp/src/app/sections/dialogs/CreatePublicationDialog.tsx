@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
 import { usePublication } from "@/app/providers/PublicationProvider";
 import { joiSchema } from "@/dtos/CreatePublicationDto";
@@ -39,9 +40,13 @@ export default function CreatePublicationDialog(props: DialogProps) {
   });
   const crawlerContext = useCrawler();
   const publicationContext = usePublication();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     crawlerContext?.getAll();
-  }, []);
+  }, [authContext.token]);
   return (
     <Modal isOpen={disclosure.isOpen} onClose={disclosure.onClose}>
       <ModalOverlay />

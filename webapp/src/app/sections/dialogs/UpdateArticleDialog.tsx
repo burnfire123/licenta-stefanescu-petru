@@ -1,5 +1,6 @@
 "use client";
 import { useArticle } from "@/app/providers/ArticleProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { usePublication } from "@/app/providers/PublicationProvider";
 import { joiSchema } from "@/dtos/UpdateArticleDto";
 import {
@@ -48,9 +49,13 @@ export default function UpdateArticleDialog(props: DialogProps) {
       description: articleContext?.current?.description,
     },
   });
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     publicationContext?.getAll();
-  }, []);
+  }, [authContext.token]);
   return (
     <Modal isOpen={disclosure.isOpen} onClose={disclosure.onClose}>
       <ModalOverlay />

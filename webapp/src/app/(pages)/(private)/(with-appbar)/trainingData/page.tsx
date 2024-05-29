@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useTrainingData } from "@/app/providers/TrainingDataProvider";
 import CreateTrainingDataDialog from "@/app/sections/dialogs/CreateTrainingDataDialog";
 import { AddIcon } from "@chakra-ui/icons";
@@ -17,9 +18,13 @@ import { useEffect } from "react";
 export default function TrainingDataListPage() {
   const trainingDataContext = useTrainingData();
   const createTrainingDataDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     trainingDataContext?.getAll();
-  }, []);
+  }, [authContext.token]);
   return (
     <Stack>
       <CreateTrainingDataDialog disclosure={createTrainingDataDisclosure} />

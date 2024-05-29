@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useLearner } from "@/app/providers/LearnerProvider";
 import { LearnerStatusComponent } from "@/app/sections/LearnerStatusComponent";
 import { AddIcon } from "@chakra-ui/icons";
@@ -17,9 +18,13 @@ import { useEffect } from "react";
 export default function LearnersPage() {
   const learnersContext = useLearner();
   const createLearnerDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     learnersContext?.getAll();
-  }, []);
+  }, [authContext.token]);
   return (
     <Stack>
       <Flex paddingY="16px" alignItems={"center"}>
