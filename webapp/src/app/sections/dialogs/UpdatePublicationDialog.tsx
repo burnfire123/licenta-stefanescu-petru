@@ -45,7 +45,7 @@ export default function UpdatePublicationDialog(props: DialogProps) {
       title: publicationContext?.current?.name!,
       crawlerId: publicationContext?.current?.Crawler?.id!,
       url: publicationContext?.current?.url!,
-      description: publicationContext?.current?.description,
+      description: publicationContext?.current?.description || "",
       imageUrl: publicationContext?.current?.imageUrl,
     },
   });
