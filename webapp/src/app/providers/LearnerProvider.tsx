@@ -9,6 +9,7 @@ import { useToast } from "@chakra-ui/react";
 import { CreateLearnerDto } from "@/dtos/CreateLearnerDto";
 import { UpdateLearnerDto } from "@/dtos/UpdateLearnerDto";
 import { useAuth } from "./AuthProvider";
+import { useNotification } from "./NotificationProvider";
 
 export function LearnerProvider({
   children,
@@ -19,20 +20,33 @@ export function LearnerProvider({
   const router = useRouter();
   const toast = useToast();
   const authContext = useAuth();
+  const notificationContext = useNotification();
 
   async function getAll() {
     setIsLoading(true);
-    const all = await LearnerService.getAll(authContext.token!);
-    setList(all);
+    try {
+      const all = await LearnerService.getAll(authContext.token!);
+      setList(all);
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
+    }
     setIsLoading(false);
   }
 
   async function findById(id: string) {
     setIsLoading(true);
-    const result = await LearnerService.findById(id, authContext.token!);
-    setCurrent(result);
-    if (!result) {
-      router.push("/notfound");
+    try {
+      const result = await LearnerService.findById(id, authContext.token!);
+      setCurrent(result);
+      if (!result) {
+        router.push("/notfound");
+      }
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }

@@ -9,6 +9,7 @@ import { useToast } from "@chakra-ui/react";
 import { CreateContentFilterDto } from "@/dtos/CreateContentFilterDto";
 import { UpdateContentFilterDto } from "@/dtos/UpdateContentFilterDto";
 import { useAuth } from "./AuthProvider";
+import { useNotification } from "./NotificationProvider";
 
 export function ContentFilterProvider({
   children,
@@ -19,20 +20,36 @@ export function ContentFilterProvider({
   const router = useRouter();
   const toast = useToast();
   const authContext = useAuth();
+  const notificationContext = useNotification();
 
   async function getAll() {
     setIsLoading(true);
-    const all = await ContentFilterService.getAll(authContext.token!);
-    setList(all);
+    try {
+      const all = await ContentFilterService.getAll(authContext.token!);
+      setList(all);
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
+    }
     setIsLoading(false);
   }
 
   async function findById(id: string) {
     setIsLoading(true);
-    const result = await ContentFilterService.findById(id, authContext.token!);
-    setCurrent(result);
-    if (!result) {
-      router.push("/notfound");
+    try {
+      const result = await ContentFilterService.findById(
+        id,
+        authContext.token!
+      );
+      setCurrent(result);
+      if (!result) {
+        router.push("/notfound");
+      }
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }

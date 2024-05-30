@@ -9,6 +9,7 @@ import { useToast } from "@chakra-ui/react";
 import { CreateTrainingDataDto } from "@/dtos/CreateTrainingDataDto";
 import { UpdateTrainingDataDto } from "@/dtos/UpdateTrainingDataDto";
 import { useAuth } from "./AuthProvider";
+import { useNotification } from "./NotificationProvider";
 
 export function TrainingDataProvider({
   children,
@@ -19,20 +20,33 @@ export function TrainingDataProvider({
   const router = useRouter();
   const toast = useToast();
   const authContext = useAuth();
+  const notificationContext = useNotification();
 
   async function getAll() {
     setIsLoading(true);
-    const all = await TrainingDataService.getAll(authContext.token!);
-    setList(all);
+    try {
+      const all = await TrainingDataService.getAll(authContext.token!);
+      setList(all);
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
+    }
     setIsLoading(false);
   }
 
   async function findById(id: string) {
     setIsLoading(true);
-    const result = await TrainingDataService.findById(id, authContext.token!);
-    setCurrent(result);
-    if (!result) {
-      router.push("/notfound");
+    try {
+      const result = await TrainingDataService.findById(id, authContext.token!);
+      setCurrent(result);
+      if (!result) {
+        router.push("/notfound");
+      }
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }
