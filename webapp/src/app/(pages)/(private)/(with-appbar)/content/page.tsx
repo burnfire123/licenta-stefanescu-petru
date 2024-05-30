@@ -1,10 +1,13 @@
 "use client";
+import { useArticle } from "@/app/providers/ArticleProvider";
 import { useAuth } from "@/app/providers/AuthProvider";
 import { usePublication } from "@/app/providers/PublicationProvider";
+import { joiSchema } from "@/dtos/SearchContentDto";
 import { SearchIcon } from "@chakra-ui/icons";
 import {
   Button,
   FormControl,
+  FormErrorMessage,
   Grid,
   GridItem,
   Input,
@@ -12,13 +15,21 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import { joiResolver } from "@hookform/resolvers/joi";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 export default function ContentPage() {
   const publicationContext = usePublication();
+  const articleContext = useArticle();
   const authContext = useAuth();
-  const { register } = useForm({});
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: joiResolver(joiSchema),
+  });
   useEffect(() => {
     if (!authContext.token) {
       return;
@@ -35,28 +46,57 @@ export default function ContentPage() {
           <Text variant="subheading" color="black">
             Search content
           </Text>
-          <form>
+          <form
+            onSubmit={handleSubmit(async function (data, e) {
+              e?.preventDefault();
+              await articleContext?.searchContent({
+                publicationId: data.publicationId,
+                minimumNumberOfTrainingData: data.minimumNumberOfTrainingData,
+                searchCriteria: data.searchCriteria,
+                targetId: data.targetId,
+              });
+            })}
+          >
             <Stack gap="8px">
-              <FormControl>
-                <Select placeholder="Publication name">
+              <FormControl isInvalid={!!errors.publicationId}>
+                <Select
+                  placeholder="Publication name"
+                  {...register("publicationId")}
+                >
                   {publicationContext?.list?.map((publication) => (
                     <option key={publication.id} value={publication.id}>
                       {publication.name}
                     </option>
                   ))}
                 </Select>
+                <FormErrorMessage>
+                  {errors.publicationId?.message?.toString()}
+                </FormErrorMessage>
               </FormControl>
-              <FormControl>
-                <Select placeholder="Target"></Select>
+              <FormControl isInvalid={!!errors.targetId}>
+                <Select placeholder="Target" {...register("targetId")}></Select>
+                <FormErrorMessage>
+                  {errors.targetId?.message?.toString()}
+                </FormErrorMessage>
               </FormControl>
-              <FormControl>
-                <Input placeholder="Space-separated keywords" />
+              <FormControl isInvalid={!!errors.searchCriteria}>
+                <Input
+                  placeholder="Space-separated keywords"
+                  {...register("searchCriteria")}
+                />
+                <FormErrorMessage>
+                  {errors.searchCriteria?.message?.toString()}
+                </FormErrorMessage>
               </FormControl>
-              <FormControl>
+              <FormControl isInvalid={!!errors.minimumNumberOfTrainingData}>
                 <Input
                   placeholder="Minimum number of training data"
                   type="number"
+                  {...register("minimumNumberOfTrainingData")}
                 />
+                <FormErrorMessage>
+                  {errors.minimumNumberOfTrainingData?.message?.toString()}
+                </FormErrorMessage>
               </FormControl>
               <FormControl>
                 <Button type="submit" leftIcon={<SearchIcon color="white" />}>

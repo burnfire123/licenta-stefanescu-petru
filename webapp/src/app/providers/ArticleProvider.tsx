@@ -10,6 +10,7 @@ import { CreateArticleDto } from "@/dtos/CreateArticleDto";
 import { UpdateArticleDto } from "@/dtos/UpdateArticleDto";
 import { useAuth } from "./AuthProvider";
 import { useNotification } from "./NotificationProvider";
+import { SearchContentDto } from "@/dtos/SearchContentDto";
 
 export function ArticleProvider({
   children,
@@ -117,6 +118,22 @@ export function ArticleProvider({
     setIsLoading(false);
   }
 
+  async function searchContent(data: SearchContentDto) {
+    setIsLoading(true);
+    try {
+      const result = await ArticleService.searchContent(
+        data,
+        authContext.token!
+      );
+      setList(result);
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
+    }
+    setIsLoading(false);
+  }
+
   const providedValue = {
     current,
     list,
@@ -126,6 +143,7 @@ export function ArticleProvider({
     create,
     update,
     isLoading,
+    searchContent,
   };
 
   return (

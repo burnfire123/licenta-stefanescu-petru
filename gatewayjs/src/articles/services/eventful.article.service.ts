@@ -6,6 +6,7 @@ import { UpdateArticleDto } from "../dto/update-article.dto";
 import { Article } from "../entities/article.entity";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { EVENT_NAMES } from "../../events/event-names";
+import { SearchContentDto } from "../dto/search-content.dto";
 
 @Injectable()
 export class EventfulArticleService
@@ -14,6 +15,9 @@ export class EventfulArticleService
 		@Inject(ArticlesService) private readonly service: ArticlesService,
 		@Inject(EventEmitter2) private readonly eventEmitter: EventEmitter2,
 	) {
+	}
+	searchContent(payload: SearchContentDto): Promise<Article[]> {
+		return this.service.searchContent(payload);
 	}
 	async create(data: CreateArticleDto): Promise<Article & { sentencesCount: number }> {
 		const result = await this.service.create(data);

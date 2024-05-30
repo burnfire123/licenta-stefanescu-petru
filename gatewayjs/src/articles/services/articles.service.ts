@@ -23,6 +23,8 @@ import FindByIdOperation from "../../generics/operations/crud/find-by-id.operati
 import GetAllOperation from "../../generics/operations/crud/get-all.operation";
 import { WithId } from "../../generics/types/with-id.type";
 import DeleteOperation from "../../generics/operations/crud/delete.operation";
+import { SearchContentDto } from "../dto/search-content.dto";
+import { SearchContentOperation } from "../operations/search-content.operation";
 
 @Injectable()
 export class ArticlesService
@@ -56,12 +58,17 @@ export class ArticlesService
 		this.findByIdOperation = new FindByIdOperation(articleRepository);
 		this.getAllOperation = new GetAllOperation(articleRepository);
 		this.deleteOperation = new DeleteOperation(articleRepository);
+		this.searchContentOperation = new SearchContentOperation();
 	}
 	private readonly createOperation: Operation<CreateArticleDto, Article & { sentencesCount: number }>;
 	private readonly updateOperation: Operation<WithId<UpdateArticleDto>, Article & { sentencesCount: number }>
 	private readonly findByIdOperation: FindByIdOperation<Article & { sentencesCount: number }>;
 	private readonly getAllOperation: GetAllOperation<Article & { sentencesCount: number }>;
 	private readonly deleteOperation: DeleteOperation<Article & { sentencesCount: number }>;
+	private readonly searchContentOperation: SearchContentOperation;
+	searchContent(payload: SearchContentDto): Promise<Article[]> {
+		return this.searchContentOperation.execute(payload);
+	}
 	create(data: CreateArticleDto): Promise<Article & { sentencesCount: number }> {
 		return this.createOperation.execute(data);
 	}

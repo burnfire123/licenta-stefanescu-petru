@@ -3,6 +3,7 @@ import { UpdateArticleDto } from "@/dtos/UpdateArticleDto";
 import { Article } from "@/models/Article";
 import { gateway } from "./Gateway";
 import { Publication } from "@/models/Publication";
+import { SearchContentDto } from "@/dtos/SearchContentDto";
 
 interface IArticleService {
 	getAll(token: string): Promise<Article[]>;
@@ -51,7 +52,15 @@ class ArticleService implements IArticleService {
 			};
 		});
 	}
-
+	async searchContent(payload: SearchContentDto, token: string): Promise<Article[]> {
+		const result: (Omit<Article, "publication"> & { Publication: Publication })[] = await this.gateway.post("/article/searchContent", payload, token);
+		return result.map(article => {
+			return {
+				...article,
+				publication: article.Publication
+			};
+		});
+	}
 }
 
 export default new ArticleService();
