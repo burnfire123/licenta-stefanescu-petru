@@ -1,5 +1,6 @@
 import Joi from "joi";
 import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import { currentUserSchema } from "../../generics/joischemas/currentUser.joischema";
 
 export const contentFilterJoiSchema = Joi.object({
 	id: idJoiSchema,
@@ -7,5 +8,5 @@ export const contentFilterJoiSchema = Joi.object({
 	type: Joi.string().valid("exact", "regex"),
 	value: Joi.string().min(1).required(),
 	matchAction: Joi.string().valid("reject", "delete"),
-	currentUser: Joi.any().required(),
+	currentUser: currentUserSchema,
 });

@@ -1,10 +1,11 @@
 import Joi from "joi";
 import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import { currentUserSchema } from "../../generics/joischemas/currentUser.joischema";
 
 export const learnerJoiSchema = Joi.object({
 	id: idJoiSchema,
 	active: Joi.bool().optional(),
-	currentUser: Joi.any().required(),
+	currentUser: currentUserSchema,
 	status: Joi.string()
 		.optional()
 		.valid(

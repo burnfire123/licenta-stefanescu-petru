@@ -1,5 +1,6 @@
 import Joi from "joi";
 import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import { currentUserSchema } from "../../generics/joischemas/currentUser.joischema";
 
 export const articleJoiSchema = Joi.object({
 	id: idJoiSchema,
@@ -8,5 +9,5 @@ export const articleJoiSchema = Joi.object({
 	url: Joi.string().uri().required(),
 	content: Joi.string().min(1).required(),
 	publicationId: idJoiSchema.required(),
-	currentUser: Joi.any().required(),
+	currentUser: currentUserSchema,
 });

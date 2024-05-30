@@ -1,9 +1,10 @@
 import Joi from "joi";
 import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import { currentUserSchema } from "../../generics/joischemas/currentUser.joischema";
 
 export const crawlerJoiSchema = Joi.object({
 	id: idJoiSchema,
-	currentUser: Joi.any().required(),
+	currentUser: currentUserSchema,
 	type: Joi.string().min(1).required(),
 	active: Joi.bool().optional(),
 	configs: Joi.object().pattern(
