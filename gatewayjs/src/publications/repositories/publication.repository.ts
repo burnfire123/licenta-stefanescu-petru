@@ -36,7 +36,13 @@ export class PublicationRepository
 			where: {
 				id
 			},
-			data,
+			data: {
+				crawlerId: data.crawlerId,
+				description: data.description,
+				imageUrl: data.imageUrl,
+				name: data.name,
+				url: data.url,
+			},
 			include: {
 				articles: true,
 				Crawler: true,
