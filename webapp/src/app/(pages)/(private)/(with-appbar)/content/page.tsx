@@ -13,10 +13,12 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useEffect } from "react";
+import { useForm } from "react-hook-form";
 
 export default function ContentPage() {
   const publicationContext = usePublication();
   const authContext = useAuth();
+  const { register } = useForm({});
   useEffect(() => {
     if (!authContext.token) {
       return;
@@ -46,6 +48,9 @@ export default function ContentPage() {
               </FormControl>
               <FormControl>
                 <Select placeholder="Target"></Select>
+              </FormControl>
+              <FormControl>
+                <Input placeholder="Space-separated keywords" />
               </FormControl>
               <FormControl>
                 <Input
