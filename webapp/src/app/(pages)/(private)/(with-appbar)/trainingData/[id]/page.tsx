@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useTrainingData } from "@/app/providers/TrainingDataProvider";
 import UpdateTrainingDataDialog from "@/app/sections/dialogs/UpdateTrainingDataDialog";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
@@ -21,9 +22,13 @@ export default function TrainingDataPage() {
   const trainingDataContext = useTrainingData();
   const updateTrainingDataDisclosure = useDisclosure();
   const params = useParams<{ id: string }>();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     trainingDataContext?.findById(params.id);
-  }, []);
+  }, [authContext.token]);
   if (!trainingDataContext?.current) {
     return <Spinner color="black" />;
   }

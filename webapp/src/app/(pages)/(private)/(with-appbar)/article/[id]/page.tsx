@@ -1,5 +1,6 @@
 "use client";
 import { useArticle } from "@/app/providers/ArticleProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 import UpdateArticleDialog from "@/app/sections/dialogs/UpdateArticleDialog";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import {
@@ -22,9 +23,13 @@ export default function ArticlePage() {
   const articleContext = useArticle();
   const params = useParams<{ id: string }>();
   const updateArticleDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     articleContext?.findById(params.id);
-  }, []);
+  }, [authContext.token]);
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">
       <Stack gap="16px">

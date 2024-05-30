@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useLearner } from "@/app/providers/LearnerProvider";
 import { CrawlerStatusComponent } from "@/app/sections/CrawlerStatusComponent";
 import UpdateLearnerDialog from "@/app/sections/dialogs/UpdateLearnerDialog";
@@ -23,9 +24,13 @@ export default function LearnerPage() {
   const learnerContext = useLearner();
   const updateLearnerDisclosure = useDisclosure();
   const params = useParams<{ id: string }>();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     learnerContext?.findById(params.id);
-  }, []);
+  }, [authContext.token]);
   if (!learnerContext?.current) {
     return <Spinner color="black" />;
   }

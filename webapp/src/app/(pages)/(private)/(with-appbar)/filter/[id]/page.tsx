@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useContentFilter } from "@/app/providers/ContentFilterProvider";
 import UpdateContentFilterDialog from "@/app/sections/dialogs/UpdateContentFilterDialog";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
@@ -23,9 +24,13 @@ export default function ContentFilterPage() {
   const contentFilterContext = useContentFilter();
   const params = useParams<{ id: string }>();
   const updateContentFilterDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     contentFilterContext?.findById(params.id);
-  }, []);
+  }, [authContext.token]);
   if (!contentFilterContext?.current) {
     return <Spinner color="black" />;
   }

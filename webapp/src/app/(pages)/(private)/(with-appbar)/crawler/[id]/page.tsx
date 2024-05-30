@@ -1,4 +1,5 @@
 "use client";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { useCrawler } from "@/app/providers/CrawlerProvider";
 import { CrawlerStatusComponent } from "@/app/sections/CrawlerStatusComponent";
 import UpdateCrawlerDialog from "@/app/sections/dialogs/UpdateCrawlerDialog";
@@ -24,9 +25,13 @@ export default function CrawlerPage() {
   const crawlerContext = useCrawler();
   const params = useParams<{ id: string }>();
   const updateCrawlerDisclosure = useDisclosure();
+  const authContext = useAuth();
   useEffect(() => {
+    if (!authContext.token) {
+      return;
+    }
     crawlerContext?.findById(params.id);
-  }, []);
+  }, [authContext.token]);
   if (!crawlerContext?.current) {
     return <Spinner color="black" />;
   }
