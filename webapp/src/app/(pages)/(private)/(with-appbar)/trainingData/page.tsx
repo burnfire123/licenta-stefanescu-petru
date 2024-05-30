@@ -8,6 +8,7 @@ import {
   Flex,
   Grid,
   GridItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -25,6 +26,9 @@ export default function TrainingDataListPage() {
     }
     trainingDataContext?.getAll();
   }, [authContext.token]);
+  if (!trainingDataContext || trainingDataContext.isLoading) {
+    return <Spinner color="black" />;
+  }
   return (
     <Stack>
       <CreateTrainingDataDialog disclosure={createTrainingDataDisclosure} />
@@ -37,7 +41,7 @@ export default function TrainingDataListPage() {
         </Button>
       </Flex>
       <Stack gap="16px">
-        {trainingDataContext?.list ? (
+        {trainingDataContext?.list?.length ? (
           trainingDataContext.list.map((trainingData, idx) => (
             <Link href={`/trainingData/${trainingData.id}`} key={idx}>
               <Grid

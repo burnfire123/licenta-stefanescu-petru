@@ -8,6 +8,7 @@ import {
   Flex,
   Grid,
   GridItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -25,6 +26,9 @@ export default function LearnersPage() {
     }
     learnersContext?.getAll();
   }, [authContext.token]);
+  if (!learnersContext || learnersContext.isLoading) {
+    return <Spinner color="black" />;
+  }
   return (
     <Stack>
       <Flex paddingY="16px" alignItems={"center"}>
@@ -36,7 +40,7 @@ export default function LearnersPage() {
         </Button>
       </Flex>
       <Stack gap="16px">
-        {learnersContext?.list ? (
+        {learnersContext?.list?.length ? (
           learnersContext.list.map((learner, idx) => (
             <Link href={`/learner/${learner.id}`} key={idx}>
               <Grid

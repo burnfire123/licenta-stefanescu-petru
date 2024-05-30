@@ -8,6 +8,7 @@ import {
   Flex,
   Grid,
   GridItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -25,6 +26,9 @@ export default function ArticlesPage() {
     }
     articleContext?.getAll();
   }, [authContext.token]);
+  if (!articleContext || articleContext.isLoading) {
+    return <Spinner color="black" />;
+  }
   return (
     <Stack>
       <CreateArticleDialog disclosure={createArticleDisclosure} />
@@ -37,7 +41,7 @@ export default function ArticlesPage() {
         </Button>
       </Flex>
       <Stack gap="16px">
-        {articleContext?.list ? (
+        {articleContext?.list?.length ? (
           articleContext.list.map((article, idx) => (
             <Link href={`/article/${article.id}`} key={idx}>
               <Grid

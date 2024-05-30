@@ -45,7 +45,7 @@ export default function PublicationsPage() {
         </Button>
       </Flex>
       <Stack gap="16px">
-        {publicationContext?.list ? (
+        {publicationContext?.list?.length ? (
           publicationContext.list.map((publication, idx) => (
             <Link href={`/publication/${publication.id}`} key={idx}>
               <Grid

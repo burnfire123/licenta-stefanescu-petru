@@ -8,6 +8,7 @@ import {
   Flex,
   Grid,
   GridItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -25,6 +26,9 @@ export default function ContentFiltersPage() {
     }
     contentFilterContext?.getAll();
   }, [authContext.token]);
+  if (!contentFilterContext || contentFilterContext.isLoading) {
+    return <Spinner color="black" />;
+  }
   return (
     <Stack>
       <CreateContentFilterDialog disclosure={createContentFilterDisclosure} />
@@ -37,7 +41,7 @@ export default function ContentFiltersPage() {
         </Button>
       </Flex>
       <Stack gap="16px">
-        {contentFilterContext?.list ? (
+        {contentFilterContext?.list?.length ? (
           contentFilterContext.list.map((contentFilter, idx) => (
             <Link href={`/filter/${contentFilter.id}`} key={idx}>
               <Grid

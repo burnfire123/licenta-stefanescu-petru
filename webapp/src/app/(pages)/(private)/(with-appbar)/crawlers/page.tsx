@@ -8,6 +8,7 @@ import {
   Flex,
   Grid,
   GridItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -25,6 +26,9 @@ export default function CrawlersPage() {
     }
     crawlerContext?.getAll();
   }, [authContext.token]);
+  if (!crawlerContext || crawlerContext.isLoading) {
+    return <Spinner color="black" />;
+  }
   return (
     <Stack>
       <CreateCrawlerDialog disclosure={createCrawlerDisclosure} />
@@ -37,7 +41,7 @@ export default function CrawlersPage() {
         </Button>
       </Flex>
       <Stack gap="16px">
-        {crawlerContext?.list ? (
+        {crawlerContext?.list?.length ? (
           crawlerContext.list.map((crawler, idx) => (
             <Link href={`/crawler/${crawler.id}`} key={idx}>
               <Grid
