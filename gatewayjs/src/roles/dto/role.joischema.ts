@@ -5,4 +5,5 @@ export const roleJoiSchema = Joi.object({
 	id: idJoiSchema,
 	name: Joi.string().required().min(1),
 	active: Joi.bool().optional(),
+	currentUser: Joi.any().required(),
 });

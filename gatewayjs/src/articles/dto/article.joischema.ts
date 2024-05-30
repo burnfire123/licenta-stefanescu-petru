@@ -8,4 +8,5 @@ export const articleJoiSchema = Joi.object({
 	url: Joi.string().uri().required(),
 	content: Joi.string().min(1).required(),
 	publicationId: idJoiSchema.required(),
+	currentUser: Joi.any().required(),
 });

@@ -6,4 +6,5 @@ export const trainDataJoiSchema = Joi.object({
 	articleId: idJoiSchema.required(),
 	paragraph: Joi.string().min(1).required(),
 	labels: Joi.object().pattern(/^/, Joi.number()).min(1).required(),
+	currentUser: Joi.any().required(),
 });

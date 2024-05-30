@@ -6,4 +6,5 @@ export const rolePermissionJoiSchema = Joi.object({
 	roleId: idJoiSchema.required(),
 	permissionId: idJoiSchema.required(),
 	active: Joi.bool().optional(),
+	currentUser: Joi.any().required(),
 });

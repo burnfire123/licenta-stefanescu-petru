@@ -4,7 +4,7 @@ import { idJoiSchema } from "../../generics/joischemas/id.joischema";
 export const learnerJoiSchema = Joi.object({
 	id: idJoiSchema,
 	active: Joi.bool().optional(),
-	currentUser: Joi.any(),
+	currentUser: Joi.any().required(),
 	status: Joi.string()
 		.optional()
 		.valid(

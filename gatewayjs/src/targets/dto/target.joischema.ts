@@ -7,4 +7,5 @@ export const targetJoiSchema = Joi.object({
 	type: Joi.string().min(1).required(),
 	data: Joi.any().optional(),
 	aliases: Joi.array().items(Joi.string()).min(1).optional(),
+	currentUser: Joi.any().required(),
 });

@@ -8,5 +8,5 @@ export const publicationJoiSchema = Joi.object({
 	url: Joi.string().uri().required(),
 	imageUrl: Joi.string().uri().optional().allow(''),
 	crawlerId: idJoiSchema,
-	currentUser: Joi.object(),
+	currentUser: Joi.any().required(),
 });
