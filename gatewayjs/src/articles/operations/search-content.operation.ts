@@ -1,4 +1,4 @@
-import { Operation } from "src/src/generics/operations/operation";
+import { Operation } from "../../generics/operations/operation";
 import { SearchContentDto } from "../dto/search-content.dto";
 import { Article } from "../entities/article.entity";
 import { Injectable } from "@nestjs/common";

@@ -1,4 +1,4 @@
-import { ICountAllRepository } from "src/src/generics/repositories/interfaces/countallrepository.interface";
+import { ICountAllRepository } from "../../../generics/repositories/interfaces/countallrepository.interface";
 import { ICRUDRepository } from "../../../generics/repositories/interfaces/crudrepository.interface";
 import { CreateContentFilterDto } from "../../dto/create-content-filter.dto";
 import { UpdateContentFilterDto } from "../../dto/update-content-filter.dto";

@@ -1,4 +1,4 @@
-import { ICountAllRepository } from "src/src/generics/repositories/interfaces/countallrepository.interface";
+import { ICountAllRepository } from "../../../generics/repositories/interfaces/countallrepository.interface";
 import { ICreateRepository } from "../../../generics/repositories/interfaces/createrepository.interface";
 import { IDeleteRepository } from "../../../generics/repositories/interfaces/deleterepository.interface";
 import { IFindByIdRepository } from "../../../generics/repositories/interfaces/findbyidrepository.interface";
