@@ -89,7 +89,6 @@ export default function CreateTrainingDataDialog(props: DialogProps) {
                       </option>
                     ))}
                   </Select>
-                  <Input placeholder="articleId" {...register("articleId")} />
                   <FormErrorMessage>
                     {errors.articleId?.message?.toString()}
                   </FormErrorMessage>
