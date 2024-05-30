@@ -11,5 +11,6 @@ export type ContentFilterContextType = {
 	delete(id: string): Promise<void>;
 	create(data: CreateContentFilterDto): Promise<void>;
 	update(data: UpdateContentFilterDto): Promise<void>;
+	isLoading: boolean;
 };
 export const ContentFilterContext = createContext<ContentFilterContextType | undefined>(undefined);

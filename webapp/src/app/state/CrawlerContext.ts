@@ -11,5 +11,6 @@ export type CrawlerContextType = {
 	delete(id: string): Promise<void>;
 	create(data: CreateCrawlerDto): Promise<void>;
 	update(data: UpdateCrawlerDto): Promise<void>;
+	isLoading: boolean;
 };
 export const CrawlerContext = createContext<CrawlerContextType | undefined>(undefined);

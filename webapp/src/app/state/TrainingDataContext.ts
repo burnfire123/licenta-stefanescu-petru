@@ -11,5 +11,6 @@ export type TrainingDataContextType = {
 	delete(id: string): Promise<void>;
 	create(data: CreateTrainingDataDto): Promise<void>;
 	update(data: UpdateTrainingDataDto): Promise<void>;
+	isLoading: boolean;
 };
 export const TrainingDataContext = createContext<TrainingDataContextType | undefined>(undefined);

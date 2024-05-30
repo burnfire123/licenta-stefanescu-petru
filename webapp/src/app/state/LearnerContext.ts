@@ -11,5 +11,6 @@ export type LearnerContextType = {
 	delete(id: string): Promise<void>;
 	create(data: CreateLearnerDto): Promise<void>;
 	update(data: UpdateLearnerDto): Promise<void>;
+	isLoading: boolean;
 };
 export const LearnerContext = createContext<LearnerContextType | undefined>(undefined);
