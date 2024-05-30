@@ -15,27 +15,27 @@ export class EventfulArticleService
 		@Inject(EventEmitter2) private readonly eventEmitter: EventEmitter2,
 	) {
 	}
-	async create(data: CreateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	async create(data: CreateArticleDto): Promise<Article & { sentencesCount: number }> {
 		const result = await this.service.create(data);
 		this.eventEmitter.emit(EVENT_NAMES.ARTICLE.CREATE, {
 			payload: result,
 		});
 		return result;
 	}
-	async update(id: string, data: UpdateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	async update(id: string, data: UpdateArticleDto): Promise<Article & { sentencesCount: number }> {
 		const result = await this.service.update(id, data);
 		this.eventEmitter.emit(EVENT_NAMES.ARTICLE.UPDATE, {
 			payload: result,
 		});
 		return result;
 	}
-	getAll(): Promise<(Omit<Article, "content"> & { content: string, sentencesCount: number })[]> {
+	getAll(): Promise<(Article & { sentencesCount: number })[]> {
 		return this.service.getAll();
 	}
-	findById(id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	findById(id: string): Promise<Article & { sentencesCount: number }> {
 		return this.service.findById(id);
 	}
-	async delete(id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	async delete(id: string): Promise<Article & { sentencesCount: number }> {
 		const result = await this.service.delete(id);
 		this.eventEmitter.emit(EVENT_NAMES.ARTICLE.DELETE, {
 			payload: result,

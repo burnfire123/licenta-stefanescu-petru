@@ -340,7 +340,7 @@ describe(ContentFiltersController.name, () => {
 			const newContentFilter = await findOneById(contentFilterRepository, contentFilter.id);
 			expect(newContentFilter.usageCounter).toEqual(4);
 			expect(
-				articles.find((a) => a.content.startsWith("Content to")),
+				articles.find((a) => a.content.some(content => content.startsWith("Content to"))),
 			).toBeUndefined();
 			expect(
 				articles.find((a) => a.rejectedContent.length !== 0),
@@ -426,7 +426,7 @@ describe(ContentFiltersController.name, () => {
 			const newContentFilter = await findOneById(contentFilterRepository, contentFilter.id);
 			expect(newContentFilter.usageCounter).toEqual(4);
 			expect(
-				articles.find((a) => a.content.startsWith("Content to")),
+				articles.find((a) => a.content.some(content => content.startsWith("Content to"))),
 			).toBeUndefined();
 			expect(
 				articles.find((a) => a.rejectedContent.length === 0),

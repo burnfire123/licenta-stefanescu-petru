@@ -15,26 +15,26 @@ export class ArticlesController implements IArticleController {
 
 	}
 	@Post()
-	async create(@Body() data: CreateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	async create(@Body() data: CreateArticleDto): Promise<Article & { sentencesCount: number }> {
 		return this.articlesService.create(data);
 	}
 	@Put(":id")
 	async update(
 		@Param("id") id: string,
 		@Body() data: UpdateArticleDto,
-	): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	): Promise<Article & { sentencesCount: number }> {
 		return this.articlesService.update(id, data);
 	}
 	@Get()
-	getAll(): Promise<(Omit<Article, "content"> & { content: string, sentencesCount: number })[]> {
+	getAll(): Promise<(Article & { sentencesCount: number })[]> {
 		return this.articlesService.getAll();
 	}
 	@Get(":id")
-	findById(@Param("id") id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	findById(@Param("id") id: string): Promise<Article & { sentencesCount: number }> {
 		return this.articlesService.findById(id);
 	}
 	@Delete(":id")
-	delete(@Param("id") id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	delete(@Param("id") id: string): Promise<Article & { sentencesCount: number }> {
 		return this.articlesService.delete(id);
 	}
 }
