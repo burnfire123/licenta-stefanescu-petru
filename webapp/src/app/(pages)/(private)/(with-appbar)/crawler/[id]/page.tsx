@@ -125,7 +125,7 @@ export default function CrawlerPage() {
                 <Image
                   width="48px"
                   height="48px"
-                  src={publication.imageUrl}
+                  src={publication.imageUrl || "/publication-not-found.png"}
                   alt="Publication image"
                 />
                 <Text variant="content">{publication.name}</Text>

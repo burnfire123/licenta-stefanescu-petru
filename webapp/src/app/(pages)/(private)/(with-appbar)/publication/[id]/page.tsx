@@ -43,7 +43,10 @@ export default function PublicationPage() {
         <UpdatePublicationDialog disclosure={updatePublicationDisclosure} />
         <Flex gap="32px" alignItems={"center"}>
           <Image
-            src={publicationContext?.current?.imageUrl}
+            src={
+              publicationContext?.current?.imageUrl ||
+              "/publication-not-found.png"
+            }
             alt="Publication image"
             width="150px"
             height="150px"

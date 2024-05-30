@@ -31,7 +31,10 @@ export default function ArticlePage() {
         <UpdateArticleDialog disclosure={updateArticleDisclosure} />
         <Flex gap="32px" alignItems={"center"}>
           <Image
-            src={articleContext?.current?.publication.imageUrl}
+            src={
+              articleContext?.current?.publication.imageUrl ||
+              "/publication-not-found.png"
+            }
             alt="Publication image"
             width="150px"
             height="150px"

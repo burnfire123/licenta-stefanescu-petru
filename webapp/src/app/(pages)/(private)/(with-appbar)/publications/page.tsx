@@ -57,7 +57,7 @@ export default function PublicationsPage() {
               >
                 <GridItem>
                   <img
-                    src={publication.imageUrl || ""}
+                    src={publication.imageUrl || "/publication-not-found.png"}
                     alt={"Publication image"}
                     width={64}
                     height={64}
