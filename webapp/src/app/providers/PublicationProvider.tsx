@@ -52,6 +52,7 @@ export function PublicationProvider({
   }
 
   async function deleteFn(id: string) {
+    setIsLoading(true);
     const result = await PublicationService.delete(id, authContext.token!);
     if (result) {
       toast({
@@ -69,9 +70,11 @@ export function PublicationProvider({
       });
     }
     router.push("/publications");
+    setIsLoading(false);
   }
 
   async function create(data: CreatePublicationDto) {
+    setIsLoading(true);
     const result = await PublicationService.create(data, authContext.token!);
     if (result) {
       toast({
@@ -89,9 +92,11 @@ export function PublicationProvider({
         position: "top",
       });
     }
+    setIsLoading(false);
   }
 
   async function update(data: UpdatePublicationDto) {
+    setIsLoading(true);
     const result = await PublicationService.update(data, authContext.token!);
     if (result) {
       toast({
@@ -109,6 +114,7 @@ export function PublicationProvider({
         position: "top",
       });
     }
+    setIsLoading(false);
   }
 
   const providedValue = {

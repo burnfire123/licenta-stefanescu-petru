@@ -15,24 +15,30 @@ export function ContentFilterProvider({
 }: Readonly<{ children: React.ReactNode }>) {
   const [current, setCurrent] = useState<ContentFilter>();
   const [list, setList] = useState<ContentFilter[]>();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
   const toast = useToast();
   const authContext = useAuth();
 
   async function getAll() {
+    setIsLoading(true);
     const all = await ContentFilterService.getAll(authContext.token!);
     setList(all);
+    setIsLoading(false);
   }
 
   async function findById(id: string) {
+    setIsLoading(true);
     const result = await ContentFilterService.findById(id, authContext.token!);
     setCurrent(result);
     if (!result) {
       router.push("/notfound");
     }
+    setIsLoading(false);
   }
 
   async function deleteFn(id: string) {
+    setIsLoading(true);
     const result = await ContentFilterService.delete(id, authContext.token!);
     if (result) {
       toast({
@@ -50,9 +56,11 @@ export function ContentFilterProvider({
       });
     }
     router.push("/filters");
+    setIsLoading(false);
   }
 
   async function create(data: CreateContentFilterDto) {
+    setIsLoading(true);
     const result = await ContentFilterService.create(data, authContext.token!);
     if (result) {
       toast({
@@ -70,9 +78,11 @@ export function ContentFilterProvider({
         position: "top",
       });
     }
+    setIsLoading(false);
   }
 
   async function update(data: UpdateContentFilterDto) {
+    setIsLoading(true);
     const result = await ContentFilterService.update(data, authContext.token!);
     if (result) {
       toast({
@@ -90,6 +100,7 @@ export function ContentFilterProvider({
         position: "top",
       });
     }
+    setIsLoading(false);
   }
 
   const providedValue = {
@@ -100,6 +111,7 @@ export function ContentFilterProvider({
     delete: deleteFn,
     create,
     update,
+    isLoading,
   };
 
   return (

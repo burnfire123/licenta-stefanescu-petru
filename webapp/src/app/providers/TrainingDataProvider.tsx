@@ -15,24 +15,30 @@ export function TrainingDataProvider({
 }: Readonly<{ children: React.ReactNode }>) {
   const [current, setCurrent] = useState<TrainingData>();
   const [list, setList] = useState<TrainingData[]>();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
   const toast = useToast();
   const authContext = useAuth();
 
   async function getAll() {
+    setIsLoading(true);
     const all = await TrainingDataService.getAll(authContext.token!);
     setList(all);
+    setIsLoading(false);
   }
 
   async function findById(id: string) {
+    setIsLoading(true);
     const result = await TrainingDataService.findById(id, authContext.token!);
     setCurrent(result);
     if (!result) {
       router.push("/notfound");
     }
+    setIsLoading(false);
   }
 
   async function deleteFn(id: string) {
+    setIsLoading(true);
     const result = await TrainingDataService.delete(id, authContext.token!);
     if (result) {
       toast({
@@ -50,9 +56,11 @@ export function TrainingDataProvider({
       });
     }
     router.push("/trainingData");
+    setIsLoading(false);
   }
 
   async function create(data: CreateTrainingDataDto) {
+    setIsLoading(true);
     const result = await TrainingDataService.create(data, authContext.token!);
     if (result) {
       toast({
@@ -70,9 +78,11 @@ export function TrainingDataProvider({
         position: "top",
       });
     }
+    setIsLoading(false);
   }
 
   async function update(data: UpdateTrainingDataDto) {
+    setIsLoading(true);
     const result = await TrainingDataService.update(data, authContext.token!);
     if (result) {
       toast({
@@ -90,6 +100,7 @@ export function TrainingDataProvider({
         position: "top",
       });
     }
+    setIsLoading(false);
   }
 
   const providedValue = {
@@ -100,6 +111,7 @@ export function TrainingDataProvider({
     delete: deleteFn,
     create,
     update,
+    isLoading,
   };
 
   return (

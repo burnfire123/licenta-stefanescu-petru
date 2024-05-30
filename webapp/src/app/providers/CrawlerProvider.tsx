@@ -15,24 +15,30 @@ export function CrawlerProvider({
 }: Readonly<{ children: React.ReactNode }>) {
   const [current, setCurrent] = useState<Crawler>();
   const [list, setList] = useState<Crawler[]>();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
   const toast = useToast();
   const authContext = useAuth();
 
   async function getAll() {
+    setIsLoading(true);
     const all = await CrawlerService.getAll(authContext.token!);
     setList(all);
+    setIsLoading(false);
   }
 
   async function findById(id: string) {
+    setIsLoading(true);
     const result = await CrawlerService.findById(id, authContext.token!);
     setCurrent(result);
     if (!result) {
       router.push("/notfound");
     }
+    setIsLoading(false);
   }
 
   async function deleteFn(id: string) {
+    setIsLoading(true);
     const result = await CrawlerService.delete(id, authContext.token!);
     if (result) {
       toast({
@@ -50,9 +56,11 @@ export function CrawlerProvider({
       });
     }
     router.push("/crawlers");
+    setIsLoading(false);
   }
 
   async function create(data: CreateCrawlerDto) {
+    setIsLoading(true);
     const result = await CrawlerService.create(data, authContext.token!);
     if (result) {
       toast({
@@ -70,9 +78,11 @@ export function CrawlerProvider({
         position: "top",
       });
     }
+    setIsLoading(false);
   }
 
   async function update(data: UpdateCrawlerDto) {
+    setIsLoading(true);
     const result = await CrawlerService.update(data, authContext.token!);
     if (result) {
       toast({
@@ -90,6 +100,7 @@ export function CrawlerProvider({
         position: "top",
       });
     }
+    setIsLoading(false);
   }
 
   const providedValue = {
@@ -100,6 +111,7 @@ export function CrawlerProvider({
     delete: deleteFn,
     create,
     update,
+    isLoading,
   };
 
   return (
