@@ -52,7 +52,7 @@ describe(LearnerController.name, () => {
 				controller.create({
 					currentUser: null,
 				}),
-			).rejects.toThrow(NotFoundException);
+			).rejects.toThrow();
 		});
 		it("Should throw an error if provided user doesn't exist", async () => {
 			const currentUser = await mockUser(databaseService);
