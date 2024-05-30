@@ -332,4 +332,12 @@ describe(ArticlesController.name, () => {
 			expect(newPublication.articles).toHaveLength(0);
 		});
 	});
+	describe("Search content", () => {
+		it.todo("Should return no articles if no articles are present");
+		it.todo("Should return no articles if requested target's name is not present");
+		it.todo("Should return no articles if any of the requested target's aliases are found");
+		it.todo("Should return no articles if no requested keyword is present");
+		it.todo("Should return no articles if the associated training data count for an article is less than the requested one");
+		it.todo("Should return the articles that match the query");
+	})
 });
