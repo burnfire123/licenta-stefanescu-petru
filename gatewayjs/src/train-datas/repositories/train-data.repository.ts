@@ -11,6 +11,9 @@ export class TrainDataRepository
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
 
 	}
+	countAll(): Promise<number> {
+		return this.databaseService.trainData.count();
+	}
 	create(data: CreateTrainDataDto): Promise<TrainData> {
 		return this.databaseService.trainData.create({
 			data,

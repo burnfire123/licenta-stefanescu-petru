@@ -13,6 +13,9 @@ export class PublicationRepository
 		private readonly databaseService: DatabaseService
 	) {
 	}
+	countAll(): Promise<number> {
+		return this.databaseService.publication.count();
+	}
 	create(data: CreatePublicationDto): Promise<Publication> {
 		return this.databaseService.publication.create({
 			data: {
@@ -20,6 +23,7 @@ export class PublicationRepository
 				url: data.url,
 				crawlerId: data.crawlerId,
 				description: data.description,
+				imageUrl: data.imageUrl,
 			},
 			include: {
 				articles: true,
@@ -32,7 +36,13 @@ export class PublicationRepository
 			where: {
 				id
 			},
-			data,
+			data: {
+				crawlerId: data.crawlerId,
+				description: data.description,
+				imageUrl: data.imageUrl,
+				name: data.name,
+				url: data.url,
+			},
 			include: {
 				articles: true,
 				Crawler: true,

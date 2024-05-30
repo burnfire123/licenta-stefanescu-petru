@@ -1,5 +1,6 @@
 import Joi from "joi";
 import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import { currentUserSchema } from "../../generics/joischemas/currentUser.joischema";
 
 export const targetRelationJoiSchema = Joi.object({
 	id: idJoiSchema,
@@ -7,4 +8,5 @@ export const targetRelationJoiSchema = Joi.object({
 	targetBId: idJoiSchema.required(),
 	kind: Joi.string().valid("parent", "child").required(),
 	data: Joi.any().optional(),
+	currentUser: currentUserSchema,
 });

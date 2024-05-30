@@ -57,24 +57,24 @@ export class ArticlesService
 		this.getAllOperation = new GetAllOperation(articleRepository);
 		this.deleteOperation = new DeleteOperation(articleRepository);
 	}
-	private readonly createOperation: Operation<CreateArticleDto, Omit<Article, "content"> & { content: string, sentencesCount: number }>;
-	private readonly updateOperation: Operation<WithId<UpdateArticleDto>, Omit<Article, "content"> & { content: string, sentencesCount: number }>
-	private readonly findByIdOperation: FindByIdOperation<Omit<Article, "content"> & { content: string, sentencesCount: number }>;
-	private readonly getAllOperation: GetAllOperation<Omit<Article, "content"> & { content: string, sentencesCount: number }>;
-	private readonly deleteOperation: DeleteOperation<Omit<Article, "content"> & { content: string, sentencesCount: number }>;
-	create(data: CreateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	private readonly createOperation: Operation<CreateArticleDto, Article & { sentencesCount: number }>;
+	private readonly updateOperation: Operation<WithId<UpdateArticleDto>, Article & { sentencesCount: number }>
+	private readonly findByIdOperation: FindByIdOperation<Article & { sentencesCount: number }>;
+	private readonly getAllOperation: GetAllOperation<Article & { sentencesCount: number }>;
+	private readonly deleteOperation: DeleteOperation<Article & { sentencesCount: number }>;
+	create(data: CreateArticleDto): Promise<Article & { sentencesCount: number }> {
 		return this.createOperation.execute(data);
 	}
-	update(id: string, data: UpdateArticleDto): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	update(id: string, data: UpdateArticleDto): Promise<Article & { sentencesCount: number }> {
 		return this.updateOperation.execute({ ...data, id });
 	}
-	getAll(): Promise<(Omit<Article, "content"> & { content: string, sentencesCount: number })[]> {
+	getAll(): Promise<(Article & { sentencesCount: number })[]> {
 		return this.getAllOperation.execute();
 	}
-	findById(id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	findById(id: string): Promise<Article & { sentencesCount: number }> {
 		return this.findByIdOperation.execute(id);
 	}
-	delete(id: string): Promise<Omit<Article, "content"> & { content: string, sentencesCount: number }> {
+	delete(id: string): Promise<Article & { sentencesCount: number }> {
 		return this.deleteOperation.execute(id);
 	}
 }

@@ -1,5 +1,4 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { $Enums } from "@prisma/client";
 import { DatabaseService } from "../../database/database.service";
 import { CreateContentFilterDto } from "../dto/create-content-filter.dto";
 import { UpdateContentFilterDto } from "../dto/update-content-filter.dto";
@@ -13,6 +12,9 @@ export class ContentFilterRepository
 		@Inject(DatabaseService)
 		private readonly databaseService: DatabaseService,
 	) {
+	}
+	countAll(): Promise<number> {
+		return this.databaseService.contentFilter.count();
 	}
 	async increaseUsageCounter(ruleId: string, value: number): Promise<void> {
 		const rule = await this.findById(ruleId);

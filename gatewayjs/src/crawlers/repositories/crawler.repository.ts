@@ -12,6 +12,9 @@ export class CrawlerRepository
 	constructor(@Inject(DatabaseService) private readonly databaseService: DatabaseService) {
 
 	}
+	countAll(): Promise<number> {
+		return this.databaseService.crawler.count();
+	}
 	findById(id: string): Promise<Crawler> {
 		return this.databaseService.crawler.findFirst({
 			where: {

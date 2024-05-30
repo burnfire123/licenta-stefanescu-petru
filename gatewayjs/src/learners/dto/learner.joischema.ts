@@ -1,10 +1,11 @@
 import Joi from "joi";
 import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import { currentUserSchema } from "../../generics/joischemas/currentUser.joischema";
 
 export const learnerJoiSchema = Joi.object({
 	id: idJoiSchema,
 	active: Joi.bool().optional(),
-	currentUser: Joi.any(),
+	currentUser: currentUserSchema,
 	status: Joi.string()
 		.optional()
 		.valid(
@@ -14,12 +15,8 @@ export const learnerJoiSchema = Joi.object({
 			"training",
 			"finding_targets",
 		),
-	configs: Joi.array()
-		.items(
-			Joi.object({
-				name: Joi.string().required().min(1),
-				value: Joi.any().required(),
-			}),
-		)
-		.optional(),
+	configs: Joi.object().pattern(
+		Joi.string().required(),
+		Joi.any().required(),
+	),
 });

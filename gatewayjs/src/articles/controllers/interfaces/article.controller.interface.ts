@@ -8,8 +8,8 @@ import { UpdateArticleDto } from "../../dto/update-article.dto";
 import { Article } from "../../entities/article.entity";
 
 export interface IArticleController
-	extends ICreateCRUDController<Omit<Article, "content"> & { content: string, sentencesCount: number }, CreateArticleDto>,
-	IUpdateCRUDController<Omit<Article, "content"> & { content: string, sentencesCount: number }, UpdateArticleDto>,
-	IDeleteCRUDController<Omit<Article, "content"> & { content: string, sentencesCount: number }>,
-	IFindByIdCRUDController<Omit<Article, "content"> & { content: string, sentencesCount: number }>,
-	IGetAllCRUDController<Omit<Article, "content"> & { content: string, sentencesCount: number }> { }
+	extends ICreateCRUDController<Article & { sentencesCount: number }, CreateArticleDto>,
+	IUpdateCRUDController<Article & { sentencesCount: number }, UpdateArticleDto>,
+	IDeleteCRUDController<Article & { sentencesCount: number }>,
+	IFindByIdCRUDController<Article & { sentencesCount: number }>,
+	IGetAllCRUDController<Article & { sentencesCount: number }> { }

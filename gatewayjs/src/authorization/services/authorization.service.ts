@@ -29,7 +29,7 @@ export class AuthorizationService {
 		routeName: string,
 		foundPermissions: Set<string>,
 	) {
-		let resource = routeName.match(/^\/(\w+)/)?.[1];
+		let resource = routeName.match(/^\/([\w-]+)/)?.[1];
 		if (resource?.endsWith("s")) {
 			resource = resource.substring(0, resource.length - 1);
 		}

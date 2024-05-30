@@ -1,0 +1,39 @@
+import { CreateLearnerDto } from "@/dtos/CreateLearnerDto";
+import { UpdateLearnerDto } from "@/dtos/UpdateLearnerDto";
+import { Learner } from "@/models/Learner";
+import { gateway } from "./Gateway";
+
+interface ILearnerService {
+	getAll(token: string): Promise<Learner[]>;
+	findById(id: string, token: string): Promise<Learner | undefined>;
+	delete(id: string, token: string): Promise<Learner | undefined>;
+	create(data: CreateLearnerDto, token: string): Promise<Learner | undefined>;
+	update(data: UpdateLearnerDto, token: string): Promise<Learner | undefined>;
+}
+
+class LearnerService implements ILearnerService {
+	private readonly gateway = gateway;
+	async update(data: UpdateLearnerDto, token: string): Promise<Learner | undefined> {
+		const result: Learner = await this.gateway.put(`/learner/${data.id}`, data, token);
+		return result;
+	}
+	async create(data: CreateLearnerDto, token: string): Promise<Learner | undefined> {
+		const result: Learner = await this.gateway.post("/learner", data, token);
+		return result;
+	}
+	async delete(id: string, token: string): Promise<Learner | undefined> {
+		const result: Learner = await this.gateway.delete(`/learner/${id}`, undefined, token);
+		return result;
+	}
+	async findById(id: string, token: string): Promise<Learner | undefined> {
+		const result: Learner = await this.gateway.get(`/learner/${id}`, undefined, token);
+		return result;
+	}
+	async getAll(token: string): Promise<Learner[]> {
+		const result: Learner[] = await this.gateway.get("/learner", undefined, token);
+		return result;
+	}
+
+}
+
+export default new LearnerService();

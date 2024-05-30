@@ -1,3 +1,4 @@
+import { ICountAllRepository } from "src/src/generics/repositories/interfaces/countallrepository.interface";
 import { ICRUDRepository } from "../../../generics/repositories/interfaces/crudrepository.interface";
 import { CreateContentFilterDto } from "../../dto/create-content-filter.dto";
 import { UpdateContentFilterDto } from "../../dto/update-content-filter.dto";
@@ -8,7 +9,7 @@ export interface IContentFilterRepository
 		ContentFilter,
 		CreateContentFilterDto,
 		UpdateContentFilterDto
-	> {
+	>, ICountAllRepository {
 	getContentFiltersGroupedByMatchAction(): Promise<{
 		reject: Omit<ContentFilter, "rejectedContent">[];
 		delete: Omit<ContentFilter, "rejectedContent">[];

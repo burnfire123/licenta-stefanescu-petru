@@ -8,8 +8,8 @@ import { UpdateArticleDto } from "../../dto/update-article.dto";
 import { Article } from "../../entities/article.entity";
 
 export interface IArticleService
-	extends ICreateService<Omit<Article, "content"> & { content: string, sentencesCount: number }, CreateArticleDto>,
-	IUpdateService<Omit<Article, "content"> & { content: string, sentencesCount: number }, UpdateArticleDto>,
-	IGetAllService<Omit<Article, "content"> & { content: string, sentencesCount: number }>,
-	IFindByIdService<Omit<Article, "content"> & { content: string, sentencesCount: number }>,
-	IDeleteRepository<Omit<Article, "content"> & { content: string, sentencesCount: number }> { }
+	extends ICreateService<Article & { sentencesCount: number }, CreateArticleDto>,
+	IUpdateService<Article & { sentencesCount: number }, UpdateArticleDto>,
+	IGetAllService<Article & { sentencesCount: number }>,
+	IFindByIdService<Article & { sentencesCount: number }>,
+	IDeleteRepository<Article & { sentencesCount: number }> { }

@@ -10,7 +10,7 @@ export interface ICRUDRepository<
 	TEntityCreateDTO,
 	TEntityUpdateDTO,
 > extends ICreateRepository<TEntityCreateDTO, TEntity>,
-		IUpdateRepository<TEntityUpdateDTO, TEntity>,
-		IFindByIdRepository<TEntity>,
-		IGetAllRepository<TEntity>,
-		IDeleteRepository<TEntity> {}
+	IUpdateRepository<TEntityUpdateDTO, TEntity>,
+	IFindByIdRepository<TEntity>,
+	IGetAllRepository<TEntity>,
+	IDeleteRepository<TEntity> { }

@@ -179,7 +179,7 @@ describe(ArticlesController.name, () => {
 			const { id } = await mockEntity(databaseService);
 			const result = await controller.findById(id);
 			expect(typeof result.id).toBe("string");
-			expect(typeof result.content).toBe("string");
+			expect(typeof result.content).not.toBe("string");
 			expect(typeof result.sentencesCount).toBe("number");
 			expect(result.id).toEqual(id);
 		});
@@ -192,7 +192,7 @@ describe(ArticlesController.name, () => {
 			await mockEntity(databaseService);
 			const results = await controller.getAll();
 			const element = results[0];
-			expect(typeof element.content).toBe("string");
+			expect(typeof element.content).not.toBe("string");
 			expect(typeof (element as any).sentencesCount).toBe("number");
 			expect(results).toHaveLength(1);
 		});
@@ -318,7 +318,7 @@ describe(ArticlesController.name, () => {
 			expect(typeof result.id).toBe("string");
 			expect(result.id).toEqual(id);
 			expect(
-				await getAll<Omit<Article, "content"> & { content: string, sentencesCount: number }>(articleRepository),
+				await getAll<Article & { sentencesCount: number }>(articleRepository),
 			).toHaveLength(0);
 			await expectControllerToNotDeleteById(controller, id);
 		});
