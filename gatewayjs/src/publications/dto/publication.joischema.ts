@@ -6,7 +6,7 @@ export const publicationJoiSchema = Joi.object({
 	name: Joi.string().min(1).required(),
 	description: Joi.string().allow('').optional(),
 	url: Joi.string().uri().required(),
-	imageUrl: Joi.string().uri().optional(),
+	imageUrl: Joi.string().uri().optional().allow(''),
 	crawlerId: idJoiSchema,
 	currentUser: Joi.object(),
 });
