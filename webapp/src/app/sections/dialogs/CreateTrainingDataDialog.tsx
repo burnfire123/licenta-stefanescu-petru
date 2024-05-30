@@ -20,6 +20,7 @@ import {
   Stack,
   Select,
   Switch,
+  Spinner,
 } from "@chakra-ui/react";
 import { joiResolver } from "@hookform/resolvers/joi";
 import { useEffect } from "react";
@@ -112,7 +113,11 @@ export default function CreateTrainingDataDialog(props: DialogProps) {
             </ModalBody>
             <ModalFooter justifyContent={"space-between"}>
               <Button bg="green.500" _hover={{ bg: "green.600" }} type="submit">
-                <Text>Create</Text>
+                {trainingDataContext?.isLoading ? (
+                  <Spinner />
+                ) : (
+                  <Text>Create</Text>
+                )}
               </Button>
             </ModalFooter>
           </Stack>

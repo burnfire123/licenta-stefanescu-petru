@@ -18,6 +18,7 @@ import {
   Stack,
   Select,
   Switch,
+  Spinner,
 } from "@chakra-ui/react";
 import { joiResolver } from "@hookform/resolvers/joi";
 import { useForm } from "react-hook-form";
@@ -108,7 +109,7 @@ export default function UpdateLearnerDialog(props: DialogProps) {
             </ModalBody>
             <ModalFooter justifyContent={"space-between"}>
               <Button bg="green.500" _hover={{ bg: "green.600" }} type="submit">
-                <Text>Update</Text>
+                {learnerContext?.isLoading ? <Spinner /> : <Text>Update</Text>}
               </Button>
             </ModalFooter>
           </Stack>

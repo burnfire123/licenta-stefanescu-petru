@@ -17,6 +17,7 @@ import {
   FormErrorMessage,
   Stack,
   Select,
+  Spinner,
 } from "@chakra-ui/react";
 import { joiResolver } from "@hookform/resolvers/joi";
 import { useForm } from "react-hook-form";
@@ -104,7 +105,11 @@ export default function UpdateContentFilterDialog(props: DialogProps) {
             </ModalBody>
             <ModalFooter justifyContent={"space-between"}>
               <Button bg="green.500" _hover={{ bg: "green.600" }} type="submit">
-                <Text>Update</Text>
+                {contentFilterContext?.isLoading ? (
+                  <Spinner />
+                ) : (
+                  <Text>Update</Text>
+                )}
               </Button>
             </ModalFooter>
           </Stack>

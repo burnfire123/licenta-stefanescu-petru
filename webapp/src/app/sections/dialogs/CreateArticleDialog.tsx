@@ -123,7 +123,7 @@ export default function CreateArticleDialog(props: DialogProps) {
             </ModalBody>
             <ModalFooter justifyContent={"space-between"}>
               <Button bg="green.500" _hover={{ bg: "green.600" }} type="submit">
-                <Text>Create</Text>
+                {articleContext?.isLoading ? <Spinner /> : <Text>Create</Text>}
               </Button>
             </ModalFooter>
           </Stack>
