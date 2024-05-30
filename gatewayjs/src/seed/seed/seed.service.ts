@@ -77,7 +77,7 @@ export class SeedService implements ISeedService {
 			"publication",
 			"article",
 			"crawler",
-			"contentFilterRule",
+			"content-filter",
 			"rejectedContent",
 			"user",
 			"permission",
