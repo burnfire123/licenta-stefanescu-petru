@@ -11,6 +11,7 @@ import {
   Image,
   List,
   ListItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -27,7 +28,7 @@ export default function CrawlerPage() {
     crawlerContext?.findById(params.id);
   }, []);
   if (!crawlerContext?.current) {
-    return;
+    return <Spinner color="black" />;
   }
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">

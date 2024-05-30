@@ -10,6 +10,7 @@ import {
   Grid,
   List,
   ListItem,
+  Spinner,
   Stack,
   Text,
   useDisclosure,
@@ -26,7 +27,7 @@ export default function LearnerPage() {
     learnerContext?.findById(params.id);
   }, []);
   if (!learnerContext?.current) {
-    return;
+    return <Spinner color="black" />;
   }
   return (
     <Grid templateColumns={"1fr 1fr"} h="70vh">
