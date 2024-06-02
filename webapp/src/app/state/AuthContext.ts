@@ -1,3 +1,4 @@
+import { User } from "@/models/User";
 import { createContext } from "react";
 
 export type AuthContextType = {
@@ -6,6 +7,7 @@ export type AuthContextType = {
 	login(username: string, password: string): Promise<void>;
 	logout(): Promise<void>;
 	isLoading: boolean;
+	currentUser?: User;
 };
 export const AuthContext = createContext<AuthContextType>({
 	username: null,

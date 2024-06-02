@@ -15,6 +15,7 @@ import { UserRepository } from "../repositories/user.repository";
 import { IUserService } from "./user.service.interface";
 import { User } from "../entities/user.entity";
 import { changeUserPasswordJoiSchema } from "../dto/change-user-password/joischema";
+import FindUserRolesPermissionsOperation from "../operations/FindUserRolesPermissionsOperation";
 
 @Injectable()
 export class UsersService implements IUserService {
@@ -22,6 +23,7 @@ export class UsersService implements IUserService {
 	private loginUserOperation: LoginUserOperation;
 	private changeUserPasswordOperation: ChangeUserPasswordOperation;
 	private findUserByTokenOperation: FindUserByTokenOperation;
+	private readonly findUserRolesPermissionsOperation: FindUserRolesPermissionsOperation;
 	constructor(
 		@Inject(UserRepository)
 		userRepository: IUserRepository,
@@ -38,9 +40,11 @@ export class UsersService implements IUserService {
 		this.loginUserOperation = new LoginUserOperation(userRepository);
 		this.changeUserPasswordOperation = new ChangeUserPasswordOperation(userRepository, changeUserPasswordJoiSchema);
 		this.findUserByTokenOperation = new FindUserByTokenOperation(userRepository);
+		this.findUserRolesPermissionsOperation = new FindUserRolesPermissionsOperation(userRoleRepository);
 	}
-	async findUserByToken(token: string): Promise<Omit<User, "passwords">> {
+	async findUserByToken(token: string): Promise<Omit<User, "passwords"> & { roles: string[], permissions: string[] }> {
 		const result = await this.findUserByTokenOperation.execute(token);
+		const authData = await this.findUserRolesPermissionsOperation.execute(result.id);
 		return {
 			firstName: result.firstName,
 			id: result.id,
@@ -49,6 +53,8 @@ export class UsersService implements IUserService {
 			roleAssignments: result.roleAssignments,
 			status: result.status,
 			username: result.username,
+			roles: Array.from(authData.roles.values()),
+			permissions: Array.from(authData.permissions.values()),
 		};
 	}
 	register(data: RegisterUserDto): Promise<Omit<User, "passwords"> & { token: string }> {

@@ -1,3 +1,4 @@
+import { User } from "@/models/User";
 import { gateway } from "./Gateway";
 
 interface IAuthService {
@@ -10,6 +11,10 @@ class AuthService implements IAuthService {
 		const result: { token: string } = await this.gateway.post("/users/login", {
 			username, password
 		});
+		return result;
+	}
+	async getCurrentUser(token: string): Promise<User> {
+		const result: User = await this.gateway.get("/users/currentUser", undefined, token);
 		return result;
 	}
 
