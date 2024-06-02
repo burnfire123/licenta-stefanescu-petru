@@ -1,6 +1,6 @@
 import Joi from "joi";
 import { Entity } from "../../domain/entity.interface";
-import { idJoiSchema } from "../../joischemas/id.joischema";
+import { idJoiSchema } from "../../schemas/joischemas/id.joischema";
 import { IFindByIdRepository } from "../../repositories/interfaces/findbyidrepository.interface";
 import { IUpdateRepository } from "../../repositories/interfaces/updaterepository.interface";
 import { Operation } from "../operation";

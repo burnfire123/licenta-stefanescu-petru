@@ -1,6 +1,6 @@
 import Joi from "joi";
-import { idJoiSchema } from "../../generics/joischemas/id.joischema";
-import { currentUserSchema } from "../../generics/joischemas/currentUser.joischema";
+import { idJoiSchema } from "../../generics/schemas/joischemas/id.joischema";
+import { currentUserSchema } from "../../generics/schemas/joischemas/currentUser.joischema";
 
 export const learnerJoiSchema = Joi.object({
 	id: idJoiSchema,
