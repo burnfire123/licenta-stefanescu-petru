@@ -23,10 +23,11 @@ import FindByIdOperation from "../../generics/operations/crud/find-by-id.operati
 import GetAllOperation from "../../generics/operations/crud/get-all.operation";
 import { WithId } from "../../generics/types/with-id.type";
 import DeleteOperation from "../../generics/operations/crud/delete.operation";
-import { SearchContentDto, searchContentJoiSchema } from "../dto/search-content.dto";
+import { SearchContentDto } from "../dto/search-content.dto";
 import { SearchContentOperation } from "../operations/search-content.operation";
 import { TargetRepository } from "../../targets/repositories/target.repository";
 import { ITargetRepository } from "../../targets/repositories/interfaces/target.repository.interface";
+import { searchContentJoiSchema } from "../schemas/joi/search-content.joi.schema";
 
 @Injectable()
 export class ArticlesService
