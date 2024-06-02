@@ -9,6 +9,7 @@ import { ArticlesController } from "./controllers/articles.controller";
 import { ArticlesRepository } from "./repositories/article.repository";
 import { ArticlesService } from "./services/articles.service";
 import { EventfulArticleService } from "./services/eventful.article.service";
+import { TargetsModule } from "../targets/targets.module";
 
 @Module({
 	controllers: [ArticlesController],
@@ -20,6 +21,7 @@ import { EventfulArticleService } from "./services/eventful.article.service";
 		CrawlersModule,
 		forwardRef(() => RejectedContentsModule),
 		forwardRef(() => ContentFiltersModule),
+		forwardRef(() => TargetsModule),
 	],
 	exports: [
 		ArticlesRepository,

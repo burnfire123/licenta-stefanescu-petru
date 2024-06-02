@@ -13,6 +13,6 @@ import { TargetService } from "./services/targets.service";
 		DatabaseModule,
 		forwardRef(() => EventsModule),
 	],
-	exports: [EventfulTargetService],
+	exports: [EventfulTargetService, TargetRepository],
 })
 export class TargetsModule { }

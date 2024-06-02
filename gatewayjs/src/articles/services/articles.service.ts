@@ -23,8 +23,10 @@ import FindByIdOperation from "../../generics/operations/crud/find-by-id.operati
 import GetAllOperation from "../../generics/operations/crud/get-all.operation";
 import { WithId } from "../../generics/types/with-id.type";
 import DeleteOperation from "../../generics/operations/crud/delete.operation";
-import { SearchContentDto } from "../dto/search-content.dto";
+import { SearchContentDto, searchContentJoiSchema } from "../dto/search-content.dto";
 import { SearchContentOperation } from "../operations/search-content.operation";
+import { TargetRepository } from "../../targets/repositories/target.repository";
+import { ITargetRepository } from "../../targets/repositories/interfaces/target.repository.interface";
 
 @Injectable()
 export class ArticlesService
@@ -38,6 +40,8 @@ export class ArticlesService
 		contentFilterRepository: IContentFilterRepository,
 		@Inject(RejectedContentRepository)
 		rejectedContentRepository: IRejectedContentRepository,
+		@Inject(TargetRepository)
+		targetRepository: ITargetRepository,
 	) {
 		this.createOperation = new ArticleCreateOperation(
 			articleRepository,
@@ -58,7 +62,7 @@ export class ArticlesService
 		this.findByIdOperation = new FindByIdOperation(articleRepository);
 		this.getAllOperation = new GetAllOperation(articleRepository);
 		this.deleteOperation = new DeleteOperation(articleRepository);
-		this.searchContentOperation = new SearchContentOperation();
+		this.searchContentOperation = new SearchContentOperation(publicationRepository, targetRepository, articleRepository, searchContentJoiSchema);
 	}
 	private readonly createOperation: Operation<CreateArticleDto, Article & { sentencesCount: number }>;
 	private readonly updateOperation: Operation<WithId<UpdateArticleDto>, Article & { sentencesCount: number }>

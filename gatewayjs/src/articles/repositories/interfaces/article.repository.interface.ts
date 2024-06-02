@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { ICountAllRepository } from "../../../generics/repositories/interfaces/countallrepository.interface";
 import { ICreateRepository } from "../../../generics/repositories/interfaces/createrepository.interface";
 import { IDeleteRepository } from "../../../generics/repositories/interfaces/deleterepository.interface";
@@ -17,4 +18,7 @@ export interface IArticlesRepository
 	ICountAllRepository {
 	getArticlesWithSeparatedContent(): Promise<Article[]>;
 	getArticleWithSeparatedContentById(id: string): Promise<Article>;
+	getAllFiltered(payload: {
+		where: Prisma.ArticleWhereInput,
+	}): Promise<(Article & { sentencesCount: number })[]>,
 }
