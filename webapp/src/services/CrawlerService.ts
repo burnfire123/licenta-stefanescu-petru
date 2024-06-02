@@ -2,6 +2,7 @@ import { CreateCrawlerDto } from "@/dtos/CreateCrawlerDto";
 import { UpdateCrawlerDto } from "@/dtos/UpdateCrawlerDto";
 import { Crawler } from "@/models/Crawler";
 import { gateway } from "./Gateway";
+import { User } from "@/models/User";
 
 interface ICrawlerService {
 	getAll(token: string): Promise<Crawler[]>;
@@ -14,24 +15,41 @@ interface ICrawlerService {
 class CrawlerService implements ICrawlerService {
 	private readonly gateway = gateway;
 	async update(data: UpdateCrawlerDto, token: string): Promise<Crawler> {
-		const result: Crawler = await this.gateway.put(`/crawler/${data.id}`, data, token);
-		return result;
+		const result: Omit<Crawler, "user"> & { User: User } = await this.gateway.put(`/crawler/${data.id}`, data, token);
+		return {
+			...result,
+			user: result.User
+		};
 	}
 	async create(data: CreateCrawlerDto, token: string): Promise<Crawler> {
-		const result: Crawler = await this.gateway.post("/crawler", data, token);
-		return result;
+		const result: Omit<Crawler, "user"> & { User: User } = await this.gateway.post("/crawler", data, token);
+		return {
+			...result,
+			user: result.User
+		};
 	}
 	async delete(id: string, token: string): Promise<Crawler> {
-		const result: Crawler = await this.gateway.delete(`/crawler/${id}`, undefined, token);
-		return result;
+		const result: Omit<Crawler, "user"> & { User: User } = await this.gateway.delete(`/crawler/${id}`, undefined, token);
+		return {
+			...result,
+			user: result.User
+		};
 	}
 	async findById(id: string, token: string): Promise<Crawler> {
-		const result: Crawler = await this.gateway.get(`/crawler/${id}`, undefined, token);
-		return result;
+		const result: Omit<Crawler, "user"> & { User: User } = await this.gateway.get(`/crawler/${id}`, undefined, token);
+		return {
+			...result,
+			user: result.User
+		};
 	}
 	async getAll(token: string): Promise<Crawler[]> {
-		const result: Crawler[] = await this.gateway.get("/crawler", undefined, token);
-		return result;
+		const result: (Omit<Crawler, "user"> & { User: User })[] = await this.gateway.get("/crawler", undefined, token);
+		return result.map(res => {
+			return {
+				...res,
+				user: res.User
+			};
+		});
 	}
 
 }
