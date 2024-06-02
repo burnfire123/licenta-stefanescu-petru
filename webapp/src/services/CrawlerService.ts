@@ -5,27 +5,27 @@ import { gateway } from "./Gateway";
 
 interface ICrawlerService {
 	getAll(token: string): Promise<Crawler[]>;
-	findById(id: string, token: string): Promise<Crawler | undefined>;
-	delete(id: string, token: string): Promise<Crawler | undefined>;
-	create(data: CreateCrawlerDto, token: string): Promise<Crawler | undefined>;
-	update(data: UpdateCrawlerDto, token: string): Promise<Crawler | undefined>;
+	findById(id: string, token: string): Promise<Crawler>;
+	delete(id: string, token: string): Promise<Crawler>;
+	create(data: CreateCrawlerDto, token: string): Promise<Crawler>;
+	update(data: UpdateCrawlerDto, token: string): Promise<Crawler>;
 }
 
 class CrawlerService implements ICrawlerService {
 	private readonly gateway = gateway;
-	async update(data: UpdateCrawlerDto, token: string): Promise<Crawler | undefined> {
+	async update(data: UpdateCrawlerDto, token: string): Promise<Crawler> {
 		const result: Crawler = await this.gateway.put(`/crawler/${data.id}`, data, token);
 		return result;
 	}
-	async create(data: CreateCrawlerDto, token: string): Promise<Crawler | undefined> {
+	async create(data: CreateCrawlerDto, token: string): Promise<Crawler> {
 		const result: Crawler = await this.gateway.post("/crawler", data, token);
 		return result;
 	}
-	async delete(id: string, token: string): Promise<Crawler | undefined> {
+	async delete(id: string, token: string): Promise<Crawler> {
 		const result: Crawler = await this.gateway.delete(`/crawler/${id}`, undefined, token);
 		return result;
 	}
-	async findById(id: string, token: string): Promise<Crawler | undefined> {
+	async findById(id: string, token: string): Promise<Crawler> {
 		const result: Crawler = await this.gateway.get(`/crawler/${id}`, undefined, token);
 		return result;
 	}
