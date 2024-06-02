@@ -5,7 +5,6 @@ import { usePublication } from "@/app/providers/PublicationProvider";
 import { joiSchema } from "@/dtos/SearchContentDto";
 import { SearchIcon } from "@chakra-ui/icons";
 import {
-  Box,
   Button,
   Flex,
   FormControl,
@@ -20,6 +19,7 @@ import {
 import { joiResolver } from "@hookform/resolvers/joi";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { Image } from "@chakra-ui/react";
 
 export default function ContentPage() {
   const publicationContext = usePublication();
@@ -119,14 +119,28 @@ export default function ContentPage() {
           boxShadow={"strong-green"}
         >
           {articleContext?.list?.map((article) => (
-            <Box
+            <Flex
               key={article.id}
               w="full"
               bg="green.500"
               border="1px solid black"
+              alignItems={"center"}
+              gap="16px"
+              padding="8px"
             >
+              <Image
+                src={
+                  articleContext?.current?.publication.imageUrl ||
+                  "/publication-not-found.png"
+                }
+                alt="Publication image"
+                width={75}
+                height={75}
+                rounded="4px"
+                boxShadow={"xl"}
+              />
               {article.name}
-            </Box>
+            </Flex>
           ))}
         </Flex>
       </GridItem>
