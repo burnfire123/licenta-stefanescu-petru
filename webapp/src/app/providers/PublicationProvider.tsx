@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { PublicationContext } from "../state/PublicationContext";
 import { Publication } from "@/models/Publication";
 import PublicationService from "@/services/PublicationService";
-import { useToast } from "@chakra-ui/react";
 import { CreatePublicationDto } from "@/dtos/CreatePublicationDto";
 import { UpdatePublicationDto } from "@/dtos/UpdatePublicationDto";
 import { useAuth } from "./AuthProvider";
@@ -18,7 +17,6 @@ export function PublicationProvider({
   const [list, setList] = useState<Publication[]>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
-  const toast = useToast();
   const notificationContext = useNotification();
   const authContext = useAuth();
 
@@ -53,66 +51,42 @@ export function PublicationProvider({
 
   async function deleteFn(id: string) {
     setIsLoading(true);
-    const result = await PublicationService.delete(id, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Publication has been deleted",
-        isClosable: true,
-        position: "top",
-      });
-    } else {
-      toast({
-        title: "Error",
-        description: "Publication couldn't be deleted",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await PublicationService.delete(id, authContext.token!);
+      notificationContext?.showSuccess("Publication has been deleted");
+      router.push("/publications");
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
-    router.push("/publications");
     setIsLoading(false);
   }
 
   async function create(data: CreatePublicationDto) {
     setIsLoading(true);
-    const result = await PublicationService.create(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Publication has been created",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      const result = await PublicationService.create(data, authContext.token!);
+      notificationContext?.showSuccess("Publication has been created");
       router.push(`/publication/${result.id}`);
-    } else {
-      toast({
-        title: "Error",
-        description: "Publication couldn't be created",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }
 
   async function update(data: UpdatePublicationDto) {
     setIsLoading(true);
-    const result = await PublicationService.update(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Publication has been updated",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await PublicationService.update(data, authContext.token!);
+      notificationContext?.showSuccess("Publication has been updated");
       await findById(data.id);
-    } else {
-      toast({
-        title: "Error",
-        description: "Publication couldn't be updated",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }

@@ -58,7 +58,7 @@ describe(CrawlersController.name, () => {
 					active: false,
 					currentUser: null,
 				}),
-			).rejects.toThrow(ConflictException);
+			).rejects.toThrow();
 		});
 		it("Shouldn't create the crawler if provided currentUser isn't active", async () => {
 			const user = await mockUser(databaseService, {

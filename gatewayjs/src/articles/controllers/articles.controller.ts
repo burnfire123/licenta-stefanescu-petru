@@ -8,11 +8,16 @@ import { Article } from "../entities/article.entity";
 import { IArticleService } from "../services/interfaces/article.interface";
 import { ArticlesService } from "../services/articles.service";
 import { IArticleController } from "./interfaces/article.controller.interface";
+import { SearchContentDto } from "../dto/search-content.dto";
 
 @Controller("article")
 export class ArticlesController implements IArticleController {
 	constructor(@Inject(ArticlesService) private articlesService: IArticleService) {
 
+	}
+	@Post("searchContent")
+	searchContent(@Body() payload: SearchContentDto): Promise<Article[]> {
+		return this.articlesService.searchContent(payload);
 	}
 	@Post()
 	async create(@Body() data: CreateArticleDto): Promise<Article & { sentencesCount: number }> {

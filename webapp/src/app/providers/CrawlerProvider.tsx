@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { CrawlerContext } from "../state/CrawlerContext";
 import CrawlerService from "@/services/CrawlerService";
 import { Crawler } from "@/models/Crawler";
-import { useToast } from "@chakra-ui/react";
 import { CreateCrawlerDto } from "@/dtos/CreateCrawlerDto";
 import { UpdateCrawlerDto } from "@/dtos/UpdateCrawlerDto";
 import { useAuth } from "./AuthProvider";
@@ -18,7 +17,6 @@ export function CrawlerProvider({
   const [list, setList] = useState<Crawler[]>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
-  const toast = useToast();
   const authContext = useAuth();
   const notificationContext = useNotification();
 
@@ -53,66 +51,42 @@ export function CrawlerProvider({
 
   async function deleteFn(id: string) {
     setIsLoading(true);
-    const result = await CrawlerService.delete(id, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Crawler has been deleted",
-        isClosable: true,
-        position: "top",
-      });
-    } else {
-      toast({
-        title: "Error",
-        description: "Crawler couldn't be deleted",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await CrawlerService.delete(id, authContext.token!);
+      notificationContext?.showSuccess("Crawler has been deleted");
+      router.push("/crawlers");
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
-    router.push("/crawlers");
     setIsLoading(false);
   }
 
   async function create(data: CreateCrawlerDto) {
     setIsLoading(true);
-    const result = await CrawlerService.create(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Crawler has been created",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      const result = await CrawlerService.create(data, authContext.token!);
+      notificationContext?.showSuccess("Crawler has been created");
       router.push(`/crawler/${result.id}`);
-    } else {
-      toast({
-        title: "Error",
-        description: "Crawler couldn't be created",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }
 
   async function update(data: UpdateCrawlerDto) {
     setIsLoading(true);
-    const result = await CrawlerService.update(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Crawler has been updated",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await CrawlerService.update(data, authContext.token!);
+      notificationContext?.showSuccess("Crawler has been updated");
       await findById(data.id);
-    } else {
-      toast({
-        title: "Error",
-        description: "Crawler couldn't be updated",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }

@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { Article } from "@/models/Article";
 import ArticleService from "@/services/ArticleService";
 import { ArticleContext } from "../state/ArticleContext";
-import { useToast } from "@chakra-ui/react";
 import { CreateArticleDto } from "@/dtos/CreateArticleDto";
 import { UpdateArticleDto } from "@/dtos/UpdateArticleDto";
 import { useAuth } from "./AuthProvider";
 import { useNotification } from "./NotificationProvider";
+import { SearchContentDto } from "@/dtos/SearchContentDto";
 
 export function ArticleProvider({
   children,
@@ -18,7 +18,6 @@ export function ArticleProvider({
   const [list, setList] = useState<Article[]>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
-  const toast = useToast();
   const authContext = useAuth();
   const notificationContext = useNotification();
 
@@ -53,66 +52,58 @@ export function ArticleProvider({
 
   async function deleteFn(id: string) {
     setIsLoading(true);
-    const result = await ArticleService.delete(id, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Article has been deleted",
-        isClosable: true,
-        position: "top",
-      });
-    } else {
-      toast({
-        title: "Error",
-        description: "Article couldn't be deleted",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await ArticleService.delete(id, authContext.token!);
+      notificationContext?.showSuccess("Article has been deleted");
+      router.push("/articles");
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
-    router.push("/articles");
     setIsLoading(false);
   }
 
   async function create(data: CreateArticleDto) {
     setIsLoading(true);
-    const result = await ArticleService.create(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Article has been created",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      const result = await ArticleService.create(data, authContext.token!);
+      notificationContext?.showSuccess("Article has been created");
       router.push(`/article/${result.id}`);
-    } else {
-      toast({
-        title: "Error",
-        description: "Article couldn't be created",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }
 
   async function update(data: UpdateArticleDto) {
     setIsLoading(true);
-    const result = await ArticleService.update(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Article has been updated",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await ArticleService.update(data, authContext.token!);
+      notificationContext?.showSuccess("Article has been updated");
       await findById(data.id);
-    } else {
-      toast({
-        title: "Error",
-        description: "Article couldn't be updated",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
+    }
+    setIsLoading(false);
+  }
+
+  async function searchContent(data: SearchContentDto) {
+    setIsLoading(true);
+    try {
+      const result = await ArticleService.searchContent(
+        data,
+        authContext.token!
+      );
+      setList(result);
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }
@@ -126,6 +117,7 @@ export function ArticleProvider({
     create,
     update,
     isLoading,
+    searchContent,
   };
 
   return (

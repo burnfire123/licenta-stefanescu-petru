@@ -12,6 +12,8 @@ import {
 	mockPublication,
 	expectControllerToNotFindById,
 	mockUser,
+	mockTarget,
+	mockTrainData,
 } from "../../utils/test/testUtils";
 import { ArticlesController } from "./articles.controller";
 import { ArticlesModule } from "../articles.module";
@@ -332,4 +334,161 @@ describe(ArticlesController.name, () => {
 			expect(newPublication.articles).toHaveLength(0);
 		});
 	});
+	describe("Search content", () => {
+		it("Should throw an error if provided publication is not found", async () => {
+			const target = await mockTarget(databaseService);
+			expect(controller.searchContent({
+				publicationId: faker.string.uuid(),
+				targetId: target.id,
+			})).rejects.toThrow(NotFoundException);
+		});
+		it("Should throw an error if provided target is not found", async () => {
+			const publication = await mockPublication(databaseService);
+			expect(controller.searchContent({
+				publicationId: publication.id,
+				targetId: faker.string.uuid(),
+			})).rejects.toThrow(NotFoundException);
+		});
+		it("Should not throw an error if no target or publication ids are provided", async () => {
+			await mockArticle(databaseService);
+			expect(controller.searchContent({
+			})).resolves.toHaveLength(1);
+		});
+		it("Should treat empty string publicationId and targetId as missing", async () => {
+			await Promise.all(Array(5).fill(undefined).map(() => mockArticle(databaseService)));
+			expect(controller.searchContent({})).resolves.toHaveLength(5);
+			expect(controller.searchContent({
+				publicationId: "",
+				targetId: ""
+			})).resolves.toHaveLength(5);
+		});
+		it("Should return no articles if no articles are present", async () => {
+			expect(controller.searchContent({})).resolves.toHaveLength(0);
+		});
+		it("Should return no articles if requested target's name is not present", async () => {
+			const target = await mockTarget(databaseService, {
+				name: faker.person.fullName(),
+				type: "politician"
+			});
+			const article = await mockArticle(databaseService, {
+				content: faker.lorem.paragraph(),
+			})
+			expect(controller.searchContent({
+				targetId: target.id
+			})).resolves.toHaveLength(0);
+		});
+		it("Should return no articles if any of the requested target's aliases are found", async () => {
+			const target = await mockTarget(databaseService, {
+				name: faker.person.fullName(),
+				type: "politician"
+			});
+			await mockArticle(databaseService, {
+				content: faker.lorem.paragraph(),
+			})
+			expect(controller.searchContent({
+				targetId: target.id
+			})).resolves.toHaveLength(0);
+		});
+		it("Should return no articles if no requested keyword is present", async () => {
+			await mockArticle(databaseService);
+			await mockArticle(databaseService);
+			expect(controller.searchContent({
+				searchCriteria: "parliament building",
+			})).resolves.toHaveLength(0);
+		});
+		it("Should return no articles if the associated training data count for an article is less than the requested one", async () => {
+			const article = await mockArticle(databaseService);
+			await Promise.all([
+				mockTrainData(databaseService, {
+					articleId: article.id,
+					labels: {
+						happy: 1,
+					},
+					paragraph: article.content[0],
+				}),
+			]);
+			expect(controller.searchContent({
+				minimumNumberOfTrainingData: 3
+			})).resolves.toHaveLength(0);
+		});
+		it("Should return the articles that match the publication", async () => {
+			const publication = await mockPublication(databaseService);
+			await Promise.all([
+				mockArticle(databaseService, {
+					publicationId: publication.id,
+				}),
+				mockArticle(databaseService, {
+					publicationId: publication.id,
+				}),
+				mockArticle(databaseService, {
+					publicationId: publication.id,
+				}),
+			]);
+			expect(controller.searchContent({
+				publicationId: publication.id,
+			})).resolves.toHaveLength(3);
+		});
+		it("Should return the articles that match the target name", async () => {
+			const target = await mockTarget(databaseService);
+			await mockArticle(databaseService, {
+				content: `This sentence includes ${target.name} name.`
+			});
+			await mockArticle(databaseService);
+			expect(controller.searchContent({
+				targetId: target.id,
+			})).resolves.toHaveLength(1);
+		});
+		it("Should return the articles that match the target aliases", async () => {
+			const target = await mockTarget(databaseService, {
+				name: faker.person.fullName(),
+				type: "politician",
+				aliases: [faker.internet.userName(), faker.internet.userName()]
+			});
+			await mockArticle(databaseService);
+			await mockArticle(databaseService, {
+				content: `This sentence talks about ${target.aliases[0]}.`
+			});
+			await mockArticle(databaseService);
+			expect(controller.searchContent({
+				targetId: target.id,
+			})).resolves.toHaveLength(1);
+		});
+		it("Should return the articles that match the search criteria", async () => {
+			const word = faker.lorem.word();
+			await mockArticle(databaseService);
+			await mockArticle(databaseService, {
+				content: `Sentence that includes the word ${word} that is looked for. ${faker.lorem.paragraph()}`,
+			});
+			await mockArticle(databaseService, {
+				content: `${faker.lorem.paragraph()}. Sentence that also includes the word ${word}, that is looked for. ${faker.lorem.paragraph()}`,
+			});
+			expect(controller.searchContent({
+				searchCriteria: word,
+			})).resolves.toHaveLength(2);
+		});
+		it("Should return the articles that have the number of training data requested", async () => {
+			const article = await mockArticle(databaseService);
+			const articleWithTrainingData = await mockArticle(databaseService);
+			await Promise.all([
+				mockTrainData(databaseService, {
+					articleId: articleWithTrainingData.id,
+					paragraph: faker.lorem.paragraph(),
+					labels: {
+						happy: 1
+					}
+				}),
+				mockTrainData(databaseService, {
+					articleId: articleWithTrainingData.id,
+					paragraph: faker.lorem.paragraph(),
+					labels: {
+						happy: 1,
+						sad: 0,
+					},
+				}),
+			]);
+			expect(controller.searchContent({
+				minimumNumberOfTrainingData: 1,
+			})).resolves.toHaveLength(1);
+		});
+	})
 });

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { Learner } from "@/models/Learner";
 import LearnerService from "@/services/LearnerService";
 import { LearnerContext } from "../state/LearnerContext";
-import { useToast } from "@chakra-ui/react";
 import { CreateLearnerDto } from "@/dtos/CreateLearnerDto";
 import { UpdateLearnerDto } from "@/dtos/UpdateLearnerDto";
 import { useAuth } from "./AuthProvider";
@@ -18,7 +17,6 @@ export function LearnerProvider({
   const [list, setList] = useState<Learner[]>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
-  const toast = useToast();
   const authContext = useAuth();
   const notificationContext = useNotification();
 
@@ -53,66 +51,42 @@ export function LearnerProvider({
 
   async function deleteFn(id: string) {
     setIsLoading(true);
-    const result = await LearnerService.delete(id, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Learner has been deleted",
-        isClosable: true,
-        position: "top",
-      });
-    } else {
-      toast({
-        title: "Error",
-        description: "Learner couldn't be deleted",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await LearnerService.delete(id, authContext.token!);
+      notificationContext?.showSuccess("Learner has been deleted");
+      router.push("/learners");
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
-    router.push("/learners");
     setIsLoading(false);
   }
 
   async function create(data: CreateLearnerDto) {
     setIsLoading(true);
-    const result = await LearnerService.create(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Learner has been created",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      const result = await LearnerService.create(data, authContext.token!);
+      notificationContext?.showSuccess("Learner has been created");
       router.push(`/learner/${result.id}`);
-    } else {
-      toast({
-        title: "Error",
-        description: "Learner couldn't be created",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }
 
   async function update(data: UpdateLearnerDto) {
     setIsLoading(true);
-    const result = await LearnerService.update(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Learner has been updated",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await LearnerService.update(data, authContext.token!);
+      notificationContext?.showSuccess("Learner has been updated");
       await findById(data.id);
-    } else {
-      toast({
-        title: "Error",
-        description: "Learner couldn't be updated",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }

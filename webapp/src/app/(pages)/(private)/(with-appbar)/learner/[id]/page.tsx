@@ -96,7 +96,7 @@ export default function LearnerPage() {
             {Object.entries(learnerContext?.current?.configs!).map(
               ([key, value]) => (
                 <Text color="black" variant="content" key={key}>
-                  {key}: {value}
+                  {key}: {value instanceof Array ? value.join(", ") : value}
                 </Text>
               )
             )}
