@@ -16,6 +16,7 @@ GatewayCSharp/appsettings.Development.json
 GatewayJS/**/*.js
 **/*.env.*/**
 .env.*
+!.env.example
 *.config.*
 *.pyc
 *.yaml

@@ -1,0 +1,45 @@
+import {
+	Body,
+	Controller, Delete, Get, Inject, Param, Post, Put,
+} from "@nestjs/common";
+import { CreateArticleDto } from "../dto/create-article.dto";
+import { UpdateArticleDto } from "../dto/update-article.dto";
+import { Article } from "../entities/article.entity";
+import { IArticleService } from "../services/interfaces/article.interface";
+import { ArticlesService } from "../services/articles.service";
+import { IArticleController } from "./interfaces/article.controller.interface";
+import { SearchContentDto } from "../dto/search-content.dto";
+
+@Controller("article")
+export class ArticlesController implements IArticleController {
+	constructor(@Inject(ArticlesService) private articlesService: IArticleService) {
+
+	}
+	@Post("searchContent")
+	searchContent(@Body() payload: SearchContentDto): Promise<Article[]> {
+		return this.articlesService.searchContent(payload);
+	}
+	@Post()
+	async create(@Body() data: CreateArticleDto): Promise<Article & { sentencesCount: number }> {
+		return this.articlesService.create(data);
+	}
+	@Put(":id")
+	async update(
+		@Param("id") id: string,
+		@Body() data: UpdateArticleDto,
+	): Promise<Article & { sentencesCount: number }> {
+		return this.articlesService.update(id, data);
+	}
+	@Get()
+	getAll(): Promise<(Article & { sentencesCount: number })[]> {
+		return this.articlesService.getAll();
+	}
+	@Get(":id")
+	findById(@Param("id") id: string): Promise<Article & { sentencesCount: number }> {
+		return this.articlesService.findById(id);
+	}
+	@Delete(":id")
+	delete(@Param("id") id: string): Promise<Article & { sentencesCount: number }> {
+		return this.articlesService.delete(id);
+	}
+}
