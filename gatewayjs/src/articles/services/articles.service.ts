@@ -17,7 +17,7 @@ import { ArticleUpdateOperation } from "../operations/update-article.operation";
 import { ArticlesRepository } from "../repositories/article.repository";
 import { IArticlesRepository } from "../repositories/interfaces/article.repository.interface";
 import { IArticleService } from "./interfaces/article.interface";
-import { articleJoiSchema } from "../dto/article.joischema";
+import { articleJoiSchema } from "../schemas/joi/article.joischema";
 import { Operation } from "../../generics/operations/operation";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import GetAllOperation from "../../generics/operations/crud/get-all.operation";

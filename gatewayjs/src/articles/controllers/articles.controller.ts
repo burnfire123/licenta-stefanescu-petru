@@ -9,6 +9,8 @@ import { IArticleService } from "../services/interfaces/article.interface";
 import { ArticlesService } from "../services/articles.service";
 import { IArticleController } from "./interfaces/article.controller.interface";
 import { SearchContentDto } from "../dto/search-content.dto";
+import { ApiOkResponse } from "@nestjs/swagger";
+import { articleOpenApiSchema } from "../schemas/swagger/article.swaggerschema";
 
 @Controller("article")
 export class ArticlesController implements IArticleController {
@@ -16,6 +18,12 @@ export class ArticlesController implements IArticleController {
 
 	}
 	@Post("searchContent")
+	@ApiOkResponse({
+		schema: {
+			type: 'array',
+			items: articleOpenApiSchema,
+		}
+	})
 	searchContent(@Body() payload: SearchContentDto): Promise<Article[]> {
 		return this.articlesService.searchContent(payload);
 	}
