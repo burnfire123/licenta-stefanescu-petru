@@ -10,12 +10,14 @@ import {
 import { TargetOccurrencesService } from "./target-occurrences.service";
 import { CreateTargetOccurrenceDto } from "./dto/create-target-occurrence.dto";
 import { UpdateTargetOccurrenceDto } from "./dto/update-target-occurrence.dto";
+import { BasicSwaggerController } from "../generics/controllers/basic-swagger-controller-decorators";
 
 @Controller("target-occurrences")
+@BasicSwaggerController()
 export class TargetOccurrencesController {
 	constructor(
 		private readonly targetOccurrencesService: TargetOccurrencesService,
-	) {}
+	) { }
 
 	@Post()
 	create(@Body() createTargetOccurrenceDto: CreateTargetOccurrenceDto) {

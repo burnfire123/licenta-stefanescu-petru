@@ -3,7 +3,7 @@ import { CrawlerRepository } from "../../crawlers/repositories/crawler.repositor
 import { ICrawlerRepository } from "../../crawlers/repositories/interfaces/crawler.repository.interface";
 import CRUDService from "../../generics/services/crud.service";
 import { CreatePublicationDto } from "../dto/create-publication.dto";
-import { publicationJoiSchema } from "../dto/publication.joischema";
+import { publicationJoiSchema } from "../schemas/joi/publication.joi.schema";
 import { UpdatePublicationDto } from "../dto/update-publication.dto";
 import { Publication } from "../entities/publication.entity";
 import { CreatePublicationOperation } from "../operations/create-publication.operation";

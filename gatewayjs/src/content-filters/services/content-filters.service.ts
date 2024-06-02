@@ -4,8 +4,8 @@ import { IArticlesRepository } from "../../articles/repositories/interfaces/arti
 import CRUDService from "../../generics/services/crud.service";
 import { IRejectedContentRepository } from "../../rejected-contents/repositories/interfaces/rejected-content.repository.interface";
 import { RejectedContentRepository } from "../../rejected-contents/repositories/rejected-content.repository";
-import { applyFilterJoiSchema } from "../dto/apply-filter/apply-filter.joischema";
-import { contentFilterJoiSchema } from "../dto/content-filter.joischema";
+import { applyFilterJoiSchema } from "../schemas/joi/apply-filter.joi.schema";
+import { contentFilterJoiSchema } from "../schemas/joi/content-filter.joi.schema";
 import { CreateContentFilterDto } from "../dto/create-content-filter.dto";
 import { UpdateContentFilterDto } from "../dto/update-content-filter.dto";
 import { ContentFilter } from "../entities/content-filter.entity";

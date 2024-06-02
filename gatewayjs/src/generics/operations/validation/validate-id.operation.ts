@@ -1,4 +1,4 @@
-import { idJoiSchema } from "../../joischemas/id.joischema";
+import { idJoiSchema } from "../../schemas/joi/id.joi.schema";
 import { ValidateInputOperation } from "./validate-input.operation";
 
 export class ValidateIdOperation extends ValidateInputOperation<string> {

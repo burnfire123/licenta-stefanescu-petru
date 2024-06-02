@@ -5,7 +5,7 @@ import { PermissionRepository } from "../../permissions/repositories/permission.
 import { IRoleRepository } from "../../roles/repositories/interfaces/role.repository.interface";
 import { RoleRepository } from "../../roles/repositories/role.repository";
 import { CreateRolePermissionDto } from "../dto/create-role-permission.dto";
-import { rolePermissionJoiSchema } from "../dto/role-permission.joischema";
+import { rolePermissionJoiSchema } from "../schemas/joi/role-permission.joi.schema";
 import { UpdateRolePermissionDto } from "../dto/update-role-permission.dto";
 import { RolePermission } from "../entities/role-permission.entity";
 import { CreateRolePermissionOperation } from "../operations/create-role-permission.operation";

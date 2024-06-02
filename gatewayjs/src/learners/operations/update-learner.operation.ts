@@ -2,7 +2,7 @@ import { ConflictException } from "@nestjs/common";
 import Joi from "joi";
 import { ValidateIdOperation } from "../../generics/operations/validation/validate-id.operation";
 import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
-import { idJoiSchema } from "../../generics/joischemas/id.joischema";
+import { idJoiSchema } from "../../generics/schemas/joi/id.joi.schema";
 import FindByIdOperation from "../../generics/operations/crud/find-by-id.operation";
 import { Operation } from "../../generics/operations/operation";
 import { WithId } from "../../generics/types/with-id.type";

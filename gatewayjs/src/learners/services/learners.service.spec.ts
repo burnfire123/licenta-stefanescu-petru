@@ -74,7 +74,7 @@ describe("LearnersService", () => {
 			const user = await mockUser(databaseService);
 			await userRepository.deactivateAllUserPasswords(user.id);
 			const learner = await mockLearner(databaseService, {
-				userId: user.id,
+				currentUser: user
 			});
 			expect(
 				service.authorizeLearner({
@@ -86,7 +86,7 @@ describe("LearnersService", () => {
 		it("Should throw an error if user doesn't have learner.* permission", async () => {
 			const user = await mockUser(databaseService);
 			const learner = await mockLearner(databaseService, {
-				userId: user.id,
+				currentUser: user,
 			});
 			await expect(
 				service.authorizeLearner({
@@ -110,7 +110,7 @@ describe("LearnersService", () => {
 				roleId: role.id,
 			});
 			const learner = await mockLearner(databaseService, {
-				userId: user.id,
+				currentUser: user,
 				status: "idle",
 			});
 			await expect(
@@ -135,7 +135,7 @@ describe("LearnersService", () => {
 				roleId: role.id,
 			});
 			const learner = await mockLearner(databaseService, {
-				userId: user.id,
+				currentUser: user,
 			});
 			await expect(
 				service.authorizeLearner({

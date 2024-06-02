@@ -92,7 +92,7 @@ export async function mockLearner(
 	data?: Partial<CreateLearnerDto>,
 	userData?: Partial<RegisterUserDto>,
 ) {
-	const userId = data?.userId || (await mockUser(databaseService, userData)).id;
+	const userId = data?.currentUser?.id || (await mockUser(databaseService, userData)).id;
 	const user = await findOneById(new UserRepository(databaseService), userId);
 	return insertData<Learner, WithCurrentUser<CreateLearnerDto>>(new LearnerRepository(databaseService), {
 		active: true,

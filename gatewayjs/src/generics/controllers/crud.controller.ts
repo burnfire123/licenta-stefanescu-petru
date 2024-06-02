@@ -10,14 +10,15 @@ import {
 import { ICRUDService } from "../services/interfaces/crudservice.interface";
 import { ICRUDController } from "./crud.controller.interface";
 import { Entity } from "../domain/entity.interface";
+import { BasicSwaggerController } from "./basic-swagger-controller-decorators";
 
 @Controller()
+@BasicSwaggerController()
 export abstract class CRUDController<
 	TEntity extends Entity,
 	TCreateEntityDto,
 	TUpdateEntityDto
-> implements ICRUDController<TEntity, TCreateEntityDto, TUpdateEntityDto>
-{
+> implements ICRUDController<TEntity, TCreateEntityDto, TUpdateEntityDto> {
 	constructor(
 		protected service: ICRUDService<TEntity, TCreateEntityDto, TUpdateEntityDto>,
 	) { }

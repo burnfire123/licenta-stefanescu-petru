@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import CRUDService from "../../generics/services/crud.service";
 import { CreateTargetDto } from "../dto/create-target.dto";
-import { targetJoiSchema } from "../dto/target.joischema";
+import { targetJoiSchema } from "../schemas/joi/target.joi.schema";
 import { UpdateTargetDto } from "../dto/update-target.dto";
 import { Target } from "../entities/target.entity";
 import { CreateTargetOperation } from "../operations/create-target.operation";

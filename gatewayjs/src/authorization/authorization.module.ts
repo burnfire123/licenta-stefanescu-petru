@@ -27,6 +27,10 @@ export class AuthorizationModule implements NestModule {
 					path: "/users/login",
 					method: RequestMethod.ALL,
 				},
+				{
+					path: "/api",
+					method: RequestMethod.ALL,
+				}
 			)
 			.forRoutes("*");
 	}
