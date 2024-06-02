@@ -104,7 +104,7 @@ export default function CrawlerPage() {
             {Object.entries(crawlerContext?.current?.configs!).map(
               ([key, value]) => (
                 <Text color="black" variant="content" key={key}>
-                  {key}: {value}
+                  {key}: {value instanceof Array ? value.join(", ") : value}
                 </Text>
               )
             )}
