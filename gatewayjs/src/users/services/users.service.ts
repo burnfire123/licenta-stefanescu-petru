@@ -14,7 +14,7 @@ import { IUserRepository } from "../repositories/interfaces/user.repository.inte
 import { UserRepository } from "../repositories/user.repository";
 import { IUserService } from "./user.service.interface";
 import { User } from "../entities/user.entity";
-import { changeUserPasswordJoiSchema } from "../dto/change-user-password/joischema";
+import { changeUserPasswordJoiSchema } from "../schemas/joi/change-user-password.joi.schema";
 import FindUserRolesPermissionsOperation from "../operations/FindUserRolesPermissionsOperation";
 
 @Injectable()

@@ -8,8 +8,10 @@ import { ContentFiltersService } from "../services/content-filters.service";
 import { IContentFilterController } from "./interfaces/content-filter.controller.interface";
 import { ApiNotFoundResponse, ApiOkResponse } from "@nestjs/swagger";
 import { contentFilterSwaggerSchema } from "../schemas/swagger/content-filter.swagger";
+import { BasicSwaggerController } from "../../generics/controllers/basic-swagger-controller-decorators";
 
 @Controller("content-filter")
+@BasicSwaggerController()
 export class ContentFiltersController extends CRUDController<ContentFilter, CreateContentFilterDto, UpdateContentFilterDto> implements IContentFilterController {
 	service: IContentFilterService;
 	constructor(@Inject(ContentFiltersService) contentFiltersService: IContentFilterService) {

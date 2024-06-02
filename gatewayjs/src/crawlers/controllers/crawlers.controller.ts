@@ -9,8 +9,10 @@ import { CrawlersService } from "../services/crawlers.service";
 import { ICrawlerController } from "./crawler.controller.interface";
 import { ApiNotFoundResponse, ApiOkResponse } from "@nestjs/swagger";
 import { crawlerSwaggerSchema } from "../schemas/swagger/crawler.swagger.schema";
+import { BasicSwaggerController } from "../../generics/controllers/basic-swagger-controller-decorators";
 
 @Controller("crawler")
+@BasicSwaggerController()
 export class CrawlersController
 	extends CRUDController<Crawler, WithCurrentUser<CreateCrawlerDto>, WithCurrentUser<UpdateCrawlerDto>>
 	implements ICrawlerController {

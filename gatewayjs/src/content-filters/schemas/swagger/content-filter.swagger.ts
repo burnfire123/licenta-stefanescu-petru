@@ -1,5 +1,6 @@
 import { SchemaObject } from "@nestjs/swagger/dist/interfaces/open-api-spec.interface";
 import { idSwaggerSchema } from "../../../generics/schemas/swagger/id.swagger.schema";
+import { rejectedContentSwaggerSchema } from "../../../rejected-contents/schemas/swagger/rejected-content.swagger.schema";
 
 export const contentFilterSwaggerSchema: SchemaObject = {
 	type: "object",
@@ -10,6 +11,6 @@ export const contentFilterSwaggerSchema: SchemaObject = {
 		value: { type: "string" },
 		matchAction: { type: "string", enum: ["delete", "reject"] },
 		usageCounter: { type: "number" },
-		rejectedContent: { type: "object" }, //TODO
+		rejectedContent: rejectedContentSwaggerSchema
 	}
 };

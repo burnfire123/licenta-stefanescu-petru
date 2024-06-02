@@ -1,5 +1,5 @@
 import { SchemaObject } from "@nestjs/swagger/dist/interfaces/open-api-spec.interface";
-import { idSwaggerSchema } from "src/src/generics/schemas/swagger/id.swagger.schema";
+import { idSwaggerSchema } from "../../../generics/schemas/swagger/id.swagger.schema";
 
 export const crawlerSwaggerSchema: SchemaObject = {
 	type: "object",

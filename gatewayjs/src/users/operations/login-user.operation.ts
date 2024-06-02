@@ -3,7 +3,7 @@ import { Operation } from "../../generics/operations/operation";
 import { LoginUserDto } from "../dto/login-user";
 import { IUserRepository } from "../repositories/interfaces/user.repository.interface";
 import FindUserPasswordOperation from "./find-user-password-operation";
-import { loginUserJoiSchema } from "../dto/login-user/joischema";
+import { loginUserJoiSchema } from "../schemas/joi/login-user.joi.schema";
 
 type TInput = LoginUserDto;
 
