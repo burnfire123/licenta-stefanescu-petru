@@ -32,7 +32,7 @@ export class ContentFiltersController extends CRUDController<ContentFilter, Crea
 	@ApiOkResponse({
 		schema: contentFilterSwaggerSchema
 	})
-	create(@Body() data: CreateContentFilterDto): Promise<ContentFilter> {
+	create(@Body() data: CreateContentFilterDto) {
 		return super.create(data);
 	}
 	@Delete(":id")
@@ -42,7 +42,7 @@ export class ContentFiltersController extends CRUDController<ContentFilter, Crea
 	@ApiNotFoundResponse({
 		description: "Content filter not found",
 	})
-	delete(@Param("id") id: string): Promise<ContentFilter> {
+	delete(@Param("id") id: string) {
 		return super.delete(id);
 	}
 	@Get(":id")
@@ -52,7 +52,7 @@ export class ContentFiltersController extends CRUDController<ContentFilter, Crea
 	@ApiNotFoundResponse({
 		description: "Content filter not found",
 	})
-	findById(@Param("id") id: string): Promise<ContentFilter> {
+	findById(@Param("id") id: string) {
 		return super.findById(id);
 	}
 	@Get()
@@ -62,7 +62,7 @@ export class ContentFiltersController extends CRUDController<ContentFilter, Crea
 			items: contentFilterSwaggerSchema
 		}
 	})
-	getAll(): Promise<ContentFilter[]> {
+	getAll() {
 		return super.getAll();
 	}
 	@Put(":id")
@@ -72,7 +72,7 @@ export class ContentFiltersController extends CRUDController<ContentFilter, Crea
 	@ApiNotFoundResponse({
 		description: "Content filter not found",
 	})
-	update(@Param("id") id: string, @Body() data: UpdateContentFilterDto): Promise<ContentFilter> {
+	update(@Param("id") id: string, @Body() data: UpdateContentFilterDto) {
 		return super.update(id, data);
 	}
 }

@@ -1,4 +1,5 @@
-import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { User } from "@prisma/client";
 
 export class CreateCrawlerDto {
 	@ApiProperty()
@@ -7,4 +8,6 @@ export class CreateCrawlerDto {
 	active?: boolean;
 	@ApiPropertyOptional()
 	configs?: object;
+	@ApiHideProperty()
+	currentUser: User;
 }
