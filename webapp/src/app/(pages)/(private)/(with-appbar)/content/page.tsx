@@ -5,7 +5,9 @@ import { usePublication } from "@/app/providers/PublicationProvider";
 import { joiSchema } from "@/dtos/SearchContentDto";
 import { SearchIcon } from "@chakra-ui/icons";
 import {
+  Box,
   Button,
+  Flex,
   FormControl,
   FormErrorMessage,
   Grid,
@@ -108,14 +110,25 @@ export default function ContentPage() {
         </Stack>
       </GridItem>
       <GridItem h="70vh">
-        <Grid
-          templateColumns={"1fr"}
+        <Flex
+          flexDir={"column"}
           overflowY="scroll"
           h="100%"
           alignItems={"center"}
           border="1px solid black"
           boxShadow={"strong-green"}
-        ></Grid>
+        >
+          {articleContext?.list?.map((article) => (
+            <Box
+              key={article.id}
+              w="full"
+              bg="green.500"
+              border="1px solid black"
+            >
+              {article.name}
+            </Box>
+          ))}
+        </Flex>
       </GridItem>
     </Grid>
   );
