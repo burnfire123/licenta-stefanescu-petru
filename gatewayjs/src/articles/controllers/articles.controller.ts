@@ -10,9 +10,9 @@ import { ArticlesService } from "../services/articles.service";
 import { IArticleController } from "./interfaces/article.controller.interface";
 import { SearchContentDto } from "../dto/search-content.dto";
 import { ApiNotFoundResponse, ApiOkResponse } from "@nestjs/swagger";
-import { articleSwaggerSchema } from "../schemas/swagger/article.swaggerschema";
+import { articleSwaggerSchema } from "../schemas/swagger/article.swagger.schema";
 import { BasicSwaggerController } from "../../generics/controllers/basic-swagger-controller-decorators";
-import { articleWithSentencesCountSwaggerSchema } from "../schemas/swagger/article-with-sentences-count.swaggerschema";
+import { articleWithSentencesCountSwaggerSchema } from "../schemas/swagger/article-with-sentences-count.swagger.schema";
 
 @Controller("article")
 @BasicSwaggerController()

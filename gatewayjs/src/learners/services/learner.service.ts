@@ -7,7 +7,7 @@ import { IUserRepository } from "../../users/repositories/interfaces/user.reposi
 import { UserRepository } from "../../users/repositories/user.repository";
 import { AuthorizeLearnerDto } from "../dto/authorize-learner/authorize-learner.dto";
 import { CreateLearnerDto } from "../dto/create-learner.dto";
-import { learnerJoiSchema } from "../dto/learner.joischema";
+import { learnerJoiSchema } from "../schemas/joi/learner.joi.schema";
 import { UpdateLearnerDto } from "../dto/update-learner.dto";
 import { Learner } from "../entities/learner.entity";
 import AuthorizeLearnerOperation from "../operations/authorize-learner.operation";

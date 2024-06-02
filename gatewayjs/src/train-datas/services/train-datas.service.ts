@@ -3,7 +3,7 @@ import { ArticlesRepository } from "../../articles/repositories/article.reposito
 import { IArticlesRepository } from "../../articles/repositories/interfaces/article.repository.interface";
 import CRUDService from "../../generics/services/crud.service";
 import { CreateTrainDataDto } from "../dto/create-train-data.dto";
-import { trainDataJoiSchema } from "../dto/train-data.joischema";
+import { trainDataJoiSchema } from "../schemas/joi/train-data.joi.schema";
 import { UpdateTrainDataDto } from "../dto/update-train-data.dto";
 import { TrainData } from "../entities/train-data.entity";
 import { CreateTrainDataOperation } from "../operations/create-train-data.operation";

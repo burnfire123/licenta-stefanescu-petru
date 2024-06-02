@@ -6,6 +6,7 @@ import { ContentFilter } from "../entities/content-filter.entity";
 import { IContentFilterService } from "../services/interfaces/content-filter.interface";
 import { ContentFiltersService } from "../services/content-filters.service";
 import { IContentFilterController } from "./interfaces/content-filter.controller.interface";
+import { ApiNotFoundResponse, ApiOkResponse } from "@nestjs/swagger";
 
 @Controller("content-filter")
 export class ContentFiltersController extends CRUDController<ContentFilter, CreateContentFilterDto, UpdateContentFilterDto> implements IContentFilterController {
@@ -20,5 +21,15 @@ export class ContentFiltersController extends CRUDController<ContentFilter, Crea
 	@Post("/apply.filters")
 	applyFilters(): Promise<any> {
 		return this.service.applyFilters();
+	}
+	@Post()
+	@ApiOkResponse({
+
+	})
+	@ApiNotFoundResponse({
+		description: "Content filter not found",
+	})
+	create(@Body() data: CreateContentFilterDto): Promise<ContentFilter> {
+		return super.create(data);
 	}
 }

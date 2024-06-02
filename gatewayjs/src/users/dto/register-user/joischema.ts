@@ -1,5 +1,5 @@
 import Joi from "joi";
-import { idJoiSchema } from "../../../generics/schemas/joischemas/id.joischema";
+import { idJoiSchema } from "../../../generics/schemas/joi/id.joi.schema";
 import { UserStatus } from "../../entities/user-status.entity";
 
 export const registerUserJoiSchema = Joi.object({

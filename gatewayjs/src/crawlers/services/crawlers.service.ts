@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import CRUDService from "../../generics/services/crud.service";
-import { changeCrawlerStatusJoiSchema } from "../dto/change-crawler-status/change-crawler-status.joischema";
-import { crawlerJoiSchema } from "../dto/crawler.joischema";
+import { changeCrawlerStatusJoiSchema } from "../schemas/joi/change-crawler-status.joi.schema";
+import { crawlerJoiSchema } from "../schemas/joi/crawler.joi.schema";
 import { CreateCrawlerDto } from "../dto/create-crawler.dto";
 import { UpdateCrawlerDto } from "../dto/update-crawler.dto";
 import { Crawler } from "../entities/crawler.entity";

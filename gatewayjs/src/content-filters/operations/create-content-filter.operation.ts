@@ -3,7 +3,7 @@ import { IArticlesRepository } from "../../articles/repositories/interfaces/arti
 import { Operation } from "../../generics/operations/operation";
 import { ValidateInputOperation } from "../../generics/operations/validation/validate-input.operation";
 import { IRejectedContentRepository } from "../../rejected-contents/repositories/interfaces/rejected-content.repository.interface";
-import { applyFilterJoiSchema } from "../dto/apply-filter/apply-filter.joischema";
+import { applyFilterJoiSchema } from "../schemas/joi/apply-filter.joi.schema";
 import { CreateContentFilterDto } from "../dto/create-content-filter.dto";
 import { ContentFilter } from "../entities/content-filter.entity";
 import { IContentFilterRepository } from "../repositories/interfaces/content-filter.repository.interface";

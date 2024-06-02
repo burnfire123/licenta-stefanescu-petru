@@ -10,9 +10,10 @@ import {
 import { ICRUDService } from "../services/interfaces/crudservice.interface";
 import { ICRUDController } from "./crud.controller.interface";
 import { Entity } from "../domain/entity.interface";
-import { ApiNotFoundResponse, ApiOkResponse } from "@nestjs/swagger";
+import { BasicSwaggerController } from "./basic-swagger-controller-decorators";
 
 @Controller()
+@BasicSwaggerController()
 export abstract class CRUDController<
 	TEntity extends Entity,
 	TCreateEntityDto,
@@ -26,9 +27,6 @@ export abstract class CRUDController<
 		return this.service.create(data);
 	}
 	@Put(":id")
-	@ApiNotFoundResponse({
-		description: "Not found"
-	})
 	async update(
 		@Param("id") id: string,
 		@Body() data: TUpdateEntityDto,
@@ -40,16 +38,10 @@ export abstract class CRUDController<
 		return this.service.getAll();
 	}
 	@Get(":id")
-	@ApiNotFoundResponse({
-		description: "Not found"
-	})
 	findById(@Param("id") id: string): Promise<TEntity> {
 		return this.service.findById(id);
 	}
 	@Delete(":id")
-	@ApiNotFoundResponse({
-		description: "Not found"
-	})
 	delete(@Param("id") id: string): Promise<TEntity> {
 		return this.service.delete(id);
 	}
