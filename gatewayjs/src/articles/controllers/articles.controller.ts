@@ -41,9 +41,7 @@ export class ArticlesController implements IArticleController {
 	@ApiOkResponse({
 		schema: articleWithSentencesCountSwaggerSchema
 	})
-	@ApiNotFoundResponse({
-		description: "Article not found"
-	})
+	@ApiNotFoundResponse()
 	async update(
 		@Param("id") id: string,
 		@Body() data: UpdateArticleDto,
@@ -64,9 +62,7 @@ export class ArticlesController implements IArticleController {
 	@ApiOkResponse({
 		schema: articleWithSentencesCountSwaggerSchema
 	})
-	@ApiNotFoundResponse({
-		description: "Article not found"
-	})
+	@ApiNotFoundResponse()
 	findById(@Param("id") id: string): Promise<Article & { sentencesCount: number }> {
 		return this.articlesService.findById(id);
 	}
@@ -74,9 +70,7 @@ export class ArticlesController implements IArticleController {
 	@ApiOkResponse({
 		schema: articleWithSentencesCountSwaggerSchema
 	})
-	@ApiNotFoundResponse({
-		description: "Article not found"
-	})
+	@ApiNotFoundResponse()
 	delete(@Param("id") id: string): Promise<Article & { sentencesCount: number }> {
 		return this.articlesService.delete(id);
 	}
