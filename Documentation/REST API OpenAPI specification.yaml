@@ -1,0 +1,1878 @@
+openapi: "3.1.0"
+info:
+    version: "1.0.0"
+    title: "Licenta REST"
+    description: Admin resources for my bachelor thesis
+servers:
+    - url: http://localhost:8080
+      description: Local server
+paths:
+    /article:
+        description: Calls that interact with all articles
+        get:
+            description: "Gets all articles"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all articles"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Article"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates an article"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/ArticleBody"
+            responses:
+                "200":
+                    description: "Contains the created article"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Article"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /article/{id}:
+        description: Calls that interact with one article
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one article"
+            responses:
+                "200":
+                    description: "Contains article with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Article"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one article"
+            responses:
+                "200":
+                    description: "Contains deleted article having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Article"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one article"
+            requestBody:
+                $ref: "#/components/requestBodies/ArticleBody"
+            responses:
+                "200":
+                    description: "Contains updated article with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Article"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /contentFilterRule/apply.filters:
+        post:
+            description: Applies all content filter rules to all articles
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "All available content filter rules were applied"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /contentFilterRule/apply.filter:
+        post:
+            description: Applies a content filter rule to all articles
+            security:
+                - ApiKey: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - ruleId
+                            properties:
+                                ruleId:
+                                    $ref: "#/components/schemas/Id"
+            responses:
+                "200":
+                    description: "Provided content filter rule has been applied"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /contentFilterRule:
+        description: Calls that interact with all content filter rules
+        get:
+            description: "Gets all content filter rules"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all content filter rules"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/ContentFilter"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a content filter rule"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/ContentFilterBody"
+            responses:
+                "200":
+                    description: "Contains the created content filter rule"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/ContentFilter"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /contentFilterRule/{id}:
+        description: Calls that interact with one content filter rule
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one content filter rule"
+            responses:
+                "200":
+                    description: "Contains content filter rule with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/ContentFilter"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one content filter rule"
+            responses:
+                "200":
+                    description: "Contains deleted content filter rule having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/ContentFilter"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one content filter rule without applying it to the articles"
+            requestBody:
+                $ref: "#/components/requestBodies/ContentFilterBody"
+            responses:
+                "200":
+                    description: "Contains updated content filter rule with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/ContentFilter"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /crawler:
+        description: Calls that interact with all crawlers
+        get:
+            description: "Gets all crawlers"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all crawlers"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Crawler"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a crawler"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/CrawlerBody"
+            responses:
+                "200":
+                    description: "Contains the created crawler"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /crawler/{id}:
+        description: Calls that interact with one crawler
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one crawler"
+            responses:
+                "200":
+                    description: "Contains crawler with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one crawler"
+            responses:
+                "200":
+                    description: "Contains deleted crawler having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one crawler"
+            requestBody:
+                $ref: "#/components/requestBodies/CrawlerBody"
+            responses:
+                "200":
+                    description: "Contains updated crawler with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /crawler/{id}/activate:
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        patch:
+            description: Activates the crawler having this id
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains updated crawler with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /crawler/{id}/deactivate:
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        patch:
+            description: Deactivates the crawler having this id
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains updated crawler with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Crawler"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /learner:
+        description: Calls that interact with all learners
+        get:
+            description: "Gets all learners"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all learners"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Learner"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a learner"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/LearnerBody"
+            responses:
+                "200":
+                    description: "Contains the created learner"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Learner"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /learner/{id}:
+        description: Calls that interact with one learner
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one learner"
+            responses:
+                "200":
+                    description: "Contains learner with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Learner"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one learner"
+            responses:
+                "200":
+                    description: "Contains deleted learner having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Learner"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one learner"
+            requestBody:
+                $ref: "#/components/requestBodies/LearnerBody"
+            responses:
+                "200":
+                    description: "Contains updated learner with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Learner"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /permission:
+        description: Calls that interact with all permissions
+        get:
+            description: "Gets all permissions"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all permissions"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Permission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a permission"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/PermissionBody"
+            responses:
+                "200":
+                    description: "Contains the created permission"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Permission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /permission/{id}:
+        description: Calls that interact with one permission
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one permission"
+            responses:
+                "200":
+                    description: "Contains permission with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Permission"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one permission"
+            responses:
+                "200":
+                    description: "Contains deleted permission having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Permission"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one permission"
+            requestBody:
+                $ref: "#/components/requestBodies/PermissionBody"
+            responses:
+                "200":
+                    description: "Contains updated permission with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Permission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /publication:
+        description: Calls that interact with all publications
+        get:
+            description: "Gets all publications"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all publications"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Publication"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a publication"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/PublicationBody"
+            responses:
+                "200":
+                    description: "Contains the created publication"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Publication"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /publication/{id}:
+        description: Calls that interact with one publication
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one publication"
+            responses:
+                "200":
+                    description: "Contains publication with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Publication"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one publication"
+            responses:
+                "200":
+                    description: "Contains deleted publication having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Publication"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one publication"
+            requestBody:
+                $ref: "#/components/requestBodies/PublicationBody"
+            responses:
+                "200":
+                    description: "Contains updated publication with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Publication"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rejectedContent:
+        description: Calls that interact with all rejected contents
+        get:
+            description: "Gets all rejected contents"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all rejected contents"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/RejectedContent"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rejectedContent/{id}:
+        description: Calls that interact with one rejected content
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one rejected content"
+            responses:
+                "200":
+                    description: "Contains rejected content with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RejectedContent"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one rejected content"
+            responses:
+                "200":
+                    description: "Contains deleted rejected content having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RejectedContent"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rejectedContent/:id/revert:
+        post:
+            description: Reverts the rejected content to its source article
+            responses:
+                "200":
+                    description: "Contains deleted rejected content having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RejectedContent"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /role:
+        description: Calls that interact with all roles
+        get:
+            description: "Gets all roles"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all roles"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Role"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a role"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/RoleBody"
+            responses:
+                "200":
+                    description: "Contains the created role"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Role"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /role/{id}:
+        description: Calls that interact with one role
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one role"
+            responses:
+                "200":
+                    description: "Contains role with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Role"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one role"
+            responses:
+                "200":
+                    description: "Contains deleted role having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Role"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one role"
+            requestBody:
+                $ref: "#/components/requestBodies/RoleBody"
+            responses:
+                "200":
+                    description: "Contains updated role with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Role"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rolePermission:
+        description: Calls that interact with all role permission assignments
+        get:
+            description: "Gets all role permission assignments"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all role permission assignments"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/RolePermission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a role permission assignment"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/RolePermissionBody"
+            responses:
+                "200":
+                    description: "Contains the created role permission assignment"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RolePermission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /rolePermission/{id}:
+        description: Calls that interact with one role permission assignment
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one role permission assignment"
+            responses:
+                "200":
+                    description: "Contains role permission assignment with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RolePermission"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one role permission assignment"
+            responses:
+                "200":
+                    description: "Contains deleted role permission assignment having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RolePermission"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one publication"
+            requestBody:
+                $ref: "#/components/requestBodies/RolePermissionBody"
+            responses:
+                "200":
+                    description: "Contains updated role permission assignment with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/RolePermission"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /target:
+        description: Calls that interact with all targets
+        get:
+            description: "Gets all targets"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all targets"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Target"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a target"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/TargetBody"
+            responses:
+                "200":
+                    description: "Contains the created target"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Target"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /target/{id}:
+        description: Calls that interact with one target
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one target"
+            responses:
+                "200":
+                    description: "Contains target with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Target"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one target"
+            responses:
+                "200":
+                    description: "Contains deleted target having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Target"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one target"
+            requestBody:
+                $ref: "#/components/requestBodies/TargetBody"
+            responses:
+                "200":
+                    description: "Contains updated target with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Target"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /trainData:
+        description: Calls that interact with all training data
+        get:
+            description: "Gets all training data"
+            security:
+                - ApiKey: []
+            responses:
+                "200":
+                    description: "Contains all training data"
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/TrainData"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        post:
+            description: "Creates a training data"
+            security:
+                - ApiKey: []
+            requestBody:
+                $ref: "#/components/requestBodies/TrainDataBody"
+            responses:
+                "200":
+                    description: "Contains the created training data"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/TrainData"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /trainData/{id}:
+        description: Calls that interact with one training data
+        parameters:
+            - $ref: "#/components/parameters/pathId"
+        get:
+            description: "Gets one training data"
+            responses:
+                "200":
+                    description: "Contains training data with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/TrainData"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        delete:
+            description: "Deletes one training data"
+            responses:
+                "200":
+                    description: "Contains deleted training data having this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/TrainData"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+        put:
+            description: "Updates one training data"
+            requestBody:
+                $ref: "#/components/requestBodies/TrainDataBody"
+            responses:
+                "200":
+                    description: "Contains updated training data with this id"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/TrainData"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /user/register:
+        post:
+            description: Registers an user
+            requestBody:
+                $ref: "#/components/requestBodies/RegisterBody"
+            responses:
+                "200":
+                    description: "Contains registered user"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/User"
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "409":
+                    $ref: "#/components/responses/conflict"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /user/login:
+        post:
+            description: Logins an user
+            requestBody:
+                $ref: "#/components/requestBodies/LoginBody"
+            responses:
+                "200":
+                    description: "Contains user's bearer token"
+                    content:
+                        application/json:
+                            schema:
+                                type: string
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /user/changePassword:
+        post:
+            description: Changes an user's password
+            requestBody:
+                $ref: "#/components/requestBodies/ChangePasswordBody"
+            responses:
+                "200":
+                    description: "Contains user's bearer token"
+                    content:
+                        application/json:
+                            schema:
+                                type: string
+                "403":
+                    $ref: "#/components/responses/forbidden"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+    /user/currentUser:
+        get:
+            description: Gets current user data
+            responses:
+                "200":
+                    description: "Contains user's data"
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/User"
+                "404":
+                    $ref: "#/components/responses/notfound"
+                "429":
+                    $ref: "#/components/responses/toomanyrequests"
+components:
+    requestBodies:
+        ArticleBody:
+            description: "Article request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - name
+                            - content
+                            - publication
+                        properties:
+                            name:
+                                type: string
+                            description:
+                                type: string
+                            content:
+                                type: array
+                                items:
+                                    type: string
+                            publication:
+                                type: string
+        ContentFilterBody:
+            description: "Content filter request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - type
+                            - value
+                            - matchAction
+                        properties:
+                            name:
+                                type: string
+                            type:
+                                type: string
+                                enum:
+                                    - exact
+                                    - regex
+                            value:
+                                type: string
+                            matchAction:
+                                type: string
+                                enum:
+                                    - delete
+                                    - reject
+        CrawlerBody:
+            description: "Crawler request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - type
+                            - active
+                            - user
+                        properties:
+                            type:
+                                type: string
+                            active:
+                                type: boolean
+                            configs:
+                                type: array
+                                items:
+                                    type: object
+                                    properties:
+                                        name:
+                                            type: string
+                                        value:
+                                            description: Config's value
+                            user:
+                                type: string
+        LearnerBody:
+            description: "Learner request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        properties:
+                            active:
+                                type: boolean
+                                default: true
+                            status:
+                                type: string
+                                enum:
+                                    - offline
+                                    - idle
+                                    - waiting_train_data
+                                    - training
+                                    - finding_targets
+                                default: offline
+                            configs:
+                                type: array
+                                default: []
+                                items:
+                                    type: object
+                                    required:
+                                        - name
+                                        - value
+                                    properties:
+                                        name:
+                                            type: string
+                                        value:
+                                            type: string
+        PermissionBody:
+            description: "Permission request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - name
+                            - active
+                        properties:
+                            active:
+                                type: boolean
+                                default: true
+                            name:
+                                type: string
+        RoleBody:
+            description: "Role request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - name
+                            - active
+                        properties:
+                            active:
+                                type: boolean
+                                default: true
+                            name:
+                                type: string
+        PublicationBody:
+            description: "Publication request body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - crawlerId
+                            - name
+                            - url
+                        properties:
+                            crawlerId:
+                                $ref: "#/components/schemas/Id"
+                            name:
+                                type: string
+                            url:
+                                type: string
+        RolePermissionBody:
+            description: "Role permission assignment body"
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - roleId
+                            - permissionId
+                            - active
+                        properties:
+                            roleId:
+                                $ref: "#/components/schemas/Id"
+                            permissionId:
+                                $ref: "#/components/schemas/Id"
+                            active:
+                                type: boolean
+                                default: true
+        TargetBody:
+            description: Target request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - name
+                            - type
+                            - relations
+                        properties:
+                            name:
+                                type: string
+                            type:
+                                type: string
+                            data:
+                                type: object
+                            aliases:
+                                type: array
+                                items:
+                                    type: string
+                            relations:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/TargetRelation"
+        TrainDataBody:
+            description: Training data request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - articleId
+                            - paragraph
+                            - labels
+                        properties:
+                            articleId:
+                                $ref: "#/components/schemas/Id"
+                            paragraph:
+                                type: string
+                            labels:
+                                type: object
+        RegisterBody:
+            description: User registration request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - firstName
+                            - lastName
+                            - username
+                            - password
+                            - roleId
+                        properties:
+                            firstName:
+                                type: string
+                            lastName:
+                                type: string
+                            username:
+                                $ref: "#/components/schemas/Username"
+                            password:
+                                type: string
+                            roleId:
+                                $ref: "#/components/schemas/Id"
+        LoginBody:
+            description: Login request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - username
+                            - password
+                        properties:
+                            username:
+                                $ref: "#/components/schemas/Username"
+                            password:
+                                type: string
+        ChangePasswordBody:
+            description: Change password request body
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        required:
+                            - username
+                            - oldPassword
+                            - newPassword
+                        properties:
+                            username:
+                                $ref: "#/components/schemas/Username"
+                            oldPassword:
+                                type: string
+                            newPassword:
+                                type: string
+    parameters:
+        pathId:
+            name: "id"
+            in: path
+            description: Requested resource id
+            required: true
+            schema:
+                type: string
+    responses:
+        forbidden:
+            description: "User doesn't have access to this request"
+            content:
+                application/json:
+                    schema:
+                        properties:
+                            error:
+                                type: string
+                    example:
+                        error: "Provided token is invalid!"
+        notfound:
+            description: "Requested resource doesn't exist"
+            content:
+                application/json:
+                    example:
+                        entity: "Entity name"
+                        id: "Provided id"
+                    schema:
+                        properties:
+                            entity:
+                                type: string
+                            id:
+                                type: string
+        conflict:
+            description: "Provided data isn't valid"
+            content:
+                application/json:
+                    schema:
+                        properties:
+                            error:
+                                type: string
+        toomanyrequests:
+            description: "You made too many requests. Please try again later"
+            headers:
+                retry-after:
+                    description: Tells how many seconds should you wait before making another request. Doing requests during this interval resets the cooldown interval
+                    schema:
+                        type: integer
+
+    schemas:
+        Id:
+            description: MongoDB id
+            type: string
+            required:
+                - id
+        Username:
+            description: User's unique username
+            type: string
+            required:
+                - username
+        Article:
+            type: object
+            required:
+                - name
+                - content
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                name:
+                    type: string
+                description:
+                    type: string
+                content:
+                    type: array
+                    default: []
+                    items:
+                        type: string
+                publication:
+                    $ref: "#/components/schemas/Publication"
+                occurrences:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/TargetOccurrence"
+                rejectedContent:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/RejectedContent"
+                trainingData:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/TrainData"
+        ContentFilter:
+            type: object
+            required:
+                - type
+                - value
+                - matchAction
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                name:
+                    type: string
+                type:
+                    type: string
+                    enum:
+                        - exact
+                        - regex
+                value:
+                    type: string
+                matchAction:
+                    type: string
+                    enum:
+                        - delete
+                        - reject
+                rejectedContent:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/RejectedContent"
+        Crawler:
+            type: object
+            required:
+                - type
+                - active
+                - user
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                type:
+                    type: string
+                active:
+                    type: boolean
+                    default: true
+                publicationCrawlers:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/PublicationCrawler"
+                configs:
+                    type: array
+                    items:
+                        type: object
+                        properties:
+                            name:
+                                type: string
+                            value:
+                                description: Config's value
+                user:
+                    $ref: "#/components/schemas/User"
+        RejectedContent:
+            type: object
+            required:
+                - content
+                - article
+                - rejectionRule
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                content:
+                    type: string
+                article:
+                    $ref: "#/components/schemas/Article"
+                rejectionRule:
+                    $ref: "#/components/schemas/ContentFilter"
+        Learner:
+            type: object
+            required:
+                - active
+                - user
+                - status
+                - configs
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                active:
+                    type: boolean
+                    default: true
+                user:
+                    $ref: "#/components/schemas/User"
+                status:
+                    type: string
+                    enum:
+                        - offline
+                        - idle
+                        - waiting_train_data
+                        - training
+                        - finding_targets
+                    default: offline
+                configs:
+                    type: array
+                    default: []
+                    items:
+                        type: object
+                        required:
+                            - name
+                            - value
+                        properties:
+                            name:
+                                type: string
+                            value:
+                                type: string
+        Publication:
+            type: object
+            required:
+                - name
+                - url
+                - articles
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                name:
+                    type: string
+                description:
+                    type: string
+                url:
+                    type: string
+                articles:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/Article"
+                publicationCrawler:
+                    $ref: "#/components/schemas/PublicationCrawler"
+        PublicationCrawler:
+            type: object
+            required:
+                - publication
+                - crawler
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                publication:
+                    $ref: "#/components/schemas/Publication"
+                crawler:
+                    $ref: "#/components/schemas/Crawler"
+        Target:
+            type: object
+            required:
+                - name
+                - type
+                - relations
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                name:
+                    type: string
+                type:
+                    type: string
+                data:
+                    type: object
+                aliases:
+                    type: array
+                    items:
+                        type: string
+                occurrences:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/TargetOccurrence"
+                relations:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/TargetRelation"
+        TargetOccurrence:
+            type: object
+            required:
+                - target
+                - article
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                target:
+                    $ref: "#/components/schemas/Target"
+                article:
+                    $ref: "#/components/schemas/Article"
+        TargetRelation:
+            type: object
+            required:
+                - otherId
+                - active
+                - kind
+            properties:
+                otherId:
+                    type: string
+                active:
+                    type: boolean
+                    default: true
+                kind:
+                    type: string
+                    description: This target has this relation to the other target
+                    enum:
+                        - parent
+                        - child
+                data:
+                    type: object
+        TrainData:
+            type: object
+            required:
+                - sourceArticle
+                - paragraph
+                - labels
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                sourceArticle:
+                    $ref: "#/components/schemas/Article"
+                paragraph:
+                    type: string
+                labels:
+                    type: object
+                    default: {}
+        User:
+            type: object
+            required:
+                - firstName
+                - lastName
+                - username
+                - status
+                - passwords
+                - crawlers
+                - learners
+                - roleAssignments
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                firstName:
+                    type: string
+                lastName:
+                    type: string
+                username:
+                    $ref: "#/components/schemas/Username"
+                status:
+                    type: string
+                    enum:
+                        - active
+                        - disabled
+                    default: active
+                passwords:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/UserPassword"
+                crawlers:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/Crawler"
+                learners:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/Learner"
+                roleAssignments:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/UserRole"
+        UserPassword:
+            type: object
+            required:
+                - value
+                - active
+                - token
+            properties:
+                value:
+                    type: string
+                active:
+                    type: string
+                    default: true
+                token:
+                    type: string
+        UserRole:
+            type: object
+            required:
+                - active
+                - role
+                - user
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                active:
+                    type: boolean
+                    default: true
+                role:
+                    $ref: "#/components/schemas/Role"
+                user:
+                    $ref: "#/components/schemas/User"
+        Role:
+            type: object
+            required:
+                - active
+                - name
+                - permissionAssignments
+                - users
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                active:
+                    type: boolean
+                    default: true
+                name:
+                    type: string
+                permissionAssignments:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/RolePermission"
+                users:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/UserRole"
+        Permission:
+            type: object
+            required:
+                - name
+                - active
+                - roleAssignments
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                name:
+                    type: string
+                active:
+                    type: boolean
+                    default: true
+                roleAssignments:
+                    type: array
+                    default: []
+                    items:
+                        $ref: "#/components/schemas/RolePermission"
+        RolePermission:
+            type: object
+            required:
+                - active
+                - permission
+                - role
+            properties:
+                id:
+                    $ref: "#/components/schemas/Id"
+                active:
+                    type: boolean
+                    default: true
+                permission:
+                    $ref: "#/components/schemas/Permission"
+                role:
+                    $ref: "#/components/schemas/Role"
+        Error:
+            type: object
+            required:
+                - error
+            properties:
+                error:
+                    description: A human readable error message
+                    type: string
+    securitySchemes:
+        ApiKey:
+            type: http
+            scheme: bearer
+            bearerFormat: "bearer"
+            description: Bearer token used to authenticate the user who makes the request. If token is valid, app will inject a "currentUser" field containing data about bearer token's owner. If you provide a currentUser, app will override it.
+security:
+    - ApiKey: []
+

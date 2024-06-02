@@ -1,32 +1,27 @@
 import { faker } from "@faker-js/faker";
-import { getConnectionToken } from "@nestjs/mongoose";
+import { INestApplication } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { RedisClientType, RedisFlushModes } from "@redis/client";
-import { Connection } from "amqplib";
-import { databaseConfig } from "../../configs/test/test.database.config";
-import { commonModuleImports, testEnvFilePath } from "../models/constants";
-import { redisConnection } from "../providers/redis-connection/redis-connection";
+import { RateLimitModule } from "./rate-limit.module";
 import { RateLimitService } from "./rate-limit.service";
 
 describe("RateLimitService", () => {
   let service: RateLimitService;
   let redis: RedisClientType;
-  let connection: Connection;
+  let app: INestApplication;
 
   beforeAll(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [RateLimitService, redisConnection],
-      imports: commonModuleImports(testEnvFilePath, databaseConfig),
+      imports: [RateLimitModule]
     }).compile();
 
     service = module.get<RateLimitService>(RateLimitService);
     redis = module.get("redisConnection");
-    connection = module.get<Connection>(getConnectionToken());
+    app = module.createNestApplication();
   });
 
   afterAll(async () => {
-    await redis.quit();
-    await connection.close();
+    await app.close();
   });
 
   beforeEach(async () => {

@@ -14,10 +14,13 @@ async function main() {
     publicationName: PUBLICATION_NAME,
     publicationUrl: PUBLICATION_URL
   });
-  
+
   const crawler = new RecursiveCrawler(publicationURL, payloadQueue, articleSender, configs, CRAWLER_ID);
   const page = await crawler.init();
   await crawler.navigate(page);
 }
 
-main();
+main().catch(err => {
+  console.error(err);
+  process.exit(1);
+});

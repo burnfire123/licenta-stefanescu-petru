@@ -21,16 +21,12 @@ export class RecursiveCrawler {
 
   _parseConfigs(configs) {
     const requiredConfigs = ["url_blacklist", "delay_time_ms"];
-    const providedConfigsSet = new Set(configs.map(config => config.name));
+    const providedConfigsSet = new Set(Object.keys(configs));
     const hasAllRequiredConfigs = !requiredConfigs.some(rc => providedConfigsSet.has(rc) === false);
     if (!hasAllRequiredConfigs) {
       throw new Error("Missing requried configs");
     }
-    const result = {};
-    for (const config of configs) {
-      result[config.name] = config.value;
-    }
-    return result;
+    return configs;
   }
 
   _addVisited(url) {
@@ -77,7 +73,7 @@ export class RecursiveCrawler {
         this._sendPayload({
           title,
           url: urlToVisit,
-          content: paragraphs
+          content: paragraphs.join(". ")
         });
         Logger.log(`Visited ${urlToVisit}`);
         navigationStack.push(...filteredLinks);
