@@ -354,6 +354,14 @@ describe(ArticlesController.name, () => {
 			expect(controller.searchContent({
 			})).resolves.toHaveLength(1);
 		});
+		it("Should treat empty string publicationId and targetId as missing", async () => {
+			await Promise.all(Array(5).fill(undefined).map(() => mockArticle(databaseService)));
+			expect(controller.searchContent({})).resolves.toHaveLength(5);
+			expect(controller.searchContent({
+				publicationId: "",
+				targetId: ""
+			})).resolves.toHaveLength(5);
+		});
 		it("Should return no articles if no articles are present", async () => {
 			expect(controller.searchContent({})).resolves.toHaveLength(0);
 		});
@@ -423,7 +431,7 @@ describe(ArticlesController.name, () => {
 		it("Should return the articles that match the target name", async () => {
 			const target = await mockTarget(databaseService);
 			await mockArticle(databaseService, {
-				content: `This sentence includes ${target.name}'s name.`
+				content: `This sentence includes ${target.name} name.`
 			});
 			await mockArticle(databaseService);
 			expect(controller.searchContent({

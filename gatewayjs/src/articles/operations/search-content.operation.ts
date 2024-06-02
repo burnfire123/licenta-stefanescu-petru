@@ -51,7 +51,7 @@ export class SearchContentOperation extends Operation<TInput, TOutput> {
 		const fullSearchCriteria = this.getFullSearchCriteria({ ...data, target });
 		const result = await this.articleRepository.getAllFiltered({
 			where: {
-				publicationId: data.publicationId,
+				publicationId: data.publicationId || undefined,
 			}
 		});
 		return result.filter(article => {
