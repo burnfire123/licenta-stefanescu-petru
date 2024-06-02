@@ -54,66 +54,42 @@ export function ArticleProvider({
 
   async function deleteFn(id: string) {
     setIsLoading(true);
-    const result = await ArticleService.delete(id, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Article has been deleted",
-        isClosable: true,
-        position: "top",
-      });
-    } else {
-      toast({
-        title: "Error",
-        description: "Article couldn't be deleted",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      const result = await ArticleService.delete(id, authContext.token!);
+      notificationContext?.showSuccess("Article has been deleted");
+      router.push("/articles");
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
-    router.push("/articles");
     setIsLoading(false);
   }
 
   async function create(data: CreateArticleDto) {
     setIsLoading(true);
-    const result = await ArticleService.create(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Article has been created",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      const result = await ArticleService.create(data, authContext.token!);
+      notificationContext?.showSuccess("Article has been created");
       router.push(`/article/${result.id}`);
-    } else {
-      toast({
-        title: "Error",
-        description: "Article couldn't be created",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }
 
   async function update(data: UpdateArticleDto) {
     setIsLoading(true);
-    const result = await ArticleService.update(data, authContext.token!);
-    if (result) {
-      toast({
-        title: "Success",
-        description: "Article has been updated",
-        isClosable: true,
-        position: "top",
-      });
+    try {
+      await ArticleService.update(data, authContext.token!);
+      notificationContext?.showSuccess("Article has been updated");
       await findById(data.id);
-    } else {
-      toast({
-        title: "Error",
-        description: "Article couldn't be updated",
-        isClosable: true,
-        position: "top",
-      });
+    } catch (err) {
+      if (err instanceof Error) {
+        notificationContext?.showError(err.message);
+      }
     }
     setIsLoading(false);
   }
