@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { Article } from "@/models/Article";
 import ArticleService from "@/services/ArticleService";
 import { ArticleContext } from "../state/ArticleContext";
-import { useToast } from "@chakra-ui/react";
 import { CreateArticleDto } from "@/dtos/CreateArticleDto";
 import { UpdateArticleDto } from "@/dtos/UpdateArticleDto";
 import { useAuth } from "./AuthProvider";
@@ -19,7 +18,6 @@ export function ArticleProvider({
   const [list, setList] = useState<Article[]>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
-  const toast = useToast();
   const authContext = useAuth();
   const notificationContext = useNotification();
 
@@ -55,7 +53,7 @@ export function ArticleProvider({
   async function deleteFn(id: string) {
     setIsLoading(true);
     try {
-      const result = await ArticleService.delete(id, authContext.token!);
+      await ArticleService.delete(id, authContext.token!);
       notificationContext?.showSuccess("Article has been deleted");
       router.push("/articles");
     } catch (err) {
