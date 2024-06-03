@@ -46,7 +46,7 @@ export default function UpdateArticleDialog(props: DialogProps) {
       content: articleContext?.current?.content!.join(". ")!,
       publicationId: articleContext?.current?.publication.id!,
       url: articleContext?.current?.url!,
-      description: articleContext?.current?.description,
+      description: articleContext?.current?.description || "",
     },
   });
   const authContext = useAuth();
