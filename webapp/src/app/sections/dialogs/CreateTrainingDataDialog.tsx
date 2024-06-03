@@ -83,7 +83,7 @@ export default function CreateTrainingDataDialog(props: DialogProps) {
             <ModalBody>
               <Stack gap="8px">
                 <FormControl isInvalid={!!errors.articleId}>
-                  <Select>
+                  <Select {...register("articleId")}>
                     {articleContext?.list?.map((article, idx) => (
                       <option value={article.id} key={idx}>
                         [{article.publication.name}] {article.name}
