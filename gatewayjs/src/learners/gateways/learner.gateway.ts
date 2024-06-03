@@ -91,6 +91,7 @@ export class LearnerGateway implements ILearnerGateway {
 		this.webSocketClients.delete(client.id);
 	}
 	private broadcastEventToClients(eventType: string, data: any) {
+		console.log(eventType, data);
 		for (const { client } of this.webSocketClients.values()) {
 			if (!client.disconnected) {
 				client.emit(eventType, data);

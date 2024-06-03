@@ -6,18 +6,18 @@ import { CreateArticleDto } from "../dto/create-article.dto";
 import { UpdateArticleDto } from "../dto/update-article.dto";
 import { Article } from "../entities/article.entity";
 import { IArticleService } from "../services/interfaces/article.interface";
-import { ArticlesService } from "../services/articles.service";
 import { IArticleController } from "./interfaces/article.controller.interface";
 import { SearchContentDto } from "../dto/search-content.dto";
 import { ApiNotFoundResponse, ApiOkResponse } from "@nestjs/swagger";
 import { articleSwaggerSchema } from "../schemas/swagger/article.swagger.schema";
 import { BasicSwaggerController } from "../../generics/controllers/basic-swagger-controller-decorators";
 import { articleWithSentencesCountSwaggerSchema } from "../schemas/swagger/article-with-sentences-count.swagger.schema";
+import { EventfulArticleService } from "../services/eventful.article.service";
 
 @Controller("article")
 @BasicSwaggerController()
 export class ArticlesController implements IArticleController {
-	constructor(@Inject(ArticlesService) private articlesService: IArticleService) {
+	constructor(@Inject(EventfulArticleService) private articlesService: IArticleService) {
 
 	}
 	@Post("searchContent")
