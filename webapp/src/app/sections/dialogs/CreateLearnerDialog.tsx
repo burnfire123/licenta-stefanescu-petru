@@ -90,7 +90,6 @@ export default function CreateLearnerDialog(props: DialogProps) {
                 </FormControl>
                 <FormControl isInvalid={!!errors.configs?.accepted_labels}>
                   <Input
-                    type="number"
                     placeholder="Comma-separated labels that this learner accepts"
                     {...register("configs.accepted_labels")}
                   />
