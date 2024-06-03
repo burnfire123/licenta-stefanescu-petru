@@ -47,6 +47,9 @@ export class LearnerGateway implements ILearnerGateway {
 			EVENT_NAMES.TRAIN_DATA.CREATE,
 			EVENT_NAMES.TRAIN_DATA.UPDATE,
 			EVENT_NAMES.TRAIN_DATA.DELETE,
+			EVENT_NAMES.ARTICLE.DELETE,
+			EVENT_NAMES.ARTICLE.DELETE,
+			EVENT_NAMES.ARTICLE.DELETE,
 
 		]) {
 			eventEmitter.on(event, data => this.broadcastEventToClients(event, data));
@@ -91,7 +94,6 @@ export class LearnerGateway implements ILearnerGateway {
 		this.webSocketClients.delete(client.id);
 	}
 	private broadcastEventToClients(eventType: string, data: any) {
-		console.log(eventType, data);
 		for (const { client } of this.webSocketClients.values()) {
 			if (!client.disconnected) {
 				client.emit(eventType, data);
