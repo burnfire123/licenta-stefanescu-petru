@@ -23,7 +23,7 @@ model UserPassword {
   value  String
   active Boolean @default(true)
   token  String
-  User   User?   @relation(fields: [userId], references: [id])
+  User   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId String?
 }
 
@@ -45,14 +45,14 @@ model Crawler {
   active       Boolean       @default(true)
   configs      Json          @default("{}")
   publications Publication[]
-  User         User?         @relation(fields: [userId], references: [id])
+  User         User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId       String?
 }
 
 model Learner {
   id      String        @id @default(uuid())
   active  Boolean       @default(true)
-  user    User          @relation(fields: [userId], references: [id])
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   status  LearnerStatus @default(offline)
   configs Json          @default("{}")
   userId  String
@@ -73,7 +73,7 @@ model Publication {
   url         String
   imageUrl    String?
   articles    Article[]
-  Crawler     Crawler?  @relation(fields: [crawlerId], references: [id])
+  Crawler     Crawler?  @relation(fields: [crawlerId], references: [id], onDelete: Cascade)
   crawlerId   String?
 }
 
@@ -83,7 +83,7 @@ model Article {
   description      String?
   content          String[]
   url              String
-  Publication      Publication        @relation(fields: [publicationId], references: [id])
+  Publication      Publication        @relation(fields: [publicationId], references: [id], onDelete: Cascade)
   rejectedContent  RejectedContent[]
   trainingData     TrainData[]
   publicationId    String
@@ -127,7 +127,7 @@ model RejectedContent {
   id              String        @id @default(uuid())
   content         String
   article         Article?      @relation(fields: [articleId], references: [id], onDelete: SetNull)
-  rejectionRule   ContentFilter @relation(fields: [contentFilterId], references: [id])
+  rejectionRule   ContentFilter @relation(fields: [contentFilterId], references: [id], onDelete: Cascade)
   contentFilterId String
   articleId       String?
 }
@@ -173,16 +173,16 @@ model Target {
 
 model TargetOccurrence {
   id        String  @id @default(uuid())
-  target    Target  @relation(fields: [targetId], references: [id])
-  article   Article @relation(fields: [articleId], references: [id])
+  target    Target  @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
   targetId  String
   articleId String
 }
 
 model TargetRelation {
   id        String             @id @default(uuid())
-  targetA   Target             @relation("targetA", fields: [targetAId], references: [id])
-  targetB   Target             @relation("targetB", fields: [targetBId], references: [id])
+  targetA   Target             @relation("targetA", fields: [targetAId], references: [id], onDelete: Cascade)
+  targetB   Target             @relation("targetB", fields: [targetBId], references: [id], onDelete: Cascade)
   kind      TargetRelationKind
   data      Json?
   targetAId String
