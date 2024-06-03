@@ -165,7 +165,7 @@ export class LearnerGateway implements ILearnerGateway {
 				articles,
 			};
 		} catch (err) {
-			console.error(err);
+			console.error(`Error authenticating learner ${payload}: ${err}`);
 			client.send(JSON.stringify(err));
 		}
 	}
