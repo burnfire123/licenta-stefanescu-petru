@@ -31,7 +31,6 @@ class Learner:
     def __prepare_model(self, train_data):
         paragraphs = [content["paragraph"]
                       for content in train_data]
-        print(paragraphs)
         self.__tokenizer.fit_on_texts(paragraphs)
         sequences = self.__tokenizer.texts_to_sequences(paragraphs)
         X = pad_sequences(sequences)

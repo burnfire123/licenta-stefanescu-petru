@@ -27,6 +27,7 @@ class GatewayService:
         configs = learner_db_data["configs"]
         self.__validate_learner_configs(configs)
         result = configs
+        result["min_train_data_amount"] = int(result["min_train_data_amount"])
         return result
 
     async def __send_message(self, *, type: str = "message", message: dict):
