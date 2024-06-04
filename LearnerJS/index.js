@@ -148,10 +148,11 @@ function prepareTraining({
 	model.add(tf.layers.embedding({
 		inputDim: vocabularySize + 1,
 		outputDim: embeddingSize,
-		inputLength: maxInputSize + 1,
+		inputLength: maxInputSize,
 	}));
 	model.add(tf.layers.flatten());
-	model.add(tf.layers.dense({ units: 16, activation: 'relu' }));
+	model.add(tf.layers.dense({ units: 32, activation: 'relu' }));
+	model.add(tf.layers.dense({ units: 16, activation: 'softmax' }));
 	model.add(tf.layers.dense({ units: 2, activation: 'softmax' }));
 	model.compile({
 		loss: 'categoricalCrossentropy',
@@ -206,6 +207,22 @@ function createVocabulary() {
 
 /**
  * 
+ * @param {Array} arr 
+ * @param {number} size 
+ */
+function padArray(arr, size) {
+	if (arr.length >= size) {
+		return arr;
+	}
+	const newArr = [...arr];
+	for (let i = arr.length; i < size; i++) {
+		newArr.push(0);
+	}
+	return newArr;
+}
+
+/**
+ * 
  * @param {string} text 
  * @param {natural.WordTokenizer} tokenizer 
  * @returns 
@@ -221,10 +238,11 @@ function tokenizeAndRemoveDiacritics(text, tokenizer) {
  * @param {Socket} socket
  */
 async function learnerBusyLoop(repositories, config, socket, learnerId) {
+	const MAX_INPUT_SIZE = 100, VOCABULARY_SIZE = 2000, EMBEDDING_SIZE = 8;
 	const { model, tokenizer } = prepareTraining({
-		embeddingSize: 8,
-		maxInputSize: 100,
-		vocabularySize: 1000
+		embeddingSize: EMBEDDING_SIZE,
+		maxInputSize: MAX_INPUT_SIZE,
+		vocabularySize: VOCABULARY_SIZE
 	});
 	const vocabulary = createVocabulary();
 	while (true) {
@@ -250,14 +268,22 @@ async function learnerBusyLoop(repositories, config, socket, learnerId) {
 			const paragraphsSequencesAndLabels = currentTrainData.map(td => {
 				const tokenizedParagraph = tokenizeAndRemoveDiacritics(td.paragraph, tokenizer);
 				vocabulary.enrichVocabulary(tokenizedParagraph);
-				const sequence = vocabulary.transformWordArrayToSequence(tokenizedParagraph);
+				const sequence = padArray(vocabulary.transformWordArrayToSequence(tokenizedParagraph), MAX_INPUT_SIZE);
 				return {
 					labels: td.labels,
 					tokenizedParagraph,
 					sequence
 				};
 			});
-			console.log(paragraphsSequencesAndLabels);
+			const paddedSequences = paragraphsSequencesAndLabels.map(elem => elem.sequence);
+			const labels = paragraphsSequencesAndLabels.map(elem => Object.values(elem.labels).map(value => +value));
+			const xs = tf.tensor2d(paddedSequences, [paddedSequences.length, MAX_INPUT_SIZE]);
+			const ys = tf.tensor2d(labels, [labels.length, labels[0].length], "int32");
+			const result = await model.fit(xs, ys, {
+				epochs: 2,
+				validationSplit: 0.2
+			});
+			console.log(result);
 		}
 	}
 }
