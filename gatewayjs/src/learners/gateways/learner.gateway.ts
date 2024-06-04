@@ -47,13 +47,14 @@ export class LearnerGateway implements ILearnerGateway {
 			EVENT_NAMES.TRAIN_DATA.CREATE,
 			EVENT_NAMES.TRAIN_DATA.UPDATE,
 			EVENT_NAMES.TRAIN_DATA.DELETE,
-			EVENT_NAMES.ARTICLE.DELETE,
-			EVENT_NAMES.ARTICLE.DELETE,
+			EVENT_NAMES.ARTICLE.CREATE,
+			EVENT_NAMES.ARTICLE.UPDATE,
 			EVENT_NAMES.ARTICLE.DELETE,
 
 		]) {
 			eventEmitter.on(event, data => this.broadcastEventToClients(event, data));
 		}
+		console.log(eventEmitter.eventNames());
 	}
 	async onModuleInit() {
 		const learners = await this.learnerService.getAll();
