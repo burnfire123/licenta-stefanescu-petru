@@ -3,8 +3,16 @@ import { config } from "dotenv";
 import { Axios } from "axios";
 import { setTimeout } from "timers/promises";
 import _ from "lodash";
+import tf from "@tensorflow/tfjs";
 
 config();
+
+const LEARNER_STATUS = {
+	offline: "offline",
+	idle: "idle",
+	waiting_train_data: "waiting_train_data",
+	training: "training"
+}
 
 /**
  * 
@@ -121,11 +129,25 @@ function registerEvents(socket, repositories) {
 
 /**
  * 
+ * @param {Socket} socket 
+ */
+function sendLearnerStatus(socket, learnerId, status) {
+	socket.emit("updateLearnerStatus", {
+		learnerId,
+		status
+	});
+}
+
+/**
+ * 
  * @param {Record<"article" | "target" | "trainData", Map>} repositories 
  * @param {*} config 
+ * @param {Socket} socket
  */
-async function learnerBusyLoop(repositories, config) {
+async function learnerBusyLoop(repositories, config, socket, learnerId) {
+	const model = tf.sequential();
 	while (true) {
+		sendLearnerStatus(socket, learnerId, LEARNER_STATUS.idle);
 		await setTimeout(1500);
 		const { min_train_data_amount, accepted_labels } = config;
 		const currentTrainData = Array.from(repositories.trainData.values()).flat().filter((td) => {
@@ -140,6 +162,8 @@ async function learnerBusyLoop(repositories, config) {
 		});
 		if (currentTrainData.length <= min_train_data_amount) {
 			console.warn(`Not enough training data. Waiting for more. Current: ${currentTrainData.length}. Required: ${min_train_data_amount}`);
+			sendLearnerStatus(socket, learnerId, LEARNER_STATUS.waiting_train_data);
+			await setTimeout(1500);
 		}
 	}
 }
@@ -158,7 +182,7 @@ async function main() {
 	};
 	authorizeSocket(sio, LEARNER_ID, LEARNER_TOKEN, repositories);
 	registerEvents(sio, repositories);
-	await learnerBusyLoop(repositories, learnerConfigs);
+	await learnerBusyLoop(repositories, learnerConfigs, sio, LEARNER_ID);
 }
 
 main().catch(console.error);
