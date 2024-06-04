@@ -4,6 +4,7 @@ import { Axios } from "axios";
 import { setTimeout } from "timers/promises";
 import _ from "lodash";
 import tf from "@tensorflow/tfjs";
+import natural from "natural";
 
 config();
 
@@ -138,6 +139,81 @@ function sendLearnerStatus(socket, learnerId, status) {
 	});
 }
 
+function prepareTraining({
+	vocabularySize,
+	embeddingSize,
+	maxInputSize
+}) {
+	const model = tf.sequential();
+	model.add(tf.layers.embedding({
+		inputDim: vocabularySize + 1,
+		outputDim: embeddingSize,
+		inputLength: maxInputSize + 1,
+	}));
+	model.add(tf.layers.flatten());
+	model.add(tf.layers.dense({ units: 16, activation: 'relu' }));
+	model.add(tf.layers.dense({ units: 2, activation: 'softmax' }));
+	model.compile({
+		loss: 'categoricalCrossentropy',
+		optimizer: 'adam',
+		metrics: ['accuracy']
+	});
+	const tokenizer = new natural.WordTokenizer({
+	});
+	return {
+		model, tokenizer
+	};
+}
+
+function createVocabulary() {
+	let count = 0;
+	const tokenMap = new Map();
+	function addToVocabulary(token) {
+		if (tokenMap.has(token)) {
+			return;
+		}
+		tokenMap.set(token, ++count);
+	}
+	function getTokenValue(token) {
+		if (!tokenMap.has(token)) {
+			throw new Error("Token not in the vocabulary!");
+		}
+		return tokenMap.get(token);
+	}
+	/**
+	 * 
+	 * @param {string[]} arr 
+	 * @returns 
+	 */
+	function transformWordArrayToSequence(arr) {
+		return arr.map(token => getTokenValue(token));
+	}
+	/**
+	 * 
+	 * @param {string[]} arr 
+	 */
+	function enrichVocabulary(arr) {
+		for (const token of arr) {
+			addToVocabulary(token);
+		}
+	}
+
+	return {
+		enrichVocabulary,
+		transformWordArrayToSequence
+	};
+}
+
+/**
+ * 
+ * @param {string} text 
+ * @param {natural.WordTokenizer} tokenizer 
+ * @returns 
+ */
+function tokenizeAndRemoveDiacritics(text, tokenizer) {
+	return tokenizer.tokenize(text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+}
+
 /**
  * 
  * @param {Record<"article" | "target" | "trainData", Map>} repositories 
@@ -145,7 +221,12 @@ function sendLearnerStatus(socket, learnerId, status) {
  * @param {Socket} socket
  */
 async function learnerBusyLoop(repositories, config, socket, learnerId) {
-	const model = tf.sequential();
+	const { model, tokenizer } = prepareTraining({
+		embeddingSize: 8,
+		maxInputSize: 100,
+		vocabularySize: 1000
+	});
+	const vocabulary = createVocabulary();
 	while (true) {
 		sendLearnerStatus(socket, learnerId, LEARNER_STATUS.idle);
 		await setTimeout(1500);
@@ -164,6 +245,19 @@ async function learnerBusyLoop(repositories, config, socket, learnerId) {
 			console.warn(`Not enough training data. Waiting for more. Current: ${currentTrainData.length}. Required: ${min_train_data_amount}`);
 			sendLearnerStatus(socket, learnerId, LEARNER_STATUS.waiting_train_data);
 			await setTimeout(1500);
+		} else {
+			sendLearnerStatus(socket, learnerId, LEARNER_STATUS.training);
+			const paragraphsSequencesAndLabels = currentTrainData.map(td => {
+				const tokenizedParagraph = tokenizeAndRemoveDiacritics(td.paragraph, tokenizer);
+				vocabulary.enrichVocabulary(tokenizedParagraph);
+				const sequence = vocabulary.transformWordArrayToSequence(tokenizedParagraph);
+				return {
+					labels: td.labels,
+					tokenizedParagraph,
+					sequence
+				};
+			});
+			console.log(paragraphsSequencesAndLabels);
 		}
 	}
 }
