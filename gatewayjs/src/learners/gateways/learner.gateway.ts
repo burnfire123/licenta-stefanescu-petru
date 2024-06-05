@@ -1,7 +1,6 @@
 import { ConflictException, Inject } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { SubscribeMessage, WebSocketGateway } from "@nestjs/websockets";
-import EventEmitter from "events";
 import { Socket } from "socket.io";
 import { EVENT_NAMES } from "../../events/event-names";
 import { IUserRepository } from "../../users/repositories/interfaces/user.repository.interface";
@@ -54,7 +53,6 @@ export class LearnerGateway implements ILearnerGateway {
 		]) {
 			eventEmitter.on(event, data => this.broadcastEventToClients(event, data));
 		}
-		console.log(eventEmitter.eventNames());
 	}
 	async onModuleInit() {
 		const learners = await this.learnerService.getAll();
