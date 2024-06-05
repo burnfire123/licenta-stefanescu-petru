@@ -80,7 +80,9 @@ export default function TrainingDataPage() {
             <Flex gap="8px">
               <Text color="black" variant="subsection">
                 Labels:{" "}
-                {Object.keys(trainingDataContext.current.labels).join(", ")}
+                {Object.entries(trainingDataContext.current.labels)
+                  .map((entry) => entry.join(":"))
+                  .join("; ")}
               </Text>
             </Flex>
           </ListItem>
