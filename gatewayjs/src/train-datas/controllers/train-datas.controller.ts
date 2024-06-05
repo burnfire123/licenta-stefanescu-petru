@@ -4,16 +4,16 @@ import { CreateTrainDataDto } from "../dto/create-train-data.dto";
 import { UpdateTrainDataDto } from "../dto/update-train-data.dto";
 import { TrainData } from "../entities/train-data.entity";
 import { ITrainDataService } from "../services/train-data.service.interface";
-import { TrainDataService } from "../services/train-datas.service";
 import { ITrainDataController } from "./train-data.controller.interface";
 import { BasicSwaggerController } from "../../generics/controllers/basic-swagger-controller-decorators";
 import { ApiNotFoundResponse, ApiOkResponse } from "@nestjs/swagger";
 import { trainDataSwaggerSchema } from "../schemas/swagger/train-data.swagger.schema";
+import { EventfulTrainDataService } from "../services/eventful.train-data.service";
 
 @Controller("trainData")
 @BasicSwaggerController()
 export class TrainDatasController extends CRUDController<TrainData, CreateTrainDataDto, UpdateTrainDataDto> implements ITrainDataController {
-	constructor(@Inject(TrainDataService) trainDatasService: ITrainDataService) {
+	constructor(@Inject(EventfulTrainDataService) trainDatasService: ITrainDataService) {
 		super(trainDatasService);
 	}
 	@Post()

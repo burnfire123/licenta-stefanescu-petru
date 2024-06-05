@@ -1,7 +1,6 @@
 import { ConflictException, Inject } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { SubscribeMessage, WebSocketGateway } from "@nestjs/websockets";
-import EventEmitter from "events";
 import { Socket } from "socket.io";
 import { EVENT_NAMES } from "../../events/event-names";
 import { IUserRepository } from "../../users/repositories/interfaces/user.repository.interface";
@@ -47,6 +46,9 @@ export class LearnerGateway implements ILearnerGateway {
 			EVENT_NAMES.TRAIN_DATA.CREATE,
 			EVENT_NAMES.TRAIN_DATA.UPDATE,
 			EVENT_NAMES.TRAIN_DATA.DELETE,
+			EVENT_NAMES.ARTICLE.CREATE,
+			EVENT_NAMES.ARTICLE.UPDATE,
+			EVENT_NAMES.ARTICLE.DELETE,
 
 		]) {
 			eventEmitter.on(event, data => this.broadcastEventToClients(event, data));
@@ -162,7 +164,7 @@ export class LearnerGateway implements ILearnerGateway {
 				articles,
 			};
 		} catch (err) {
-			console.error(err);
+			console.error(`Error authenticating learner ${payload}: ${err}`);
 			client.send(JSON.stringify(err));
 		}
 	}

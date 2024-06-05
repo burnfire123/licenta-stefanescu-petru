@@ -2,11 +2,10 @@ import { ConflictException } from "@nestjs/common";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 import PasswordValidator from "password-validator";
-import constants from "../../models/constants";
 
 class PasswordUtils {
 	passwordValidationSchema = new PasswordValidator()
-		.min(constants.MIN_PASSWORD_LENGTH)
+		.min(8)
 		.digits()
 		.letters();
 	generateToken() {

@@ -24,32 +24,32 @@ import { TargetRelationsModule } from './target-relations/target-relations.modul
 import { DashboardModule } from './dashboard/dashboard.module';
 
 @Module({
-	imports: [
-		ArticlesModule,
-		ContentFiltersModule,
-		CrawlersModule,
-		LearnersModule,
-		PermissionsModule,
-		PublicationsModule,
-		RejectedContentsModule,
-		RolesModule,
-		RolePermissionsModule,
-		TargetsModule,
-		TrainDatasModule,
-		UsersModule,
-		RateLimitModule,
-		RedisModule,
-		RabbitmqModule,
-		AuthorizationModule,
-		TargetOccurrencesModule,
-		UserRolesModule,
-		ConfigurationModule,
-		EventsModule,
-		DatabaseModule,
-		TargetRelationsModule,
-		DashboardModule,
-	],
+  imports: [
+    ArticlesModule,
+    ContentFiltersModule,
+    CrawlersModule,
+    LearnersModule,
+    PermissionsModule,
+    PublicationsModule,
+    RejectedContentsModule,
+    RolesModule,
+    RolePermissionsModule,
+    TargetsModule,
+    TrainDatasModule,
+    UsersModule,
+    RateLimitModule,
+    RedisModule,
+    RabbitmqModule,
+    AuthorizationModule,
+    TargetOccurrencesModule,
+    UserRolesModule,
+    ConfigurationModule,
+    EventsModule,
+    DatabaseModule,
+    TargetRelationsModule,
+    DashboardModule,
+  ],
 })
 export class AppModule implements NestModule {
-	configure(consumer: MiddlewareConsumer) { }
+  configure(consumer: MiddlewareConsumer) { }
 }

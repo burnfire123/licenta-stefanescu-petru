@@ -16,7 +16,11 @@ export class TrainDataRepository
 	}
 	create(data: CreateTrainDataDto): Promise<TrainData> {
 		return this.databaseService.trainData.create({
-			data,
+			data: {
+				labels: data.labels,
+				articleId: data.articleId,
+				paragraph: data.paragraph,
+			},
 			include: {
 				sourceArticle: true,
 			}
@@ -27,7 +31,11 @@ export class TrainDataRepository
 			where: {
 				id
 			},
-			data,
+			data: {
+				labels: data.labels,
+				articleId: data.articleId,
+				paragraph: data.paragraph,
+			},
 			include: {
 				sourceArticle: true,
 			}

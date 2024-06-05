@@ -7,7 +7,7 @@ export class RateLimitMiddleware implements NestMiddleware {
 	constructor(
 		@Inject(RateLimitService) private rateLimitingService: RateLimitService,
 		@Inject(ConfigService) private configService: ConfigService,
-	) {}
+	) { }
 	async use(req: any, res: any, next: () => void) {
 		const MAX_REQUESTS_PER_MINUTE = this.configService.getOrThrow<number>(
 			"MAX_REQUESTS_PER_MINUTE",

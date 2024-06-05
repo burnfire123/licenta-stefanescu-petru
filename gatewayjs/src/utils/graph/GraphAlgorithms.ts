@@ -1,7 +1,7 @@
 import { IGraph } from "./Graph";
 
 export class FindGraphCycle<TNode> {
-	constructor(private graph: IGraph<TNode>) {}
+	constructor(private graph: IGraph<TNode>) { }
 	execute(start: TNode) {
 		const stack = [start];
 		const visited = new Set<TNode>();
