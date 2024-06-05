@@ -284,6 +284,11 @@ async function learnerBusyLoop(repositories, config, socket, learnerId) {
 				validationSplit: 0.2
 			});
 			console.log(result);
+			const mockTokenizedParagraph = tokenizeAndRemoveDiacritics("Diana Șoșoacă a publicat, pe conturile sale de pe rețelele sociale, un clip în care apare în uniformă militară, pe o motocicletă și cu o cască a Poliției Române.", tokenizer);
+			vocabulary.enrichVocabulary(mockTokenizedParagraph);
+			const mockSequence = padArray(vocabulary.transformWordArrayToSequence(mockTokenizedParagraph), MAX_INPUT_SIZE);
+			const mockXs = tf.tensor2d(mockSequence, [1, MAX_INPUT_SIZE]);
+			console.log(model.predict(mockXs).toString());
 		}
 	}
 }

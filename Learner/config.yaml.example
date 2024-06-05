@@ -1,7 +1,0 @@
-learner:
-  id: "learner id"
-  token: "user that created this learner's active token"
-gateway:
-  host: localhost
-  ws_port: 8888
-  http_port: 8080
