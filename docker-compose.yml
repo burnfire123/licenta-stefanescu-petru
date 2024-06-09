@@ -48,7 +48,6 @@ services:
     ports:
       - 5432:5432
   gateway:
-    image: 'node:20-alpine'
     container_name: gateway
     build: ./gatewayjs
     volumes:
@@ -63,3 +62,29 @@ services:
       redis:
         condition: service_healthy
     command: 'npm run start:prod'
+
+  # crawler:
+  #   container_name: crawler
+  #   build: ./CrawlerJS
+  #   volumes:
+  #     - ./CrawlerJS:/opt/app:rw
+  #   depends_on:
+  #     rmq:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #   command: "sh -c 'sleep 5 && npm run start -- --no-sandbox'"
+
+  webapp:
+    container_name: webapp
+    build: ./webapp
+    volumes:
+      - ./webapp:/opt/app:rw
+    ports:
+      - "3000:3000"
+    depends_on:
+      rmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: "sh -c 'npm run build && npm start'"
