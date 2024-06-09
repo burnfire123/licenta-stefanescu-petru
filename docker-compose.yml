@@ -88,3 +88,15 @@ services:
       redis:
         condition: service_healthy
     command: "sh -c 'npm run build && npm start'"
+  
+  learnerjs:
+    container_name: learnerjs
+    build: ./LearnerJS
+    volumes:
+      - ./LearnerJS:/opt/app:rw
+    depends_on:
+      rmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: "sh -c 'sleep 5 && npm start'"
