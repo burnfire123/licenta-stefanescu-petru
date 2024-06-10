@@ -231,6 +231,14 @@ function tokenizeAndRemoveDiacritics(text, tokenizer) {
 	return tokenizer.tokenize(text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
 }
 
+function makePrediction(model, vocabulary, tokenizer, MAX_INPUT_SIZE, text) {
+	const mockTokenizedParagraph = tokenizeAndRemoveDiacritics(text, tokenizer);
+	vocabulary.enrichVocabulary(mockTokenizedParagraph);
+	const mockSequence = padArray(vocabulary.transformWordArrayToSequence(mockTokenizedParagraph), MAX_INPUT_SIZE);
+	const mockXs = tf.tensor2d(mockSequence, [1, MAX_INPUT_SIZE]);
+	console.log(text, model.predict(mockXs).toString());
+}
+
 /**
  * 
  * @param {Record<"article" | "target" | "trainData", Map>} repositories 
@@ -284,11 +292,10 @@ async function learnerBusyLoop(repositories, config, socket, learnerId) {
 				validationSplit: 0.2
 			});
 			console.log(result);
-			const mockTokenizedParagraph = tokenizeAndRemoveDiacritics("Diana Șoșoacă a publicat, pe conturile sale de pe rețelele sociale, un clip în care apare în uniformă militară, pe o motocicletă și cu o cască a Poliției Române.", tokenizer);
-			vocabulary.enrichVocabulary(mockTokenizedParagraph);
-			const mockSequence = padArray(vocabulary.transformWordArrayToSequence(mockTokenizedParagraph), MAX_INPUT_SIZE);
-			const mockXs = tf.tensor2d(mockSequence, [1, MAX_INPUT_SIZE]);
-			console.log(model.predict(mockXs).toString());
+			makePrediction(model, vocabulary, tokenizer, MAX_INPUT_SIZE, "Reforma fiscală propusă de guvern va afecta în mod semnificativ veniturile cetățenilor de rând.");
+			makePrediction(model, vocabulary, tokenizer, MAX_INPUT_SIZE, "Partidul de opoziție critică strategia de sănătate publică adoptată recent de autorități, argumentând că nu este eficientă.");
+			makePrediction(model, vocabulary, tokenizer, MAX_INPUT_SIZE, "Astăzi este o zi minunată, perfectă pentru o plimbare în parc și pentru a te bucura de natură.");
+			makePrediction(model, vocabulary, tokenizer, MAX_INPUT_SIZE, "Am primit vești excelente despre admiterea la facultatea dorită, iar familia mea este extrem de bucuroasă pentru mine.");
 		}
 	}
 }
